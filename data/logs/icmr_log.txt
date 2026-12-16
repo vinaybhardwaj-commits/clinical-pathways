@@ -1,0 +1,216 @@
+0	True	True	projects/clinical-pathways/icmr/cardiology--atrial-fibrillation.pdf	Atrial Fibrillation
+1	True	True	projects/clinical-pathways/icmr/cardiology--bradyarrythmias.pdf	Bradyarrythmias
+2	True	True	projects/clinical-pathways/icmr/cardiology--heart-failure.pdf	Heart failure
+3	True	True	projects/clinical-pathways/icmr/cardiology--nstemi.pdf	NSTEMI
+4	True	True	projects/clinical-pathways/icmr/cardiology--stable-angina.pdf	Stable angina
+5	True	True	projects/clinical-pathways/icmr/cardiology--stemi.pdf	STEMI
+6	True	True	projects/clinical-pathways/icmr/cardiology--hypertension-in-adults.pdf	Hypertension in Adults
+7	True	True	projects/clinical-pathways/icmr/cardiology--cardiology-all.pdf	Cardiology (All)
+8	False	False	None	Acute Rhinosinusitis
+9	True	True	projects/clinical-pathways/icmr/ent--chronic-rhinosinusitis.pdf	Chronic Rhinosinusitis
+10	True	True	projects/clinical-pathways/icmr/ent--epistaxis.pdf	Epistaxis
+11	True	True	projects/clinical-pathways/icmr/ent--hearing-impairment.pdf	Hearing Impairment
+12	True	True	projects/clinical-pathways/icmr/ent--neck-space-infection.pdf	Neck Space Infection
+13	True	True	projects/clinical-pathways/icmr/ent--otorrhoea.pdf	Otorrhoea
+14	True	True	projects/clinical-pathways/icmr/ent--pharyngitis-and-sore-throat.pdf	Pharyngitis and Sore Throat
+15	True	True	projects/clinical-pathways/icmr/ent--ent-all.pdf	ENT (All)
+16	True	True	projects/clinical-pathways/icmr/nephrology--acute-kidney-injury-aki.pdf	Acute Kidney Injury(AKI)
+17	True	True	projects/clinical-pathways/icmr/nephrology--chronic-kidney-disease-ckd.pdf	Chronic Kidney Disease(CKD)
+18	False	False	None	Glomerular Diseases
+19	True	True	projects/clinical-pathways/icmr/nephrology--urinary-tract-infection-uti.pdf	Urinary Tract Infection(UTI)
+20	False	False	None	Hemodialysis
+21	False	False	None	Peritoneal Dialysis
+22	True	True	projects/clinical-pathways/icmr/nephrology--nephrology-all.pdf	Nephrology (All)
+23	True	True	projects/clinical-pathways/icmr/neurology--acute-paralysis.pdf	Acute paralysis
+24	True	True	projects/clinical-pathways/icmr/neurology--dementia.pdf	Dementia
+25	True	True	projects/clinical-pathways/icmr/neurology--epilepsy.pdf	Epilepsy
+26	True	True	projects/clinical-pathways/icmr/neurology--headache.pdf	Headache
+27	True	True	projects/clinical-pathways/icmr/neurology--neuro-infections.pdf	Neuro-infections
+28	True	True	projects/clinical-pathways/icmr/neurology--stroke.pdf	Stroke
+29	False	False	None	Neurology (All)
+30	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--antenatal-diagnosis-and-management.pdf	Antenatal Diagnosis and Management
+31	False	False	None	Dilatation & Curettage(D&C)
+32	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--fibroids-and-polyps.pdf	Fibroids and polyps
+33	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--heavy-menstrual-bleeding.pdf	Heavy menstrual bleeding
+34	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--hysterectomy.pdf	Hysterectomy
+35	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--post-partum-haemorrhage-pph.pdf	Post partum haemorrhage(PPH)
+36	False	False	None	Obstetrics & Gynecology (All)
+37	True	True	projects/clinical-pathways/icmr/paediatrics--acute-encephalitis-syndrome-aes.pdf	Acute Encephalitis Syndrome(AES)
+38	True	True	projects/clinical-pathways/icmr/paediatrics--dengue-fever.pdf	Dengue fever
+39	True	True	projects/clinical-pathways/icmr/paediatrics--diarrhea.pdf	Diarrhea
+40	True	True	projects/clinical-pathways/icmr/paediatrics--fever-in-children.pdf	Fever in Children
+41	True	True	projects/clinical-pathways/icmr/paediatrics--sepsis.pdf	Sepsis
+42	True	True	projects/clinical-pathways/icmr/paediatrics--severe-acute-malnutrition-sam.pdf	Severe Acute Malnutrition(SAM)
+43	True	True	projects/clinical-pathways/icmr/paediatrics--severe-pneumonia.pdf	Severe pneumonia
+44	True	True	projects/clinical-pathways/icmr/paediatrics--paediatrics-all.pdf	Paediatrics (All)
+45	True	True	projects/clinical-pathways/icmr/psychiatry--alcohol-use-disorder.pdf	Alcohol Use Disorder
+46	True	True	projects/clinical-pathways/icmr/psychiatry--anxiety-and-ocd.pdf	Anxiety and OCD
+47	True	True	projects/clinical-pathways/icmr/psychiatry--child-and-adolescent-behavioral-disorders.pdf	Child and Adolescent Behavioral Disorders
+48	True	True	projects/clinical-pathways/icmr/psychiatry--child-and-adolescent-developmental-disorders.pdf	Child and Adolescent Developmental Disorders
+49	True	True	projects/clinical-pathways/icmr/psychiatry--child-and-adolescent-emotional-disorders.pdf	Child and Adolescent Emotional Disorders
+50	True	True	projects/clinical-pathways/icmr/psychiatry--depression.pdf	Depression
+51	True	True	projects/clinical-pathways/icmr/psychiatry--psychotic-disorders.pdf	Psychotic Disorders
+52	False	False	None	Somatoform Disorders
+53	False	False	None	Psychiatry (All)
+54	True	True	projects/clinical-pathways/icmr/pulmonology--acute-respiratory-infections-ari.pdf	Acute respiratory infections(ARI)
+55	True	True	projects/clinical-pathways/icmr/pulmonology--asthma.pdf	Asthma
+56	True	True	projects/clinical-pathways/icmr/pulmonology--chronic-obstructive-pulmonary-disease-copd.pdf	Chronic Obstructive Pulmonary Disease(COPD)
+57	False	False	None	Respiratory failure
+58	True	True	projects/clinical-pathways/icmr/pulmonology--pulmonology-all.pdf	Pulmonology (All)
+59	True	True	projects/clinical-pathways/icmr/urology--acute-urinary-retention.pdf	Acute Urinary Retention
+60	True	True	projects/clinical-pathways/icmr/urology--gross-hematuria.pdf	Gross hematuria
+61	False	False	None	Male infertility
+62	True	True	projects/clinical-pathways/icmr/urology--renal-ureteric-stones.pdf	Renal & Ureteric Stones
+63	True	True	projects/clinical-pathways/icmr/urology--scrotal-swelling.pdf	Scrotal swelling
+64	True	True	projects/clinical-pathways/icmr/urology--urology-all.pdf	Urology (All)
+65	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-abdominal-tuberculosis.pdf	Adult Abdominal Tuberculosis
+66	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-lymph-node-tuberculosis.pdf	Adult Lymph Node Tuberculosis
+67	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-musculoskeletal-tuberculosis.pdf	Adult Musculoskeletal Tuberculosis
+68	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-pericardial-tuberculosis.pdf	Adult Pericardial Tuberculosis
+69	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-pleural-tuberculosis.pdf	Adult Pleural Tuberculosis
+70	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-tubercular-meningitis.pdf	Adult Tubercular Meningitis
+71	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--cutaneous-tuberculosis.pdf	Cutaneous Tuberculosis
+72	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--female-genital-tuberculosis.pdf	Female Genital Tuberculosis
+73	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--genitourinary-tuberculosis.pdf	Genitourinary Tuberculosis
+74	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--intraocular-tuberculosis.pdf	Intraocular Tuberculosis
+75	True	True	projects/clinical-pathways/icmr/adult-extrapulmonary-tuberculosis--adult-extrapulmonary-tuberculosis-all.pdf	Adult Extrapulmonary Tuberculosis (All)
+76	True	True	projects/clinical-pathways/icmr/investigations-treatment--att-drug-dosages.pdf	ATT Drug Dosages
+77	True	True	projects/clinical-pathways/icmr/investigations-treatment--att-hepatitis.pdf	ATT Hepatitis
+78	True	True	projects/clinical-pathways/icmr/investigations-treatment--microbiological-workup-for-adult-extrapulmonary-tb.pdf	Microbiological Workup for Adult Extrapulmonary TB
+79	True	True	projects/clinical-pathways/icmr/investigations-treatment--investigations-treatment-all.pdf	Investigations Treatment (All)
+80	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-abdominal-tuberculosis.pdf	Paediatric Abdominal Tuberculosis
+81	False	False	None	Paediatric Intrathoracic Tuberculosis
+82	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-lymph-node-tuberculosis.pdf	Paediatric Lymph node Tuberculosis
+83	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-osteoarticular-tuberculosis.pdf	Paediatric Osteoarticular Tuberculosis
+84	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-tubercular-meningitis.pdf	Paediatric Tubercular Meningitis
+85	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-tuberculosis-all.pdf	Paediatric Tuberculosis (All)
+86	True	True	projects/clinical-pathways/icmr/dermatology--acne-roseacea.pdf	Acne Roseacea
+87	False	False	None	Alopecia
+88	False	False	None	Bacterial skin Infections
+89	True	True	projects/clinical-pathways/icmr/dermatology--cutaneous-adverse-drug-reactions-part-a.pdf	Cutaneous adverse drug reactions Part A
+90	True	True	projects/clinical-pathways/icmr/dermatology--cutaneous-adverse-drug-reactions-part-b.pdf	Cutaneous adverse drug reactions Part B
+91	True	True	projects/clinical-pathways/icmr/dermatology--dermatophytosis.pdf	Dermatophytosis
+92	True	True	projects/clinical-pathways/icmr/dermatology--eczema-dermatitis.pdf	Eczema/Dermatitis
+93	True	True	projects/clinical-pathways/icmr/dermatology--immunobullous-dermatoses.pdf	Immunobullous dermatoses
+94	True	True	projects/clinical-pathways/icmr/dermatology--psoriasis.pdf	Psoriasis
+95	True	True	projects/clinical-pathways/icmr/dermatology--rationale-use-of-topical-steroids.pdf	Rationale use of Topical Steroids
+96	False	False	None	Scabies
+97	True	True	projects/clinical-pathways/icmr/dermatology--urticaria.pdf	Urticaria
+98	True	True	projects/clinical-pathways/icmr/dermatology--varicella-and-herpes.pdf	Varicella and Herpes
+99	True	True	projects/clinical-pathways/icmr/dermatology--vitiligo.pdf	Vitiligo
+100	True	True	projects/clinical-pathways/icmr/dermatology--dermatology-all.pdf	Dermatology (All)
+101	True	True	projects/clinical-pathways/icmr/endocrinology--diabetes-type-i.pdf	Diabetes Type I
+102	True	True	projects/clinical-pathways/icmr/endocrinology--diabetes-type-ii.pdf	Diabetes Type II
+103	True	True	projects/clinical-pathways/icmr/endocrinology--diabetic-ketoacidosis.pdf	Diabetic Ketoacidosis
+104	True	True	projects/clinical-pathways/icmr/endocrinology--fragility-fractures.pdf	Fragility Fractures
+105	True	True	projects/clinical-pathways/icmr/endocrinology--hyponatremia.pdf	Hyponatremia
+106	True	True	projects/clinical-pathways/icmr/endocrinology--hypothyroidism.pdf	Hypothyroidism
+107	True	True	projects/clinical-pathways/icmr/endocrinology--endocrinology-all.pdf	Endocrinology (All)
+108	True	True	projects/clinical-pathways/icmr/gastroenterology--gastrointestinal-bleed-part-a.pdf	Gastrointestinal Bleed Part A
+109	True	True	projects/clinical-pathways/icmr/gastroenterology--gastrointestinal-bleed-part-b.pdf	Gastrointestinal Bleed Part B
+110	True	True	projects/clinical-pathways/icmr/gastroenterology--jaundice.pdf	Jaundice
+111	True	True	projects/clinical-pathways/icmr/gastroenterology--liver-failure.pdf	Liver failure
+112	True	True	projects/clinical-pathways/icmr/gastroenterology--gastroenterology-all.pdf	Gastroenterology (All)
+113	True	True	projects/clinical-pathways/icmr/general-surgery--appendicitis.pdf	Appendicitis
+114	True	True	projects/clinical-pathways/icmr/general-surgery--common-bile-duct-stone.pdf	Common Bile Duct Stone
+115	True	True	projects/clinical-pathways/icmr/general-surgery--diabetic-foot.pdf	Diabetic Foot
+116	True	True	projects/clinical-pathways/icmr/general-surgery--gall-stone-disease.pdf	Gall Stone Disease
+117	True	True	projects/clinical-pathways/icmr/general-surgery--ventral-hernia.pdf	Ventral Hernia
+118	True	True	projects/clinical-pathways/icmr/general-surgery--general-surgery-all.pdf	General Surgery (All)
+119	True	True	projects/clinical-pathways/icmr/haemolytic-anaemia--sickle-cell-disease.pdf	Sickle Cell Disease
+120	True	True	projects/clinical-pathways/icmr/haemolytic-anaemia--haemolytic-anaemia-all.pdf	Haemolytic Anaemia (All)
+121	True	True	projects/clinical-pathways/icmr/infertility--female-infertility.pdf	Female Infertility
+122	True	True	projects/clinical-pathways/icmr/infertility--infertility-all.pdf	Infertility (All)
+123	True	True	projects/clinical-pathways/icmr/neonatology--feeds-and-fluids.pdf	Feeds and Fluids
+124	True	True	projects/clinical-pathways/icmr/neonatology--thermal-care.pdf	Thermal Care
+125	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-triage.pdf	Neonatal Triage
+126	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-hypoglycemia.pdf	Neonatal Hypoglycemia
+127	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-jaundice.pdf	Neonatal Jaundice
+128	False	False	None	Neonatal Seizures
+129	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-transport.pdf	Neonatal Transport
+130	True	True	projects/clinical-pathways/icmr/neonatology--post-asphyxial-management-of-neonates.pdf	Post Asphyxial Management of Neonates
+131	False	False	None	Respiratory Distress in Neonates
+132	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-sepsis.pdf	Neonatal Sepsis
+133	True	True	projects/clinical-pathways/icmr/neonatology--neonatology-all.pdf	Neonatology (All)
+134	True	True	projects/clinical-pathways/icmr/oncology--breast-cancer.pdf	Breast Cancer
+135	True	True	projects/clinical-pathways/icmr/oncology--oral-and-lip-cancer.pdf	Oral and Lip Cancer
+136	False	False	None	Lung Cancer
+137	True	True	projects/clinical-pathways/icmr/oncology--oncology-all.pdf	Oncology (All)
+138	True	True	projects/clinical-pathways/icmr/ophthalmology--cataract.pdf	Cataract
+139	True	True	projects/clinical-pathways/icmr/ophthalmology--diabetic-retinopathy.pdf	Diabetic Retinopathy
+140	True	True	projects/clinical-pathways/icmr/ophthalmology--glaucoma.pdf	Glaucoma
+141	True	True	projects/clinical-pathways/icmr/ophthalmology--ophthalmology-all.pdf	Ophthalmology (All)
+142	True	True	projects/clinical-pathways/icmr/orthopaedics--septic-arthritis.pdf	Septic arthritis
+143	True	True	projects/clinical-pathways/icmr/orthopaedics--supracondylar-fracture-of-humerus-in-children.pdf	Supracondylar fracture of Humerus in Children
+144	True	True	projects/clinical-pathways/icmr/orthopaedics--orthopaedics-all.pdf	Orthopaedics (All)
+145	True	True	projects/clinical-pathways/icmr/paediatric-surgery--acute-scrotum.pdf	Acute Scrotum
+146	True	True	projects/clinical-pathways/icmr/paediatric-surgery--hernia-in-children-congenital-hernia.pdf	Hernia in children/ Congenital Hernia
+147	True	True	projects/clinical-pathways/icmr/paediatric-surgery--constipation.pdf	Constipation
+148	False	False	None	Empyema
+149	True	True	projects/clinical-pathways/icmr/paediatric-surgery--undescended-testes.pdf	Undescended Testes
+150	True	True	projects/clinical-pathways/icmr/paediatric-surgery--paediatric-surgery-all.pdf	Paediatric Surgery (All)
+151	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--acute-aortic-syndrome.pdf	Acute Aortic Syndrome
+152	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--acute-limb-ischemia.pdf	Acute Limb Ischemia
+153	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--chest-trauma.pdf	Chest Trauma
+154	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--chronic-lower-limb-ischemia-clli.pdf	Chronic Lower Limb Ischemia (CLLI)
+155	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--surgical-management-of-coronary-artery-disease.pdf	Surgical Management of Coronary Artery Disease
+156	True	True	projects/clinical-pathways/icmr/cardiothoracic-and-vascular-surgery-ctvs--ctvs-all.pdf	CTVS (All)
+157	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-drainage-of-intra-abdominal-abscess.pdf	Image Guided Drainage of Intra Abdominal Abscess
+158	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-management-of-haemoptysis.pdf	Image Guided Management of Haemoptysis
+159	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-therapies-for-primary-liver-tumors.pdf	Image Guided Therapies for Primary Liver Tumors
+160	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-management-of-obstructive-jaundice.pdf	Image Guided Management of Obstructive Jaundice
+161	False	False	None	Image Guided Management of Stroke
+162	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-management-of-vaginal-bleeding.pdf	Image Guided Management of Vaginal Bleeding
+163	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-management-of-varicose-veins-chronic-venous-insufficiency.pdf	Image Guided Management of Varicose Veins (Chronic Venous Insufficiency)
+164	True	True	projects/clinical-pathways/icmr/interventional-radiology--interventional-radiology-all.pdf	Interventional Radiology (All)
+165	True	True	projects/clinical-pathways/icmr/neurosurgery--suspected-brain-tumor.pdf	Suspected Brain Tumor
+166	True	True	projects/clinical-pathways/icmr/neurosurgery--head-injury.pdf	Head Injury
+167	True	True	projects/clinical-pathways/icmr/neurosurgery--spinal-injury.pdf	Spinal Injury
+168	True	True	projects/clinical-pathways/icmr/neurosurgery--neurosurgery-all.pdf	Neurosurgery (All)
+169	True	True	projects/clinical-pathways/icmr/orthopaedics--ankle-fractures.pdf	Ankle Fractures
+170	True	True	projects/clinical-pathways/icmr/orthopaedics--distal-femur-fractures.pdf	Distal Femur Fractures
+171	True	True	projects/clinical-pathways/icmr/orthopaedics--fracture-distal-end-radius.pdf	Fracture Distal End Radius
+172	True	True	projects/clinical-pathways/icmr/orthopaedics--fracture-neck-of-femur.pdf	Fracture Neck of Femur
+173	True	True	projects/clinical-pathways/icmr/orthopaedics--hip-osteoarthritis.pdf	Hip Osteoarthritis
+174	True	True	projects/clinical-pathways/icmr/orthopaedics--intertrochanteric-femoral-fractures.pdf	Intertrochanteric Femoral Fractures
+175	True	True	projects/clinical-pathways/icmr/orthopaedics--lower-back-pain.pdf	Lower Back Pain
+176	True	True	projects/clinical-pathways/icmr/orthopaedics--neck-pain.pdf	Neck Pain
+177	True	True	projects/clinical-pathways/icmr/orthopaedics--open-fractures.pdf	Open Fractures
+178	True	True	projects/clinical-pathways/icmr/orthopaedics--osteoarthritis-of-knee-joint.pdf	Osteoarthritis of Knee Joint
+179	True	True	projects/clinical-pathways/icmr/orthopaedics--tibial-plateau-fractures.pdf	Tibial Plateau Fractures
+180	True	True	projects/clinical-pathways/icmr/orthopaedics--orthopaedics-all.pdf	Orthopaedics (All)
+181	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--acute-rheumatic-fever.pdf	Acute Rheumatic Fever
+182	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--critical-heart-disease-in-the-newborn.pdf	Critical Heart Disease in the Newborn
+183	False	False	None	Pediatric Heart Failure
+184	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--kawasaki-disease.pdf	Kawasaki Disease
+185	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--left-to-right-shunt-lesions.pdf	Left to Right Shunt Lesions
+186	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--tachyarrhythmias.pdf	Tachyarrhythmias
+187	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--pediatric-cardiology-all.pdf	Pediatric Cardiology (All)
+188	True	True	projects/clinical-pathways/icmr/all-specialties--stw-manual-volume-i.pdf	STW Manual Volume I
+189	True	True	projects/clinical-pathways/icmr/tuberculosis--stw-manual-volume-ii-pulmonary-and-extrapulmonary-tb.pdf	STW Manual Volume II (Pulmonary and Extrapulmonary TB)
+190	True	True	projects/clinical-pathways/icmr/all-specialties--stw-manual-volume-iii-2022.pdf	STW Manual Volume III (2022)
+191	True	True	projects/clinical-pathways/icmr/all-specialties--stw-manual-volume-iv-2024.pdf	STW Manual Volume IV (2024)
+8	True	True	projects/clinical-pathways/icmr/ent--acute-rhinosinusitis.pdf	Acute Rhinosinusitis
+18	True	True	projects/clinical-pathways/icmr/nephrology--glomerular-diseases.pdf	Glomerular Diseases
+20	True	True	projects/clinical-pathways/icmr/nephrology--hemodialysis.pdf	Hemodialysis
+21	True	True	projects/clinical-pathways/icmr/nephrology--peritoneal-dialysis.pdf	Peritoneal Dialysis
+29	False	False	None	Neurology (All)
+31	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--dilatation-curettage-d-c.pdf	Dilatation & Curettage(D&C)
+36	True	True	projects/clinical-pathways/icmr/obstetrics-gynecology--obstetrics-gynecology-all.pdf	Obstetrics & Gynecology (All)
+52	True	True	projects/clinical-pathways/icmr/psychiatry--somatoform-disorders.pdf	Somatoform Disorders
+53	True	True	projects/clinical-pathways/icmr/psychiatry--psychiatry-all.pdf	Psychiatry (All)
+57	True	True	projects/clinical-pathways/icmr/pulmonology--respiratory-failure.pdf	Respiratory failure
+61	True	True	projects/clinical-pathways/icmr/urology--male-infertility.pdf	Male infertility
+81	False	False	None	Paediatric Intrathoracic Tuberculosis
+87	True	True	projects/clinical-pathways/icmr/dermatology--alopecia.pdf	Alopecia
+88	False	False	None	Bacterial skin Infections
+96	True	True	projects/clinical-pathways/icmr/dermatology--scabies.pdf	Scabies
+128	True	True	projects/clinical-pathways/icmr/neonatology--neonatal-seizures.pdf	Neonatal Seizures
+131	True	True	projects/clinical-pathways/icmr/neonatology--respiratory-distress-in-neonates.pdf	Respiratory Distress in Neonates
+136	True	True	projects/clinical-pathways/icmr/oncology--lung-cancer.pdf	Lung Cancer
+148	True	True	projects/clinical-pathways/icmr/paediatric-surgery--empyema.pdf	Empyema
+161	True	True	projects/clinical-pathways/icmr/interventional-radiology--image-guided-management-of-stroke.pdf	Image Guided Management of Stroke
+183	True	True	projects/clinical-pathways/icmr/pediatric-cardiology--pediatric-heart-failure.pdf	Pediatric Heart Failure
+29	True	True	projects/clinical-pathways/icmr/neurology--neurology-all.pdf	Neurology (All)
+81	True	True	projects/clinical-pathways/icmr/paediatric-tuberculosis--paediatric-intrathoracic-tuberculosis.pdf	Paediatric Intrathoracic Tuberculosis
+88	True	True	projects/clinical-pathways/icmr/dermatology--bacterial-skin-infections.pdf	Bacterial skin Infections

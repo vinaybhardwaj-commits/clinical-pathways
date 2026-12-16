@@ -1,0 +1,16 @@
+# PDFs stay in R2
+*.pdf
+# Secrets and env files
+*.env
+.env*
+neon.env
+rclone.conf
+*.pem
+*.key
+# Caches
+__pycache__/
+*.pyc
+.cache/
+.venv/
+# Large logs
+*.log.big

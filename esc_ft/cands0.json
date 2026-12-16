@@ -1,0 +1,391 @@
+{
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiac-rehabilitation": {
+  "doi": "10.1093/eurheartj/ehag099",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehag099/70807454/ehag099.pdf"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-chronic-kidney-disease": {
+  "doi": "10.1093/eurheartj/ehag098",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehag098/70763431/ehag098.pdf"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/heart-failure": {
+  "doi": "10.1093/eurheartj/ehag100",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehag100/70807529/ehag100.pdf"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/universal-definition-myocardial-infarction": {
+  "doi": "10.1093/eurheartj/ehag101",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehag101/70792021/ehag101.pdf",
+   "https://globalheartjournal.com/articles/1578/files/6a913c9703149.pdf",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC13523810/"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiovascular-diseases-during-pregnancy-management-of": {
+  "doi": "10.1093/eurheartj/ehaf193",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehaf193/64140741/ehaf193.pdf",
+   "https://biblio.ugent.be/publication/01K3TVVB8NGHPBJ450RNJ0N0Y5",
+   "https://doi.org/10.5167/uzh-291853"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/dyslipidaemias": {
+  "doi": "10.1093/eurheartj/ehaf190",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehaf190/64074780/ehaf190.pdf",
+   "https://biblio.ugent.be/publication/01KN489QTW235P12YE9Y486N9Z/file/01KN4AS2KKZJCDBS65GM45AVSY.pdf",
+   "https://pure.eur.nl/en/publications/94517a8e-bedf-40ff-a3cb-b40967f81937",
+   "https://academic.oup.com/eurheartj/article-pdf/46/42/4359/64074780/ehaf190.pdf",
+   "https://hdl.handle.net/11577/3560027"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/mental-health-and-cvd": {
+  "doi": "10.1093/eurheartj/ehaf191",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehaf191/64074801/ehaf191.pdf",
+   "https://livrepository.liverpool.ac.uk/3203120/1/W4413804284.pdf",
+   "https://portal.findresearcher.sdu.dk/da/publications/25bda321-5f15-4e48-b53c-03d99342acfe",
+   "https://www.repository.cam.ac.uk/handle/1810/397246",
+   "https://doi.org/10.17863/cam.126430"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/myocarditis-and-pericarditis": {
+  "doi": "10.1093/eurheartj/ehaf192",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehaf192/64140527/ehaf192.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/6b9c346f-7d54-4d3c-98ed-ad7a79232612"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/valvular-heart-disease": {
+  "doi": "10.1093/eurheartj/ehaf194",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehaf194/64141080/ehaf194.pdf",
+   "https://academic.oup.com/eurheartj/article-pdf/46/44/4635/64141080/ehaf194.pdf"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/atrial-fibrillation": {
+  "doi": "10.1093/eurheartj/ehae176",
+  "pdfs": [
+   "https://pure.eur.nl/ws/files/182889750/2024_ESC_Guidelines_for_the_management_of_atrial_fibrillation_developed_in_collaboration_with_the_European_Association_for_Cardio-Thoracic_Surgery_EACTS_.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/a1b3aaca-9de4-4b25-b4fc-e23d6dd75db3",
+   "https://research.rug.nl/en/publications/1ea7ec16-c1b6-4d0d-952f-5c573ee9fb8e",
+   "https://academic.oup.com/eurheartj/article-pdf/45/36/3314/59561045/ehae176.pdf",
+   "https://dspace.library.uu.nl/handle/1874/458899"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/chronic-coronary-syndromes": {
+  "doi": "10.1093/eurheartj/ehae177",
+  "pdfs": [
+   "https://pure.amsterdamumc.nl/ws/files/136127232/ehae177.pdf",
+   "https://www.zora.uzh.ch/id/eprint/265492/1/ZORA_265492.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/8e8c670e-3937-4668-b40e-8b855d3b143d",
+   "https://www.scopus.com/pages/publications/85204602708",
+   "https://doi.org/10.25405/ncl.34521879",
+   "https://doi.org/10.25405/ncl.34521879.v1",
+   "https://doi.org/10.5167/uzh-265492"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/elevated-blood-pressure-and-hypertension": {
+  "doi": "10.1093/eurheartj/ehae178",
+  "pdfs": [
+   "https://dspace.library.uu.nl/handle/1874/469046",
+   "https://doi.org/10.5167/uzh-271181"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/peripheral-arterial-and-aortic-diseases": {
+  "doi": "10.1093/eurheartj/ehae179",
+  "pdfs": [
+   "https://doi.org/10.1093/eurheartj/ehae179",
+   "https://biblio.ugent.be/publication/01J7DQ4VAGKQS64SGNNQZKRW0W",
+   "https://archive-ouverte.unige.ch/unige:181164",
+   "https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/2024-ESC-Guidelines-for-the-management/99922865702346",
+   "http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/378786",
+   "https://orbi.uliege.be/handle/2268/331882",
+   "https://doi.org/10.5167/uzh-271182"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes": {
+  "doi": "10.1093/eurheartj/ehad191",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/44/38/3720/52018153/ehad191.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/8ff61bb4-3964-4376-9ceb-d5a20be1a87e",
+   "https://pure.au.dk/portal/en/publications/8cc414d6-987a-40ff-8812-46785f7dfbb4",
+   "http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/362826",
+   "https://orbi.uliege.be/handle/2268/329460",
+   "https://doi.org/10.25405/ncl.34493652",
+   "https://doi.org/10.25405/ncl.34493652.v1"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiomyopathy": {
+  "doi": "10.1093/eurheartj/ehad194",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/44/37/3503/51823773/ehad194.pdf",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3762858/1?col=81522199720002711",
+   "https://pure.amsterdamumc.nl/en/publications/e46fdb3d-8057-4418-9190-dfb15bd0b820",
+   "https://pure.au.dk/portal/en/publications/9a3cb89f-8f1c-491b-81e9-5aecd11a798b",
+   "https://pure.eur.nl/en/publications/177e8efc-96a1-4bcf-9c5d-e8b2fbb5ba1b",
+   "https://hdl.handle.net/1887/3762858",
+   "https://iris.unito.it/bitstream/2318/2028124/1/ehad194.pdf",
+   "https://dspace.library.uu.nl/handle/1874/450343",
+   "https://dspace.library.uu.nl/handle/1874/486623",
+   "https://hdl.handle.net/11577/3493671",
+   "https://doi.org/10.5167/uzh-257662"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-and-diabetes": {
+  "doi": "10.1093/eurheartj/ehad192",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehad192/51259003/ehad192.pdf",
+   "https://pure.au.dk/portal/en/publications/e919ed11-d0c0-4ed4-8961-0e77370dd54a",
+   "https://documentserver.uhasselt.be//bitstream/1942/41702/1/2023%20ESC%20Guidelines%20for%20the%20management%20of%20cardiovascular%20disease%20in%20patients%20with%20diabetes.pdf",
+   "https://hdl.handle.net/2108/346764",
+   "https://dspace.library.uu.nl/handle/1874/460021",
+   "https://hdl.handle.net/20.500.14279/34673",
+   "https://mediatum.ub.tum.de/1884409"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/endocarditis": {
+  "doi": "10.1093/eurheartj/ehad193",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehad193/51716381/ehad193.pdf",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3722059/1?col=81522199720002711",
+   "https://pure.au.dk/portal/en/publications/e42750ce-4ddd-4970-a54d-e1540f7c1ce1",
+   "https://scholarlypublications.universiteitleiden.nl/access/item%3A3722060/view",
+   "https://boa.unimib.it/bitstream/10281/436142/1/Delgado-2023-Eur%20Heart%20J-VoR.pdf",
+   "https://doi.org/10.5167/uzh-257598"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardio-oncology": {
+  "doi": "10.1093/eurheartj/ehac244",
+  "pdfs": [
+   "https://www.scopus.com/pages/publications/85139297152",
+   "https://research.rug.nl/files/603575157/ehac244.pdf",
+   "https://academic.oup.com/eurheartj/article-pdf/43/41/4229/51099586/ehac244.pdf",
+   "http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/362839",
+   "https://ibn.idsi.md/vizualizare_articol/182666",
+   "https://hdl.handle.net/11380/1292806"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/non-cardiac-surgery": {
+  "doi": "10.1093/eurheartj/ehac270",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/advance-article-pdf/doi/10.1093/eurheartj/ehac270/45551504/ehac270.pdf",
+   "https://pure.au.dk/portal/en/publications/181fa2bb-696b-4814-975e-8dbd2824bc30",
+   "https://hdl.handle.net/11370/51478a45-a9b0-41df-a99a-9ec3dcc3e0be",
+   "https://dspace.library.uu.nl/handle/1874/448438"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/pulmonary-hypertension": {
+  "doi": "10.1093/eurheartj/ehac237",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/43/38/3618/51105933/ehac237.pdf",
+   "https://pure.amsterdamumc.nl/en/publications/90264864-f779-4788-a599-fb9df90611fe",
+   "https://www.scopus.com/pages/publications/85139739040",
+   "https://pure.au.dk/portal/en/publications/8eac4dd1-c9f1-4c3c-a35b-c6a9ee8fa0e4",
+   "https://research.rug.nl/en/publications/4f09500a-c9f3-4357-8a8e-ebd2f122fc3b",
+   "https://ibn.idsi.md/vizualizare_articol/182659"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/ventricular-arrhythmias-and-the-prevention-of-sudden-cardiac-death": {
+  "doi": "10.1093/eurheartj/ehac262",
+  "pdfs": [
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3567457/1?col=81522199330002711",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3729893/1?col=81522199720002711",
+   "https://pure.amsterdamumc.nl/files/156878041/2022-esc-guidelines-for-the-management-of-patients-with-ventricular-arrhythmias-and-the-prevention-of-sudden-cardiac-dea.pdf",
+   "https://hdl.handle.net/1887/3567457",
+   "https://hdl.handle.net/1887/3729893",
+   "https://ibn.idsi.md/vizualizare_articol/182668",
+   "http://hdl.handle.net/11577/3455356",
+   "https://doi.org/10.48350/176394"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cardiac-pacing-and-cardiac-resynchronization-therapy": {
+  "doi": "10.1093/eurheartj/ehab364",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/42/35/3427/42544082/ehab364.pdf",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3279749/1?col=81522199330002711",
+   "https://academic.oup.com/eurheartj/article-pdf/42/35/3427/40374371/ehab364.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/8c3a2f75-3128-42ba-a74d-4b5cf2ac627d",
+   "https://pure.amsterdamumc.nl/en/publications/65d8cbba-eec1-4cce-a8ac-7738dd902386",
+   "https://avesis.ogu.edu.tr/publication/details/9d52b969-c4b5-4d01-a2b6-e6252aae9ce9/oai/document.pdf",
+   "http://hdl.handle.net/11380/1279262"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/cvd-prevention": {
+  "doi": "10.1093/eurheartj/ehab484",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/42/34/3227/45752329/ehab484.pdf",
+   "https://research.rug.nl/en/publications/9cdd6a34-4aff-4e89-8a58-8fc7b8483e63",
+   "https://archive-ouverte.unige.ch/unige:165846",
+   "https://avesis.hacettepe.edu.tr/publication/details/1d014141-af51-4ca3-bdba-127c8ec760f8/oai/document.pdf",
+   "https://ricerca.univaq.it/bitstream/11697/169898/1/203%20-%20Eur%20Heart%20J%202021%20ESC%20Guidelines.pdf",
+   "https://dspace.library.uu.nl/handle/1874/445815",
+   "https://archive-ouverte.unige.ch/unige:165845",
+   "http://hdl.handle.net/20.500.11769/523278"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/adult-congenital-heart-disease": {
+  "doi": "10.1093/eurheartj/ehaa554",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/42/6/563/41216858/ehaa554.pdf",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3279806/1?col=81522199330002711",
+   "https://lirias.kuleuven.be/retrieve/36aa68b5-422f-48ce-8608-9f6201c34099",
+   "https://pure.amsterdamumc.nl/ws/files/139989532/2020-esc-guidelines-for-the-management-of-adult-congenital-heart-disease.pdf",
+   "https://pure.eur.nl/ws/files/54565552/2020_ESC_Guidelines_for_the_management_of_adult_congenital_heart_diseaseThe_Task_Force_for_the_management_of_adult_congenital_heart_disease_of_the_European_Society_of_Cardiology_ESC._Endorsed_by.pdf",
+   "https://academic.oup.com/eurheartj/article-pdf/42/6/563/39353654/ehaa554.pdf",
+   "https://pure.qub.ac.uk/en/publications/219804a4-f19c-4dde-826d-7677a1577f1e",
+   "https://academic.oup.com/eurheartj/article-pdf/42/6/563/39353654/ehaa554.pdf",
+   "http://hdl.handle.net/2013/ULB-DIPOT:oai:dipot.ulb.ac.be:2013/378798"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/sports-cardiology-and-exercise": {
+  "doi": "10.1093/eurheartj/ehaa605",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/42/1/17/41216544/ehaa605.pdf",
+   "https://pure.eur.nl/en/publications/9abed61c-9083-4a2a-a240-177024b75807",
+   "https://orbi.uliege.be/bitstream/2268/291254/1/ehaa605.pdf",
+   "http://hdl.handle.net/11577/3366599"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-pulmonary-embolism": {
+  "doi": "10.1093/eurheartj/ehz405",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/41/4/543/34306708/ehz405.pdf",
+   "https://cris.maastrichtuniversity.nl/en/publications/6723a294-8d43-42ea-b879-09fe114b1369",
+   "https://archive-ouverte.unige.ch/unige:137278",
+   "https://hal.sorbonne-universite.fr/hal-02961276v1/document",
+   "https://ibn.idsi.md/vizualizare_articol/124857",
+   "https://orbi.uliege.be/handle/2268/248171"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/dyslipidaemias-management": {
+  "doi": "10.1093/eurheartj/ehz455",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/41/1/111/33707502/ehz455.pdf",
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3232686/1?col=81522199330002711",
+   "https://academic.oup.com/eurheartj/article-pdf/41/1/111/66477601/eurheartj_41_1_111.pdf",
+   "https://pure.amsterdamumc.nl/en/publications/a14885ee-8f04-4543-95da-814f1a9b01c2",
+   "https://pure.qub.ac.uk/en/publications/d4bd2665-fecd-45b9-a30b-3d45fdc0fbf3",
+   "https://archive-ouverte.unige.ch/unige:165849",
+   "https://ora.ox.ac.uk/objects/uuid:b66cfed8-126f-4ed3-ac5a-cc6225b0e141/files/m21c7c8b9a7955f9464b1144e97e8278a",
+   "https://avesis.hacettepe.edu.tr/publication/details/24b66368-c64f-4657-875e-ec1fc5431659/oai/document.pdf",
+   "http://hdl.handle.net/2434/706264",
+   "https://ibn.idsi.md/vizualizare_articol/111872",
+   "https://ibn.idsi.md/vizualizare_articol/175225",
+   "https://api.elsevier.com/content/abstract/scopus_id/85146179905"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/supraventricular-tachycardia": {
+  "doi": "10.1093/eurheartj/ehz467",
+  "pdfs": [
+   "https://scholarlypublications.universiteitleiden.nl/download/1887/3232621/1?col=81522199330002711",
+   "https://academic.oup.com/eurheartj/article-pdf/41/5/655/70586123/eurheartj_41_5_655.pdf",
+   "https://avesis.ogu.edu.tr/publication/details/4ed350b6-711a-4b21-8419-0bb90dd8e953/oai/document.pdf",
+   "https://academic.oup.com/eurheartj/article-pdf/41/5/655/33115827/ehz467.pdf",
+   "https://boris.unibe.ch/134533/",
+   "https://ibn.idsi.md/vizualizare_articol/110797",
+   "https://orbi.uliege.be/handle/2268/255317",
+   "http://hdl.handle.net/11577/3315233",
+   "https://doi.org/10.7892/boris.134533"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/myocardial-revascularisation": {
+  "doi": "10.1093/eurheartj/ehy394",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/40/2/87/29005222/ehy394.pdf",
+   "https://boris.unibe.ch/125747/",
+   "https://orbi.uliege.be/handle/2268/251157",
+   "https://doi.org/10.7892/boris.139185"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/syncope": {
+  "doi": "10.1093/eurheartj/ehy037",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/39/21/1883/28524854/ehy037.pdf",
+   "https://pure.amsterdamumc.nl/ws/files/157898440/2018-esc-guidelines-for-the-diagnosis-and-management-of-syncope.pdf",
+   "https://pure.qub.ac.uk/en/publications/9c59fc69-9a37-4920-a93b-2fb67dd17ff6",
+   "https://orbi.uliege.be/bitstream/2268/290866/1/ehy037.pdf",
+   "https://www.tara.tcd.ie/bitstream/2262/89469/1/ehy037.pdf",
+   "http://hdl.handle.net/2262/89469",
+   "https://boris.unibe.ch/125913/",
+   "http://hdl.handle.net/2158/1146550",
+   "https://ibn.idsi.md/vizualizare_articol/182838",
+   "https://doi.org/10.7892/boris.125913"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ },
+ "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/neonatal-electrocardiogram": {
+  "doi": "10.1053/euhj.2002.3274",
+  "pdfs": [
+   "https://academic.oup.com/eurheartj/article-pdf/23/17/1329/17885211/1329.pdf",
+   "https://zenodo.org/records/14482868",
+   "https://doi.org/10.25405/ncl.34648989",
+   "https://doi.org/10.25405/ncl.34648989.v1"
+  ],
+  "pmcid": null,
+  "is_oa": true
+ }
+}

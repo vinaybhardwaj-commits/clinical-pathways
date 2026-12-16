@@ -1,0 +1,76 @@
+True	projects/clinical-pathways/sign/sign-148-acute-coronary-syndrome.pdf	SIGN 148: Acute coronary syndrome
+True	projects/clinical-pathways/sign/sign-148-acute-coronary-syndrome-quick-reference-guide.pdf	SIGN 148: Acute coronary syndrome (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-129-antithrombotics-indications-and-management.pdf	SIGN 129: Antithrombotics: indications and management
+True	projects/clinical-pathways/sign/sign-129-antithrombotics-indications-and-management-quick-reference-guide.pdf	SIGN 129: Antithrombotics: indications and management (Quick Reference Guide)
+None	None	SIGN 162: Assessment of COVID-19 in primary care
+True	projects/clinical-pathways/sign/sign-145-assessment-diagnosis-and-interventions-for-autism-spectrum-disorders.pdf	SIGN 145: Assessment, diagnosis and interventions for autism spectrum disorders
+True	projects/clinical-pathways/sign/sign-145-assessment-diagnosis-and-interventions-for-autism-spectrum-disorders-quick-refere.pdf	SIGN 145: Assessment, diagnosis and interventions for autism spectrum disorders (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-168-assessment-diagnosis-care-and-support-for-people-with-dementia-and-their-carers.pdf	SIGN 168: Assessment, diagnosis, care and support for people with dementia and their carers
+True	projects/clinical-pathways/sign/sign-245-asthma-diagnosis-monitoring-and-chronic-asthma-management.pdf	SIGN 245: Asthma: diagnosis, monitoring and chronic asthma management
+True	projects/clinical-pathways/sign/sign-130-brain-injury-rehabilitation-in-adults.pdf	SIGN 130: Brain injury rehabilitation in adults
+True	projects/clinical-pathways/sign/sign-130-brain-injury-rehabilitation-in-adults-quick-reference-guide.pdf	SIGN 130: Brain injury rehabilitation in adults (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-158-british-guideline-on-the-management-of-asthma.pdf	SIGN 158: British guideline on the management of asthma
+True	projects/clinical-pathways/sign/sign-152-cardiac-arrhythmias-in-coronary-heart-disease.pdf	SIGN 152: Cardiac arrhythmias in coronary heart disease
+True	projects/clinical-pathways/sign/sign-152-cardiac-arrhythmias-in-coronary-heart-disease-quick-reference-guide.pdf	SIGN 152: Cardiac arrhythmias in coronary heart disease (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-150-cardiac-rehabilitation.pdf	SIGN 150: Cardiac rehabilitation
+True	projects/clinical-pathways/sign/sign-150-cardiac-rehabilitation-quick-reference-guide.pdf	SIGN 150: Cardiac rehabilitation (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-146-cutaneous-melanoma.pdf	SIGN 146: Cutaneous melanoma
+True	projects/clinical-pathways/sign/sign-138-dental-interventions-to-prevent-caries-in-children.pdf	SIGN 138: Dental interventions to prevent caries in children
+True	projects/clinical-pathways/sign/sign-138-dental-interventions-to-prevent-caries-in-children-quick-reference-guide.pdf	SIGN 138: Dental interventions to prevent caries in children (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-126-diagnosis-and-management-of-colorectal-cancer.pdf	SIGN 126: Diagnosis and management of colorectal cancer
+True	projects/clinical-pathways/sign/sign-126-diagnosis-and-management-of-colorectal-cancer-quick-reference-guide.pdf	SIGN 126: Diagnosis and management of colorectal cancer (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-143-diagnosis-and-management-of-epilepsy-in-adults.pdf	SIGN 143: Diagnosis and management of epilepsy in adults
+True	projects/clinical-pathways/sign/sign-143-diagnosis-and-management-of-epilepsy-in-adults-quick-reference-guide.pdf	SIGN 143: Diagnosis and management of epilepsy in adults (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-164-eating-disorders.pdf	SIGN 164: Eating disorders
+True	projects/clinical-pathways/sign/sign-164-eating-disorders-quick-reference-guide.pdf	SIGN 164: Eating disorders (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-159-epilepsies-in-children-and-young-people-investigative-procedures-and-management.pdf	SIGN 159: Epilepsies in children and young people: Investigative procedures and management
+True	projects/clinical-pathways/sign/sign-159-epilepsies-in-children-and-young-people-investigative-procedures-and-management-q.pdf	SIGN 159: Epilepsies in children and young people: Investigative procedures and management (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-144-glaucoma-referral-and-safe-discharge.pdf	SIGN 144: Glaucoma referral and safe discharge
+True	projects/clinical-pathways/sign/sign-144-glaucoma-referral-and-safe-discharge-quick-reference-guide.pdf	SIGN 144: Glaucoma referral and safe discharge (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-132-long-term-follow-up-of-survivors-of-childhood-cancer.pdf	SIGN 132: Long term follow up of survivors of childhood cancer
+True	projects/clinical-pathways/sign/sign-132-long-term-follow-up-of-survivors-of-childhood-cancer-quick-reference-guide.pdf	SIGN 132: Long term follow up of survivors of childhood cancer (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-147-management-of-chronic-heart-failure.pdf	SIGN 147: Management of chronic heart failure
+True	projects/clinical-pathways/sign/sign-147-management-of-chronic-heart-failure-quick-reference-guide.pdf	SIGN 147: Management of chronic heart failure (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-173-management-of-chronic-pain.pdf	SIGN 173: Management of chronic pain
+True	projects/clinical-pathways/sign/sign-173-management-of-chronic-pain-quick-reference-guide.pdf	SIGN 173: Management of chronic pain (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-116-management-of-diabetes.pdf	SIGN 116: Management of diabetes
+True	projects/clinical-pathways/sign/sign-116-management-of-diabetes-quick-reference-guide.pdf	SIGN 116: Management of diabetes (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-171-management-of-diabetes-in-pregnancy.pdf	SIGN 171: Management of diabetes in pregnancy
+True	projects/clinical-pathways/sign/sign-135-management-of-epithelial-ovarian-cancer.pdf	SIGN 135: Management of epithelial ovarian cancer
+True	projects/clinical-pathways/sign/sign-135-management-of-epithelial-ovarian-cancer-quick-reference-guide.pdf	SIGN 135: Management of epithelial ovarian cancer (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-133-management-of-hepatitis-c.pdf	SIGN 133: Management of hepatitis C
+True	projects/clinical-pathways/sign/sign-133-management-of-hepatitis-c-quick-reference-guide.pdf	SIGN 133: Management of hepatitis C (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-137-management-of-lung-cancer.pdf	SIGN 137: Management of lung cancer
+True	projects/clinical-pathways/sign/sign-137-management-of-lung-cancer-quick-reference-guide.pdf	SIGN 137: Management of lung cancer (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-142-management-of-osteoporosis-and-the-prevention-of-fragility-fractures.pdf	SIGN 142: Management of osteoporosis and the prevention of fragility fractures
+True	projects/clinical-pathways/sign/sign-142-management-of-osteoporosis-and-the-prevention-of-fragility-fractures-quick-refere.pdf	SIGN 142: Management of osteoporosis and the prevention of fragility fractures (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-140-management-of-primary-cutaneous-squamous-cell-carcinoma.pdf	SIGN 140: Management of primary cutaneous squamous cell carcinoma
+True	projects/clinical-pathways/sign/sign-140-management-of-primary-cutaneous-squamous-cell-carcinoma-quick-reference-guide.pdf	SIGN 140: Management of primary cutaneous squamous cell carcinoma (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-131-management-of-schizophrenia.pdf	SIGN 131: Management of schizophrenia
+True	projects/clinical-pathways/sign/sign-131-management-of-schizophrenia-quick-reference-guide.pdf	SIGN 131: Management of schizophrenia (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-151-management-of-stable-angina.pdf	SIGN 151: Management of stable angina
+True	projects/clinical-pathways/sign/sign-151-management-of-stable-angina-quick-reference-guide.pdf	SIGN 151: Management of stable angina (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-160-management-of-suspected-bacterial-lower-urinary-tract-infection-in-adult-women.pdf	SIGN 160: Management of suspected bacterial lower urinary tract infection in adult women
+True	projects/clinical-pathways/sign/sign-160-management-of-suspected-bacterial-lower-urinary-tract-infection-in-adult-women-qu.pdf	SIGN 160: Management of suspected bacterial lower urinary tract infection in adult women (Quick Reference Guide)
+None	None	SIGN 161: Managing the long-term effects of COVID-19
+None	None	SIGN 166: National clinical guideline for stroke for the UK and Ireland
+None	None	SIGN 170: Optimising glycaemic control in people with type 1 diabetes
+True	projects/clinical-pathways/sign/sign-170-optimising-glycaemic-control-in-people-with-type-1-diabetes-quick-reference-guide.pdf	SIGN 170: Optimising glycaemic control in people with type 1 diabetes (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-169-perinatal-mental-health-conditions.pdf	SIGN 169: Perinatal mental health conditions
+True	projects/clinical-pathways/sign/sign-154-pharmacological-management-of-glycaemic-control-in-people-with-type-2-diabetes.pdf	SIGN 154: Pharmacological management of glycaemic control in people with type 2 diabetes
+True	projects/clinical-pathways/sign/sign-154-pharmacological-management-of-glycaemic-control-in-people-with-type-2-diabetes-qu.pdf	SIGN 154: Pharmacological management of glycaemic control in people with type 2 diabetes (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-155-pharmacological-management-of-migraine.pdf	SIGN 155: Pharmacological management of migraine
+True	projects/clinical-pathways/sign/sign-155-pharmacological-management-of-migraine-quick-reference-guide.pdf	SIGN 155: Pharmacological management of migraine (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-163-prevention-and-management-of-venous-thromboembolism-in-covid-19.pdf	SIGN 163: Prevention and management of venous thromboembolism in COVID-19
+True	projects/clinical-pathways/sign/sign-122-prevention-and-management-of-venous-thromboembolism.pdf	SIGN 122: Prevention and management of venous thromboembolism
+True	projects/clinical-pathways/sign/sign-122-prevention-and-management-of-venous-thromboembolism-quick-reference-guide.pdf	SIGN 122: Prevention and management of venous thromboembolism (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-172-prevention-and-remission-of-type-2-diabetes.pdf	SIGN 172: Prevention and remission of type 2 diabetes
+True	projects/clinical-pathways/sign/sign-149-risk-estimation-and-the-prevention-of-cardiovascular-disease.pdf	SIGN 149: Risk estimation and the prevention of cardiovascular disease
+True	projects/clinical-pathways/sign/sign-149-risk-estimation-and-the-prevention-of-cardiovascular-disease-quick-reference-guid.pdf	SIGN 149: Risk estimation and the prevention of cardiovascular disease (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-157-risk-reduction-and-management-of-delirium.pdf	SIGN 157: Risk reduction and management of delirium
+True	projects/clinical-pathways/sign/sign-157-risk-reduction-and-management-of-delirium-quick-reference-guide.pdf	SIGN 157: Risk reduction and management of delirium (Quick Reference Guide)
+True	projects/clinical-pathways/sign/sign-134-treatment-of-primary-breast-cancer.pdf	SIGN 134: Treatment of primary breast cancer
+True	projects/clinical-pathways/sign/sign-134-treatment-of-primary-breast-cancer-quick-reference-guide.pdf	SIGN 134: Treatment of primary breast cancer (Quick Reference Guide)
+None	None	SIGN 167: Care of deteriorating patients
+True	projects/clinical-pathways/sign/sign-156-children-and-young-people-exposed-prenatally-to-alcohol.pdf	SIGN 156: Children and young people exposed prenatally to alcohol
+True	projects/clinical-pathways/sign/sign-165-long-acting-buprenorphine.pdf	SIGN 165: Long-acting buprenorphine
