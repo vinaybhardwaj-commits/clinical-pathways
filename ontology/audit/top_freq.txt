@@ -1,0 +1,384 @@
+===== accepted distinct norms 48223
+ 1455 pregnancy                                     [population,condition] -> Pregnancy(1455) (SNOMED) exact,exact:det src=7
+ 1133 children                                      [population,anatomy,other] -> Child(1132) | Pediatric population (qualifier value)(1) (SNOMED) exact src=5
+  939 child                                         [population,anatomy,other] -> Child(939) (SNOMED) exact src=6
+  760 tb                                            [condition] -> Tuberculosis(760) (SNOMED) exact:det,exact src=4
+  616 surgery                                       [procedure,action] -> Surgical procedure(609) | Surgical repair(4) (SNOMED) exact:det,exact src=8
+  587 hiv                                           [condition,test,population] -> Human immunodeficiency virus infection(587) (SNOMED) exact:det,exact src=7
+  566 fever                                         [symptom] -> Fever(566) (SNOMED) exact:det,exact src=7
+  550 ct abdomen and pelvis with iv contrast        [imaging] -> CT Abdomen and Pelvis W contrast IV(275) | Computed tomography of abdomen and pelvis with  (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  544 adults                                        [population,anatomy] -> Adult(544) (SNOMED) exact src=4
+  534 pregnant women                                [population,condition] -> Pregnancy(531) | Woman(3) (SNOMED) exact src=5
+  475 infant                                        [population,anatomy,other] -> Infant(475) (SNOMED) exact src=5
+  474 ct head with iv contrast                      [imaging] -> CT Head W contrast IV(237) | CT of head with contrast(237) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  474 ct head without iv contrast                   [imaging] -> CT Head WO contrast(237) | CT of head without contrast(237) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  472 diabetes                                      [condition] -> Diabetes mellitus(471) | Type 2 diabetes mellitus(1) (SNOMED) exact:det,exact src=7
+  439 bedaquiline                                   [drug] -> bedaquiline(439) (RXNORM) exact:det,exact src=1
+  418 linezolid                                     [drug] -> linezolid(418) (RXNORM) exact:det,exact src=3
+  416 aspirin                                       [drug] -> aspirin(412) | Aspirin(4) (RXNORM,SNOMED) exact:det,exact src=6
+  397 depression                                    [condition,symptom] -> Depressive disorder(397) (SNOMED) exact:det,exact src=6
+  384 ecg                                           [test,imaging] -> Electrocardiographic procedure(384) (SNOMED) exact:det,exact src=6
+  378 pci                                           [procedure] -> Percutaneous coronary intervention(378) (SNOMED) exact:det,exact src=4
+  377 heart failure                                 [condition,symptom] -> Heart failure(377) (SNOMED) exact:det,exact src=7
+  371 pain                                          [symptom] -> Pain(371) (SNOMED) exact:det,exact src=8
+  368 3tc                                           [drug] -> lamivudine(368) (RXNORM) exact:det,exact src=1
+  364 rt                                            [procedure,regimen,action] -> Radiotherapy(364) (SNOMED) exact,exact:det src=3
+  353 adult                                         [population,other,anatomy] -> Adult(353) (SNOMED) exact src=6
+  350 pregnant woman                                [population,other] -> Pregnancy(350) (SNOMED) exact src=5
+  337 symptoms                                      [symptom] -> Symptom(306) | Symptoms [RFC](31) (LOINC) exact src=7
+  335 hypertension                                  [condition,symptom,action] -> Hypertensive disorder(334) | Hypertension screening(1) (SNOMED) exact:det,exact src=7
+  332 women                                         [population] -> Woman(291) | Female(38) (SNOMED) exact,exact:det src=4
+  331 rifampicin                                    [drug] -> Rifampicin (substance)(331) (SNOMED) exact:det,exact src=4
+  327 tdf                                           [drug] -> tenofovir disoproxil fumarate(327) (RXNORM) exact src=1
+  324 ultrasound                                    [imaging] -> Ultrasonography(324) (SNOMED) exact:det,exact src=8
+  321 clinical trial                                [action,other,test] -> Clinical trial(321) (SNOMED) exact,exact:det src=4
+  318 atrial fibrillation                           [condition] -> Atrial fibrillation(318) (SNOMED) exact:det,exact src=5
+  317 tb treatment                                  [procedure,condition,action] -> Therapy(297) | Tuberculosis(12) (SNOMED,LOINC) exact:det,abbr_exact src=2
+  314 blood pressure                                [lab,symptom,test] -> First Blood pressure Set(168) | Blood pressure(144) (LOINC,SNOMED) exact:det,exact src=6
+  310 antibiotics                                   [drug_class,procedure] -> Antibacterial(309) | Antibiotic therapy(1) (SNOMED) exact:det src=5
+  310 af                                            [condition] -> Atrial fibrillation(310) (SNOMED) exact:det,exact src=2
+  297 adolescents                                   [population,anatomy,other] -> Adolescent(297) (SNOMED) exact src=5
+  285 type 2 diabetes                               [condition] -> Type 2 diabetes mellitus(285) (SNOMED) exact:det,exact src=4
+  282 people living with hiv                        [population,condition] -> Human immunodeficiency virus infection(282) (SNOMED) exact:det src=1
+  282 anxiety                                       [condition,symptom] -> Anxiety(220) | Anxiety disorder(62) (SNOMED) exact:det,exact src=6
+  278 mri                                           [imaging] -> Magnetic resonance imaging(259) | MRI of abdomen and pelvis(7) (SNOMED) exact:det,exact src=8
+  275 ct abdomen and pelvis without iv contrast     [imaging] -> CT Abdomen and Pelvis WO contrast(275) (LOINC) acr_map_v1:det src=1
+  275 ckd                                           [condition] -> Chronic kidney disease(275) (SNOMED) exact:det,exact src=6
+  275 ct abdomen and pelvis without and with iv con [imaging] -> CT Abdomen and Pelvis WO and W contrast IV(275) (LOINC) acr_map_v1:det src=1
+  271 isoniazid                                     [drug] -> isoniazid(271) (RXNORM) exact:det,exact src=3
+  267 ct chest with iv contrast                     [imaging] -> CT Chest W contrast IV(267) (LOINC) acr_map_v1:det src=1
+  267 ct chest without and with iv contrast         [imaging] -> CT Chest WO and W contrast IV(267) (LOINC) acr_map_v1:det src=1
+  266 training                                      [action,other] -> Functional training(262) | Counseling (procedure)(2) (SNOMED) exact:det src=4
+  264 ct chest without iv contrast                  [imaging] -> CT Chest WO contrast(264) (LOINC) acr_map_v1:det src=1
+  261 echocardiography                              [imaging,test] -> Echocardiography(256) | Transthoracic echocardiography(5) (SNOMED) exact:det,exact src=7
+  260 biopsy                                        [procedure] -> Biopsy(260) (SNOMED) exact,exact:det src=6
+  250 physical activity                             [action,procedure,symptom] -> Physical activity(250) (SNOMED) exact,exact:det src=6
+  250 cabg                                          [procedure] -> Coronary artery bypass graft(250) (SNOMED) exact:det,exact src=4
+  243 children and young people                     [population] -> Child(243) (SNOMED) exact src=3
+  243 covid-19                                      [condition] -> COVID-19(243) (SNOMED,ICD10CM) exact:det src=3
+  243 mdr-tb                                        [condition] -> Multidrug resistant tuberculosis(243) (SNOMED) exact:det,exact src=3
+  241 ct                                            [imaging,condition] -> Computed tomography(212) | CT of chest(19) (SNOMED) exact,exact:det src=8
+  240 mri chest without iv contrast                 [imaging] -> MR Chest WO contrast(120) | MRI of chest without contrast(120) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  237 lmwh                                          [drug,drug_class] -> Low molecular weight heparin(237) (SNOMED) exact:det,exact src=5
+  237 ct head without and with iv contrast          [imaging] -> CT Head WO and W contrast IV(237) (LOINC) acr_map_v1:det src=1
+  237 mri head without iv contrast                  [imaging] -> MR Brain WO contrast(237) (LOINC) acr_map_v1:det src=1
+  237 mri head without and with iv contrast         [imaging] -> MR Brain WO and W contrast IV(237) (LOINC) acr_map_v1:det src=1
+  230 mri head with iv contrast                     [imaging] -> MR Brain W contrast IV(115) | MRI of head with contrast(115) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  230 sepsis                                        [condition,other] -> Sepsis(230) (SNOMED) exact:det,exact src=7
+  229 radiography chest                             [imaging] -> XR Chest Views(229) (LOINC) acr_map_v1:det src=1
+  228 dtg                                           [drug] -> dolutegravir(228) (RXNORM) exact:det src=1
+  227 vomiting                                      [symptom] -> Vomiting(227) (SNOMED,ICD10CM) exact:det,exact src=8
+  226 woman                                         [population] -> Woman(200) | Pregnancy(10) (SNOMED) exact,exact:det src=4
+  225 shock                                         [condition,symptom] -> Shock(224) | Cardiogenic shock(1) (SNOMED) exact:det,exact src=5
+  222 lpv/r                                         [drug,regimen] -> lopinavir / ritonavir(214) | lopinavir(8) (RXNORM) exact:det,abbr_exact:det src=1
+  221 imaging                                       [imaging,test,action] -> Imaging(218) | Radiology Imaging study [Impression] (narrative)(3) (SNOMED,LOINC) exact:det,exact src=8
+  220 efv                                           [drug] -> efavirenz(220) (RXNORM) exact:det,exact src=1
+  219 azt                                           [drug] -> zidovudine(219) (RXNORM) exact:det,exact src=1
+  216 surveillance                                  [action,test,other] -> Surveillance(216) (SNOMED) exact:det,exact src=6
+  213 levofloxacin                                  [drug] -> levofloxacin(213) (RXNORM) exact:det,exact src=4
+  208 acs                                           [condition] -> Acute coronary syndrome(202) | Acute chest syndrome(6) (SNOMED) exact:det,exact src=4
+  206 mri pelvis without iv contrast                [imaging] -> MR Pelvis WO contrast(103) | MRI of pelvis without contrast(103) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  205 counselling                                   [action,procedure] -> Counseling (procedure)(196) | Genetic counseling (procedure)(5) (SNOMED) exact:det,exact src=5
+  205 asymptomatic                                  [symptom,other,population] -> Asymptomatic(204) | Symptom(1) (SNOMED,LOINC) exact:det,exact src=7
+  201 infants                                       [population,anatomy,other] -> Infant(201) (SNOMED) exact src=5
+  199 chemotherapy                                  [procedure,drug_class,regimen] -> Chemotherapy(199) (SNOMED) exact,exact:det src=7
+  196 lumbar puncture                               [procedure] -> Lumbar puncture(196) (SNOMED) exact:det,exact src=5
+  195 clopidogrel                                   [drug] -> clopidogrel(193) | Clopidogrel(2) (RXNORM,SNOMED) exact:det,exact src=5
+  193 pyrazinamide                                  [drug,drug_class] -> pyrazinamide(193) (RXNORM) exact:det,exact src=3
+  191 misoprostol                                   [drug] -> misoprostol(191) (RXNORM) exact:det src=4
+  189 hfref                                         [condition] -> Heart failure with reduced ejection fraction(189) (SNOMED) exact:det,exact src=3
+  188 mra head without iv contrast                  [imaging] -> MRA Head vessels WO contrast(94) | Magnetic resonance angiography of head without contrast (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  188 risk factors                                  [symptom,other,test] -> Risk factor(165) | Risk factors(13) (SNOMED,LOINC) exact:det,exact src=7
+  187 mri abdomen and pelvis without iv contrast    [imaging] -> MR Abdomen and Pelvis WO contrast(187) (LOINC) acr_map_v1:det src=1
+  186 nvp                                           [drug] -> nevirapine(186) (RXNORM) exact:det src=1
+  185 statin                                        [drug_class,drug] -> HMG-CoA reductase inhibitor(185) (SNOMED) exact:det,exact src=5
+  183 metformin                                     [drug] -> metformin(183) (RXNORM) exact:det,exact src=5
+  181 mri abdomen and pelvis without and with iv co [imaging] -> MR Abdomen and Pelvis WO and W contrast IV(181) (LOINC) acr_map_v1:det src=1
+  181 resection                                     [procedure] -> Excision(180) | Surgical procedure(1) (SNOMED) exact,exact:det src=5
+  181 hba1c                                         [lab] -> Hemoglobin A1c [Mass/volume] in Blood(181) (LOINC) exact:det,exact src=5
+  180 adolescent                                    [population] -> Adolescent(180) (SNOMED) exact src=4
+  180 ct abdomen without iv contrast                [imaging] -> CT Abdomen WO contrast(90) | CT of abdomen without contrast(90) (LOINC,SNOMED) acr_map_v1:det,exact src=1
+  179 paracetamol                                   [drug] -> acetaminophen(173) | Paracetamol (substance)(6) (RXNORM,SNOMED) exact:det,exact src=4
+===== needs_review distinct norms 59264
+  993 art                                           [procedure,drug_class,regimen] -> Highly active antiretroviral therapy(555) | Antiretroviral(437) (SNOMED,ICD10CM) fts,sub_exact src=3
+  556 systemic therapy                              [regimen,action,drug_class] -> Systemic anti cancer therapy regimen(481) | Therapy(74) (SNOMED) fts,sub_exact src=5
+  506 breastfeeding                                 [action,population,procedure] -> Breastfeeding support(268) | Breastfed(197) (SNOMED) fts src=6
+  400 hiv testing                                   [lab,test,action] -> Human immunodeficiency virus antibody test(380) | HIV immunoassay testing algorithm interp (SNOMED,LOINC) fts,sub_exact src=5
+  291 fdg-pet/ct skull base to mid-thigh            [imaging] -> PT Skull base to mid-thigh(290) | PET CT FDG (fluorodeoxyglucose) imaging of base of brain (LOINC,SNOMED) acr_map_v1:llm,fts src=2
+  283 chest x-ray                                   [imaging] -> Plain X-ray of chest(283) (SNOMED) fts src=6
+  272 key populations                               [population] -> Population(272) (SNOMED) sub_exact src=1
+  270 treatment                                     [procedure,action,drug_class] -> General treatment(209) | Highly active antiretroviral therapy(12) (SNOMED,LOINC) fts,sub_exact src=7
+  252 egfr                                          [lab,test] -> Glomerular filtration rate/1.73 sq M.predicted by Creatinine-based formula (MDRD) in Blood (LOINC,SNOMED) sub_exact,fts src=6
+  237 hand hygiene                                  [action,procedure] -> Education about hand hygiene(237) (SNOMED) fts src=3
+  219 catheter ablation                             [procedure] -> Catheter ablation of arrhythmogenic focus(189) | Catheter ablation of tissue of heart(30) (SNOMED) fts src=4
+  214 fdg-pet/ct whole body                         [imaging] -> PET+CT Whole body Views(107) | PET CT of whole body using fluorodeoxyglucose (18-F)(107) (LOINC,SNOMED) acr_map_v1:llm,fts src=1
+  211 antiretroviral therapy                        [procedure,drug_class,regimen] -> Highly active antiretroviral therapy(122) | Antiretroviral(89) (SNOMED) fts,sub_exact src=2
+  190 follow-up                                     [action] -> Follow-up visit(165) | ED follow-up care assistance(22) (SNOMED,LOINC) fts,sub_exact src=7
+  180 cmr                                           [imaging] -> MRI for cardiac morphology and function with contrast(132) | MRI for cardiac morphology an (SNOMED) fts src=1
+  174 sestamibi mbi                                 [imaging] -> SPECT Heart perfusion W Tc-99m Sestamibi IV(87) | Molecular breast imaging(87) (LOINC,SNOMED) acr_map_v1:llm,sub_exact src=1
+  164 corticosteroids                               [drug_class,drug] -> Corticosteroid series(164) (SNOMED) fts src=6
+  157 icd implantation                              [procedure] -> Implantation of internal cardiac defibrillator(156) | Insertion of pulse generator of impl (SNOMED) fts src=2
+  156 revascularization                             [procedure] -> Limb revascularization (procedure)(152) | Myocardial revascularization (procedure)(4) (SNOMED) fts src=3
+  153 genetic testing                               [test,action] -> Genetic test(153) (SNOMED) fts_or src=5
+  144 screening                                     [action] -> HIV screening(132) | Screening for malignant neoplasm of cervix done(9) (SNOMED) fts src=5
+  144 dst                                           [test,lab] -> E test(144) (SNOMED) fts_or src=1
+  143 weight loss                                   [symptom,action] -> Unexplained weight loss(135) | Intentional weight loss(4) (SNOMED) fts,sub_exact src=5
+  142 extrapulmonary tb                             [condition] -> Tuberculosis, extrapulmonary(142) (SNOMED) fts src=3
+  140 best supportive care                          [action,procedure,regimen] -> Support(140) (SNOMED) sub_exact src=2
+  139 non-cardiac surgery                           [procedure] -> Surgical procedure(139) (SNOMED) sub_exact src=2
+  139 smoking cessation                             [action,procedure,condition] -> Smoking cessation education(127) | Smoking cessation therapy(9) (SNOMED) fts src=6
+  138 active tb                                     [condition] -> Tuberculosis(138) (SNOMED) sub_exact src=3
+  135 primary care                                  [other] -> Primary care department(135) (SNOMED) fts src=5
+  131 cd4 count                                     [lab] -> Absolute CD4 count procedure(131) (SNOMED) fts src=2
+  130 initial imaging                               [action,imaging] -> Imaging(121) | Chest imaging(6) (SNOMED) sub_exact,fts_or src=1
+  125 naat                                          [test,lab] -> Nucleic acid amplification(125) (SNOMED) sub_exact src=2
+  124 informed consent                              [action] -> Informed consent for procedure(124) (SNOMED) fts src=6
+  124 surgical abortion                             [procedure,population] -> Termination of pregnancy(124) (SNOMED) sub_exact src=2
+  122 blood glucose                                 [lab,symptom,test] -> Glucose [Measurement] in Serum or Plasma(63) | Glucose measurement, blood(29) (LOINC,SNOMED) fts src=6
+  118 comorbidities                                 [symptom,condition,other] -> Charlson Comorbidity Index(98) | Comorbidities and coexisting conditions(20) (SNOMED,LOINC) fts src=6
+  117 adverse events                                [symptom,other] -> Adverse incident outcome(116) | Adverse reaction to drug(1) (SNOMED) fts src=4
+  115 tb preventive treatment                       [procedure,action,regimen] -> Preventive procedure(114) | Therapy(1) (SNOMED) sub_exact src=1
+  114 chronic hepatitis b                           [condition] -> Type B viral hepatitis(113) | Chronic hepatitis(1) (SNOMED) sub_exact,fts src=3
+  112 cbt                                           [procedure] -> Cognitive and behavioral therapy (regime/therapy)(112) (SNOMED) fts src=5
+  110 opioids                                       [drug_class,drug] -> Opioid receptor agonist(110) (SNOMED) fts src=5
+  109 plhiv                                         [population,condition] -> Human immunodeficiency virus infection(109) (SNOMED) sub_exact src=1
+  109 sglt2 inhibitor                               [drug_class] -> Sodium glucose cotransporter subtype 2 inhibitor(109) (SNOMED) fts src=5
+  108 side effects                                  [symptom,other] -> Adverse reaction to drug(104) | Adverse reaction(2) (SNOMED) fts,fts_or src=4
+  107 cpap                                          [procedure,device] -> Continuous positive airway pressure ventilation treatment(84) | Sleep apnea breathing ther (SNOMED) fts src=4
+  106 ct area of interest without and with iv contr [imaging] -> CT Unspecified body region W contrast IV(53) | CT with contrast(53) (LOINC,SNOMED) acr_map_v1:llm,exact src=1
+  106 cognitive behavioural therapy                 [procedure,action] -> Cognitive and behavioral therapy (regime/therapy)(106) (SNOMED) fts src=6
+  105 nutritional oedema                            [symptom,condition] -> Edema co-occurrent and due to nutritional deficiency (disorder)(105) (SNOMED) fts src=1
+  105 ascvd                                         [condition] -> Disorder of cardiovascular system(105) (SNOMED) sub_exact src=1
+  104 cct                                           [imaging,procedure,lab] -> Cardiac CT(91) | CT angiography of coronary artery with contrast(4) (SNOMED) fts_or,fts src=3
+  104 art initiation                                [procedure,drug_class,drug] -> Highly active antiretroviral therapy(64) | Antiretroviral(39) (SNOMED) fts,sub_exact src=2
+  103 fdg-pet/ct                                    [imaging] -> PET CT of whole body using fluorodeoxyglucose (18-F)(79) | Positron emission tomography wi (SNOMED) fts,sub_exact src=3
+  103 adherence                                     [action,symptom,other] -> Assessment of compliance with medication regimen(64) | Medication compliance(15) (SNOMED) fts,sub_exact src=4
+  102 rifampicin resistance                         [symptom,condition,lab] -> rifAMPin [Susceptibility](89) | Vascular resistance(9) (LOINC,SNOMED) fts_or,sub_exact src=3
+  102 cervical priming                              [procedure] -> Cervical ripening procedure(102) (SNOMED) fts src=2
+  100 tsh                                           [lab] -> Thyroid stimulating hormone measurement(96) | Serum TSH measurement(4) (SNOMED) fts,sub_exact src=5
+  100 isrt                                          [procedure] -> Radiotherapy(100) (SNOMED) sub_exact src=1
+   99 family history                                [symptom,test,action] -> Family history taken(52) | Family history taking(46) (SNOMED) fts src=6
+   99 hiv testing services                          [lab,action] -> Human immunodeficiency virus antibody test(85) | HIV immunoassay testing algorithm interpr (SNOMED,LOINC) fts src=1
+   97 stemi                                         [condition] -> Acute ST segment elevation myocardial infarction(97) (SNOMED) fts src=4
+   96 specialist advice                             [action] -> Consultation(89) | Recommendation to(4) (SNOMED) sub_exact,fts_or src=3
+   95 hiv test                                      [lab,test] -> Human immunodeficiency virus antibody test(93) | Rapid HIV-1 antibody test(1) (SNOMED) fts src=4
+   95 phenotypic dst                                [test] -> E test(93) | Zidovudine [Susceptibility] by Phenotype method(2) (SNOMED,LOINC) fts_or src=1
+   95 oac                                           [drug_class,drug] -> Anticoagulant(95) (SNOMED) sub_exact src=2
+   94 fdg-pet/ct brain                              [imaging] -> PET+CT Brain metabolic(47) | Positron emission tomography with computed tomography of brai (LOINC,SNOMED) acr_map_v1:llm,fts src=1
+   94 metastatic disease                            [condition,symptom] -> Metastatic malignant neoplasm(94) (SNOMED) fts src=6
+   94 medical management                            [procedure,action,other] -> Medical therapy(86) | Medical regimen orders management(6) (SNOMED) fts_or,acr_map_v1:llm src=6
+   91 contraception                                 [procedure,action] -> Contraception care(91) (SNOMED) fts src=5
+   90 treatment regimen                             [regimen,procedure] -> Knowledge level: treatment regimen(52) | Therapeutic regimen(19) (SNOMED) fts,fts_or src=3
+   89 adverse effects                               [symptom,other] -> Adverse reaction to drug(80) | Adverse reaction(8) (SNOMED) fts,fts_or src=6
+   89 rate control                                  [action,procedure,symptom] -> Rate control method(75) | Learned heart rate control(13) (LOINC,SNOMED) fts,fts_or src=3
+   89 psychosocial interventions                    [procedure,action] -> Psychosocial intervention strategy(88) | Psychosocial procedure(1) (SNOMED) fts,fts_or src=5
+   88 confidentiality                               [action,other] -> Maintaining confidentiality of patient information(88) (SNOMED) fts src=4
+   88 bleeding risk                                 [symptom,condition] -> At high risk for bleeding(88) (SNOMED) fts src=6
+   88 drug susceptibility testing                   [test,lab] -> E test(88) (SNOMED) fts_or src=3
+   86 cxr                                           [imaging] -> Plain X-ray of chest(86) (SNOMED) fts src=4
+   86 retest                                        [lab,action,test] -> Human immunodeficiency virus antibody test(81) | HIV immunoassay testing algorithm interpr (SNOMED,LOINC) fts,sub_exact src=2
+   84 fluoroquinolone resistance                    [symptom,condition,other] -> Drug resistance(84) (SNOMED) fts_or src=1
+   83 relapse                                       [symptom,condition] -> At increased risk for relapse(65) | Relapse episode(5) (SNOMED) fts,sub_exact src=5
+   82 pregnant women                                [population] -> Pregnancy(82) (SNOMED) fts_or src=4
+   82 dialysis                                      [procedure] -> Renal dialysis(68) | Dialysis procedure(14) (SNOMED) fts src=7
+   82 outpatient care                               [other,action] -> Outpatient care management(82) (SNOMED) fts src=2
+   82 mri abdomen without and with iv contrast with [imaging] -> MR Abdomen WO and W contrast IV(41) | Magnetic resonance cholangiopancreatography(41) (LOINC,SNOMED) acr_map_v1:llm,sub_exact src=1
+   82 mri abdomen without iv contrast with mrcp     [imaging] -> MR Abdomen WO contrast(41) | Magnetic resonance cholangiopancreatography(41) (LOINC,SNOMED) acr_map_v1:llm,sub_exact src=1
+   81 cd4                                           [lab,test] -> Absolute CD4 count procedure(80) | CD4 Ag [Presence] in Tissue by Immune stain(1) (SNOMED,LOINC) fts src=2
+   81 recurrence                                    [condition,symptom] -> Recurrent neoplasm(42) | Recurrence of problem(34) (SNOMED) fts,fts_or src=7
+   80 discharge                                     [action,symptom,other] -> Discharge from hospital(62) | Discharge from community care service(8) (SNOMED,LOINC) fts,sub_exact src=6
+   80 antipsychotic medication                      [drug_class,drug] -> Anti-psychotic agent(78) | Long-term current use of antipsychotic medication(2) (SNOMED) fts src=4
+   79 sti                                           [condition] -> Sexually transmitted infectious disease(79) (SNOMED) fts src=2
+   79 drv/r                                         [drug,regimen] -> Darunavir and ritonavir only product(53) | darunavir(24) (SNOMED,RXNORM) fts,fts_or src=1
+   79 health workers                                [population,action] -> Complementary health worker(77) | Functional training(2) (SNOMED) fts,sub_exact src=1
+   78 spect or spect/ct brain perfusion             [imaging] -> SPECT Brain(39) | Perfusion(39) (LOINC,SNOMED) acr_map_v1:llm,fts_or src=1
+   77 delivery                                      [procedure,action,population] -> Normal delivery procedure(71) | Delivery care(3) (SNOMED) fts,fts_or src=6
+   75 crp                                           [lab] -> C-reactive protein measurement(61) | C reactive protein [Mass/volume] in Serum, Plasma or  (SNOMED,LOINC) fts,sub_exact src=6
+   75 nste-acs                                      [condition] -> Acute coronary syndrome(75) (SNOMED) sub_exact src=2
+   75 viral load testing                            [lab] -> Viral load(75) (SNOMED) sub_exact,fts_or src=1
+   75 intervention                                  [procedure,action] -> Intervention regime(73) | Limb revascularization (procedure)(1) (SNOMED) fts,fts_or src=5
+   74 tst                                           [test,lab] -> Delayed hypersensitivity skin test for tuberculin PPD(74) (SNOMED) fts src=2
+   74 atv/r                                         [drug,regimen] -> Atazanavir and ritonavir only product(58) | Atazanavir- and ritonavir-containing product(1 (SNOMED) fts src=1
+   73 pregnant woman                                [population] -> Pregnancy(73) (SNOMED) fts_or src=4
+===== unbound distinct norms 47809
+  285 cirrhosis                                     [condition] ->  ()  src=6
+  264 multidisciplinary team                        [other,population] ->  ()  src=4
+  233 monitoring                                    [action] ->  ()  src=6
+  216 anticoagulation                               [procedure,action,drug_class] ->  ()  src=7
+  181 nsaids                                        [drug_class] ->  ()  src=6
+  173 monitor                                       [action] ->  ()  src=5
+  169 vka                                           [drug_class,drug] ->  ()  src=3
+  166 clinical assessment                           [test,action] ->  ()  src=6
+  160 observation                                   [action,test] ->  ()  src=4
+  142 treatment failure                             [symptom,condition,other] ->  ()  src=4
+  136 xpert mtb/rif                                 [test,lab] ->  ()  src=1
+  136 lf-lam                                        [lab,test] ->  ()  src=1
+  130 comorbidities                                 [condition,other,symptom] ->  ()  src=6
+  128 dapt                                          [regimen,procedure,drug_class] ->  ()  src=2
+  125 complications                                 [symptom,condition,other] ->  ()  src=7
+  122 mwrd                                          [test,lab,imaging] ->  ()  src=1
+  115 icd                                           [device,test] ->  ()  src=3
+  114 advanced hiv disease                          [condition] ->  ()  src=1
+  114 shared decision-making                        [action] ->  ()  src=5
+  114 hts                                           [action,other,test] ->  ()  src=1
+  111 treatment                                     [action,procedure,regimen] ->  ()  src=6
+  110 rutf                                          [other,drug,procedure] ->  ()  src=1
+  107 older people                                  [population,other] ->  ()  src=4
+  100 risk stratification                           [action,test] ->  ()  src=5
+   96 beta-blockers                                 [drug_class] ->  ()  src=4
+   95 co-trimoxazole prophylaxis                    [action,drug] ->  ()  src=1
+   95 nat                                           [test,lab] ->  ()  src=1
+   92 ipt                                           [procedure,regimen,action] ->  ()  src=3
+   90 tb symptoms                                   [symptom] ->  ()  src=3
+   88 antiplatelet therapy                          [drug_class,procedure,action] ->  ()  src=4
+   85 targeted ngs                                  [test] ->  ()  src=1
+   82 antibiotics                                   [drug_class] ->  ()  src=6
+   81 dst results                                   [test,lab] ->  ()  src=1
+   80 clinical evaluation                           [test,action] ->  ()  src=5
+   79 ablation                                      [procedure] ->  ()  src=7
+   77 symptomatic                                   [symptom,other] ->  ()  src=6
+   76 discharge                                     [action] ->  ()  src=5
+   76 art initiation                                [action] ->  ()  src=2
+   75 xpert ultra                                   [test,lab] ->  ()  src=1
+   73 hcv                                           [condition,lab] ->  ()  src=2
+   71 arb                                           [drug_class] ->  ()  src=5
+   71 rhythm control                                [action,procedure] ->  ()  src=4
+   70 community health workers                      [population] ->  ()  src=1
+   70 high risk                                     [symptom,population,other] ->  ()  src=4
+   70 monotherapy                                   [procedure,other,action] ->  ()  src=5
+   67 rdt                                           [test,lab] ->  ()  src=1
+   65 people who inject drugs                       [population] ->  ()  src=2
+   65 folfox                                        [regimen] ->  ()  src=2
+   65 first trimester                               [population] ->  ()  src=5
+   64 infertility                                   [condition,symptom] ->  ()  src=3
+   64 children and adolescents                      [population] ->  ()  src=2
+   63 hcv treatment                                 [procedure,condition,action] ->  ()  src=2
+   63 ors                                           [drug,procedure,other] ->  ()  src=3
+   62 clinically stable                             [symptom,other] ->  ()  src=4
+   61 arni                                          [drug_class] ->  ()  src=3
+   60 chest radiography                             [imaging] ->  ()  src=3
+   60 iv                                            [action,procedure,other] ->  ()  src=4
+   60 hiv testing services                          [action,other,test] ->  ()  src=1
+   59 capeox                                        [regimen] ->  ()  src=1
+   59 high-risk patients                            [population,symptom] ->  ()  src=4
+   59 phenotypic dst                                [test] ->  ()  src=1
+   59 bpal regimen                                  [regimen] ->  ()  src=1
+   59 linkage to care                               [action] ->  ()  src=1
+   58 syntax score                                  [test] ->  ()  src=2
+   57 tb services                                   [other] ->  ()  src=2
+   57 general population                            [population] ->  ()  src=4
+   56 negative                                      [symptom,other,test] ->  ()  src=5
+   56 mru without and with iv contrast              [imaging] ->  ()  src=1
+   55 danger signs                                  [symptom,action] ->  ()  src=2
+   55 dual antiplatelet therapy                     [procedure,regimen,drug_class] ->  ()  src=4
+   54 thromboprophylaxis                            [procedure,action,drug_class] ->  ()  src=5
+   52 intensive phase                               [other,action,procedure] ->  ()  src=2
+   51 comprehensive assessment                      [test,action] ->  ()  src=3
+   51 testing                                       [action,test,lab] ->  ()  src=4
+   51 mra                                           [drug_class] ->  ()  src=4
+   51 nsaid                                         [drug_class] ->  ()  src=5
+   51 child or adolescent                           [population] ->  ()  src=1
+   51 igra                                          [test,lab] ->  ()  src=3
+   51 alcohol-based handrub                         [drug,device,action] ->  ()  src=1
+   50 serum free light chain (flc) assay            [lab] ->  ()  src=1
+   50 observe                                       [action] ->  ()  src=4
+   49 surgery                                       [procedure] ->  ()  src=5
+   49 hiv services                                  [other,procedure,action] ->  ()  src=2
+   48 filovirus disease                             [condition] ->  ()  src=1
+   48 us abdomen with iv contrast                   [imaging] ->  ()  src=1
+   48 violence                                      [condition,symptom] ->  ()  src=3
+   48 surgical resection                            [procedure] ->  ()  src=2
+   47 beta-blocker                                  [drug_class] ->  ()  src=5
+   46 shared decision making                        [action] ->  ()  src=4
+   46 disease progression                           [symptom,condition] ->  ()  src=5
+   46 pharmacological treatment                     [procedure,action] ->  ()  src=5
+   46 abortion care                                 [procedure] ->  ()  src=2
+   45 children and young people                     [population] ->  ()  src=2
+   45 progressive disease                           [condition,other,test] ->  ()  src=2
+   45 close monitoring                              [action] ->  ()  src=4
+   45 clinical monitoring                           [action,test] ->  ()  src=4
+   44 isoniazid preventive therapy                  [procedure,action,regimen] ->  ()  src=1
+   44 apri score                                    [test] ->  ()  src=1
+   44 hcv infection                                 [condition] ->  ()  src=2
+   44 hospitalization                               [action,other,population] ->  ()  src=3
+===== top accepted concepts
+ 4319 ('SNOMED', '67822003', 'Child', 'person') <- children, child, children and young people, child or young person, children and adolescents
+ 3436 ('SNOMED', '86406008', 'Human immunodeficiency virus infection', 'disorder') <- hiv, people living with hiv, hiv infection, living with hiv, people with hiv
+ 3125 ('SNOMED', '77386006', 'Pregnancy', 'finding') <- pregnancy, pregnant women, pregnant woman, pregnant, pregnant patient
+ 1896 ('SNOMED', '56717001', 'Tuberculosis', 'disorder') <- tb, tb disease, tb patients, tb patient, tuberculosis
+ 1570 ('SNOMED', '133931009', 'Infant', 'person') <- infant, infants, baby, young infant, infants and children
+ 1409 ('SNOMED', '133936004', 'Adult', 'person') <- adults, adult, adults and adolescents, adults and children, adulthood
+  880 ('SNOMED', '223366009', 'Healthcare professional', 'occupation') <- health-care workers, healthcare professionals, health workers, hcws, healthcare professional
+  876 ('SNOMED', '133937008', 'Adolescent', 'person') <- adolescents, adolescent, young person, young people, adults and adolescents
+  854 ('SNOMED', '387713003', 'Surgical procedure', 'procedure') <- surgery, surgical intervention, surgical procedure, surgical treatment, surgical management
+  824 ('SNOMED', '419241000', 'Antibacterial', 'substance') <- antibiotics, antibiotic, antibiotic treatment, prophylactic antibiotics, oral antibiotics
+  815 ('SNOMED', '29303009', 'Electrocardiographic procedure', 'procedure') <- ecg, electrocardiogram, 12-lead ecg, ecg monitoring, electrocardiogram (ecg)
+  809 ('SNOMED', '73211009', 'Diabetes mellitus', 'disorder') <- diabetes, diabetes mellitus, dm, pre-existing diabetes, diabetic
+  780 ('SNOMED', '49436004', 'Atrial fibrillation', 'disorder') <- atrial fibrillation, af, af patients, af patient, af screening
+  760 ('SNOMED', '1287742003', 'Radiotherapy', 'procedure') <- rt, radiotherapy, radiation therapy, radiation, prior rt
+  756 ('SNOMED', '16310003', 'Ultrasonography', 'procedure') <- ultrasound, ultrasonography, usg, ultrasound assessment, ultrasound scan
+  740 ('SNOMED', '386661006', 'Fever', 'finding') <- fever, high fever, febrile patients, high grade fever, pyrexia
+  684 ('SNOMED', '409063005', 'Counseling (procedure)', 'procedure') <- counselling, counsel, advice, support, counselling and support
+  627 ('SNOMED', '3457005', 'Patient referral', 'procedure') <- referral, refer, provider-assisted referral, referrals, referral pathways
+  617 ('SNOMED', '311401005', 'Patient education', 'procedure') <- patient education, information, education, written information, verbal and written information
+  602 ('SNOMED', '133932002', 'Caregiver', 'person') <- caregiver, carers, caregivers, mother/caregiver, carer
+  591 ('SNOMED', '276239002', 'Therapy', 'regime/therapy') <- tb treatment, treatment, tb therapy, therapy, presumptive tb treatment
+  573 ('SNOMED', '84114007', 'Heart failure', 'disorder') <- heart failure, hf, cardiac failure, hf patients, heart failure symptoms
+  560 ('SNOMED', '224526002', 'Woman', 'person') <- women, woman, general population of women, pregnant women, women of any age
+  554 ('SNOMED', '133933007', 'Newborn', 'person') <- newborn, neonates, neonate, baby, newborns
+  533 ('SNOMED', '372912004', 'HMG-CoA reductase inhibitor', 'substance') <- statin, statins, statin therapy, statin treatment, high-intensity statin
+  529 ('SNOMED', '118629009', 'Functional training', 'procedure') <- training, train, refresher training, staff training, intensive training
+  527 ('SNOMED', '840539006', 'COVID-19', 'disorder') <- covid-19, covid-19 patient, suspected or confirmed covid-19, covid-19 patients, covid-19 disease
+  522 ('SNOMED', '709044004', 'Chronic kidney disease', 'disorder') <- ckd, chronic kidney disease, moderate-to-severe ckd, chronic renal disease, kidney disease
+  518 ('SNOMED', '38341003', 'Hypertensive disorder', 'disorder') <- hypertension, hypertensive disorders, hypertensive patients, hypertensive patient, arterial hypertension
+  516 ('RXNORM', '1364504', 'bedaquiline', 'ingredient') <- bedaquiline, bdq, bedaquiline 100 mg tablet, bedaquiline 100 mg liquid, bedaquiline use
+  516 ('SNOMED', '415070008', 'Percutaneous coronary intervention', 'procedure') <- pci, percutaneous coronary intervention, uncomplicated pci, elective pci, post-pci
+  505 ('RXNORM', '190376', 'linezolid', 'ingredient') <- linezolid, lzd, linezolid 20 mg/ml suspension, linezolid dose, linezolid treatment
+  494 ('SNOMED', '22253000', 'Pain', 'finding') <- pain, painful, persistent pain, pain reduction, substantial pain or suffering
+  488 ('RXNORM', '1191', 'aspirin', 'ingredient') <- aspirin, low-dose aspirin, aspirin therapy, asa, high-dose aspirin
+  485 ('LOINC', '75325-1', 'Symptom', nan) <- symptoms, signs and symptoms, new symptoms, ongoing symptoms, signs or symptoms
+  484 ('SNOMED', '35489007', 'Depressive disorder', 'disorder') <- depression, comorbid depression, depressive disorder, depression symptoms, depressive episode/disorder
+  472 ('SNOMED', '394659003', 'Acute coronary syndrome', 'disorder') <- acs, acute coronary syndrome, acs patients, acs patient, acute coronary syndromes
+  471 ('SNOMED', '5880005', 'Physical examination', 'procedure') <- physical examination, clinical examination, examination, physical exam, general physical examination
+  469 ('SNOMED', '40701008', 'Echocardiography', 'procedure') <- echocardiography, echocardiogram, echo, echocardiographic assessment, baseline echocardiography
+  459 ('SNOMED', '386053000', 'Evaluation procedure', 'procedure') <- assessment, investigations, investigation, assess, further assessment
+  456 ('SNOMED', '363679005', 'Imaging', 'procedure') <- imaging, initial imaging, next imaging study, follow-up imaging, imaging studies
+  445 ('SNOMED', '44054006', 'Type 2 diabetes mellitus', 'disorder') <- type 2 diabetes, type 2 diabetes mellitus, t2dm, type 2 dm, type 1 or type 2 diabetes
+  433 ('RXNORM', '68244', 'lamivudine', 'ingredient') <- 3tc, lamivudine, lamivudine (3tc), 3tc oral liquid, 3tc dispersible tablets
+  429 ('SNOMED', '49601007', 'Disorder of cardiovascular system', 'disorder') <- cvd, cardiovascular disease, established cvd, pre-existing cvd, established cardiovascular disease
+  421 ('RXNORM', '322248', 'tenofovir disoproxil fumarate', 'precise ingredient') <- tdf, tenofovir disoproxil fumarate, tenofovir disoproxil fumarate (tdf), tenofovir, tdf monotherapy
+  412 ('SNOMED', '68130003', 'Physical activity', 'observable entity') <- physical activity, regular physical activity, physical activity levels, exercise, physically active
+  410 ('SNOMED', '91302008', 'Sepsis', 'disorder') <- sepsis, suspected sepsis, medium-risk sepsis, high-risk sepsis, systemic infection
+  405 ('SNOMED', '86569001', 'Postpartum state', 'finding') <- postpartum period, postpartum, postnatal period, post-partum, postpartum women
+  405 ('SNOMED', '423092005', 'Multidrug resistant tuberculosis', 'disorder') <- mdr-tb, multidrug-resistant tb, mdr-tb patients, mdr-tb patient, mdr-tb regimen
+  401 ('SNOMED', '372733002', 'Angiotensin-converting enzyme inhibitor', 'substance') <- ace inhibitor, ace inhibitors, acei, ace-i, ace-is
+  394 ('SNOMED', '424525001', 'Antenatal care', 'regime/therapy') <- antenatal care, anc, antenatal care visit, antenatal appointment, antenatal appointments
+  387 ('SNOMED', '77477000', 'Computed tomography', 'procedure') <- ct, ct scan, computed tomography, ct imaging, computed tomography scan
+  381 ('SNOMED', '387159009', 'Rifampicin (substance)', 'substance') <- rifampicin, rif, rifampicin monotherapy, rifampin, rifampicin-containing tb treatment
+  381 ('SNOMED', '110465008', 'Clinical trial', 'procedure') <- clinical trial, clinical trials, cancer clinical trials, well-controlled clinical studies, clinical studies
+  379 ('RXNORM', '6038', 'isoniazid', 'ingredient') <- isoniazid, inh, high-dose isoniazid, isoniazid monotherapy, h
+  371 ('SNOMED', '373294004', 'Low molecular weight heparin', 'substance') <- lmwh, low molecular weight heparin, low-molecular-weight heparin, therapeutic-dose lmwh, therapeutic lmwh
+  371 ('LOINC', '64434-4', 'Medication [PhenX]', nan) <- medication, medicines, medications, medicine, drug
+  366 ('SNOMED', '225419007', 'Surveillance', 'regime/therapy') <- surveillance, surveillance data, routine surveillance, continued hemodialysis access use with surveillance, continuous surveillance
+  366 ('RXNORM', '195085', 'efavirenz', 'ingredient') <- efv, efavirenz, efv400, efv600, efavirenz (efv)
+  366 ('SNOMED', '91175000', 'Seizure', 'finding') <- seizures, convulsions, seizure, other seizure types, convulsion
+  364 ('SNOMED', '75367002', 'Blood pressure', 'observable entity') <- blood pressure, bp, blood pressure measurement, bp measurement, bp measurements
+  360 ('SNOMED', '373254001', 'Beta adrenergic receptor antagonist', 'substance') <- beta-blockers, beta-blocker, beta-blocker therapy, beta blockers, intravenous beta-blockers
+  358 ('SNOMED', '113091000', 'Magnetic resonance imaging', 'procedure') <- mri, magnetic resonance imaging, mri scan, mri imaging, 3-t mri
+  355 ('SNOMED', '40733004', 'Infectious disease', 'disorder') <- infection, infections, source of infection, signs of infection, infection near eyes or nose
+  346 ('SNOMED', '53741008', 'Coronary arteriosclerosis', 'disorder') <- cad, coronary artery disease, coronary heart disease, chd, obstructive cad
+  346 ('SNOMED', '232717009', 'Coronary artery bypass graft', 'procedure') <- cabg, coronary artery bypass grafting, cabg surgery, coronary artery bypass graft, post-cabg
+  338 ('RXNORM', '1433868', 'dolutegravir', 'ingredient') <- dtg, dolutegravir, approved dtg dosing, dolutegravir (dtg), dtg dosing
+  335 ('LOINC', '41995-2', 'Hemoglobin A1c [Mass/volume] in Blood', nan) <- hba1c, hba1c target, hba1c measurement, hba1c level, hba1c testing
+  332 ('SNOMED', '86273004', 'Biopsy', 'procedure') <- biopsy, repeat biopsy, biopsies, biopsy positive, biopsy negative
+  329 ('SNOMED', '433236007', 'Transthoracic echocardiography', 'procedure') <- transthoracic echocardiography, tte, transthoracic echocardiography (tte), transthoracic echocardiogram, tte monitoring
+  326 ('SNOMED', '74732009', 'Mental disorder', 'disorder') <- mental health problems, mental health conditions, mental health problem, mental health, mental health issues
+  324 ('RXNORM', '284640', 'lopinavir / ritonavir', 'multiple ingredients') <- lpv/r, lopinavir/ritonavir, kaletra, kaletra (lopinavir/ritonavir), kaletra®
+  322 ('SNOMED', '171126009', 'Tuberculosis screening', 'procedure') <- tb screening, systematic screening for tb disease, screen for tb, tb symptom screening, symptom screen for tb
+  320 ('SNOMED', '225338004', 'Risk assessment', 'procedure') <- risk assessment, risk assessments, risk factors, individual risk assessment, risk
+  320 ('SNOMED', '1137457009', 'Pre-exposure prophylaxis', 'procedure') <- prep, oral prep, pre-exposure prophylaxis, prep initiation, prep users
+  319 ('SNOMED', '26604007', 'Complete blood count', 'procedure') <- full blood count, cbc, complete blood count, fbc, complete hemogram
+  317 ('SNOMED', '84387000', 'Asymptomatic', 'finding') <- asymptomatic, asymptomatic patients, asymptomatic patient, asymptomatic individuals, asymptomatic person
+  316 ('LOINC', '10230-1', 'Left ventricular Ejection fraction', nan) <- lvef, lvef ≤35%, lvef ≤40%, left ventricular ejection fraction, lvef >35%
+  312 ('SNOMED', '703272007', 'Heart failure with reduced ejection fraction', 'disorder') <- hfref, heart failure with reduced ejection fraction, hf-ref, symptomatic hfref, hfref patients
+  309 ('SNOMED', '154283005', 'Pulmonary tuberculosis', 'disorder') <- pulmonary tb, bacteriologically confirmed pulmonary tb, signs and symptoms of pulmonary tb, ptb, signs/symptoms of pulmonary tb

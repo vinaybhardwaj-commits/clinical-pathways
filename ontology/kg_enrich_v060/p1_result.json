@@ -1,0 +1,45 @@
+{
+ "atc_concepts": 2224,
+ "atc_named_from_source": 1444,
+ "snomed_crosswalk_bridge_concepts": 2125,
+ "snomed_crosswalk_targets_not_in_release": 27,
+ "synonyms_bridge": 3572,
+ "snomed_ancestors_inserted": 14443,
+ "snomed_ancestors_not_in_release": 0,
+ "synonyms_ancestors": 25182,
+ "snomed_is_a_edges": 59738,
+ "snomed_attribute_edges": 29393,
+ "snomed_attribute_edges_by_relation": {
+  "finding_site": 7679,
+  "associated_morphology": 4429,
+  "interprets": 3798,
+  "method": 3535,
+  "procedure_site_direct": 2928,
+  "has_active_ingredient": 1887,
+  "causative_agent": 957,
+  "laterality": 796,
+  "has_interpretation": 791,
+  "due_to": 647,
+  "clinical_course": 562,
+  "procedure_site_indirect": 530,
+  "occurrence": 399,
+  "direct_device": 302,
+  "has_manufactured_dose_form": 153
+ },
+ "rxnorm_edges": 151,
+ "rxnorm_edges_by_relation": {
+  "has_ingredient": 74,
+  "form_of": 70,
+  "isa": 2,
+  "tradename_of": 5
+ },
+ "rxnorm_direction_rows": {
+  "rrf_swapped": 146,
+  "carried_brand_to_ingredient": 5
+ },
+ "atc_membership_edges": 1428,
+ "atc_is_a_edges": 2210,
+ "rxnorm_snomed_same_as_edges": 2342,
+ "kg_rxnorm_with_atc": 1084,
+ "kg_rxnorm_with_snomed": 1251
+}

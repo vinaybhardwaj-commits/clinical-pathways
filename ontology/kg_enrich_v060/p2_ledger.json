@@ -1,0 +1,16 @@
+{
+ "x.in": 5375,
+ "in": 5375,
+ "x.out": 230,
+ "out": 230,
+ "x.cr": 5703,
+ "cr": 5703,
+ "x.cw": 0,
+ "cw": 0,
+ "x.calls": 1,
+ "calls": 1,
+ "usd": 2.7648,
+ "usd_extract": 0.0,
+ "usd_pick": 0.0,
+ "usd_cumulative": 2.7648
+}

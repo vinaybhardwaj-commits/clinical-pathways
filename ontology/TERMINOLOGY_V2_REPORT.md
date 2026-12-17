@@ -57,3 +57,40 @@ Verification script: `ontology/verify_terminology_v2.py`; raw results in `/works
 
 ## Files kept
 - `terminology_v1_backup.db` (v1), `terminology_v2_build1.db` and `terminology_v2_build2.db` (earlier v2 builds before the RELATEDNAMES2 filter was tightened).
+
+## RxNorm upgrade from BigQuery (17 Dec 2026, 19:42 IST)
+
+Source: Google Cloud public dataset `bigquery-public-data.nlm_rxnorm`, monthly release tables `*_12_26` (December 2026; last modified 5 Dec 2026). The tables were read with the read-only `tabledata.list` API, because the box service account cannot create BigQuery query jobs.
+
+Row counts read: `rxnconso_12_26` 1,216,010; `rxnrel_12_26` 7,519,620; `rxnsat_12_26` 7,780,832; `rxnsty_12_26` 493,109.
+
+R2 archive: `box:tailnet-box/projects/clinical-pathways/terminology/rxnorm_bq_12_26/` holds `rxnconso_12_26.tsv.gz`, `rxnrel_12_26.tsv.gz`, `rxnsat_12_26.tsv.gz`, `rxnsty_12_26.tsv.gz`, `SHA256SUMS` and `download_manifest.txt`. All four exports were downloaded back from R2 and matched their SHA-256 checksums. Note: `rxnconso` columns are `rxcui, ispref, rxaui, sab, tty, code, str, suppress`.
+
+| Item | Before | After |
+|---|---:|---:|
+| RxNorm concepts | 27,403 | 93,554 (all active) |
+| RxNorm terms | 27,403 | 141,750 (preferred 88,430; synonym 26,518; prescribable name 21,678; brand 5,124) |
+| RxNorm relations | 8,587 | 343,613 |
+| ATC / SNOMED CT US cross-references (`rxnorm_xref`) | – | 37,966 (ATC 3,773; SNOMEDCT_US 34,193) |
+| Semantic types (`rxnorm_sty`) | – | 114,256 |
+| All terms | 1,482,904 | 1,597,251 |
+| All relations | 636,038 | 971,064 |
+| DB size | 684.4 MB | 765.5 MB |
+
+RxNorm concepts by TTY: SCD 17,669; IN 14,732; SCDC 14,459; SBD 9,710; SBDC 8,556; SCDF 7,978; SBDF 6,125; BN 5,124; MIN 3,849; PIN 3,698; BPCK 783; GPCK 701; DF 126; DFG 44.
+
+RxNorm relations by RELA: ingredient_of 50,467; has_ingredient 50,467; consists_of 46,983; has_dose_form 42,966; tradename_of 35,738; has_tradename 35,738; isa 27,563; inverse_isa 27,563; has_precise_ingredient 6,123; has_ingredients 4,022; has_form 3,698; form_of 3,698. There are also 8,587 brand-to-ingredient links (BN to IN/MIN/PIN, rel `has_ingredient`) carried over from the previous index. Rows are stored as (RXCUI1, RXCUI2, RELA) exactly as in RXNREL, where a row reads "RXCUI2 RELA RXCUI1". The carried-over brand links keep the previous direction (brand to ingredient).
+
+Notes:
+- Concepts are RXCUIs with an RXNORM atom of a concept TTY and SUPPRESS=N. Terms are the concept name plus RXNORM SY, PSN and TMSY atoms with SUPPRESS=N. TMSY tall-man spellings differ from the concept name only by case, so they add no separate lookup keys.
+- Every RxNorm code in the previous index (27,403) and in Neon `kg.concepts` (1,365) is active in the 12_26 release, so no inactive codes needed to be kept.
+- SNOMED (378,612 concepts), LOINC (112,405 concepts plus details, panels, RSNA playbook and MapTo), ICD-10-CM (98,403 concepts), abbreviations and aliases are identical to before the upgrade.
+- `meta` records `rxnorm_bq_release_suffix` = 12_26 and `rxnorm_built_at`.
+- Script: `ontology/upgrade_rxnorm_bq.py`. The build was staged in `/tmp`, verified, then swapped in. The previous DB is kept at `/tmp/terminology_before_rxnorm.db`.
+
+Verification:
+- `PRAGMA integrity_check`: ok.
+- Neon `kg.concepts` RxNorm codes present: 1,365 / 1,365 (100%).
+- Drug queries: metformin, Glucophage, amoxicillin-clavulanate, Augmentin, insulin glargine, Lantus, paracetamol, acetaminophen, aspirin, adrenaline and salbutamol all return the expected RxNorm concept first. "atorvastatin 20 mg" now returns RXNORM 597966 atorvastatin 20 MG first (previously a SNOMED fuzzy match). "amoxicillin 500 MG Oral Capsule" now returns RXNORM 308191 first.
+- Candidate latency over these 13 drug queries: median 2.25 ms (before 0.9 ms). "paracetamol" takes 10.4 ms and "acetaminophen" 6.3 ms, above the 5 ms target, because FTS ranking scans about 3,200 matching terms. "amoxicillin 500 MG Oral Capsule" dropped from 45 ms to 4 ms because it is now an exact match and skips the OR fallback.
+- `prose_binding.py` lookup-only test on 50 pilot texts (88 mentions, 21 drug mentions): all mentions get candidates, 37 deterministic resolutions before and after, and the top candidate is identical for all 88.

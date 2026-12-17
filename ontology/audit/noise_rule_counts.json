@@ -1,0 +1,109 @@
+{
+ "T1a_bare_programmatic_exact": {
+  "mentions": 1084,
+  "distinct_texts": 61,
+  "accepted": 462,
+  "needs_review": 366,
+  "rejected": 0,
+  "unbound": 256
+ },
+ "T1b_staff_training_supervision_phrases": {
+  "mentions": 310,
+  "distinct_texts": 136,
+  "accepted": 63,
+  "needs_review": 167,
+  "rejected": 0,
+  "unbound": 80
+ },
+ "T1c_concept_functional_training_staff": {
+  "mentions": 724,
+  "distinct_texts": 286,
+  "accepted": 528,
+  "needs_review": 196,
+  "rejected": 0,
+  "unbound": 0
+ },
+ "T1d_guideline_document_reference": {
+  "mentions": 599,
+  "distinct_texts": 351,
+  "accepted": 82,
+  "needs_review": 121,
+  "rejected": 0,
+  "unbound": 396
+ },
+ "T1e_concept_metadata_supplier": {
+  "mentions": 33,
+  "distinct_texts": 21,
+  "accepted": 22,
+  "needs_review": 11,
+  "rejected": 0,
+  "unbound": 0
+ },
+ "T2a_bare_generic_exact": {
+  "mentions": 1996,
+  "distinct_texts": 22,
+  "accepted": 521,
+  "needs_review": 587,
+  "rejected": 0,
+  "unbound": 888
+ },
+ "T2b_bare_treatment_therapy_intervention": {
+  "mentions": 825,
+  "distinct_texts": 6,
+  "accepted": 207,
+  "needs_review": 453,
+  "rejected": 0,
+  "unbound": 165
+ },
+ "T2c_mention_type_other": {
+  "mentions": 31457,
+  "distinct_texts": 16070,
+  "accepted": 7726,
+  "needs_review": 9308,
+  "rejected": 0,
+  "unbound": 14423
+ },
+ "T2d_concept_umbrella_support_therapy_evaluation_general": {
+  "mentions": 5460,
+  "distinct_texts": 1966,
+  "accepted": 1565,
+  "needs_review": 3895,
+  "rejected": 0,
+  "unbound": 0
+ },
+ "T2e_concept_occupation_environment_social_record": {
+  "mentions": 8161,
+  "distinct_texts": 2975,
+  "accepted": 4187,
+  "needs_review": 3974,
+  "rejected": 0,
+  "unbound": 0
+ },
+ "T1_union": {
+  "mentions": 2343,
+  "distinct_texts": 800,
+  "accepted": 839,
+  "needs_review": 772,
+  "unbound": 732
+ },
+ "T1_union_by_source": {
+  "ESC|accepted": 34,
+  "ESC|needs_review": 10,
+  "ESC|unbound": 38,
+  "Even|unbound": 1,
+  "ICMR|accepted": 2,
+  "ICMR|needs_review": 4,
+  "ICMR|unbound": 7,
+  "NCCN|needs_review": 6,
+  "NCCN|unbound": 13,
+  "NICE|accepted": 205,
+  "NICE|needs_review": 172,
+  "NICE|unbound": 190,
+  "SIGN|accepted": 24,
+  "SIGN|needs_review": 56,
+  "SIGN|unbound": 22,
+  "WHO|accepted": 574,
+  "WHO|needs_review": 524,
+  "WHO|unbound": 461
+ }
+}

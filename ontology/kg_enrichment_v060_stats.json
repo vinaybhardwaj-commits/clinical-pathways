@@ -1,0 +1,614 @@
+{
+ "version": "0.6.0",
+ "date": "2026-12-17",
+ "timezone": "IST (UTC+5:30)",
+ "spend_usd": {
+  "pass2": 2.7648,
+  "pass3b_judge": 0.6809,
+  "pass3b_second_check": 0.1714,
+  "pass3b": 0.8523,
+  "total": 3.6171,
+  "budget_cap": 25
+ },
+ "before": {
+  "units": 270011,
+  "unit_links": 196659,
+  "thresholds": 43133,
+  "concepts": 24025,
+  "concept_synonyms": 53966,
+  "concept_relations": 3395,
+  "mentions": 454929,
+  "mention_concepts": 364363,
+  "binding_runs": 4,
+  "binding_status_log": 0,
+  "concepts_by_system": {
+   "ICD10CM": 275,
+   "LOINC": 2595,
+   "RXNORM": 1365,
+   "SNOMED": 19790
+  },
+  "concepts_by_kind": {
+   "None": 24025
+  },
+  "bindings_by_status": {
+   "accepted": 213567,
+   "needs_review": 145318,
+   "rejected": 5478
+  },
+  "primary_by_status": {
+   "accepted": 211083,
+   "needs_review": 144204
+  },
+  "mentions_by_best_status": {
+   "accepted": 211083,
+   "needs_review": 144204,
+   "unbound": 99642
+  },
+  "relations_by_type": {
+   "is_a|terminology.db": 3394,
+   "has_ingredient|terminology.db": 1
+  },
+  "accepted_concepts": 12617,
+  "accepted_concepts_linking_sources": {
+   "s2": 4941,
+   "s3": 2545,
+   "s4": 1339,
+   "s6": 267,
+   "s8": 25
+  }
+ },
+ "after": {
+  "units": 270011,
+  "unit_links": 196659,
+  "thresholds": 43133,
+  "concepts": 42991,
+  "concept_synonyms": 82526,
+  "concept_relations": 95270,
+  "mentions": 454929,
+  "mention_concepts": 365554,
+  "binding_runs": 7,
+  "binding_status_log": 39627,
+  "concepts_by_system": {
+   "ATC": 2224,
+   "ICD10CM": 275,
+   "LOINC": 2595,
+   "RXNORM": 1474,
+   "SNOMED": 36423
+  },
+  "concepts_by_kind": {
+   "atc_class": 2224,
+   "crosswalk_bridge": 2125,
+   "hierarchy_ancestor": 14443,
+   "None": 24199
+  },
+  "bindings_by_status": {
+   "accepted": 242703,
+   "needs_review": 107942,
+   "rejected": 14909
+  },
+  "primary_by_status": {
+   "accepted": 240219,
+   "needs_review": 106828
+  },
+  "mentions_by_best_status": {
+   "accepted": 240219,
+   "needs_review": 107009,
+   "rejected_only": 8819,
+   "unbound": 98882
+  },
+  "relations_by_type": {
+   "is_a|snomed_rf2_20251201": 56352,
+   "finding_site|snomed_rf2_20251201": 7679,
+   "associated_morphology|snomed_rf2_20251201": 4429,
+   "interprets|snomed_rf2_20251201": 3798,
+   "method|snomed_rf2_20251201": 3535,
+   "is_a|terminology.db": 3394,
+   "procedure_site_direct|snomed_rf2_20251201": 2928,
+   "same_as|rxnorm_bq_12_26": 2342,
+   "is_a|rxnorm_bq_12_26": 2210,
+   "has_active_ingredient|snomed_rf2_20251201": 1887,
+   "in_atc_class|rxnorm_bq_12_26": 1428,
+   "causative_agent|snomed_rf2_20251201": 957,
+   "laterality|snomed_rf2_20251201": 796,
+   "has_interpretation|snomed_rf2_20251201": 791,
+   "due_to|snomed_rf2_20251201": 647,
+   "clinical_course|snomed_rf2_20251201": 562,
+   "procedure_site_indirect|snomed_rf2_20251201": 530,
+   "occurrence|snomed_rf2_20251201": 399,
+   "direct_device|snomed_rf2_20251201": 302,
+   "has_manufactured_dose_form|snomed_rf2_20251201": 153,
+   "has_ingredient|rxnorm_bq_12_26": 73,
+   "form_of|rxnorm_bq_12_26": 70,
+   "tradename_of|rxnorm_bq_12_26": 5,
+   "isa|rxnorm_bq_12_26": 2,
+   "has_ingredient|terminology.db": 1
+  },
+  "accepted_concepts": 13094,
+  "accepted_concepts_linking_sources": {
+   "s2": 5342,
+   "s3": 2875,
+   "s4": 1535,
+   "s6": 309,
+   "s8": 26
+  }
+ },
+ "pass2": {
+  "run_id": 5,
+  "tag": "v060-pass2-drug-rebind",
+  "loaded_at_ist": "2026-12-17 20:11",
+  "scope_mentions": 22032,
+  "distinct_pairs": 4343,
+  "copyable_pairs": 71,
+  "copyable_mentions": 393,
+  "resolver": {
+   "det": 27,
+   "llm": 4174,
+   "no_candidates": 71,
+   "llm_missing_retried": 15
+  },
+  "bindings_written": 1233,
+  "accepted": 583,
+  "needs_review_new": 650,
+  "unbound_to_bound": 760,
+  "needs_review_to_accepted": 473,
+  "needs_review_to_accepted_new_concept": 431,
+  "needs_review_to_accepted_same_concept": 42,
+  "old_primaries_demoted_to_rejected_nonprimary": 431,
+  "by_rule": {
+   "copy_accepted": {
+    "new": 97,
+    "replaced_needs_review": 296
+   },
+   "deterministic_exact": {
+    "new": 7,
+    "replaced_needs_review": 63
+   },
+   "haiku_pick_exact": {
+    "new": 6,
+    "replaced_needs_review": 114
+   },
+   "haiku_pick_fuzzy_needs_review_on_unbound": 650
+  },
+  "accepted_bindings_touched": 0,
+  "guards": "ICD10CM/LOINC and non-drug SNOMED tags dropped; accepted only when the matched term equals the query (or RxNorm tokens are a subset of it); short abbreviation collisions dropped; umbrella fallbacks (Therapy, Therapeutic regimen, Receptor antagonist, ...review/monitoring procedures) dropped",
+  "rerun_dry_actions": 0,
+  "cost_usd": 2.7648,
+  "calls": 286
+ },
+ "pass3a": {
+  "tier1_mentions": 2343,
+  "rejected_total": 1611,
+  "accepted_to_rejected": 841,
+  "needs_review_to_rejected": 770,
+  "unbound_flagged": 732,
+  "by_rule": {
+   "T1c_functional_training_staff": 319,
+   "T1a_bare_programmatic": 828,
+   "T1d_guideline_document_reference": 201,
+   "T1b_staff_training_supervision": 230,
+   "T1e_metadata_supplier_concept": 33
+  },
+  "by_rule_status": {
+   "needs_review|T1c_functional_training_staff": 107,
+   "accepted|T1a_bare_programmatic": 462,
+   "needs_review|T1d_guideline_document_reference": 119,
+   "needs_review|T1a_bare_programmatic": 366,
+   "needs_review|T1b_staff_training_supervision": 167,
+   "accepted|T1d_guideline_document_reference": 82,
+   "accepted|T1c_functional_training_staff": 212,
+   "needs_review|T1e_metadata_supplier_concept": 11,
+   "accepted|T1e_metadata_supplier_concept": 22,
+   "accepted|T1b_staff_training_supervision": 63
+  },
+  "by_source": {
+   "ICMR": 5,
+   "NCCN": 6,
+   "WHO": 856,
+   "NICE": 293,
+   "SIGN": 64,
+   "ESC": 37
+  }
+ },
+ "pass3b": {
+  "run_id": 7,
+  "pairs": 2000,
+  "mentions_in_pairs": 74233,
+  "needs_review_primary_mentions_before": 143611,
+  "distinct_needs_review_pairs": 36429,
+  "judge_raw": {
+   "promote": 1005,
+   "keep_review": 615,
+   "reject": 380
+  },
+  "final": {
+   "promote": 720,
+   "keep_review": 1053,
+   "reject": 227
+  },
+  "final_mentions": {
+   "promote": 29394,
+   "keep_review": 37450,
+   "reject": 7389
+  },
+  "overrides": {
+   "second_check_not_exact": 176,
+   "broader_head_noun_reject_to_keep": 141,
+   "broader_or_umbrella_promote_to_keep": 109,
+   "concept_exact_elsewhere_reject_to_keep": 12
+  },
+  "spot_check_final": {
+   "promote_correct": 23,
+   "promote_n": 25,
+   "reject_correct": 22,
+   "reject_n": 25
+  },
+  "spot_check_raw_judge_before_overrides": {
+   "promote_correct": 21,
+   "promote_n": 25,
+   "reject_clearly_wrong": "10 to 14",
+   "reject_n": 25
+  }
+ },
+ "pass1": {
+  "atc_concepts": 2224,
+  "atc_named_from_source": 1444,
+  "snomed_crosswalk_bridge_concepts": 2125,
+  "snomed_crosswalk_targets_not_in_release": 27,
+  "synonyms_bridge": 3572,
+  "snomed_ancestors_inserted": 14443,
+  "snomed_ancestors_not_in_release": 0,
+  "synonyms_ancestors": 25182,
+  "snomed_is_a_edges": 59738,
+  "snomed_attribute_edges": 29393,
+  "snomed_attribute_edges_by_relation": {
+   "finding_site": 7679,
+   "associated_morphology": 4429,
+   "interprets": 3798,
+   "method": 3535,
+   "procedure_site_direct": 2928,
+   "has_active_ingredient": 1887,
+   "causative_agent": 957,
+   "laterality": 796,
+   "has_interpretation": 791,
+   "due_to": 647,
+   "clinical_course": 562,
+   "procedure_site_indirect": 530,
+   "occurrence": 399,
+   "direct_device": 302,
+   "has_manufactured_dose_form": 153
+  },
+  "rxnorm_edges": 151,
+  "rxnorm_edges_by_relation": {
+   "has_ingredient": 74,
+   "form_of": 70,
+   "isa": 2,
+   "tradename_of": 5
+  },
+  "rxnorm_direction_rows": {
+   "rrf_swapped": 146,
+   "carried_brand_to_ingredient": 5
+  },
+  "atc_membership_edges": 1428,
+  "atc_is_a_edges": 2210,
+  "rxnorm_snomed_same_as_edges": 2342,
+  "kg_rxnorm_with_atc": 1084,
+  "kg_rxnorm_with_snomed": 1251
+ },
+ "pass1_rerun": {
+  "atc_concepts": 2224,
+  "atc_named_from_source": 1444,
+  "snomed_crosswalk_bridge_concepts": 0,
+  "snomed_crosswalk_targets_not_in_release": 27,
+  "synonyms_bridge": 0,
+  "snomed_ancestors_inserted": 0,
+  "snomed_ancestors_not_in_release": 0,
+  "synonyms_ancestors": 0,
+  "snomed_is_a_edges": 59738,
+  "snomed_attribute_edges": 29393,
+  "snomed_attribute_edges_by_relation": {
+   "finding_site": 7679,
+   "associated_morphology": 4429,
+   "interprets": 3798,
+   "method": 3535,
+   "procedure_site_direct": 2928,
+   "has_active_ingredient": 1887,
+   "causative_agent": 957,
+   "laterality": 796,
+   "has_interpretation": 791,
+   "due_to": 647,
+   "clinical_course": 562,
+   "procedure_site_indirect": 530,
+   "occurrence": 399,
+   "direct_device": 302,
+   "has_manufactured_dose_form": 153
+  },
+  "rxnorm_edges": 151,
+  "rxnorm_edges_by_relation": {
+   "form_of": 70,
+   "tradename_of": 5,
+   "has_ingredient": 74,
+   "isa": 2
+  },
+  "rxnorm_direction_rows": {
+   "rrf_swapped": 146,
+   "carried_brand_to_ingredient": 5
+  },
+  "atc_membership_edges": 1428,
+  "atc_is_a_edges": 2210,
+  "rxnorm_snomed_same_as_edges": 2342,
+  "kg_rxnorm_with_atc": 1084,
+  "kg_rxnorm_with_snomed": 1251
+ },
+ "rollups": {
+  "Diabetes mellitus (SNOMED 73211009)": {
+   "n_concepts": "14",
+   "n_bound_concepts": "6",
+   "n_mentions": "1686",
+   "n_units": "1624",
+   "n_sources": "8",
+   "by_source": {
+    "ESC": 568,
+    "SIGN": 409,
+    "NICE": 328,
+    "WHO": 269,
+    "ICMR": 82,
+    "NCCN": 12,
+    "EVEN": 10,
+    "ACR": 8
+   },
+   "example_concepts": [
+    "Diabetes mellitus",
+    "Gestational diabetes mellitus",
+    "Maternally inherited diabetes and deafness",
+    "Newly diagnosed diabetes",
+    "Type 1 diabetes mellitus",
+    "Type 2 diabetes mellitus"
+   ]
+  },
+  "Viral hepatitis (SNOMED 3738000)": {
+   "n_concepts": "25",
+   "n_bound_concepts": "15",
+   "n_mentions": "824",
+   "n_units": "736",
+   "n_sources": "5",
+   "by_source": {
+    "WHO": 718,
+    "NICE": 57,
+    "SIGN": 27,
+    "ICMR": 11,
+    "NCCN": 11
+   },
+   "example_concepts": [
+    "Acute hepatitis C",
+    "Acute hepatitis E",
+    "Acute type A viral hepatitis",
+    "Acute type B viral hepatitis",
+    "Acute viral hepatitis",
+    "Chronic hepatitis C",
+    "Hepatitis B and hepatitis C",
+    "Type B viral hepatitis",
+    "Viral hepatitis",
+    "Viral hepatitis C",
+    "Viral hepatitis D"
+   ]
+  },
+  "Beta-adrenergic receptor antagonist (SNOMED 373254001 substance + 33252009 product) + ATC C07": {
+   "n_concepts": "63",
+   "n_bound_concepts": "16",
+   "n_mentions": "720",
+   "n_units": "647",
+   "n_sources": "6",
+   "by_source": {
+    "ESC": 507,
+    "ICMR": 72,
+    "SIGN": 61,
+    "NICE": 47,
+    "WHO": 30,
+    "NCCN": 3
+   },
+   "example_concepts": [
+    "Beta adrenergic receptor antagonist",
+    "Beta-1 adrenergic receptor antagonist",
+    "atenolol",
+    "bisoprolol",
+    "carvedilol",
+    "celiprolol",
+    "labetalol",
+    "metoprolol",
+    "nebivolol",
+    "propranolol"
+   ]
+  },
+  "ATC C07 beta blocking agents only": {
+   "n_concepts": "58",
+   "n_bound_concepts": "14",
+   "n_mentions": "239",
+   "n_units": "191",
+   "n_sources": "6",
+   "by_source": {
+    "ESC": 139,
+    "ICMR": 37,
+    "NICE": 27,
+    "SIGN": 25,
+    "WHO": 8,
+    "NCCN": 3
+   },
+   "example_concepts": [
+    "atenolol",
+    "bisoprolol",
+    "carvedilol",
+    "celiprolol",
+    "esmolol",
+    "labetalol",
+    "metoprolol",
+    "nebivolol",
+    "pindolol",
+    "propranolol",
+    "sotalol"
+   ]
+  },
+  "ATC C10AA HMG CoA reductase inhibitors (statins)": {
+   "n_concepts": "31",
+   "n_bound_concepts": "7",
+   "n_mentions": "112",
+   "n_units": "93",
+   "n_sources": "5",
+   "by_source": {
+    "WHO": 44,
+    "SIGN": 33,
+    "ICMR": 16,
+    "ESC": 10,
+    "NICE": 9
+   },
+   "example_concepts": [
+    "atorvastatin",
+    "fluvastatin",
+    "lovastatin",
+    "pitavastatin",
+    "pravastatin",
+    "rosuvastatin",
+    "simvastatin"
+   ]
+  },
+  "Statins: SNOMED 372912004 substance + 96302009 product + ATC C10AA": {
+   "n_concepts": "33",
+   "n_bound_concepts": "8",
+   "n_mentions": "645",
+   "n_units": "622",
+   "n_sources": "5",
+   "by_source": {
+    "ESC": 354,
+    "SIGN": 103,
+    "NICE": 90,
+    "WHO": 68,
+    "ICMR": 30
+   },
+   "example_concepts": [
+    "HMG-CoA reductase inhibitor",
+    "atorvastatin",
+    "fluvastatin",
+    "lovastatin",
+    "pitavastatin",
+    "pravastatin",
+    "rosuvastatin",
+    "simvastatin"
+   ]
+  }
+ },
+ "integrity": {
+  "mention_concepts_orphan_mention": 0,
+  "mention_concepts_orphan_concept": 0,
+  "relations_orphan_endpoint": 0,
+  "synonyms_orphan": 0,
+  "status_log_orphan": 0,
+  "mentions_orphan_unit": 0,
+  "mentions_with_gt1_primary": 0,
+  "mentions_with_gt1_accepted": 2484,
+  "rejected_rows_marked_primary": 0,
+  "accepted_rows_not_primary": 2484,
+  "self_loop_relations": 0,
+  "concepts_unknown_system": 0
+ },
+ "per_source": {
+  "per_source_primary": [
+   {
+    "src": "WHO",
+    "acc": "96091",
+    "nr": "44380",
+    "unb": "51678",
+    "n": "192149"
+   },
+   {
+    "src": "NICE",
+    "acc": "43794",
+    "nr": "19278",
+    "unb": "17979",
+    "n": "81051"
+   },
+   {
+    "src": "ESC",
+    "acc": "37727",
+    "nr": "15116",
+    "unb": "15765",
+    "n": "68608"
+   },
+   {
+    "src": "ICMR",
+    "acc": "18765",
+    "nr": "8315",
+    "unb": "7058",
+    "n": "34138"
+   },
+   {
+    "src": "NCCN",
+    "acc": "12067",
+    "nr": "8942",
+    "unb": "7149",
+    "n": "28158"
+   },
+   {
+    "src": "SIGN",
+    "acc": "15622",
+    "nr": "6522",
+    "unb": "5919",
+    "n": "28063"
+   },
+   {
+    "src": "ACR",
+    "acc": "15486",
+    "nr": "3980",
+    "unb": "2074",
+    "n": "21540"
+   },
+   {
+    "src": "EVEN",
+    "acc": "667",
+    "nr": "295",
+    "unb": "260",
+    "n": "1222"
+   }
+  ],
+  "per_source_accepted_concepts": [
+   {
+    "src": "WHO",
+    "concepts": "6500",
+    "shared": "3745"
+   },
+   {
+    "src": "NICE",
+    "concepts": "5300",
+    "shared": "3845"
+   },
+   {
+    "src": "ICMR",
+    "concepts": "3306",
+    "shared": "2433"
+   },
+   {
+    "src": "ESC",
+    "concepts": "2828",
+    "shared": "1989"
+   },
+   {
+    "src": "SIGN",
+    "concepts": "2511",
+    "shared": "2134"
+   },
+   {
+    "src": "NCCN",
+    "concepts": "2087",
+    "shared": "1346"
+   },
+   {
+    "src": "ACR",
+    "concepts": "1166",
+    "shared": "553"
+   },
+   {
+    "src": "EVEN",
+    "concepts": "280",
+    "shared": "230"
+   }
+  ]
+ }
+}

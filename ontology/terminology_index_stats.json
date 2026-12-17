@@ -3,18 +3,18 @@
  "SNOMED_active": 378290,
  "SNOMED_terms": 659915,
  "RXNORM_concepts": 27403,
- "RXNORM_active": 27403,
- "RXNORM_terms": 27403,
+ "RXNORM_active": 93554,
+ "RXNORM_terms": 141750,
  "LOINC_concepts": 112405,
  "LOINC_active": 112405,
  "LOINC_terms": 641653,
  "ICD10CM_concepts": 98403,
  "ICD10CM_active": 98403,
  "ICD10CM_terms": 153933,
- "terms": 1482904,
+ "terms": 1597251,
  "snomed_isa_edges": 627451,
  "rxnorm_has_ingredient": 8587,
- "relations": 636038,
+ "relations": 971064,
  "abbreviations": 2486,
  "aliases": 13,
  "snomed_definitions": 12522,
@@ -46,15 +46,15 @@
   "related": 188478,
   "short": 96463
  },
- "size_mb": 684.4,
+ "size_mb": 765.5,
  "integrity_check": "ok",
  "index_version": "v2",
  "snomed_release": "SNOMED CT International RF2 Snapshot 2025-12-01",
  "loinc_release": "LOINC 2.83 (2026-08-19, MD5 057ddf203164705d5a4c3604257060a4)",
- "rxnorm_source": "carried forward verbatim from v1 index (RxNav)",
+ "rxnorm_source": "bigquery-public-data.nlm_rxnorm monthly release tables *_12_26 (rxnconso, rxnrel, rxnsty, rxnsat archived)",
  "icd10cm_source": "carried forward verbatim from v1 index (ICD-10-CM FY2027)",
  "SNOMED": 378612,
- "RXNORM": 27403,
+ "RXNORM": 93554,
  "LOINC": 112405,
  "ICD10CM": 98403,
  "before_v1": {
@@ -485,6 +485,327 @@
     }
    ],
    "n_deterministic_changes": 1
+  }
+ },
+ "before_rxnorm_upgrade": {
+  "RXNORM_concepts": 27403,
+  "RXNORM_terms": 27403,
+  "RXNORM_relations": 8587,
+  "RXNORM_by_tty": {
+   "IN": 14732,
+   "BN": 5124,
+   "MIN": 3849,
+   "PIN": 3698
+  },
+  "terms": 1482904,
+  "relations": 636038,
+  "size_mb": 684.4
+ },
+ "RXNORM_by_tty": {
+  "SCD": 17669,
+  "IN": 14732,
+  "SCDC": 14459,
+  "SBD": 9710,
+  "SBDC": 8556,
+  "SCDF": 7978,
+  "SBDF": 6125,
+  "BN": 5124,
+  "MIN": 3849,
+  "PIN": 3698,
+  "BPCK": 783,
+  "GPCK": 701,
+  "DF": 126,
+  "DFG": 44
+ },
+ "RXNORM_terms_by_kind": {
+  "brand": 5124,
+  "preferred": 88430,
+  "synonym": 26518,
+  "prescribable_name": 21678
+ },
+ "RXNORM_relations": 343613,
+ "RXNORM_relations_by_rela": {
+  "has_ingredient": 59054,
+  "ingredient_of": 50467,
+  "consists_of": 46983,
+  "has_dose_form": 42966,
+  "tradename_of": 35738,
+  "has_tradename": 35738,
+  "isa": 27563,
+  "inverse_isa": 27563,
+  "has_precise_ingredient": 6123,
+  "has_ingredients": 4022,
+  "has_form": 3698,
+  "form_of": 3698
+ },
+ "RXNORM_v1_brand_ingredient_links_kept": 8587,
+ "rxnorm_xref": 37966,
+ "rxnorm_xref_by_sab": {
+  "ATC": 3773,
+  "SNOMEDCT_US": 34193
+ },
+ "rxnorm_sty": 114256,
+ "rxnorm_release": "12_26 (December 2026 monthly release)",
+ "rxnorm_built_at": "2026-12-17 19:41 IST",
+ "rxnorm_r2_archive": "box:tailnet-box/projects/clinical-pathways/terminology/rxnorm_bq_12_26/",
+ "rxnorm_verification": {
+  "integrity_check": "ok",
+  "kg_rxnorm": 1365,
+  "kg_rxnorm_present": 1365,
+  "queries": [
+   {
+    "query": "metformin",
+    "before": {
+     "ms": 1.49,
+     "top": [
+      "RXNORM:6809 metformin (exact/ingredient)",
+      "SNOMED:372567009 Metformin (exact/substance)",
+      "LOINC:35698-0 metFORMIN [Mass/volume] in Serum or Plasma (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 2.25,
+     "top": [
+      "RXNORM:6809 metformin (exact/ingredient)",
+      "SNOMED:372567009 Metformin (exact/substance)",
+      "LOINC:35698-0 metFORMIN [Mass/volume] in Serum or Plasma (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "Glucophage",
+    "before": {
+     "ms": 0.2,
+     "top": [
+      "RXNORM:151827 Glucophage (exact/brand name)",
+      "LOINC:35698-0 metFORMIN [Mass/volume] in Serum or Plasma (exact/None)",
+      "LOINC:55548-2 metFORMIN [Moles/volume] in Serum or Plasma (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 0.6,
+     "top": [
+      "RXNORM:151827 Glucophage (exact/brand name)",
+      "LOINC:35698-0 metFORMIN [Mass/volume] in Serum or Plasma (exact/None)",
+      "LOINC:55548-2 metFORMIN [Moles/volume] in Serum or Plasma (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "amoxicillin-clavulanate",
+    "before": {
+     "ms": 0.78,
+     "top": [
+      "RXNORM:19711 amoxicillin / clavulanate (exact/multiple ingredients)",
+      "LOINC:101498-4 Amoxicillin+Clavulanate [Susceptibility] by MIC.VOC detection in Positive blood culture (fts/None)",
+      "LOINC:103672-2 Amoxicillin+Clavulanate [Susceptibility] for UTI (fts/None)"
+     ]
+    },
+    "after": {
+     "ms": 1.34,
+     "top": [
+      "RXNORM:19711 amoxicillin / clavulanate (exact/multiple ingredients)",
+      "RXNORM:562250 amoxicillin / clavulanate Oral Tablet (fts/clinical drug form)",
+      "RXNORM:562252 amoxicillin / clavulanate Chewable Tablet (fts/clinical drug form)"
+     ]
+    }
+   },
+   {
+    "query": "Augmentin",
+    "before": {
+     "ms": 0.36,
+     "top": [
+      "RXNORM:151392 Augmentin (exact/brand name)",
+      "LOINC:18862-3 Amoxicillin+Clavulanate [Susceptibility] (exact/None)",
+      "LOINC:103672-2 Amoxicillin+Clavulanate [Susceptibility] for UTI (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 0.94,
+     "top": [
+      "RXNORM:151392 Augmentin (exact/brand name)",
+      "LOINC:18862-3 Amoxicillin+Clavulanate [Susceptibility] (exact/None)",
+      "LOINC:103672-2 Amoxicillin+Clavulanate [Susceptibility] for UTI (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "atorvastatin 20 mg",
+    "before": {
+     "ms": 0.9,
+     "top": [
+      "SNOMED:1145420004 Atorvastatin (as atorvastatin calcium) 20 mg oral tablet (fts/clinical drug)",
+      "SNOMED:1284795008 Atorvastatin (as atorvastatin calcium) 20 mg chewable tablet (fts/clinical drug)",
+      "SNOMED:1303811002 Atorvastatin (as atorvastatin calcium) 20 mg and ezetimibe 10 mg oral tablet (fts/clinical drug)"
+     ]
+    },
+    "after": {
+     "ms": 4.45,
+     "top": [
+      "RXNORM:597966 atorvastatin 20 MG (exact/clinical drug component)",
+      "RXNORM:617317 atorvastatin 20 MG [Lipitor] (fts/branded drug component)",
+      "RXNORM:617310 atorvastatin 20 MG Oral Tablet (fts/clinical drug)"
+     ]
+    }
+   },
+   {
+    "query": "insulin glargine",
+    "before": {
+     "ms": 0.61,
+     "top": [
+      "RXNORM:274783 insulin glargine (exact/ingredient)",
+      "SNOMED:411529005 Insulin glargine (exact/substance)",
+      "RXNORM:2589006 insulin glargine-aglr (fts/precise ingredient)"
+     ]
+    },
+    "after": {
+     "ms": 1.38,
+     "top": [
+      "RXNORM:274783 insulin glargine (exact/ingredient)",
+      "SNOMED:411529005 Insulin glargine (exact/substance)",
+      "RXNORM:2563969 insulin glargine-yfgn (fts/precise ingredient)"
+     ]
+    }
+   },
+   {
+    "query": "Lantus",
+    "before": {
+     "ms": 0.16,
+     "top": [
+      "RXNORM:261551 Lantus (exact/brand name)"
+     ]
+    },
+    "after": {
+     "ms": 0.18,
+     "top": [
+      "RXNORM:261551 Lantus (exact/brand name)",
+      "RXNORM:1653499 insulin glargine Pen Injector [Lantus] (fts/branded drug form)",
+      "RXNORM:362585 insulin glargine Injectable Solution [Lantus] (fts/branded drug form)"
+     ]
+    }
+   },
+   {
+    "query": "paracetamol",
+    "before": {
+     "ms": 4.91,
+     "top": [
+      "RXNORM:161 acetaminophen (exact/ingredient)",
+      "SNOMED:387517004 Acetaminophen (exact/substance)",
+      "LOINC:4105-3 Acetaminophen [Mass] of Dose (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 10.36,
+     "top": [
+      "RXNORM:161 acetaminophen (exact/ingredient)",
+      "SNOMED:387517004 Acetaminophen (exact/substance)",
+      "LOINC:4105-3 Acetaminophen [Mass] of Dose (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "acetaminophen",
+    "before": {
+     "ms": 3.34,
+     "top": [
+      "RXNORM:161 acetaminophen (exact/ingredient)",
+      "SNOMED:387517004 Acetaminophen (exact/substance)",
+      "LOINC:4105-3 Acetaminophen [Mass] of Dose (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 6.3,
+     "top": [
+      "RXNORM:161 acetaminophen (exact/ingredient)",
+      "SNOMED:387517004 Acetaminophen (exact/substance)",
+      "LOINC:4105-3 Acetaminophen [Mass] of Dose (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "aspirin",
+    "before": {
+     "ms": 1.71,
+     "top": [
+      "RXNORM:1191 aspirin (exact/ingredient)",
+      "SNOMED:387458008 Aspirin (exact/substance)",
+      "LOINC:16314-7 Acetylsalicylate [Presence] in Urine (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 2.72,
+     "top": [
+      "RXNORM:1191 aspirin (exact/ingredient)",
+      "SNOMED:387458008 Aspirin (exact/substance)",
+      "LOINC:16314-7 Acetylsalicylate [Presence] in Urine (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "amoxicillin 500 MG Oral Capsule",
+    "before": {
+     "ms": 45.49,
+     "top": [
+      "SNOMED:323510009 Amoxicillin 500 mg oral capsule (exact/clinical drug)",
+      "SNOMED:420692007 Oral capsule (sub_exact/dose form)",
+      "SNOMED:385049006 Capsule (sub_exact/basic dose form)"
+     ]
+    },
+    "after": {
+     "ms": 4.02,
+     "top": [
+      "RXNORM:308191 amoxicillin 500 MG Oral Capsule (exact/clinical drug)",
+      "SNOMED:323510009 Amoxicillin 500 mg oral capsule (exact/clinical drug)",
+      "RXNORM:94406 amoxicillin 500 MG Oral Capsule [Trimox] (fts/branded drug)"
+     ]
+    }
+   },
+   {
+    "query": "adrenaline",
+    "before": {
+     "ms": 1.72,
+     "top": [
+      "RXNORM:3992 epinephrine (exact/ingredient)",
+      "SNOMED:387362001 Epinephrine (exact/substance)",
+      "LOINC:11046-0 EPINEPHrine [Mass/volume] in Urine (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 2.53,
+     "top": [
+      "RXNORM:3992 epinephrine (exact/ingredient)",
+      "SNOMED:387362001 Epinephrine (exact/substance)",
+      "LOINC:11046-0 EPINEPHrine [Mass/volume] in Urine (exact/None)"
+     ]
+    }
+   },
+   {
+    "query": "salbutamol",
+    "before": {
+     "ms": 0.67,
+     "top": [
+      "RXNORM:435 albuterol (exact/ingredient)",
+      "SNOMED:372897005 Albuterol (exact/substance)",
+      "LOINC:29635-0 Albuterol [Presence] in Urine (exact/None)"
+     ]
+    },
+    "after": {
+     "ms": 0.91,
+     "top": [
+      "RXNORM:435 albuterol (exact/ingredient)",
+      "SNOMED:372897005 Albuterol (exact/substance)",
+      "LOINC:29635-0 Albuterol [Presence] in Urine (exact/None)"
+     ]
+    }
+   }
+  ],
+  "latency_before": {
+   "median_ms": 0.9,
+   "max_ms": 45.49
+  },
+  "latency_after": {
+   "median_ms": 2.25,
+   "max_ms": 10.36
   }
  }
 }

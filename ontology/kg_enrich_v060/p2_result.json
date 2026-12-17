@@ -1,0 +1,43 @@
+{
+ "run_id": 5,
+ "tag": "v060-pass2-drug-rebind",
+ "loaded_at_ist": "2026-12-17 20:11",
+ "scope_mentions": 22032,
+ "distinct_pairs": 4343,
+ "copyable_pairs": 71,
+ "copyable_mentions": 393,
+ "resolver": {
+  "det": 27,
+  "llm": 4174,
+  "no_candidates": 71,
+  "llm_missing_retried": 15
+ },
+ "bindings_written": 1233,
+ "accepted": 583,
+ "needs_review_new": 650,
+ "unbound_to_bound": 760,
+ "needs_review_to_accepted": 473,
+ "needs_review_to_accepted_new_concept": 431,
+ "needs_review_to_accepted_same_concept": 42,
+ "old_primaries_demoted_to_rejected_nonprimary": 431,
+ "by_rule": {
+  "copy_accepted": {
+   "new": 97,
+   "replaced_needs_review": 296
+  },
+  "deterministic_exact": {
+   "new": 7,
+   "replaced_needs_review": 63
+  },
+  "haiku_pick_exact": {
+   "new": 6,
+   "replaced_needs_review": 114
+  },
+  "haiku_pick_fuzzy_needs_review_on_unbound": 650
+ },
+ "accepted_bindings_touched": 0,
+ "guards": "ICD10CM/LOINC and non-drug SNOMED tags dropped; accepted only when the matched term equals the query (or RxNorm tokens are a subset of it); short abbreviation collisions dropped; umbrella fallbacks (Therapy, Therapeutic regimen, Receptor antagonist, ...review/monitoring procedures) dropped",
+ "rerun_dry_actions": 0,
+ "cost_usd": 2.7648,
+ "calls": 286
+}

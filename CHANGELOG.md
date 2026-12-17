@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.0 (17 Dec 2026)
+
+Added
+- RxNorm upgrade to the 12_26 monthly release from `bigquery-public-data.nlm_rxnorm` (`ontology/upgrade_rxnorm_bq.py`): 93,554 RxNorm concepts (was 27,403), 343,613 relations, ATC and SNOMED CT US cross-references (`rxnorm_xref`), semantic types. Raw exports archived in R2. `ontology/TERMINOLOGY_V2_REPORT.md`.
+- kg schema v1.3 (`ontology/schema_v1_3.sql`, additive): `kg.binding_status_log` audit trail of every status change; concept system `ATC`.
+- kg enrichment audit (`ontology/KG_ENRICHMENT_AUDIT.md`, `ontology/kg_enrichment_audit.json`, `ontology/audit/`).
+- `ontology/kg_enrich_v060.py` with three passes, run in order Pass 2, Pass 3, Pass 1:
+  - Pass 2 drug, drug class and regimen re-bind (binding run 5): 22,032 mentions in scope; 1,233 bindings written; 760 unbound mentions bound (110 accepted, 650 needs_review); 473 needs_review upgraded to accepted (431 to a better concept). Accepted bindings never touched. USD 2.76.
+  - Pass 3A Tier 1 programmatic noise (run 6, no LLM): 1,611 bindings rejected (841 accepted, 770 needs_review); list in `ontology/pass3a_rejected_noise.csv`.
+  - Pass 3B needs_review pair triage (run 7): top 2,000 (query, concept) pairs (74,233 mentions) judged by Haiku with a second exactness check and conservative overrides. 720 pairs promoted (29,394 mentions accepted), 227 rejected (7,389 mentions), 1,053 kept for review. Spot check: promote 23/25, reject 22/25. `ontology/pass3b_pair_triage_2000.csv`. USD 0.85.
+  - Pass 1 hierarchy (no LLM): 14,443 SNOMED ancestor concepts, 59,738 SNOMED is_a edges and 29,393 defining-attribute edges (source `snomed_rf2_20251201`); 151 RxNorm edges (direction verified), 2,224 ATC concepts with 1,428 `in_atc_class` and 2,210 ATC is_a edges, 2,342 RxNorm -> SNOMED `same_as` edges with 2,125 bridged SNOMED concepts (source `rxnorm_bq_12_26`).
+- Verification scripts `ontology/kg_v060_snapshot.py`, `ontology/kg_v060_integrity.py`, `ontology/kg_v060_rollup.py`; outputs in `ontology/kg_enrich_v060/`. Report `ontology/KG_ENRICHMENT_V060_REPORT.md`, numbers `ontology/kg_enrichment_v060_stats.json`.
+
+Changed
+- kg totals: concepts 24,025 -> 42,991 (ATC 2,224 new); concept_synonyms 53,966 -> 82,526; concept_relations 3,395 -> 95,270; mention_concepts 364,363 -> 365,554 (242,703 accepted, 107,942 needs_review, 14,909 rejected); mentions with an accepted primary 211,083 -> 240,219; unbound mentions 99,642 -> 98,882; binding_runs 7.
+- Cross-source overlap (accepted): 13,094 concepts; 5,342 link 2+ sources, 2,875 3+, 1,535 4+, 309 6+, 26 all 8.
+- Roll-ups now work through the hierarchy: Diabetes mellitus 1,686 mentions in 8 sources; Viral hepatitis 824 in 5; beta-blockers (SNOMED + ATC C07) 720 in 6; statins (SNOMED + ATC C10AA) 645 in 5.
+- Verified: 0 orphans, 0 mentions with more than one primary binding, idempotent re-runs. Total LLM spend USD 3.62.
+
 ## 0.5.0 (17 Dec 2026)
 
 Added

@@ -1,0 +1,102 @@
+{
+ "per_source_primary": [
+  {
+   "src": "WHO",
+   "acc": "96091",
+   "nr": "44380",
+   "unb": "51678",
+   "n": "192149"
+  },
+  {
+   "src": "NICE",
+   "acc": "43794",
+   "nr": "19278",
+   "unb": "17979",
+   "n": "81051"
+  },
+  {
+   "src": "ESC",
+   "acc": "37727",
+   "nr": "15116",
+   "unb": "15765",
+   "n": "68608"
+  },
+  {
+   "src": "ICMR",
+   "acc": "18765",
+   "nr": "8315",
+   "unb": "7058",
+   "n": "34138"
+  },
+  {
+   "src": "NCCN",
+   "acc": "12067",
+   "nr": "8942",
+   "unb": "7149",
+   "n": "28158"
+  },
+  {
+   "src": "SIGN",
+   "acc": "15622",
+   "nr": "6522",
+   "unb": "5919",
+   "n": "28063"
+  },
+  {
+   "src": "ACR",
+   "acc": "15486",
+   "nr": "3980",
+   "unb": "2074",
+   "n": "21540"
+  },
+  {
+   "src": "EVEN",
+   "acc": "667",
+   "nr": "295",
+   "unb": "260",
+   "n": "1222"
+  }
+ ],
+ "per_source_accepted_concepts": [
+  {
+   "src": "WHO",
+   "concepts": "6500",
+   "shared": "3745"
+  },
+  {
+   "src": "NICE",
+   "concepts": "5300",
+   "shared": "3845"
+  },
+  {
+   "src": "ICMR",
+   "concepts": "3306",
+   "shared": "2433"
+  },
+  {
+   "src": "ESC",
+   "concepts": "2828",
+   "shared": "1989"
+  },
+  {
+   "src": "SIGN",
+   "concepts": "2511",
+   "shared": "2134"
+  },
+  {
+   "src": "NCCN",
+   "concepts": "2087",
+   "shared": "1346"
+  },
+  {
+   "src": "ACR",
+   "concepts": "1166",
+   "shared": "553"
+  },
+  {
+   "src": "EVEN",
+   "concepts": "280",
+   "shared": "230"
+  }
+ ]
+}

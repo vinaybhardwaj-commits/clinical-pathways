@@ -88,7 +88,7 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 
 ## Terminology index and concept binding
 
-- `ontology/terminology.db` is a local SQLite + FTS5 index (v2, 684 MB, about 1.48M search terms). It is not in Git. v2 is built by `ontology/build_terminology_index_v2.py` from the official SNOMED CT International RF2 Snapshot (2025-12-01: 378,612 concepts, IS-A hierarchy, US/GB synonyms, text definitions) and LOINC 2.83 (112,405 concepts, panels, RSNA Radiology Playbook), with RxNorm and ICD-10-CM FY2027 carried forward from v1. The raw releases are archived in R2 under `projects/clinical-pathways/terminology/`. `ontology/verify_terminology_v2.py` checks it. Report: `ontology/TERMINOLOGY_V2_REPORT.md`. The v1 build is `ontology/build_terminology_index_v1.py`.
+- `ontology/terminology.db` is a local SQLite + FTS5 index (v2, 765.5 MB after the v0.6.0 RxNorm upgrade, about 1.6M search terms). It is not in Git. v2 is built by `ontology/build_terminology_index_v2.py` from the official SNOMED CT International RF2 Snapshot (2025-12-01: 378,612 concepts, IS-A hierarchy, US/GB synonyms, text definitions) and LOINC 2.83 (112,405 concepts, panels, RSNA Radiology Playbook), with ICD-10-CM FY2027 carried forward from v1 and RxNorm 12_26 (December 2026) from BigQuery since v0.6.0. The raw releases are archived in R2 under `projects/clinical-pathways/terminology/`. `ontology/verify_terminology_v2.py` checks it. Report: `ontology/TERMINOLOGY_V2_REPORT.md`. The v1 build is `ontology/build_terminology_index_v1.py`.
 - `ontology/terminology.py` gives exact, abbreviation-expanded and full-text candidates.
 - Pilot results are in `ontology/PHASE1_REPORT.md` and `ontology/PHASE2A_REPILOT.md`. On the 100-node pilot, fully correct clinical nodes rose from 29.6% to 46.9%. Correct-or-partial nodes rose from 42.0% to 76.5%.
 
@@ -112,6 +112,18 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 - Spend: cleanup USD 7.61, pilot USD 0.53, full prose run USD 83.54 (total USD 91.68).
 - `python ontology/prose_binding.py load` is idempotent; `verify` checks counts, orphans and linkage; `sample` writes `ontology/prose_review_sample_100.csv`.
 - Reports: `ontology/TOP15_CLEANUP_AND_PROSE_PILOT.md`, `ontology/PROSE_BINDING_REPORT.md`.
+
+### v0.6.0: RxNorm 12_26, drug re-bind, noise cleanup, pair triage and hierarchy (17 Dec 2026)
+
+- terminology.db now carries RxNorm 12_26 from BigQuery (93,554 concepts, 343,613 relations, ATC and SNOMED CT US cross-references); `ontology/upgrade_rxnorm_bq.py`.
+- `ontology/kg_enrich_v060.py` (schema v1.3 adds `kg.binding_status_log` and the `ATC` system):
+  - Pass 2 re-bound drug, drug class and regimen mentions: 760 newly bound, 473 needs_review upgraded to accepted.
+  - Pass 3A rejected 1,611 programmatic-noise bindings (training, supervision, supply, guideline references ...).
+  - Pass 3B triaged the top 2,000 needs_review pairs: 29,394 mentions promoted, 7,389 rejected (spot check 23/25 and 22/25).
+  - Pass 1 loaded the SNOMED hierarchy (14,443 ancestors, 59,738 is_a, 29,393 attribute edges), RxNorm edges, ATC classes (`in_atc_class`) and RxNorm -> SNOMED `same_as` edges.
+- Roll-up example: everything under Diabetes mellitus reaches 1,686 mentions in all 8 sources; ATC C07 reaches 11 beta-blockers.
+- kg: 42,991 concepts, 95,270 relations, 365,554 bindings (242,703 accepted); 240,219 mentions with an accepted primary. Spend USD 3.62.
+- Report: `ontology/KG_ENRICHMENT_V060_REPORT.md`.
 
 ### Phase 3: prose guideline extraction (17 Dec 2026)
 
@@ -207,6 +219,8 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `ontology/build_terminology_index_v2.py`, `ontology/verify_terminology_v2.py`, `ontology/terminology_v2.db.stats.json` | Terminology index v2 build (SNOMED CT RF2 + LOINC 2.83) and checks |
 | `ontology/acr_map.py`, `ontology/acr_procedure_map_v1.json`, `ontology/acr_map/`, `ontology/recover_gated.py`, `ontology/gated_recovery/`, `ontology/cleanup_verify.json` | TOP-15 ACR procedure map and gated flow-node recovery |
 | `ontology/prose_binding.py`, `ontology/prose_binding/`, `ontology/prose_binding_verify.json`, `ontology/prose_review_sample_100.csv` | Prose concept binding: script, ledgers, logs, verification, review sample (extract shards and pair cache stay on the box) |
+| `ontology/kg_enrich_v060.py`, `ontology/schema_v1_3.sql`, `ontology/kg_v060_*.py`, `ontology/kg_enrich_v060/`, `ontology/pass3a_rejected_noise.csv`, `ontology/pass3b_pair_triage_2000.csv`, `ontology/audit/` | v0.6.0 kg enrichment (Passes 1 to 3), checks, outputs and audit files |
+| `ontology/upgrade_rxnorm_bq.py` | RxNorm 12_26 upgrade of terminology.db |
 | `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md`, `ontology/PHASE2B_BINDING_REPORT.md` | Phase reports |
 | `prose-steps/` | Phase 3 prose extraction and Neon loader scripts, kg schema v1.2, pilot and full-run reports, small audit files (raw outputs stay on the box) |
 | `VERSION`, `CHANGELOG.md`, `BUILD_LOG.md` | Version, change history and dated build log |

@@ -1,0 +1,14 @@
+{
+ "mention_concepts_orphan_mention": 0,
+ "mention_concepts_orphan_concept": 0,
+ "relations_orphan_endpoint": 0,
+ "synonyms_orphan": 0,
+ "status_log_orphan": 0,
+ "mentions_orphan_unit": 0,
+ "mentions_with_gt1_primary": 0,
+ "mentions_with_gt1_accepted": 2484,
+ "rejected_rows_marked_primary": 0,
+ "accepted_rows_not_primary": 2484,
+ "self_loop_relations": 0,
+ "concepts_unknown_system": 0
+}

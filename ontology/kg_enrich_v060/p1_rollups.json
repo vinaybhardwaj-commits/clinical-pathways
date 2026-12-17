@@ -1,0 +1,156 @@
+{
+ "Diabetes mellitus (SNOMED 73211009)": {
+  "n_concepts": "14",
+  "n_bound_concepts": "6",
+  "n_mentions": "1686",
+  "n_units": "1624",
+  "n_sources": "8",
+  "by_source": {
+   "ESC": 568,
+   "SIGN": 409,
+   "NICE": 328,
+   "WHO": 269,
+   "ICMR": 82,
+   "NCCN": 12,
+   "EVEN": 10,
+   "ACR": 8
+  },
+  "example_concepts": [
+   "Diabetes mellitus",
+   "Gestational diabetes mellitus",
+   "Maternally inherited diabetes and deafness",
+   "Newly diagnosed diabetes",
+   "Type 1 diabetes mellitus",
+   "Type 2 diabetes mellitus"
+  ]
+ },
+ "Viral hepatitis (SNOMED 3738000)": {
+  "n_concepts": "25",
+  "n_bound_concepts": "15",
+  "n_mentions": "824",
+  "n_units": "736",
+  "n_sources": "5",
+  "by_source": {
+   "WHO": 718,
+   "NICE": 57,
+   "SIGN": 27,
+   "ICMR": 11,
+   "NCCN": 11
+  },
+  "example_concepts": [
+   "Acute hepatitis C",
+   "Acute hepatitis E",
+   "Acute type A viral hepatitis",
+   "Acute type B viral hepatitis",
+   "Acute viral hepatitis",
+   "Chronic hepatitis C",
+   "Hepatitis B and hepatitis C",
+   "Type B viral hepatitis",
+   "Viral hepatitis",
+   "Viral hepatitis C",
+   "Viral hepatitis D"
+  ]
+ },
+ "Beta-adrenergic receptor antagonist (SNOMED 373254001 substance + 33252009 product) + ATC C07": {
+  "n_concepts": "63",
+  "n_bound_concepts": "16",
+  "n_mentions": "720",
+  "n_units": "647",
+  "n_sources": "6",
+  "by_source": {
+   "ESC": 507,
+   "ICMR": 72,
+   "SIGN": 61,
+   "NICE": 47,
+   "WHO": 30,
+   "NCCN": 3
+  },
+  "example_concepts": [
+   "Beta adrenergic receptor antagonist",
+   "Beta-1 adrenergic receptor antagonist",
+   "atenolol",
+   "bisoprolol",
+   "carvedilol",
+   "celiprolol",
+   "labetalol",
+   "metoprolol",
+   "nebivolol",
+   "propranolol"
+  ]
+ },
+ "ATC C07 beta blocking agents only": {
+  "n_concepts": "58",
+  "n_bound_concepts": "14",
+  "n_mentions": "239",
+  "n_units": "191",
+  "n_sources": "6",
+  "by_source": {
+   "ESC": 139,
+   "ICMR": 37,
+   "NICE": 27,
+   "SIGN": 25,
+   "WHO": 8,
+   "NCCN": 3
+  },
+  "example_concepts": [
+   "atenolol",
+   "bisoprolol",
+   "carvedilol",
+   "celiprolol",
+   "esmolol",
+   "labetalol",
+   "metoprolol",
+   "nebivolol",
+   "pindolol",
+   "propranolol",
+   "sotalol"
+  ]
+ },
+ "ATC C10AA HMG CoA reductase inhibitors (statins)": {
+  "n_concepts": "31",
+  "n_bound_concepts": "7",
+  "n_mentions": "112",
+  "n_units": "93",
+  "n_sources": "5",
+  "by_source": {
+   "WHO": 44,
+   "SIGN": 33,
+   "ICMR": 16,
+   "ESC": 10,
+   "NICE": 9
+  },
+  "example_concepts": [
+   "atorvastatin",
+   "fluvastatin",
+   "lovastatin",
+   "pitavastatin",
+   "pravastatin",
+   "rosuvastatin",
+   "simvastatin"
+  ]
+ },
+ "Statins: SNOMED 372912004 substance + 96302009 product + ATC C10AA": {
+  "n_concepts": "33",
+  "n_bound_concepts": "8",
+  "n_mentions": "645",
+  "n_units": "622",
+  "n_sources": "5",
+  "by_source": {
+   "ESC": 354,
+   "SIGN": 103,
+   "NICE": 90,
+   "WHO": 68,
+   "ICMR": 30
+  },
+  "example_concepts": [
+   "HMG-CoA reductase inhibitor",
+   "atorvastatin",
+   "fluvastatin",
+   "lovastatin",
+   "pitavastatin",
+   "pravastatin",
+   "rosuvastatin",
+   "simvastatin"
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+norm,n,acc,nr,unb,pt
+training,285,266,16,3,Functional training (263) | Professional / ancillary services education (5)
+staff,67,26,41,0,Staff nurse (40) | Healthcare professional (23)
+quality assurance,55,0,55,0,Nursing care quality assurance procedure (55)
+audit,41,3,38,0,Process audit (38) | Alcohol use disorders identification test (3)
+linkage,37,2,1,34,Patient referral (2) | HIV Antiretroviral therapy HIV care and family status section (1)
+supervision,37,32,5,0,Supervision (37)
+health services,35,0,0,35,
+support services,35,3,2,30,Support (2) | Mental Health Action Plan (1)
+services,30,7,2,21,Service MERSTH (7) | Provision of community service (2)
+transport,29,6,12,11,Transportation of specimen (5) | Risk assessment for patient transport (3)
+health worker training,28,2,26,0,Functional training (28)
+staff training,27,6,21,0,Staff education (21) | Functional training (6)
+data,22,1,20,1,Clinical data [Date and Time Range] (11) | Research data collection (9)
+data collection,19,0,19,0,Research data collection (19)
+reporting,19,15,4,0,Informing (18) | Incident reporting (1)
+report,19,8,10,1,Informing (9) | Report (4)
+advocacy,18,18,0,0,Advocacy (18)
+storage,18,12,6,0,Storage (15) | Storage disease (1)
+procurement,17,0,5,12,Liaising with pharmacist on medication procurement (5)
+supportive supervision,15,10,5,0,Supervision (15)
+stakeholders,15,0,0,15,
+documentation,15,1,12,2,Documentation procedure (12) | Clinical Note (1)
+policies,14,0,0,14,
+research,14,0,1,13,Research data collection (1)
+supply chain,13,0,0,13,
+funding,12,0,12,0,Application for funding (12)
+train,10,10,0,0,Functional training (8) | Patient education (2)
+implementation,10,1,9,0,Implementation of planned interventions (9) | Therapy (1)
+costs,9,0,6,3,Cost containment (6)
+stock-outs,9,0,8,1,Vaccine product out of stock (6) | Drug not available - out of stock (2)
+policy,9,0,0,9,
+mentoring,8,0,0,8,
+refresher training,8,7,1,0,Functional training (7) | Skills training (1)
+programmes,8,0,3,5,Program development (3)
+stock,6,0,0,6,
+quality improvement,6,0,0,6,
+supplies,5,0,5,0,Supply management (5)
+store,4,4,0,0,Storage (3) | Specimen storage (1)
+transportation,4,2,2,0,Transportation (2) | Transportation procedure (2)
+record-keeping,4,1,2,1,Medical record (3)
+budget,4,4,0,0,Budget [CDC Emergency Operations Centers] (4)
+implement,4,0,4,0,Implementation of planned interventions (4)
+record keeping,4,0,4,0,Medical record (4)
+reports,4,3,1,0,Report (3) | Clinical report (1)
+programme,3,1,2,0,Weight management program (regime/therapy) (1) | Guided self-help (1)
+governance,3,0,0,3,
+cost,3,0,2,1,Cost containment (2)
+supply,3,1,2,0,Supply management (3)
+service,3,1,0,2,Service MERSTH (1)
+logistics,3,3,0,0,Logistics [CDC Emergency Operations Centers] (3)
+workforce,2,1,0,1,Healthcare professional (1)
+dissemination,2,0,1,1,Informing (1)
+mentorship,2,0,0,2,
+meetings,1,1,0,0,Meetings (1)
+healthcare worker training,1,1,0,0,Healthcare professional (1)
+leadership,1,0,0,1,
+meeting,1,0,1,0,Multidisciplinary meeting (1)
+capacity building,1,0,0,1,
+retraining,1,1,0,0,Functional training (1)
+supervisory visits,1,1,0,0,Supervision (1)
+trained,1,1,0,0,Functional training (1)

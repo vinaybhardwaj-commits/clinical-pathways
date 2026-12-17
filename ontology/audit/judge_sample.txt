@@ -1,0 +1,140 @@
+S001 fts 1_partial_overlap | under-served groups | q=underserved population [population] -> Health examination of member of underserved population (SNOMED/procedure) c=nan NICE
+S002 fts 1_partial_overlap | Six-monthly follow-up | q=follow-up [action] -> Follow-up visit (SNOMED/procedure) c=nan ESC
+S003 fts 3_mention_subset_of_pt | secondary care | q=secondary care [other] -> Secondary care hospital (SNOMED/environment) c=nan NICE
+S004 fts 3_mention_subset_of_pt | treatment monitoring | q=treatment monitoring [action] -> Monitoring response to treatment (SNOMED/regime/therapy) c=nan WHO
+S005 fts 2_pt_subset_of_mention | treatment effect | q=treatment response [other] -> Response to treatment (SNOMED/situation) c=nan ESC
+S006 fts 1_partial_overlap | nutritional oedema | q=nutritional edema [symptom] -> Edema co-occurrent and due to nutritional deficiency (disorder) (SNOMED/disorder) c=nan WHO
+S007 fts 3_mention_subset_of_pt | artesunate + amodiaquine | q=artesunate and amodiaquine [regimen] -> Amodiaquine- and artesunate-containing product (SNOMED/medicinal product) c=nan WHO
+S008 fts 1_partial_overlap | holding areas for suspected and confirmed cases | q=holding area [other] -> Preoperative holding area (SNOMED/environment) c=nan WHO
+S009 fts 3_mention_subset_of_pt | smoking cessation | q=smoking cessation [action] -> Smoking cessation education (SNOMED/procedure) c=nan NICE
+S010 fts 3_mention_subset_of_pt | substance use | q=substance use [condition] -> Finding related to substance use (SNOMED/finding) c=0.6 ICMR
+S011 fts 1_partial_overlap | clinically-indicated PIVC removal | q=pivc removal [action] -> Removal of peripheral intravenous catheter (SNOMED/procedure) c=nan WHO
+S012 fts 3_mention_subset_of_pt | referral to psychology | q=referral to psychology [action] -> Referral to psychology service (SNOMED/procedure) c=0.95 NCCN
+S013 fts 4_identical_tokens | Open reduction internal fixation | q=open reduction internal fixation [procedure] -> Open reduction with internal fixation (SNOMED/procedure) c=0.95 ICMR
+S014 fts 1_partial_overlap | partner testing | q=hiv test [lab] -> Human immunodeficiency virus antibody test (SNOMED/procedure) c=nan WHO
+S015 fts 1_partial_overlap | sexually transmitted infections | q=sexually transmitted infection [condition] -> Sexually transmitted infectious disease (SNOMED/disorder) c=nan WHO
+S016 fts 3_mention_subset_of_pt | breastfeeding | q=breastfeeding [action] -> Normal breastfeeding (SNOMED/finding) c=0.9 ICMR
+S017 fts 3_mention_subset_of_pt | chemoprophylaxis | q=chemoprophylaxis [action] -> Primary chemoprophylaxis (SNOMED/procedure) c=nan WHO
+S018 fts 1_partial_overlap | children with specific needs | q=child with special needs [population] -> Program of study for child with special needs (SNOMED/record artifact) c=nan WHO
+S019 fts 3_mention_subset_of_pt | Tracheobronchial injury | q=tracheobronchial injury [condition] -> Injury of tracheobronchial tree (SNOMED/disorder) c=0.99 ICMR
+S020 fts 3_mention_subset_of_pt | psychosocial support | q=psychosocial support [action] -> Emotional and psychosocial support and education (SNOMED/regime/therapy) c=nan ESC
+T021 fts 1_partial_overlap n=1914 | hiv test => Human immunodeficiency virus antibody test [SNOMED] [lab,test]
+T022 fts 3_mention_subset_of_pt n=1249 | antiretroviral therapy => Highly active antiretroviral therapy [SNOMED] [procedure,regimen]
+T023 fts 1_partial_overlap n=522 | systemic therapy => Systemic anti cancer therapy regimen [SNOMED] [regimen,action]
+T024 fts 3_mention_subset_of_pt n=489 | follow-up => Follow-up visit [SNOMED] [action]
+T025 fts 2_pt_subset_of_mention n=468 | breastfeeding => Breastfeeding support [SNOMED] [action,procedure]
+T026 fts 3_mention_subset_of_pt n=444 | corticosteroid => Corticosteroid series [SNOMED] [drug_class,drug]
+T027 fts 3_mention_subset_of_pt n=431 | treatment => General treatment [SNOMED] [procedure,action]
+T028 fts 1_partial_overlap n=417 | screening => HIV screening [SNOMED] [action]
+T029 fts 3_mention_subset_of_pt n=416 | cd4 count => Absolute CD4 count procedure [SNOMED] [lab]
+T030 fts 3_mention_subset_of_pt n=386 | hand hygiene => Education about hand hygiene [SNOMED] [action,procedure]
+T031 fts 1_partial_overlap n=351 | adverse effect => Adverse reaction to drug [SNOMED] [symptom,other]
+T032 fts 0_no_overlap n=322 | breastfeeding => Breastfed [SNOMED] [population]
+T033 fts 2_pt_subset_of_mention n=315 | informed consent => Informed consent for procedure [SNOMED] [action,other]
+T034 fts 1_partial_overlap n=313 | cognitive behavioral therapy => Cognitive and behavioral therapy (regime/therapy) [SNOMED] [procedure,action]
+T035 fts 0_no_overlap n=303 | antipsychotic => Anti-psychotic agent [SNOMED] [drug_class,drug]
+S036 sub_exact 2_pt_subset_of_mention | Coronary imaging | q=coronary imaging [imaging] -> Imaging (SNOMED/procedure) c=nan ESC
+S037 sub_exact 2_pt_subset_of_mention | heating and ventilation | q=heating and ventilation system [device] -> Ventilation (SNOMED/observable entity) c=nan NICE
+S038 sub_exact 2_pt_subset_of_mention | major bleeding | q=major hemorrhage [symptom] -> Bleeding (SNOMED/finding) c=nan ESC
+S039 sub_exact 2_pt_subset_of_mention | reasonable adjustments | q=reasonable adjustment [action] -> Adjustment (SNOMED/procedure) c=nan NICE
+S040 sub_exact 2_pt_subset_of_mention | oral nutritional supplements | q=oral nutritional supplement [procedure] -> Nutritional supplement (SNOMED/substance) c=nan NICE
+S041 sub_exact 0_no_overlap | specialist assessment | q=specialist assessment [action] -> Evaluation procedure (SNOMED/procedure) c=nan WHO
+S042 sub_exact 1_partial_overlap | eGFR | q=estimated glomerular filtration rate [lab] -> Glomerular filtration rate/1.73 sq M.predicted by Creatinine-base (LOINC/nan) c=nan NICE
+S043 sub_exact 2_pt_subset_of_mention | infection specialist advice | q=infection specialist consultation [action] -> Consultation (SNOMED/procedure) c=nan NICE
+S044 sub_exact 2_pt_subset_of_mention | Predicted postoperative FEV1 | q=predicted postoperative forced expiratory vol [lab] -> FEV1 Predicted (LOINC/nan) c=nan NICE
+S045 sub_exact 2_pt_subset_of_mention | renal status | q=renal function assessment [action] -> Renal function (SNOMED/observable entity) c=nan NICE
+S046 sub_exact 0_no_overlap | Acute stroke | q=acute stroke [condition] -> Cerebrovascular accident (SNOMED/disorder) c=nan ESC
+S047 sub_exact 2_pt_subset_of_mention | Multidisciplinary decision-making | q=multidisciplinary team decision-making [action] -> Decision making (SNOMED/observable entity) c=nan ESC
+S048 sub_exact 2_pt_subset_of_mention | bowel motility | q=bowel motility [symptom] -> Motility (SNOMED/observable entity) c=nan WHO
+S049 sub_exact 2_pt_subset_of_mention | consent form | q=consent form [test] -> Form (LOINC/nan) c=nan NICE
+S050 sub_exact 2_pt_subset_of_mention | respiratory support | q=respiratory support [procedure] -> Support (SNOMED/regime/therapy) c=nan WHO
+S051 sub_exact 0_no_overlap | assessment for intensive inpatient treatment | q=intensive inpatient treatment assessment [action] -> Evaluation procedure (SNOMED/procedure) c=nan NICE
+S052 sub_exact 2_pt_subset_of_mention | Cervical dilatation increased 2 cm or more in 4 ho | q=adequate cervical dilatation [symptom] -> Cervical dilatation (SNOMED/observable entity) c=nan NICE
+S053 sub_exact 2_pt_subset_of_mention | ACUTE ISCHEMIC STROKE | q=acute ischemic stroke [condition] -> Ischemic stroke (disorder) (SNOMED/disorder) c=0.92 ICMR
+S054 sub_exact 2_pt_subset_of_mention | ART | q=antiretroviral therapy [drug_class] -> Antiretroviral (SNOMED/substance) c=nan WHO
+S055 sub_exact 2_pt_subset_of_mention | thyroid-like eye disease | q=thyroid-like eye disease [condition] -> Disease (SNOMED/disorder) c=0.3 NCCN
+T056 sub_exact 2_pt_subset_of_mention n=855 | antiretroviral therapy => Antiretroviral [SNOMED] [drug_class,drug]
+T057 sub_exact 2_pt_subset_of_mention n=472 | nucleic acid amplification test => Nucleic acid amplification [SNOMED] [test,lab]
+T058 sub_exact 2_pt_subset_of_mention n=412 | key population => Population [SNOMED] [population]
+T059 sub_exact 1_partial_overlap n=333 | estimated glomerular filtration rate => Glomerular filtration rate/1.73 sq M.predicted by Creatinine-based formula (MDRD) in Blood [LOINC] [lab]
+T060 sub_exact 0_no_overlap n=281 | non-cardiac surgery => Surgical procedure [SNOMED] [procedure]
+T061 sub_exact 2_pt_subset_of_mention n=229 | oral anticoagulant => Anticoagulant [SNOMED] [drug_class,drug]
+T062 sub_exact 1_partial_overlap n=210 | chronic hepatitis b => Type B viral hepatitis [SNOMED] [condition]
+T063 sub_exact 2_pt_subset_of_mention n=208 | nucleoside reverse transcriptase inhibitor => Reverse transcriptase inhibitor [SNOMED] [drug_class]
+T064 sub_exact 2_pt_subset_of_mention n=200 | active tuberculosis => Tuberculosis [SNOMED] [condition]
+T065 sub_exact 0_no_overlap n=200 | people living with hiv => Human immunodeficiency virus infection [SNOMED] [population,condition]
+T066 sub_exact 0_no_overlap n=184 | venous thromboembolism => Thromboembolic disorder [SNOMED] [condition,symptom]
+T067 sub_exact 2_pt_subset_of_mention n=182 | tuberculosis preventive treatment => Preventive procedure [SNOMED] [procedure,action]
+T068 sub_exact 2_pt_subset_of_mention n=171 | specialist consultation => Consultation [SNOMED] [action,other]
+T069 sub_exact 1_partial_overlap n=163 | atherosclerotic cardiovascular disease => Disorder of cardiovascular system [SNOMED] [condition]
+T070 sub_exact 0_no_overlap n=146 | best supportive care => Support [SNOMED] [action,procedure]
+S071 fts_or 3_mention_subset_of_pt | D-dimer | q=d-dimer measurement [lab] -> Fibrin D-dimer [Presence] in Platelet poor plasma (LOINC/nan) c=nan ESC
+S072 fts_or 0_no_overlap | MRI safety | q=mri safety assessment [test] -> Imaging (SNOMED/procedure) c=nan ESC
+S073 fts_or 1_partial_overlap | cramps | q=abdominal cramps [symptom] -> Stomach cramps (SNOMED/finding) c=nan WHO
+S074 fts_or 1_partial_overlap | service delivery and design | q=service delivery [other] -> Delivery care (SNOMED/regime/therapy) c=nan NICE
+S075 fts_or 1_partial_overlap | variable AV conduction | q=variable atrioventricular conduction [symptom] -> Cardiac conduction (SNOMED/observable entity) c=nan ESC
+S076 fts_or 2_pt_subset_of_mention | Vitamin A supplementation | q=vitamin a supplementation [action] -> vitamin A (RXNORM/ingredient) c=nan WHO
+S077 fts_or 1_partial_overlap | lifestyle interventions | q=lifestyle intervention [procedure] -> Intervention regime (SNOMED/regime/therapy) c=nan SIGN
+S078 fts_or 1_partial_overlap | gender-affirming hormone products | q=gender-affirming hormone [drug] -> Sex hormone (SNOMED/substance) c=nan WHO
+S079 fts_or 0_no_overlap | unauthorised alternative accommodation | q=unauthorized alternative accommodation [symptom] -> Housing problem (SNOMED/finding) c=nan NICE
+S080 fts_or 1_partial_overlap | Surgically staged: Stage II | q=stage ii surgically staged [condition] -> Stage 2 (SNOMED/qualifier value) c=0.85 NCCN
+S081 fts_or 1_partial_overlap | transportation assistance | q=transportation assistance [action] -> Transportation request (SNOMED/procedure) c=nan ESC
+S082 fts_or 1_partial_overlap | Culture-based phenotypic DST | q=drug susceptibility test [test] -> E test (SNOMED/procedure) c=nan WHO
+S083 fts_or 1_partial_overlap | Refer to sleep specialist or PCP | q=referral to sleep specialist or primary care  [action] -> Patient referral (SNOMED/procedure) c=0.85 NCCN
+S084 fts_or 1_partial_overlap | crisis response | q=crisis response [procedure] -> Crisis intervention (SNOMED/regime/therapy) c=nan NICE
+S085 fts_or 1_partial_overlap | transplant candidates | q=transplant candidate [population] -> Candidate donor (SNOMED/person) c=nan NICE
+S086 fts_or 1_partial_overlap | ELISA-derived D-dimer assay | q=d-dimer measurement [lab] -> Fibrin D-dimer [Presence] in Platelet poor plasma (LOINC/nan) c=nan ESC
+S087 fts_or 1_partial_overlap | IYCF support | q=infant and young child feeding support [action] -> Feeding patient (SNOMED/regime/therapy) c=0.65 WHO
+S088 fts_or 2_pt_subset_of_mention | Whole-body and brain CE-CT scans | q=contrast-enhanced computed tomography [imaging] -> CT with contrast (SNOMED/procedure) c=nan NICE
+S089 fts_or 1_partial_overlap | topical corticosteroids | q=topical corticosteroid [drug_class] -> Corticosteroid series (SNOMED/substance) c=0.95 ICMR
+S090 fts_or 1_partial_overlap | psychosocial stimulation | q=psychosocial stimulation [procedure] -> Psychosocial care (SNOMED/regime/therapy) c=nan WHO
+T091 fts_or 1_partial_overlap n=594 | drug susceptibility test => E test [SNOMED] [test,lab]
+T092 fts_or 0_no_overlap n=328 | pregnant woman => Pregnancy [SNOMED] [population]
+T093 fts_or 2_pt_subset_of_mention n=213 | genetic testing => Genetic test [SNOMED] [test,action]
+T094 fts_or 0_no_overlap n=176 | rifampicin resistance => rifAMPin [Susceptibility] [LOINC] [symptom,lab]
+T095 fts_or 0_no_overlap n=166 | lifestyle modification => Behavioral therapy (regime/therapy) [SNOMED] [action]
+T096 fts_or 1_partial_overlap n=158 | fluoroquinolone resistance => Drug resistance [SNOMED] [symptom,condition]
+T097 fts_or 1_partial_overlap n=140 | cardiac computed tomography => Cardiac CT [SNOMED] [imaging]
+T098 fts_or 1_partial_overlap n=132 | antimicrobial resistance => Drug resistance [SNOMED] [symptom,condition]
+T099 fts_or 1_partial_overlap n=117 | tuberculosis treatment regimen => Therapeutic regimen [SNOMED] [regimen,procedure]
+T100 fts_or 1_partial_overlap n=109 | psychological intervention => Psychological therapies [SNOMED] [procedure]
+T101 fts_or 1_partial_overlap n=107 | medical management => Medical therapy [SNOMED] [procedure,action]
+T102 fts_or 2_pt_subset_of_mention n=103 | child or young person => Child [SNOMED] [population]
+T103 fts_or 1_partial_overlap n=92 | hrze regimen => Therapeutic regimen [SNOMED] [regimen]
+T104 fts_or 1_partial_overlap n=89 | vulnerable population => Vulnerable adult [SNOMED] [population]
+T105 fts_or 1_partial_overlap n=87 | clinical review => Patient review [SNOMED] [action,test]
+S106 acr_map_v1:llm 1_partial_overlap | MRI cervical and thoracic spine without IV contras | q=magnetic resonance imaging of cervical and th [imaging] -> MR Cervical and thoracic spine WO and W contrast IV (LOINC/nan) c=nan ACR
+S107 acr_map_v1:llm 1_partial_overlap | FDG-PET/CT whole body | q=fluorodeoxyglucose positron emission tomograp [imaging] -> PET+CT Whole body Views (LOINC/nan) c=nan ACR
+S108 acr_map_v1:llm 1_partial_overlap | US echocardiography fetal | q=ultrasound echocardiography fetal [imaging] -> US.doppler Umbilical artery Fetal (LOINC/nan) c=nan ACR
+S109 acr_map_v1:llm 1_partial_overlap | Another course of antibiotics and postural drainag | q=antibiotic course with postural drainage [action] -> Postural drainage therapy (SNOMED/regime/therapy) c=0.88 ACR
+S110 acr_map_v1:llm 1_partial_overlap | CDT/PMT with or without stent placement | q=catheter-directed thrombolysis or percutaneou [procedure] -> RFA Views for dialysis fistula W contrast IA and Guidance for per (LOINC/nan) c=nan ACR
+S111 acr_map_v1:llm 1_partial_overlap | Bone scan with SPECT or SPECT/CT knee | q=nuclear medicine bone scan with single-photon [imaging] -> NM Knee Views (LOINC/nan) c=nan ACR
+S112 acr_map_v1:llm 2_pt_subset_of_mention | Systemic thrombolysis | q=thrombolysis [procedure] -> Thrombolysis (SNOMED/observable entity) c=nan ACR
+S113 acr_map_v1:llm 2_pt_subset_of_mention | US pelvis transperineal | q=ultrasound of pelvis transperineal [imaging] -> US Pelvis (LOINC/nan) c=nan ACR
+S114 acr_map_v1:llm 1_partial_overlap | CT area of interest without and with IV contrast | q=computed tomography with contrast [imaging] -> CT Unspecified body region W contrast IV (LOINC/nan) c=nan ACR
+S115 acr_map_v1:llm 1_partial_overlap | Radiography abdomen and pelvis | q=radiography of abdomen and pelvis [imaging] -> XR Abdomen Views (LOINC/nan) c=nan ACR
+S116 acr_map_v1:llm 1_partial_overlap | Angiography and endovascular intervention includin | q=angiography with endovascular intervention in [procedure] -> RFA Views for dialysis fistula W contrast IA and Guidance for per (LOINC/nan) c=nan ACR
+S117 acr_map_v1:llm 1_partial_overlap | DOTATATE PET/CT brain | q=positron emission tomography computed tomogra [imaging] -> PET+CT Brain metabolic (LOINC/nan) c=nan ACR
+S118 acr_map_v1:llm 1_partial_overlap | MR spectroscopy head without IV contrast | q=magnetic resonance spectroscopy of head witho [imaging] -> MR spectroscopy Brain (LOINC/nan) c=nan ACR
+S119 acr_map_v1:llm 1_partial_overlap | MR spectroscopy head without IV contrast | q=magnetic resonance spectroscopy of head witho [imaging] -> MR spectroscopy Brain (LOINC/nan) c=nan ACR
+S120 acr_map_v1:llm 3_mention_subset_of_pt | Tunneled dialysis catheter | q=tunneled dialysis catheter [procedure] -> Insertion of tunneled dialysis catheter using fluoroscopic guidan (SNOMED/procedure) c=nan ACR
+S121 acr_map_v1:llm 1_partial_overlap | Fluoride PET/CT skull base to mid-thigh | q=fluoride positron emission tomography compute [imaging] -> PET+CT Bone from skull base to mid-thigh W 18F-NaF IV (LOINC/nan) c=nan ACR
+S122 acr_map_v1:llm 1_partial_overlap | N-13 ammonia PET/CT MPI rest and stress | q=positron emission tomography computed tomogra [imaging] -> PET+CT Heart perfusion W multiple studies at rest+W stress (LOINC/nan) c=nan ACR
+S123 acr_map_v1:llm 1_partial_overlap | Bone scan with SPECT or SPECT/CT sacroiliac joints | q=nuclear medicine bone scan with single-photon [imaging] -> NM Bone Limited Views (LOINC/nan) c=nan ACR
+S124 acr_map_v1:llm 1_partial_overlap | Fluoride PET/CT skull base to mid-thigh | q=fluoride positron emission tomography compute [imaging] -> PET+CT Bone from skull base to mid-thigh W 18F-NaF IV (LOINC/nan) c=nan ACR
+S125 acr_map_v1:llm 1_partial_overlap | Image-guided biopsy liver | q=image-guided biopsy of liver [procedure] -> CT Guidance for biopsy of Liver (LOINC/nan) c=nan ACR
+T126 acr_map_v1:llm 1_partial_overlap n=290 | fluorodeoxyglucose positron emission tomography computed tomography from skull base to mid-thigh => PT Skull base to mid-thigh [LOINC] [imaging]
+T127 acr_map_v1:llm 1_partial_overlap n=107 | fluorodeoxyglucose positron emission tomography computed tomography whole body => PET+CT Whole body Views [LOINC] [imaging]
+T128 acr_map_v1:llm 1_partial_overlap n=87 | sestamibi molecular breast imaging => SPECT Heart perfusion W Tc-99m Sestamibi IV [LOINC] [imaging]
+T129 acr_map_v1:llm 1_partial_overlap n=57 | radiography of abdomen and pelvis => XR Abdomen Views [LOINC] [imaging]
+T130 acr_map_v1:llm 2_pt_subset_of_mention n=53 | ultrasound of pelvis transabdominal => US Pelvis [LOINC] [imaging]
+T131 acr_map_v1:llm 1_partial_overlap n=53 | computed tomography with contrast => CT Unspecified body region W contrast IV [LOINC] [imaging]
+T132 acr_map_v1:llm 1_partial_overlap n=47 | fluorodeoxyglucose positron emission tomography with computed tomography of brain => PET+CT Brain metabolic [LOINC] [imaging]
+T133 acr_map_v1:llm 1_partial_overlap n=41 | magnetic resonance imaging of abdomen with contrast and magnetic resonance cholangiopancreatography => MR Abdomen WO and W contrast IV [LOIN [imaging]
+T134 acr_map_v1:llm 1_partial_overlap n=41 | magnetic resonance imaging of abdomen with magnetic resonance cholangiopancreatography => MR Abdomen WO contrast [LOINC] [imaging]
+T135 acr_map_v1:llm 0_no_overlap n=40 | magnetic resonance urography without contrast => MRI of urinary tract [SNOMED] [imaging]
+T136 acr_map_v1:llm 1_partial_overlap n=39 | functional magnetic resonance imaging of head without contrast => MR Brain WO contrast [LOINC] [imaging]
+T137 acr_map_v1:llm 2_pt_subset_of_mention n=39 | single-photon emission computed tomography brain perfusion imaging => SPECT Brain [LOINC] [imaging]
+T138 acr_map_v1:llm 1_partial_overlap n=38 | magnetic resonance spectroscopy of head without contrast => MR spectroscopy Brain [LOINC] [imaging]
+T139 acr_map_v1:llm 1_partial_overlap n=31 | ultrasound echocardiography transthoracic stress => US Heart Transthoracic [LOINC] [imaging]
+T140 acr_map_v1:llm 1_partial_overlap n=29 | fluorodeoxyglucose positron emission tomography with computed tomography of heart => PET+CT Heart Views [LOINC] [imaging]

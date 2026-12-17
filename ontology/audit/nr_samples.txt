@@ -1,0 +1,110 @@
+===== fts | 0_no_overlap | n=2508 distinct_q=360
+   Adequate hydration | q=hydration [action] -> Fluid balance regulation (SNOMED/procedure) c=nan
+   LN TB | q=lymph node tuberculosis [condition] -> Tuberculous adenitis (SNOMED/disorder) c=0.95
+   radiographs | q=radiography [imaging] -> Plain X-ray (SNOMED/procedure) c=0.9
+   breastfeeding | q=breastfeeding [population] -> Breastfed (SNOMED/finding) c=nan
+   tailored hydration regimen | q=hydration [action] -> Fluid balance regulation (SNOMED/procedure) c=nan
+===== fts | 1_partial_overlap | n=36969 distinct_q=6370
+   quit | q=smoking cessation [action] -> Smoking cessation education (SNOMED/procedure) c=nan
+   combined minerals and vitamins | q=mineral and vitamin supplement [drug] -> Vitamin and mineral supplement therapy (SNOMED/regime/therapy) c=nan
+   ABC + 3TC | q=abacavir and lamivudine [regimen] -> Abacavir and lamivudine only product (SNOMED/medicinal product) c=nan
+   nutrition counselling | q=nutritional counseling [action] -> Nutritional counseling for control of dental disease (SNOMED/procedure) c=nan
+   network-based testing approaches | q=HIV test [lab] -> Human immunodeficiency virus antibody test (SNOMED/procedure) c=nan
+===== fts | 2_pt_subset_of_mention | n=4277 distinct_q=964
+   mitral prosthesis | q=mitral prosthetic valve [device] -> Mitral valve prosthesis (SNOMED/physical object) c=nan
+   simple total hysterectomy | q=hysterectomy [procedure] -> Total hysterectomy (SNOMED/procedure) c=0.9
+   Suspected abdominal wall neoplasm | q=abdominal wall neoplasm [condition] -> Neoplasm of abdominal wall (disorder) (SNOMED/disorder) c=0.95
+   10-year fatal and non-fatal CVD risk | q=cardiovascular disease risk [symptom] -> Risk of cardiovascular disease (SNOMED/observable entity) c=nan
+   Cool patient physically | q=cooling [procedure] -> Cooling the patient (SNOMED/procedure) c=nan
+===== fts | 3_mention_subset_of_pt | n=24091 distinct_q=5053
+   transforming growth factor beta | q=transforming growth factor beta [drug] -> transforming growth factor beta 1 (RXNORM/ingredient) c=nan
+   contraception | q=contraception [procedure] -> Contraception care (SNOMED/regime/therapy) c=nan
+   alcohol and/or drug use | q=alcohol use or drug use [symptom] -> Patient drug or alcohol use CPHS (LOINC/nan) c=nan
+   myocardial injury | q=myocardial injury [symptom] -> Non-ischemic myocardial injury (non-traumatic) (ICD10CM/billable) c=nan
+   hand hygiene | q=hand hygiene [action] -> Education about hand hygiene (SNOMED/procedure) c=nan
+===== fts | 4_identical_tokens | n=2996 distinct_q=834
+   Perineural invasion | q=perineural invasion [finding] -> Perineural invasion finding (SNOMED/finding) c=0.95
+   consent | q=informed consent [action] -> Informed consent for procedure (SNOMED/procedure) c=nan
+   calcium | q=calcium in serum [lab] -> Serum calcium measurement (SNOMED/procedure) c=nan
+   troponins | q=troponin [lab] -> Troponin measurement (SNOMED/procedure) c=0.9
+   vital signs | q=vital signs [symptom] -> Vital signs finding (SNOMED/finding) c=nan
+===== sub_exact | 0_no_overlap | n=6800 distinct_q=2216
+   non-haemorrhagic stroke | q=non-hemorrhagic stroke [condition] -> Cerebrovascular accident (SNOMED/disorder) c=nan
+   advanced ovarian cancer | q=advanced ovarian cancer [condition] -> Malignant neoplasm of ovary (SNOMED/disorder) c=nan
+   surgical methods | q=surgical abortion [procedure] -> Termination of pregnancy (SNOMED/procedure) c=nan
+   co-trimoxazole prophylaxis | q=co-trimoxazole prophylaxis [procedure] -> Preventive procedure (SNOMED/procedure) c=nan
+   Type 2 endoleak | q=type 2 endoleak [condition] -> Persistent flow of blood into aneurysm sac following endovas (SNOMED/disorder) c=nan
+===== sub_exact | 1_partial_overlap | n=7870 distinct_q=2753
+   national and global indicators | q=health indicator [other] -> Other indicators Set (LOINC/nan) c=nan
+   trace elements | q=trace element [other] -> Chemical element (SNOMED/substance) c=nan
+   consent to transfer care plans | q=care plan transfer [action] -> Transfer [OASIS-C] (LOINC/nan) c=nan
+   high ALP | q=elevated alkaline phosphatase [lab] -> Alkaline phosphatase [Mass/volume] in Body fluid (LOINC/nan) c=0.85
+   stage IV disease | q=stage IV breast cancer [condition] -> Malignant neoplasm of breast (SNOMED/disorder) c=0.85
+===== sub_exact | 2_pt_subset_of_mention | n=30109 distinct_q=10371
+   liver enzyme elevation | q=elevated liver enzyme [symptom] -> Liver enzyme (SNOMED/substance) c=nan
+   significant impairment | q=significant impairment [symptom] -> Impairment (SNOMED/finding) c=nan
+   dose counter | q=dose counter [device] -> Counter (SNOMED/physical object) c=nan
+   specialist guidance | q=specialist consultation [action] -> Consultation (SNOMED/procedure) c=nan
+   ART | q=antiretroviral therapy [drug_class] -> Antiretroviral (SNOMED/substance) c=nan
+===== sub_exact | 3_mention_subset_of_pt | n=17 distinct_q=7
+   Timed Up and Go test | q=Timed Up and Go test [test] -> Timed up and go mobility test (SNOMED/procedure) c=nan
+   straight leg raise | q=straight leg raise test [test] -> Straight leg raise test response (SNOMED/observable entity) c=nan
+   Hypertension in pregnancy | q=hypertension in pregnancy [condition] -> Pregnancy-induced hypertension (SNOMED/disorder) c=nan
+   straight leg raise | q=straight leg raise test [test] -> Straight leg raise test response (SNOMED/observable entity) c=nan
+   Timed Up and Go test | q=Timed Up and Go test [test] -> Timed up and go mobility test (SNOMED/procedure) c=nan
+===== sub_exact | 4_identical_tokens | n=1 distinct_q=1
+   Pauses | q=pause [symptom] -> Pauses (LOINC/nan) c=nan
+===== fts_or | 0_no_overlap | n=2870 distinct_q=1026
+   TDF prophylaxis | q=tenofovir disoproxil fumarate prophylaxi [procedure] -> Administration of prophylactic drug or medicament (SNOMED/procedure) c=nan
+   Fluconazole primary prophylaxis | q=fluconazole prophylaxis [procedure] -> Administration of prophylactic drug or medicament (SNOMED/procedure) c=nan
+   High-risk EUS features | q=high-risk endoscopic ultrasound features [imaging] -> Ultrasonography (SNOMED/procedure) c=0.85
+   woman | q=pregnant woman [population] -> Pregnancy (SNOMED/finding) c=nan
+   Survivor of childhood cancer | q=childhood cancer survivor [population] -> H/O: malignant neoplasm (SNOMED/situation) c=nan
+===== fts_or | 1_partial_overlap | n=17120 distinct_q=6009
+   management/treatment plan | q=management and treatment plan [action] -> Care plan (SNOMED/record artifact) c=0.75
+   Labial or scrotal swelling | q=labial swelling [symptom] -> Lip swelling (SNOMED/finding) c=nan
+   survivor | q=rape survivor [population] -> Victim of rape (SNOMED/finding) c=nan
+   overnight friend stays | q=overnight stay [population] -> Overnight daycare (SNOMED/environment) c=nan
+   preoperative systemic therapy | q=preoperative systemic therapy [regimen] -> Drug therapy (SNOMED/procedure) c=0.75
+===== fts_or | 2_pt_subset_of_mention | n=5737 distinct_q=2505
+   Viral load suppression | q=viral load suppression [symptom] -> Viral load (SNOMED/observable entity) c=nan
+   pregnant or breastfeeding woman | q=pregnancy or breastfeeding [population] -> Pregnancy (SNOMED/finding) c=nan
+   Consultation with Pregnancy Heart Team | q=consultation with specialist [action] -> Consultation (SNOMED/procedure) c=nan
+   viral load monitoring | q=HIV viral load measurement [action] -> Viral load (SNOMED/procedure) c=nan
+   community prevalence of influenza | q=influenza prevalence [symptom] -> Influenza (SNOMED/disorder) c=nan
+===== fts_or | 3_mention_subset_of_pt | n=65 distinct_q=26
+   D-dimer | q=D-dimer measurement [lab] -> Fibrin D-dimer [Presence] in Platelet poor plasma (LOINC/nan) c=nan
+   Provocation tests | q=provocation tests [test] -> Oral provocation test (SNOMED/procedure) c=0.85
+   weight | q=weight measurement [lab] -> Body weight (SNOMED/observable entity) c=nan
+   Blood loss | q=blood loss measurement [test] -> Blood loss [Volume] Measured (LOINC/nan) c=nan
+   nitrates | q=nitrate [drug] -> Nitrate salt (SNOMED/substance) c=nan
+===== fts_or | 4_identical_tokens | n=19 distinct_q=9
+   Quadriceps exercises | q=quadriceps exercise [action] -> Quadriceps exercises (SNOMED/regime/therapy) c=0.99
+   Quadriceps exercises | q=quadriceps exercise [action] -> Quadriceps exercises (SNOMED/regime/therapy) c=0.99
+   sedative/hypnotics | q=sedative hypnotics [drug_class] -> Hypnotic AND/OR sedative (SNOMED/substance) c=0.85
+   severe symptoms | q=severe symptoms [symptom] -> Symptom severe (SNOMED/finding) c=nan
+   severe symptoms | q=severe symptoms [symptom] -> Symptom severe (SNOMED/finding) c=0.99
+===== acr_map_v1:llm | 0_no_overlap | n=76 distinct_q=12
+   MRU without IV contrast | q=magnetic resonance urography without con [imaging] -> MRI of urinary tract (SNOMED/procedure) c=0.9
+   MRU without IV contrast | q=magnetic resonance urography without con [imaging] -> MRI of urinary tract (SNOMED/procedure) c=0.9
+   Surgical liver resection | q=surgical liver resection [procedure] -> Excision (SNOMED/procedure) c=0.95
+   MRU without IV contrast | q=magnetic resonance urography without con [imaging] -> MRI of urinary tract (SNOMED/procedure) c=0.9
+   MRU without IV contrast | q=magnetic resonance urography without con [imaging] -> MRI of urinary tract (SNOMED/procedure) c=0.9
+===== acr_map_v1:llm | 1_partial_overlap | n=2316 distinct_q=255
+   FDG-PET/CT skull base to mid-thigh | q=fluorodeoxyglucose positron emission tom [imaging] -> PT Skull base to mid-thigh (LOINC/nan) c=nan
+   Image-guided fine needle aspiration breast | q=image-guided fine needle aspiration of b [procedure] -> US Guidance for fine needle aspiration of Breast (LOINC/nan) c=nan
+   CT sella without and with IV contrast | q=computed tomography of sella with contra [imaging] -> CT Pituitary and Sella turcica WO and W contrast IV (LOINC/nan) c=nan
+   FDG-PET/CT skull base to mid-thigh | q=fluorodeoxyglucose positron emission tom [imaging] -> PT Skull base to mid-thigh (LOINC/nan) c=nan
+   Image-guided aspiration area of interest | q=image-guided aspiration [procedure] -> US Guidance for aspiration of Pelvis (LOINC/nan) c=nan
+===== acr_map_v1:llm | 2_pt_subset_of_mention | n=294 distinct_q=48
+   Nuclear medicine venography upper extremity | q=nuclear medicine venography of upper ext [imaging] -> Venography of upper extremity (SNOMED/procedure) c=0.9
+   CT myelography spine area of interest | q=computed tomography myelography of spine [imaging] -> CT Spine (LOINC/nan) c=nan
+   SPECT or SPECT/CT brain perfusion | q=single-photon emission computed tomograp [imaging] -> SPECT Brain (LOINC/nan) c=nan
+   Chest port via subclavian vein | q=chest port placement via subclavian vein [procedure] -> Via subclavian vein (SNOMED/qualifier value) c=nan
+   Retrievable IVC filter | q=retrievable inferior vena cava filter [procedure] -> Vena cava filter (SNOMED/physical object) c=0.7
+===== acr_map_v1:llm | 3_mention_subset_of_pt | n=44 distinct_q=14
+   Medical management | q=medical management [action] -> Medical regimen orders management (SNOMED/procedure) c=nan
+   Lymphangiography pelvis | q=lymphangiography of pelvis [imaging] -> Fluoroscopic lymphangiography of pelvis with contrast (SNOMED/procedure) c=0.85
+   Compression therapy | q=compression therapy [procedure] -> Intermittent compression therapy (SNOMED/regime/therapy) c=0.85
+   Medical management | q=medical management [action] -> Medical regimen orders management (SNOMED/procedure) c=nan
+   Anticoagulation | q=anticoagulation [drug_class] -> Use of anticoagulation (SNOMED/attribute) c=nan

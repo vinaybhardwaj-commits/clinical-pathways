@@ -1,0 +1,67 @@
+{
+ "drug|unbound": {
+  "mentions": 2560,
+  "distinct_mention_text": 1197,
+  "distinct_query_text": 732
+ },
+ "drug|needs_review": {
+  "mentions": 3703,
+  "distinct_mention_text": 1677,
+  "distinct_query_text": 1039
+ },
+ "drug|accepted": {
+  "mentions": 30715,
+  "distinct_mention_text": 4282,
+  "distinct_query_text": 1648
+ },
+ "drug_class|unbound": {
+  "mentions": 4286,
+  "distinct_mention_text": 1340,
+  "distinct_query_text": 662
+ },
+ "drug_class|needs_review": {
+  "mentions": 4957,
+  "distinct_mention_text": 1218,
+  "distinct_query_text": 424
+ },
+ "drug_class|accepted": {
+  "mentions": 6850,
+  "distinct_mention_text": 1469,
+  "distinct_query_text": 279
+ },
+ "regimen|unbound": {
+  "mentions": 3187,
+  "distinct_mention_text": 1282,
+  "distinct_query_text": 1060
+ },
+ "regimen|needs_review": {
+  "mentions": 3339,
+  "distinct_mention_text": 1080,
+  "distinct_query_text": 692
+ },
+ "regimen|accepted": {
+  "mentions": 389,
+  "distinct_mention_text": 83,
+  "distinct_query_text": 60
+ },
+ "drug+drug_class+regimen|unbound": {
+  "mentions": 10033,
+  "distinct_mention_text": 3649,
+  "distinct_query_text": 2317
+ },
+ "drug+drug_class+regimen|needs_review": {
+  "mentions": 11999,
+  "distinct_mention_text": 3784,
+  "distinct_query_text": 2034
+ },
+ "drug+drug_class+regimen|unbound+needs_review": {
+  "mentions": 22032,
+  "distinct_mention_text": 6960,
+  "distinct_query_text": 4142
+ },
+ "drug+drug_class|unbound+needs_review": {
+  "mentions": 15506,
+  "distinct_mention_text": 4964,
+  "distinct_query_text": 2583
+ }
+}

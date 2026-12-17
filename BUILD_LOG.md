@@ -78,9 +78,23 @@ All times are IST (UTC+5:30).
 - kg totals: concepts 24,025; concept_synonyms 53,966; mentions 454,929; mention_concepts 364,363; binding_runs 4. Accepted concepts linking 2+ sources: 4,935.
 - Review sample `ontology/prose_review_sample_100.csv`; spot check 21/25 accepted correct. Report: `ontology/PROSE_BINDING_REPORT.md`. Version 0.5.0.
 
+## 17 Dec 2026, about 19:00 to 20:35: RxNorm 12_26 upgrade and kg enrichment v0.6.0
+
+- 19:00 to 19:47: read-only kg enrichment audit (`ontology/KG_ENRICHMENT_AUDIT.md`).
+- 19:42: terminology.db rebuilt with RxNorm 12_26 from BigQuery (`ontology/upgrade_rxnorm_bq.py`; 93,554 RxNorm concepts, 765.5 MB).
+- 19:50: schema v1.3 applied; before snapshot `ontology/kg_enrich_v060/before.json`.
+- 19:55 to 20:10: Pass 2 candidates and Haiku picks (286 calls, USD 2.7648). A first launch with system `python3` returned no picks (`boto3` missing); rerun with the kx-ip venv site-packages. Precision guards added after sampling (abbreviation collisions such as GDP and ICE, ICD-10-CM poisoning codes, LOINC picks, umbrella fallbacks).
+- 20:11: Pass 2 load (run 5): 1,233 bindings; dry re-run 0 actions.
+- 20:13: Pass 3A (run 6): 1,611 noise bindings rejected; re-run 0 changes.
+- 20:15 to 20:27: Pass 3B: 2,000 pairs judged (USD 0.6809); raw spot check showed rejects too aggressive, so a second exactness check (USD 0.1714) and conservative overrides were added; apply (run 7) promoted 29,394 and rejected 7,389 mentions; re-run 0 changes.
+- 20:28 to 20:30: Pass 1 hierarchy load (about 70 s); re-run inserted nothing.
+- 20:25 to 20:30: integrity checks (0 orphans, 0 mentions with 2+ primaries), roll-up checks, after snapshot.
+- Total LLM spend USD 3.6171 (cap USD 25). Report: `ontology/KG_ENRICHMENT_V060_REPORT.md`. Version 0.6.0.
+
 ## Open items
 
 
 - `db/export/` holds the 16 Dec export of `sources` and `pathways` only. The flowchart tables and `kg` are not in the export yet.
-- Prose binding: 115,495 needs_review bindings and the 100-row prose review sample await clinician review. Generic action words (support, supervision) bind too easily; add a stop-list.
-- RxNorm was not upgraded to the latest monthly release (carried forward from v1).
+- Prose binding: 115,495 needs_review bindings and the 100-row prose review sample await clinician review. Tier 1 programmatic noise was rejected in v0.6.0.
+- 106,828 needs_review primaries remain (37,450 in triaged keep_review pairs, the rest in 34,429 untriaged long-tail pairs). Tier 2 generic terms (bare treatment, therapy, assessment) not yet handled.
+- 780 intermediate ATC groups have code-only names.

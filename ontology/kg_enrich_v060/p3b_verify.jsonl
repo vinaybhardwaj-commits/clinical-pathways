@@ -1,0 +1,896 @@
+{"q": "behavioral intervention", "cid": 5090, "v": "exact"}
+{"q": "infant feeding", "cid": 33960, "v": "exact"}
+{"q": "pacemaker implantation", "cid": 7968, "v": "exact"}
+{"q": "severe aortic stenosis", "cid": 8093, "v": "exact"}
+{"q": "transvaginal ultrasound", "cid": 411, "v": "exact"}
+{"q": "partial response", "cid": 3833, "v": "exact"}
+{"q": "complete response", "cid": 3832, "v": "exact"}
+{"q": "creatinine clearance", "cid": 7420, "v": "exact"}
+{"q": "adjuvant therapy", "cid": 3887, "v": "exact"}
+{"q": "allogeneic hematopoietic cell transplantation", "cid": 4904, "v": "exact"}
+{"q": "tobacco smoking", "cid": 4479, "v": "exact"}
+{"q": "waste", "cid": 35345, "v": "not_exact"}
+{"q": "family history", "cid": 1964, "v": "not_exact"}
+{"q": "high bleeding risk", "cid": 3297, "v": "exact"}
+{"q": "immunocompromised", "cid": 632, "v": "exact"}
+{"q": "safety", "cid": 5886, "v": "not_exact"}
+{"q": "coronary computed tomography angiography", "cid": 2403, "v": "exact"}
+{"q": "specialist assessment", "cid": 274, "v": "not_exact"}
+{"q": "family history", "cid": 4396, "v": "exact"}
+{"q": "recurrence", "cid": 3124, "v": "exact"}
+{"q": "immunization", "cid": 3070, "v": "exact"}
+{"q": "incomplete abortion", "cid": 3641, "v": "exact"}
+{"q": "lifestyle modification", "cid": 1567, "v": "exact"}
+{"q": "mental health", "cid": 39048, "v": "exact"}
+{"q": "sputum culture", "cid": 32668, "v": "exact"}
+{"q": "clinical observation", "cid": 30645, "v": "not_exact"}
+{"q": "dietary intervention", "cid": 1840, "v": "not_exact"}
+{"q": "glucose in serum", "cid": 38774, "v": "exact"}
+{"q": "obesity management", "cid": 31097, "v": "not_exact"}
+{"q": "phosphate in serum", "cid": 34557, "v": "exact"}
+{"q": "supplementary feeding", "cid": 793, "v": "not_exact"}
+{"q": "symptom improvement", "cid": 1805, "v": "not_exact"}
+{"q": "community care", "cid": 26555, "v": "not_exact"}
+{"q": "drug withdrawal", "cid": 656, "v": "not_exact"}
+{"q": "metastasis", "cid": 3486, "v": "exact"}
+{"q": "catheter ablation", "cid": 7731, "v": "exact"}
+{"q": "closed reduction", "cid": 2508, "v": "exact"}
+{"q": "cortisol in serum", "cid": 6225, "v": "exact"}
+{"q": "goal setting", "cid": 31157, "v": "not_exact"}
+{"q": "lead exposure", "cid": 24345, "v": "exact"}
+{"q": "liver biopsy", "cid": 6275, "v": "exact"}
+{"q": "privacy", "cid": 38433, "v": "not_exact"}
+{"q": "replacement feeding", "cid": 793, "v": "not_exact"}
+{"q": "beta adrenergic antagonist", "cid": 25284, "v": "exact"}
+{"q": "cardiac magnetic resonance", "cid": 5013, "v": "exact"}
+{"q": "cognitive function", "cid": 31043, "v": "exact"}
+{"q": "educational material", "cid": 36991, "v": "not_exact"}
+{"q": "fluorodeoxyglucose positron emission tomography magnetic resonance imaging whole body", "cid": 5674, "v": "exact"}
+{"q": "history", "cid": 505, "v": "exact"}
+{"q": "imipenem and cilastatin", "cid": 26008, "v": "exact"}
+{"q": "treatment monitoring", "cid": 4706, "v": "exact"}
+{"q": "tuberculosis infection", "cid": 8515, "v": "exact"}
+{"q": "brain injury", "cid": 802, "v": "exact"}
+{"q": "drug regimen", "cid": 7684, "v": "not_exact"}
+{"q": "home care", "cid": 8448, "v": "exact"}
+{"q": "looked after child", "cid": 35627, "v": "exact"}
+{"q": "motivational interviewing", "cid": 5948, "v": "exact"}
+{"q": "national early warning score 2", "cid": 33407, "v": "exact"}
+{"q": "self care", "cid": 32340, "v": "exact"}
+{"q": "antiemetic", "cid": 6811, "v": "exact"}
+{"q": "aseptic technique", "cid": 2608, "v": "exact"}
+{"q": "breastfeeding counselling", "cid": 35452, "v": "exact"}
+{"q": "care planning", "cid": 9154, "v": "exact"}
+{"q": "functional magnetic resonance imaging of head without contrast", "cid": 19783, "v": "exact"}
+{"q": "immunoassay", "cid": 8202, "v": "exact"}
+{"q": "intravenous route", "cid": 36256, "v": "exact"}
+{"q": "oral liquid", "cid": 38009, "v": "exact"}
+{"q": "people with hiv", "cid": 508, "v": "not_exact"}
+{"q": "severe tricuspid regurgitation", "cid": 4430, "v": "exact"}
+{"q": "single photon emission computed tomography brain perfusion imaging", "cid": 19632, "v": "exact"}
+{"q": "third trimester", "cid": 5544, "v": "exact"}
+{"q": "bed rest", "cid": 3287, "v": "not_exact"}
+{"q": "brain imaging", "cid": 123, "v": "exact"}
+{"q": "contrast enhanced computed tomography", "cid": 1076, "v": "exact"}
+{"q": "fertility", "cid": 40367, "v": "exact"}
+{"q": "blood glucose", "cid": 165, "v": "exact"}
+{"q": "psychosocial support", "cid": 6844, "v": "exact"}
+{"q": "sputum smear microscopy", "cid": 27997, "v": "exact"}
+{"q": "hiv exposure", "cid": 30477, "v": "exact"}
+{"q": "vulnerable population", "cid": 26031, "v": "not_exact"}
+{"q": "clinical review", "cid": 2874, "v": "exact"}
+{"q": "medical mask", "cid": 3849, "v": "exact"}
+{"q": "dialysis", "cid": 3595, "v": "exact"}
+{"q": "atazanavir and ritonavir", "cid": 40532, "v": "exact"}
+{"q": "mechanical heart valve", "cid": 7911, "v": "exact"}
+{"q": "p2y12 receptor antagonist", "cid": 8083, "v": "exact"}
+{"q": "transient elastography", "cid": 8228, "v": "exact"}
+{"q": "aortic stenosis", "cid": 4343, "v": "exact"}
+{"q": "radiography", "cid": 28, "v": "exact"}
+{"q": "dietary counselling", "cid": 40955, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography computed tomography", "cid": 4849, "v": "exact"}
+{"q": "hepatitis b surface antigen", "cid": 1351, "v": "exact"}
+{"q": "cardiovascular risk", "cid": 7681, "v": "exact"}
+{"q": "cd4 cell count", "cid": 5224, "v": "exact"}
+{"q": "computed tomography angiography", "cid": 484, "v": "exact"}
+{"q": "cardiovascular risk assessment", "cid": 7799, "v": "exact"}
+{"q": "harm reduction", "cid": 8211, "v": "exact"}
+{"q": "cardiac troponin", "cid": 27196, "v": "exact"}
+{"q": "fluid bolus", "cid": 1711, "v": "exact"}
+{"q": "lead in blood", "cid": 33219, "v": "exact"}
+{"q": "nutritional edema", "cid": 8457, "v": "exact"}
+{"q": "potassium in serum", "cid": 4680, "v": "exact"}
+{"q": "cervical priming", "cid": 25979, "v": "exact"}
+{"q": "psychological intervention", "cid": 27767, "v": "exact"}
+{"q": "self management", "cid": 25750, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography computed tomography whole body", "cid": 19560, "v": "exact"}
+{"q": "thyroid stimulating hormone", "cid": 193, "v": "not_exact"}
+{"q": "cardiac surgery", "cid": 7785, "v": "exact"}
+{"q": "external beam radiation therapy", "cid": 5527, "v": "exact"}
+{"q": "emergency department", "cid": 30825, "v": "exact"}
+{"q": "transition of care", "cid": 40863, "v": "exact"}
+{"q": "intravenous fluid", "cid": 1071, "v": "exact"}
+{"q": "rate control", "cid": 7914, "v": "exact"}
+{"q": "secondary care", "cid": 39774, "v": "exact"}
+{"q": "invasive coronary angiography", "cid": 575, "v": "exact"}
+{"q": "left ventricular dysfunction", "cid": 448, "v": "exact"}
+{"q": "first degree relative", "cid": 6052, "v": "exact"}
+{"q": "specialist referral", "cid": 514, "v": "exact"}
+{"q": "mortality", "cid": 4595, "v": "not_exact"}
+{"q": "polymerase chain reaction", "cid": 524, "v": "exact"}
+{"q": "bilirubin in serum", "cid": 815, "v": "exact"}
+{"q": "patient preference", "cid": 28283, "v": "exact"}
+{"q": "tobacco cessation", "cid": 24551, "v": "not_exact"}
+{"q": "blood pressure control", "cid": 1854, "v": "exact"}
+{"q": "vaginal delivery", "cid": 5800, "v": "exact"}
+{"q": "hiv test", "cid": 8435, "v": "exact"}
+{"q": "antiretroviral therapy", "cid": 6334, "v": "not_exact"}
+{"q": "systemic therapy", "cid": 4842, "v": "not_exact"}
+{"q": "follow up", "cid": 818, "v": "exact"}
+{"q": "corticosteroid", "cid": 47, "v": "exact"}
+{"q": "cd4 count", "cid": 5224, "v": "exact"}
+{"q": "cognitive behavioral therapy", "cid": 1936, "v": "exact"}
+{"q": "adverse effect", "cid": 646, "v": "exact"}
+{"q": "estimated glomerular filtration rate", "cid": 4101, "v": "exact"}
+{"q": "breastfeeding", "cid": 8222, "v": "exact"}
+{"q": "informed consent", "cid": 3312, "v": "exact"}
+{"q": "antipsychotic", "cid": 2035, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography computed tomography from skull base to mid thigh", "cid": 19721, "v": "not_exact"}
+{"q": "opioid", "cid": 3538, "v": "exact"}
+{"q": "sodium glucose cotransporter 2 inhibitor", "cid": 3841, "v": "exact"}
+{"q": "outpatient care", "cid": 1694, "v": "exact"}
+{"q": "sexually transmitted infection", "cid": 7632, "v": "exact"}
+{"q": "chest radiograph", "cid": 120, "v": "exact"}
+{"q": "cardiovascular disease risk", "cid": 7681, "v": "exact"}
+{"q": "genetic testing", "cid": 1962, "v": "exact"}
+{"q": "chronic hepatitis b", "cid": 1361, "v": "exact"}
+{"q": "extrapulmonary tuberculosis", "cid": 8247, "v": "exact"}
+{"q": "people living with hiv", "cid": 508, "v": "exact"}
+{"q": "medication adherence", "cid": 9509, "v": "not_exact"}
+{"q": "contraception", "cid": 3371, "v": "exact"}
+{"q": "high flow nasal oxygen", "cid": 6855, "v": "exact"}
+{"q": "liposomal amphotericin b", "cid": 8677, "v": "exact"}
+{"q": "magnetic resonance spectroscopy of head without contrast", "cid": 19497, "v": "exact"}
+{"q": "speculum examination", "cid": 3392, "v": "not_exact"}
+{"q": "treatment plan", "cid": 9642, "v": "not_exact"}
+{"q": "ambulatory care", "cid": 36931, "v": "not_exact"}
+{"q": "cytology", "cid": 2234, "v": "exact"}
+{"q": "dietary counseling", "cid": 40955, "v": "exact"}
+{"q": "full blood count", "cid": 166, "v": "exact"}
+{"q": "invasive breast cancer", "cid": 3886, "v": "not_exact"}
+{"q": "paracervical block", "cid": 4619, "v": "exact"}
+{"q": "tyrosine kinase inhibitor", "cid": 3502, "v": "exact"}
+{"q": "activated partial thromboplastin time", "cid": 682, "v": "exact"}
+{"q": "aspartate aminotransferase to platelet ratio index", "cid": 8204, "v": "exact"}
+{"q": "benzathine penicillin", "cid": 3281, "v": "exact"}
+{"q": "central nervous system tuberculosis", "cid": 2322, "v": "exact"}
+{"q": "erythrocyte sedimentation rate", "cid": 1625, "v": "exact"}
+{"q": "hepatitis b e antigen", "cid": 8400, "v": "exact"}
+{"q": "implantable loop recorder", "cid": 7967, "v": "exact"}
+{"q": "psychological therapy", "cid": 38074, "v": "exact"}
+{"q": "substance misuse", "cid": 38258, "v": "exact"}
+{"q": "tuberculosis culture", "cid": 4279, "v": "exact"}
+{"q": "urea in serum", "cid": 32230, "v": "exact"}
+{"q": "wheelchair user", "cid": 24705, "v": "exact"}
+{"q": "alcohol misuse", "cid": 1337, "v": "exact"}
+{"q": "secondhand smoke exposure", "cid": 1055, "v": "exact"}
+{"q": "smoking cessation support", "cid": 41641, "v": "exact"}
+{"q": "trimethoprim and sulfamethoxazole", "cid": 8227, "v": "exact"}
+{"q": "tuberculous lymphadenitis", "cid": 1798, "v": "exact"}
+{"q": "uterine artery embolization", "cid": 423, "v": "exact"}
+{"q": "weight reduction", "cid": 1743, "v": "exact"}
+{"q": "amniotomy", "cid": 27152, "v": "exact"}
+{"q": "clinical history", "cid": 25509, "v": "exact"}
+{"q": "computed tomography of chest abdomen pelvis with contrast", "cid": 4873, "v": "exact"}
+{"q": "diabetes", "cid": 41, "v": "exact"}
+{"q": "distant metastases", "cid": 5307, "v": "exact"}
+{"q": "exercize prescription", "cid": 25390, "v": "exact"}
+{"q": "fine needle aspiration", "cid": 1799, "v": "exact"}
+{"q": "fluoride positron emission tomography computed tomography from skull base to mid thigh", "cid": 19539, "v": "exact"}
+{"q": "human chorionic gonadotropin in serum", "cid": 42773, "v": "exact"}
+{"q": "lactate", "cid": 4342, "v": "exact"}
+{"q": "physical health", "cid": 37206, "v": "exact"}
+{"q": "smoking cessation", "cid": 341, "v": "exact"}
+{"q": "treatment response monitoring", "cid": 4706, "v": "exact"}
+{"q": "advocate", "cid": 39542, "v": "exact"}
+{"q": "aortic valve replacement", "cid": 7870, "v": "exact"}
+{"q": "atrioventricular nodal reentrant tachycardia", "cid": 7747, "v": "exact"}
+{"q": "brain metastasis", "cid": 3916, "v": "exact"}
+{"q": "carcinoembryonic antigen", "cid": 4979, "v": "exact"}
+{"q": "controlled cord traction", "cid": 33571, "v": "exact"}
+{"q": "implantable cardioverter defibrillator implantation", "cid": 7656, "v": "exact"}
+{"q": "tuberculin skin test", "cid": 8320, "v": "exact"}
+{"q": "adverse event", "cid": 41421, "v": "not_exact"}
+{"q": "peer support", "cid": 25048, "v": "not_exact"}
+{"q": "preterm infant", "cid": 2723, "v": "exact"}
+{"q": "confidentiality", "cid": 3661, "v": "not_exact"}
+{"q": "c reactive protein", "cid": 844, "v": "exact"}
+{"q": "syphilis test", "cid": 30413, "v": "exact"}
+{"q": "hospital discharge", "cid": 22059, "v": "exact"}
+{"q": "cardiac computed tomography", "cid": 7777, "v": "exact"}
+{"q": "psychosocial intervention", "cid": 1958, "v": "exact"}
+{"q": "blood glucose", "cid": 28451, "v": "exact"}
+{"q": "antimicrobial resistance", "cid": 4371, "v": "not_exact"}
+{"q": "chest xray", "cid": 120, "v": "exact"}
+{"q": "cancer therapy", "cid": 4842, "v": "exact"}
+{"q": "metastatic disease", "cid": 3486, "v": "exact"}
+{"q": "cervical cancer screening", "cid": 8464, "v": "not_exact"}
+{"q": "st segment elevation myocardial infarction", "cid": 2383, "v": "exact"}
+{"q": "continuous positive airway pressure", "cid": 865, "v": "exact"}
+{"q": "fluid resuscitation", "cid": 1362, "v": "exact"}
+{"q": "chest radiography", "cid": 120, "v": "exact"}
+{"q": "tuberculosis contact", "cid": 4273, "v": "exact"}
+{"q": "referral to higher center", "cid": 101, "v": "not_exact"}
+{"q": "intimate partner violence", "cid": 41531, "v": "exact"}
+{"q": "treatment response", "cid": 5782, "v": "exact"}
+{"q": "glucose in blood", "cid": 34628, "v": "exact"}
+{"q": "management plan", "cid": 5384, "v": "exact"}
+{"q": "staging", "cid": 3818, "v": "exact"}
+{"q": "alcohol", "cid": 40, "v": "not_exact"}
+{"q": "patient monitoring", "cid": 5938, "v": "exact"}
+{"q": "positron emission tomography computed tomography", "cid": 3485, "v": "exact"}
+{"q": "serotonin and norepinephrine reuptake inhibitor", "cid": 2024, "v": "exact"}
+{"q": "acute stroke", "cid": 578, "v": "not_exact"}
+{"q": "antihypertensive", "cid": 2057, "v": "exact"}
+{"q": "calcium in serum", "cid": 316, "v": "not_exact"}
+{"q": "d dimer", "cid": 7691, "v": "not_exact"}
+{"q": "decompensated heart failure", "cid": 7743, "v": "not_exact"}
+{"q": "hiv testing algorithm", "cid": 6431, "v": "exact"}
+{"q": "snakebite", "cid": 38256, "v": "exact"}
+{"q": "symptom onset", "cid": 3621, "v": "exact"}
+{"q": "ultrasound of neck", "cid": 328, "v": "exact"}
+{"q": "cardiovascular disease prevention", "cid": 34317, "v": "not_exact"}
+{"q": "data collection", "cid": 27998, "v": "not_exact"}
+{"q": "right ventricular dysfunction", "cid": 7901, "v": "exact"}
+{"q": "sulfadoxine pyrimethamine", "cid": 42356, "v": "exact"}
+{"q": "venous thromboembolism risk", "cid": 22295, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography computed tomography", "cid": 34339, "v": "exact"}
+{"q": "intrauterine device", "cid": 31084, "v": "exact"}
+{"q": "pelvic organ prolapse", "cid": 3416, "v": "exact"}
+{"q": "pre excitation", "cid": 2340, "v": "exact"}
+{"q": "late gadolinium enhancement", "cid": 5044, "v": "exact"}
+{"q": "microbiological culture", "cid": 869, "v": "exact"}
+{"q": "non st segment elevation myocardial infarction", "cid": 2385, "v": "exact"}
+{"q": "risk reduction", "cid": 5857, "v": "exact"}
+{"q": "specialist", "cid": 39895, "v": "not_exact"}
+{"q": "sterilization", "cid": 24403, "v": "exact"}
+{"q": "altered sensorium", "cid": 1058, "v": "not_exact"}
+{"q": "anticoagulation", "cid": 1857, "v": "not_exact"}
+{"q": "behavior change", "cid": 32531, "v": "exact"}
+{"q": "cardiovascular disease risk assessment", "cid": 7799, "v": "exact"}
+{"q": "computed tomography angiography of coronary arteries", "cid": 2403, "v": "exact"}
+{"q": "decision making capacity", "cid": 5945, "v": "exact"}
+{"q": "developmental assessment", "cid": 1947, "v": "exact"}
+{"q": "lymphoma", "cid": 2176, "v": "exact"}
+{"q": "melanoma", "cid": 4719, "v": "exact"}
+{"q": "peripherally inserted central catheter insertion", "cid": 9310, "v": "exact"}
+{"q": "sleep hygiene", "cid": 1839, "v": "not_exact"}
+{"q": "vertebral fracture", "cid": 304, "v": "exact"}
+{"q": "blood pressure management", "cid": 3985, "v": "not_exact"}
+{"q": "chimeric antigen receptor t cell therapy", "cid": 5181, "v": "exact"}
+{"q": "dihydropyridine calcium channel blocker", "cid": 3301, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography", "cid": 6399, "v": "exact"}
+{"q": "his bundle pacing", "cid": 7763, "v": "exact"}
+{"q": "immobilization", "cid": 2474, "v": "not_exact"}
+{"q": "ischemic risk", "cid": 8084, "v": "exact"}
+{"q": "isolation", "cid": 26330, "v": "exact"}
+{"q": "self care", "cid": 32766, "v": "exact"}
+{"q": "close contact", "cid": 33995, "v": "exact"}
+{"q": "continuous glucose monitoring", "cid": 30826, "v": "not_exact"}
+{"q": "darunavir and ritonavir", "cid": 40059, "v": "exact"}
+{"q": "emergency contraception", "cid": 41822, "v": "not_exact"}
+{"q": "visual inspection with acetic acid", "cid": 39157, "v": "not_exact"}
+{"q": "pacemaker", "cid": 41935, "v": "exact"}
+{"q": "dilatation and evacuation", "cid": 3637, "v": "not_exact"}
+{"q": "neoadjuvant chemotherapy", "cid": 3505, "v": "exact"}
+{"q": "blood pressure measurement", "cid": 955, "v": "not_exact"}
+{"q": "continuity of care", "cid": 32653, "v": "exact"}
+{"q": "growth", "cid": 171, "v": "exact"}
+{"q": "thoracic endovascular aortic repair", "cid": 565, "v": "not_exact"}
+{"q": "amoxicillin and clavulanic acid", "cid": 1171, "v": "exact"}
+{"q": "handwashing", "cid": 24872, "v": "exact"}
+{"q": "patient counselling", "cid": 4715, "v": "not_exact"}
+{"q": "aspartate aminotransferase", "cid": 276, "v": "exact"}
+{"q": "dietary modification", "cid": 1840, "v": "exact"}
+{"q": "outbreak", "cid": 35133, "v": "exact"}
+{"q": "return to work", "cid": 3543, "v": "not_exact"}
+{"q": "ultrasound of pelvis transabdominal", "cid": 19355, "v": "exact"}
+{"q": "admission", "cid": 992, "v": "exact"}
+{"q": "dipeptidyl peptidase 4 inhibitor", "cid": 7535, "v": "exact"}
+{"q": "immunohistochemistry", "cid": 3483, "v": "exact"}
+{"q": "fasting plasma glucose", "cid": 212, "v": "exact"}
+{"q": "histopathology", "cid": 1593, "v": "exact"}
+{"q": "severe aortic regurgitation", "cid": 7871, "v": "exact"}
+{"q": "people living with hiv infection", "cid": 508, "v": "not_exact"}
+{"q": "aerobic exercize", "cid": 25060, "v": "exact"}
+{"q": "computed tomography angiography of pulmonary arteries", "cid": 7899, "v": "exact"}
+{"q": "electrophysiology study", "cid": 3294, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography magnetic resonance imaging from skull base to mid thigh", "cid": 5674, "v": "not_exact"}
+{"q": "hospital referral", "cid": 3749, "v": "exact"}
+{"q": "postmenopausal woman", "cid": 306, "v": "not_exact"}
+{"q": "premature ventricular contraction", "cid": 7802, "v": "exact"}
+{"q": "prostate cancer", "cid": 4508, "v": "exact"}
+{"q": "blood glucose measurement", "cid": 165, "v": "exact"}
+{"q": "cervical cytology", "cid": 7393, "v": "exact"}
+{"q": "peak expiratory flow", "cid": 7608, "v": "not_exact"}
+{"q": "severe wasting", "cid": 8286, "v": "not_exact"}
+{"q": "symptomatic heart failure", "cid": 7812, "v": "exact"}
+{"q": "vital signs", "cid": 1463, "v": "exact"}
+{"q": "child maltreatment", "cid": 36489, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography with computed tomography of brain", "cid": 19338, "v": "exact"}
+{"q": "mechanical circulatory support", "cid": 7897, "v": "not_exact"}
+{"q": "partner notification", "cid": 27547, "v": "exact"}
+{"q": "substance use", "cid": 1914, "v": "not_exact"}
+{"q": "cancer survivor", "cid": 7184, "v": "exact"}
+{"q": "eye protection", "cid": 38291, "v": "exact"}
+{"q": "prescribing", "cid": 42088, "v": "exact"}
+{"q": "regurgitation", "cid": 39573, "v": "exact"}
+{"q": "sexual and reproductive health", "cid": 7223, "v": "not_exact"}
+{"q": "surgical debridement", "cid": 645, "v": "exact"}
+{"q": "tuberculosis exposure", "cid": 2243, "v": "exact"}
+{"q": "vital signs", "cid": 42686, "v": "exact"}
+{"q": "bacterial skin infection", "cid": 36571, "v": "exact"}
+{"q": "beta 2 agonist", "cid": 24503, "v": "exact"}
+{"q": "bicarbonate in serum", "cid": 34996, "v": "exact"}
+{"q": "cervical spine injury", "cid": 42042, "v": "exact"}
+{"q": "cytopathology", "cid": 2308, "v": "exact"}
+{"q": "de escalation", "cid": 3219, "v": "exact"}
+{"q": "dietary fiber", "cid": 4563, "v": "not_exact"}
+{"q": "eye screening", "cid": 8546, "v": "exact"}
+{"q": "gestational age assessment", "cid": 7683, "v": "exact"}
+{"q": "grunting", "cid": 2714, "v": "exact"}
+{"q": "hepatitis c virus ribonucleic acid", "cid": 8203, "v": "exact"}
+{"q": "image guided fine needle aspiration of breast", "cid": 19412, "v": "exact"}
+{"q": "intravenous route", "cid": 1714, "v": "exact"}
+{"q": "nephrology referral", "cid": 226, "v": "exact"}
+{"q": "procaine penicillin", "cid": 30755, "v": "exact"}
+{"q": "respite care", "cid": 7106, "v": "exact"}
+{"q": "rifampicin resistance detection", "cid": 26081, "v": "exact"}
+{"q": "sink", "cid": 28072, "v": "exact"}
+{"q": "staff training", "cid": 8617, "v": "exact"}
+{"q": "term newborn", "cid": 29295, "v": "exact"}
+{"q": "tumor necrosis factor inhibitor", "cid": 30231, "v": "exact"}
+{"q": "alkaline phosphatase", "cid": 318, "v": "exact"}
+{"q": "antiseptic", "cid": 8497, "v": "exact"}
+{"q": "blood urea nitrogen", "cid": 7417, "v": "not_exact"}
+{"q": "dermatology consultation", "cid": 6235, "v": "exact"}
+{"q": "dietary management", "cid": 28835, "v": "exact"}
+{"q": "focal atrial tachycardia", "cid": 30356, "v": "not_exact"}
+{"q": "image guided core biopsy of breast", "cid": 19895, "v": "not_exact"}
+{"q": "magnetic resonance imaging of breast with contrast abbreviated", "cid": 19748, "v": "not_exact"}
+{"q": "magnetic resonance imaging of whole body without contrast", "cid": 19584, "v": "not_exact"}
+{"q": "massage", "cid": 2125, "v": "exact"}
+{"q": "mercaptoacetyltriglycine renal scan", "cid": 19839, "v": "not_exact"}
+{"q": "primary mitral regurgitation", "cid": 3101, "v": "not_exact"}
+{"q": "rehydration", "cid": 27037, "v": "exact"}
+{"q": "rest", "cid": 3383, "v": "not_exact"}
+{"q": "rifampicin susceptibility", "cid": 33794, "v": "exact"}
+{"q": "sequela", "cid": 30475, "v": "exact"}
+{"q": "ultrasound of liver", "cid": 3674, "v": "exact"}
+{"q": "acid fast bacilli", "cid": 2235, "v": "exact"}
+{"q": "alcohol education", "cid": 24512, "v": "not_exact"}
+{"q": "antimicrobial resistance", "cid": 30976, "v": "not_exact"}
+{"q": "antiretroviral prophylaxis", "cid": 3474, "v": "not_exact"}
+{"q": "anxiolytic", "cid": 5548, "v": "exact"}
+{"q": "autologous stem cell transplantation", "cid": 4883, "v": "exact"}
+{"q": "bile acid sequestrant", "cid": 42802, "v": "exact"}
+{"q": "care transition", "cid": 39139, "v": "not_exact"}
+{"q": "chemoimmunotherapy", "cid": 3498, "v": "exact"}
+{"q": "defibrillation", "cid": 3534, "v": "exact"}
+{"q": "descending thoracic aortic aneurysm", "cid": 35527, "v": "exact"}
+{"q": "disseminated histoplasmosis", "cid": 36357, "v": "exact"}
+{"q": "epstein barr virus negative", "cid": 5833, "v": "exact"}
+{"q": "ethnic minority", "cid": 5448, "v": "not_exact"}
+{"q": "f 75 milk", "cid": 27323, "v": "exact"}
+{"q": "fibroid", "cid": 415, "v": "exact"}
+{"q": "fluid administration", "cid": 3745, "v": "exact"}
+{"q": "h2 receptor antagonist", "cid": 1208, "v": "exact"}
+{"q": "homozygous familial hypercholesterolemia", "cid": 24831, "v": "exact"}
+{"q": "information", "cid": 35225, "v": "not_exact"}
+{"q": "lipid profile", "cid": 194, "v": "exact"}
+{"q": "molecular testing", "cid": 4872, "v": "exact"}
+{"q": "muscle relaxant", "cid": 3537, "v": "exact"}
+{"q": "nuclear medicine bone scan of shoulder", "cid": 19541, "v": "not_exact"}
+{"q": "open reduction internal fixation", "cid": 2480, "v": "exact"}
+{"q": "prognosis", "cid": 38175, "v": "exact"}
+{"q": "specificity", "cid": 26881, "v": "not_exact"}
+{"q": "tricuspid regurgitation velocity", "cid": 7845, "v": "exact"}
+{"q": "tricuspid valve repair", "cid": 36204, "v": "exact"}
+{"q": "well being", "cid": 2923, "v": "exact"}
+{"q": "alertness", "cid": 3465, "v": "exact"}
+{"q": "height", "cid": 8285, "v": "exact"}
+{"q": "intensive care unit admission", "cid": 249, "v": "exact"}
+{"q": "low density lipoprotein cholesterol goal", "cid": 7842, "v": "exact"}
+{"q": "multidisciplinary team consultation", "cid": 3889, "v": "exact"}
+{"q": "postpartum woman", "cid": 35315, "v": "exact"}
+{"q": "psychotropic drug", "cid": 26066, "v": "exact"}
+{"q": "sedentary behavior", "cid": 8047, "v": "exact"}
+{"q": "sodium in serum", "cid": 8684, "v": "exact"}
+{"q": "transfer", "cid": 33051, "v": "exact"}
+{"q": "trichomonas vaginalis infection", "cid": 25544, "v": "exact"}
+{"q": "wasting", "cid": 6423, "v": "not_exact"}
+{"q": "weight management", "cid": 3559, "v": "exact"}
+{"q": "white blood cell count in cerebrospinal fluid", "cid": 2579, "v": "not_exact"}
+{"q": "administration", "cid": 22362, "v": "not_exact"}
+{"q": "breast milk expression", "cid": 26190, "v": "exact"}
+{"q": "dark urine", "cid": 1306, "v": "exact"}
+{"q": "embolization", "cid": 3713, "v": "exact"}
+{"q": "emergency treatment", "cid": 3192, "v": "exact"}
+{"q": "ferritin in serum", "cid": 2060, "v": "exact"}
+{"q": "mitral valve repair", "cid": 3104, "v": "exact"}
+{"q": "neoadjuvant therapy", "cid": 5460, "v": "exact"}
+{"q": "oral administration", "cid": 30329, "v": "exact"}
+{"q": "pharmacological cardioversion", "cid": 2350, "v": "exact"}
+{"q": "positron emission tomography computed tomography with fluorodeoxyglucose", "cid": 4849, "v": "exact"}
+{"q": "reassurance", "cid": 1320, "v": "exact"}
+{"q": "systolic pulmonary artery pressure", "cid": 31343, "v": "exact"}
+{"q": "therapeutic drug monitoring", "cid": 1802, "v": "not_exact"}
+{"q": "trimethoprim sulfamethoxazole", "cid": 2988, "v": "exact"}
+{"q": "cardiovascular magnetic resonance imaging", "cid": 7720, "v": "exact"}
+{"q": "erythrocyte sedimentation rate", "cid": 2566, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography with computed tomography of heart", "cid": 19812, "v": "exact"}
+{"q": "hiv antibody test", "cid": 8435, "v": "exact"}
+{"q": "intravenous fluid resuscitation", "cid": 1362, "v": "exact"}
+{"q": "liver transplantation", "cid": 5862, "v": "exact"}
+{"q": "physical therapy", "cid": 1968, "v": "not_exact"}
+{"q": "prostate specific antigen", "cid": 5300, "v": "exact"}
+{"q": "ultrasound duplex doppler of abdomen", "cid": 19627, "v": "not_exact"}
+{"q": "vascular assessment", "cid": 7770, "v": "not_exact"}
+{"q": "wellbeing", "cid": 3552, "v": "exact"}
+{"q": "arrhythmic syncope", "cid": 7817, "v": "not_exact"}
+{"q": "chronic obstructive pulmonary disease exacerbation", "cid": 3786, "v": "exact"}
+{"q": "digital rectal examination", "cid": 2997, "v": "exact"}
+{"q": "documentation", "cid": 29847, "v": "not_exact"}
+{"q": "drug misuse", "cid": 35780, "v": "exact"}
+{"q": "early pregnancy", "cid": 30185, "v": "exact"}
+{"q": "hearing screening", "cid": 1087, "v": "exact"}
+{"q": "high sensitivity cardiac troponin", "cid": 7693, "v": "exact"}
+{"q": "lithium in serum", "cid": 42229, "v": "exact"}
+{"q": "multidisciplinary team review", "cid": 33436, "v": "not_exact"}
+{"q": "normal saline", "cid": 259, "v": "exact"}
+{"q": "disease severity", "cid": 8104, "v": "exact"}
+{"q": "leg cramp", "cid": 32189, "v": "exact"}
+{"q": "lymph node dissection", "cid": 4840, "v": "exact"}
+{"q": "treatment completion", "cid": 41075, "v": "exact"}
+{"q": "tuberculosis infection control", "cid": 4555, "v": "not_exact"}
+{"q": "acute illness", "cid": 1686, "v": "exact"}
+{"q": "arterial blood gas", "cid": 32785, "v": "exact"}
+{"q": "bipolar depression", "cid": 41317, "v": "exact"}
+{"q": "crackles", "cid": 2855, "v": "exact"}
+{"q": "dispersible tablet", "cid": 26215, "v": "exact"}
+{"q": "free thyroxine", "cid": 396, "v": "exact"}
+{"q": "lactate in serum", "cid": 4342, "v": "exact"}
+{"q": "liver fibrosis", "cid": 8563, "v": "exact"}
+{"q": "multidisciplinary care", "cid": 7549, "v": "exact"}
+{"q": "smoking cessation counselling", "cid": 41641, "v": "exact"}
+{"q": "surgical antibiotic prophylaxis", "cid": 477, "v": "exact"}
+{"q": "symptom assessment", "cid": 3211, "v": "not_exact"}
+{"q": "western blot", "cid": 37615, "v": "exact"}
+{"q": "wheelchair provision", "cid": 32825, "v": "exact"}
+{"q": "acute hypoxaemic respiratory failure", "cid": 27233, "v": "not_exact"}
+{"q": "anti d immunoglobulin", "cid": 25881, "v": "exact"}
+{"q": "aortic root diameter", "cid": 29168, "v": "exact"}
+{"q": "atrioventricular node ablation", "cid": 7920, "v": "exact"}
+{"q": "childhood cancer survivor", "cid": 7184, "v": "not_exact"}
+{"q": "exercize program", "cid": 7771, "v": "exact"}
+{"q": "referral to specialist", "cid": 514, "v": "exact"}
+{"q": "risk benefit analysis", "cid": 28354, "v": "exact"}
+{"q": "social support", "cid": 6417, "v": "exact"}
+{"q": "tertiary care", "cid": 32293, "v": "not_exact"}
+{"q": "topical corticosteroid", "cid": 47, "v": "not_exact"}
+{"q": "treatment plan", "cid": 33661, "v": "not_exact"}
+{"q": "ultrasound transducer", "cid": 34452, "v": "exact"}
+{"q": "written information", "cid": 39141, "v": "exact"}
+{"q": "albumin in serum", "cid": 27076, "v": "exact"}
+{"q": "ambulatory electrocardiogram monitoring", "cid": 7762, "v": "exact"}
+{"q": "anthracycline chemotherapy", "cid": 5210, "v": "exact"}
+{"q": "atazanavir ritonavir", "cid": 26692, "v": "exact"}
+{"q": "atrioventricular reentrant tachycardia", "cid": 7747, "v": "exact"}
+{"q": "comorbidities", "cid": 4000, "v": "exact"}
+{"q": "complex needs", "cid": 34545, "v": "exact"}
+{"q": "electrocardiogram monitoring", "cid": 2395, "v": "not_exact"}
+{"q": "electrocardiography", "cid": 121, "v": "exact"}
+{"q": "fractional exhaled nitric oxide", "cid": 39250, "v": "exact"}
+{"q": "hematocrit", "cid": 2925, "v": "not_exact"}
+{"q": "hygiene", "cid": 4099, "v": "exact"}
+{"q": "integrase inhibitor", "cid": 30876, "v": "exact"}
+{"q": "linen", "cid": 35446, "v": "exact"}
+{"q": "palliative management", "cid": 3897, "v": "exact"}
+{"q": "polymorphic ventricular tachycardia", "cid": 7800, "v": "exact"}
+{"q": "positron emission tomography computed tomography with dotatate from skull base to mid thigh", "cid": 19721, "v": "not_exact"}
+{"q": "botulinum toxin a", "cid": 3117, "v": "exact"}
+{"q": "bronchodilator reversibility", "cid": 1678, "v": "not_exact"}
+{"q": "c reactive protein", "cid": 2764, "v": "exact"}
+{"q": "cardiac resynchronization therapy defibrillator", "cid": 27316, "v": "exact"}
+{"q": "carotid sinus massage", "cid": 7965, "v": "exact"}
+{"q": "catheter removal", "cid": 3331, "v": "exact"}
+{"q": "community support", "cid": 6832, "v": "not_exact"}
+{"q": "computed tomography coronary angiography", "cid": 2403, "v": "exact"}
+{"q": "darunavir ritonavir", "cid": 40059, "v": "exact"}
+{"q": "disease management", "cid": 27150, "v": "not_exact"}
+{"q": "educational intervention", "cid": 24566, "v": "not_exact"}
+{"q": "endurance exercize", "cid": 8098, "v": "not_exact"}
+{"q": "environmental factor", "cid": 26076, "v": "exact"}
+{"q": "fruit and vegetable", "cid": 38709, "v": "exact"}
+{"q": "genitourinary symptom", "cid": 33383, "v": "not_exact"}
+{"q": "grade 4 glioma", "cid": 34113, "v": "exact"}
+{"q": "heart valve", "cid": 34274, "v": "exact"}
+{"q": "hemoglobin in blood", "cid": 1074, "v": "exact"}
+{"q": "hemogram", "cid": 1244, "v": "exact"}
+{"q": "hepatitis b surface antibody", "cid": 41194, "v": "not_exact"}
+{"q": "histology", "cid": 2285, "v": "exact"}
+{"q": "implementation", "cid": 30985, "v": "not_exact"}
+{"q": "induced sputum", "cid": 1797, "v": "exact"}
+{"q": "laboratory testing", "cid": 2073, "v": "exact"}
+{"q": "left main coronary artery stenosis", "cid": 24833, "v": "exact"}
+{"q": "american society of anesthesiologists physical status 1", "cid": 31311, "v": "exact"}
+{"q": "american society of anesthesiologists physical status 2", "cid": 38768, "v": "exact"}
+{"q": "d dimer measurement", "cid": 42206, "v": "exact"}
+{"q": "diabetes education", "cid": 176, "v": "exact"}
+{"q": "diabetes screening", "cid": 284, "v": "exact"}
+{"q": "disinfectant", "cid": 8497, "v": "exact"}
+{"q": "family involvement", "cid": 7652, "v": "not_exact"}
+{"q": "follicle stimulating hormone", "cid": 8331, "v": "not_exact"}
+{"q": "heart failure management", "cid": 3963, "v": "not_exact"}
+{"q": "hepatitis b immunoglobulin", "cid": 8405, "v": "exact"}
+{"q": "herpes simplex virus infection", "cid": 41078, "v": "exact"}
+{"q": "infertility treatment", "cid": 8280, "v": "not_exact"}
+{"q": "isolation room", "cid": 34335, "v": "exact"}
+{"q": "magnetic resonance imaging of cervical and thoracic spine", "cid": 19423, "v": "exact"}
+{"q": "opioid antagonist", "cid": 6875, "v": "exact"}
+{"q": "oral rehydration", "cid": 25452, "v": "exact"}
+{"q": "postpartum", "cid": 35315, "v": "exact"}
+{"q": "premenopausal woman", "cid": 3432, "v": "exact"}
+{"q": "protective clothing", "cid": 37005, "v": "exact"}
+{"q": "seizure control", "cid": 825, "v": "not_exact"}
+{"q": "shockwave lithotripsy", "cid": 9593, "v": "exact"}
+{"q": "simple fracture", "cid": 2485, "v": "exact"}
+{"q": "skin examination", "cid": 4830, "v": "exact"}
+{"q": "temporary transvenous pacing", "cid": 38195, "v": "exact"}
+{"q": "tetanus toxoid", "cid": 2832, "v": "exact"}
+{"q": "fetal movement", "cid": 26055, "v": "exact"}
+{"q": "healthy lifestyle", "cid": 4131, "v": "not_exact"}
+{"q": "hemogram", "cid": 903, "v": "exact"}
+{"q": "holter electrocardiography", "cid": 30726, "v": "exact"}
+{"q": "lifestyle advice", "cid": 4131, "v": "not_exact"}
+{"q": "liver lesion", "cid": 8785, "v": "exact"}
+{"q": "manufacturer", "cid": 33557, "v": "not_exact"}
+{"q": "neonatal infection", "cid": 41870, "v": "exact"}
+{"q": "ovarian stimulation", "cid": 40883, "v": "exact"}
+{"q": "palpable breast mass", "cid": 3867, "v": "exact"}
+{"q": "prematurity", "cid": 849, "v": "exact"}
+{"q": "prostacyclin analogue", "cid": 31700, "v": "not_exact"}
+{"q": "radioactive iodine", "cid": 7289, "v": "exact"}
+{"q": "responsive feeding", "cid": 8311, "v": "exact"}
+{"q": "rodent control", "cid": 8526, "v": "not_exact"}
+{"q": "second trimester", "cid": 5535, "v": "exact"}
+{"q": "seizure freedom", "cid": 831, "v": "exact"}
+{"q": "smokeless tobacco use", "cid": 24396, "v": "exact"}
+{"q": "soil transmitted helminth infection", "cid": 28997, "v": "exact"}
+{"q": "surgical margin", "cid": 31929, "v": "exact"}
+{"q": "survival", "cid": 7035, "v": "exact"}
+{"q": "tissue sampling", "cid": 5379, "v": "exact"}
+{"q": "total cholesterol", "cid": 32205, "v": "exact"}
+{"q": "triglyceride in serum", "cid": 39070, "v": "exact"}
+{"q": "troponin", "cid": 1545, "v": "exact"}
+{"q": "respiratory paralysis", "cid": 27818, "v": "exact"}
+{"q": "severe mitral stenosis", "cid": 33821, "v": "exact"}
+{"q": "subcutaneous injection", "cid": 38412, "v": "exact"}
+{"q": "supine position", "cid": 36745, "v": "exact"}
+{"q": "taxane", "cid": 4631, "v": "exact"}
+{"q": "total serum bilirubin", "cid": 815, "v": "exact"}
+{"q": "tricuspid valve replacement", "cid": 7883, "v": "exact"}
+{"q": "unresectable disease", "cid": 5280, "v": "exact"}
+{"q": "upright position", "cid": 3721, "v": "not_exact"}
+{"q": "wound closure", "cid": 3477, "v": "exact"}
+{"q": "amniotic fluid volume", "cid": 34584, "v": "exact"}
+{"q": "aortic valve repair", "cid": 7869, "v": "exact"}
+{"q": "autologous hematopoietic cell transplantation", "cid": 4883, "v": "exact"}
+{"q": "automated auditory brainstem response", "cid": 8542, "v": "exact"}
+{"q": "computed tomography enterography", "cid": 2283, "v": "exact"}
+{"q": "conscientious objection", "cid": 36500, "v": "not_exact"}
+{"q": "core biopsy", "cid": 3881, "v": "exact"}
+{"q": "dipstick test", "cid": 3982, "v": "exact"}
+{"q": "electrolytes", "cid": 2102, "v": "exact"}
+{"q": "end of life care", "cid": 27084, "v": "not_exact"}
+{"q": "exacerbation of chronic obstructive pulmonary disease", "cid": 3786, "v": "exact"}
+{"q": "factor xa inhibitor", "cid": 8057, "v": "exact"}
+{"q": "fasting plasma glucose measurement", "cid": 212, "v": "exact"}
+{"q": "fertility treatment", "cid": 21301, "v": "not_exact"}
+{"q": "fetal growth", "cid": 27952, "v": "exact"}
+{"q": "tuberculosis meningitis", "cid": 2239, "v": "exact"}
+{"q": "who stage", "cid": 33870, "v": "exact"}
+{"q": "antipsychotic therapy", "cid": 33949, "v": "exact"}
+{"q": "breastfeeding cessation", "cid": 8238, "v": "not_exact"}
+{"q": "central adiposity", "cid": 26177, "v": "exact"}
+{"q": "computed tomography of chest with contrast", "cid": 2156, "v": "exact"}
+{"q": "copper intrauterine device", "cid": 33549, "v": "exact"}
+{"q": "coronary stent placement", "cid": 26892, "v": "exact"}
+{"q": "coverall", "cid": 27887, "v": "exact"}
+{"q": "dialysis", "cid": 3579, "v": "exact"}
+{"q": "disease monitoring", "cid": 7292, "v": "not_exact"}
+{"q": "dopamine agonist", "cid": 7244, "v": "exact"}
+{"q": "external fixator", "cid": 2470, "v": "exact"}
+{"q": "eye movement desensitization and reprocessing", "cid": 26142, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography with computed tomography", "cid": 4849, "v": "exact"}
+{"q": "folfirinox regimen", "cid": 4986, "v": "exact"}
+{"q": "follow up appointment", "cid": 25914, "v": "not_exact"}
+{"q": "hemodynamic compromize", "cid": 566, "v": "exact"}
+{"q": "idiopathic ventricular fibrillation", "cid": 26853, "v": "not_exact"}
+{"q": "infection prevention", "cid": 4555, "v": "exact"}
+{"q": "intravenous access", "cid": 821, "v": "exact"}
+{"q": "intravenous bolus", "cid": 1711, "v": "exact"}
+{"q": "labour augmentation", "cid": 28097, "v": "exact"}
+{"q": "liver metastasis", "cid": 5434, "v": "exact"}
+{"q": "maximal exercize test", "cid": 8092, "v": "exact"}
+{"q": "left ventricular dilatation", "cid": 7152, "v": "exact"}
+{"q": "magnesium in serum", "cid": 41546, "v": "exact"}
+{"q": "marburg disease", "cid": 37987, "v": "exact"}
+{"q": "nevirapine prophylaxis", "cid": 3474, "v": "not_exact"}
+{"q": "particulate respirator", "cid": 31144, "v": "exact"}
+{"q": "peak expiratory flow variability", "cid": 32872, "v": "exact"}
+{"q": "peripheral blood smear", "cid": 813, "v": "exact"}
+{"q": "permanent pacemaker", "cid": 28582, "v": "exact"}
+{"q": "permanent pacemaker implantation", "cid": 7980, "v": "exact"}
+{"q": "pneumocystis pneumonia", "cid": 8248, "v": "exact"}
+{"q": "practitioner", "cid": 31331, "v": "exact"}
+{"q": "professional development", "cid": 34513, "v": "exact"}
+{"q": "prostate biopsy", "cid": 5791, "v": "exact"}
+{"q": "recovery position", "cid": 33294, "v": "exact"}
+{"q": "social problem", "cid": 35528, "v": "exact"}
+{"q": "specimen referral", "cid": 37871, "v": "exact"}
+{"q": "symphysis fundal height measurement", "cid": 3376, "v": "exact"}
+{"q": "transition to adult care", "cid": 27873, "v": "exact"}
+{"q": "twin to twin transfusion syndrome", "cid": 25985, "v": "exact"}
+{"q": "typhoid", "cid": 1349, "v": "exact"}
+{"q": "wearable cardioverter defibrillator", "cid": 7830, "v": "exact"}
+{"q": "acute severe asthma", "cid": 1693, "v": "exact"}
+{"q": "altered sensorium", "cid": 246, "v": "exact"}
+{"q": "amoxicillin clavulanic acid", "cid": 1171, "v": "exact"}
+{"q": "antiarrhythmic", "cid": 25309, "v": "exact"}
+{"q": "unresectable", "cid": 5280, "v": "exact"}
+{"q": "weight", "cid": 163, "v": "exact"}
+{"q": "breastfeeding counseling", "cid": 35452, "v": "exact"}
+{"q": "chills", "cid": 4037, "v": "exact"}
+{"q": "diabetes management", "cid": 28201, "v": "not_exact"}
+{"q": "dimercaptosuccinic acid renal scan", "cid": 5298, "v": "not_exact"}
+{"q": "ebola disease", "cid": 32275, "v": "exact"}
+{"q": "fluoride positron emission tomography computed tomography whole body", "cid": 19548, "v": "exact"}
+{"q": "fundal height", "cid": 35693, "v": "exact"}
+{"q": "good appetite", "cid": 1421, "v": "exact"}
+{"q": "harmful alcohol use", "cid": 1337, "v": "exact"}
+{"q": "height measurement", "cid": 162, "v": "exact"}
+{"q": "hepatitis b virus deoxyribonucleic acid", "cid": 8402, "v": "exact"}
+{"q": "hepatitis c virus load", "cid": 28277, "v": "exact"}
+{"q": "hysterosalpingography", "cid": 3043, "v": "not_exact"}
+{"q": "intermittent pneumatic compression", "cid": 7395, "v": "exact"}
+{"q": "intravenous fluid bolus", "cid": 1711, "v": "exact"}
+{"q": "lead poisoning", "cid": 29104, "v": "exact"}
+{"q": "meconium", "cid": 25951, "v": "not_exact"}
+{"q": "microsatellite instability high", "cid": 4996, "v": "exact"}
+{"q": "nitrate", "cid": 2396, "v": "exact"}
+{"q": "no response", "cid": 5136, "v": "exact"}
+{"q": "papilledema", "cid": 2245, "v": "exact"}
+{"q": "patient reported outcome measure", "cid": 4821, "v": "exact"}
+{"q": "professional education", "cid": 35804, "v": "exact"}
+{"q": "non binary person", "cid": 27719, "v": "exact"}
+{"q": "nutritional requirement", "cid": 29724, "v": "exact"}
+{"q": "opioid agonist", "cid": 3538, "v": "exact"}
+{"q": "outreach service", "cid": 30887, "v": "exact"}
+{"q": "patient counseling", "cid": 4715, "v": "exact"}
+{"q": "patient isolation", "cid": 26330, "v": "not_exact"}
+{"q": "poor treatment response", "cid": 3077, "v": "exact"}
+{"q": "proprotein convertase subtilisin kexin type 9 inhibitor", "cid": 7837, "v": "exact"}
+{"q": "reagent", "cid": 40324, "v": "exact"}
+{"q": "resectable", "cid": 5328, "v": "exact"}
+{"q": "saline solution", "cid": 259, "v": "exact"}
+{"q": "score2 risk calculator", "cid": 26921, "v": "exact"}
+{"q": "second hand smoke exposure", "cid": 38816, "v": "exact"}
+{"q": "serum calcium", "cid": 316, "v": "exact"}
+{"q": "st elevation myocardial infarction", "cid": 2383, "v": "exact"}
+{"q": "tuberculosis notification", "cid": 8626, "v": "exact"}
+{"q": "ultrasound of kidneys and bladder retroperitoneal", "cid": 19709, "v": "not_exact"}
+{"q": "adverse effects", "cid": 3212, "v": "exact"}
+{"q": "alpha 2 adrenergic agonist", "cid": 25270, "v": "exact"}
+{"q": "anal cancer", "cid": 38946, "v": "exact"}
+{"q": "aortic root replacement", "cid": 42929, "v": "exact"}
+{"q": "atrial fibrillation ablation", "cid": 39234, "v": "exact"}
+{"q": "biliary obstruction", "cid": 1333, "v": "exact"}
+{"q": "blood film", "cid": 813, "v": "exact"}
+{"q": "bone", "cid": 4261, "v": "exact"}
+{"q": "arterial blood gas", "cid": 1508, "v": "exact"}
+{"q": "assisted ventilation", "cid": 37594, "v": "exact"}
+{"q": "cardiac computed tomography angiography", "cid": 7777, "v": "not_exact"}
+{"q": "cardiovascular magnetic resonance", "cid": 7720, "v": "exact"}
+{"q": "chemistry profile", "cid": 5273, "v": "exact"}
+{"q": "complete blood count with differential", "cid": 3789, "v": "exact"}
+{"q": "concurrent chemoradiation", "cid": 4864, "v": "exact"}
+{"q": "cutaneous melanoma", "cid": 5269, "v": "exact"}
+{"q": "dietary assessment", "cid": 32630, "v": "exact"}
+{"q": "emergency management plan", "cid": 7559, "v": "not_exact"}
+{"q": "external fixator application", "cid": 2470, "v": "exact"}
+{"q": "fluorodeoxyglucose positron emission tomography with computed tomography", "cid": 34339, "v": "exact"}
+{"q": "folfirinox", "cid": 4986, "v": "exact"}
+{"q": "glucose monitoring", "cid": 792, "v": "exact"}
+{"q": "growth assessment", "cid": 8295, "v": "exact"}
+{"q": "health record", "cid": 39639, "v": "not_exact"}
+{"q": "hepatitis c virus rna detection", "cid": 31185, "v": "exact"}
+{"q": "hiv assay", "cid": 8233, "v": "not_exact"}
+{"q": "inhaler technique", "cid": 7611, "v": "exact"}
+{"q": "international normalized ratio monitoring", "cid": 38849, "v": "exact"}
+{"q": "intravenous administration", "cid": 36256, "v": "exact"}
+{"q": "laparoscopic hernia repair", "cid": 2119, "v": "exact"}
+{"q": "lipoprotein a", "cid": 40622, "v": "not_exact"}
+{"q": "milk expression", "cid": 26190, "v": "exact"}
+{"q": "mindfulness based stress reduction", "cid": 7187, "v": "exact"}
+{"q": "doxorubicin bleomycin vinblastine dacarbazine", "cid": 6188, "v": "exact"}
+{"q": "drug exposure", "cid": 741, "v": "exact"}
+{"q": "education and training", "cid": 4450, "v": "exact"}
+{"q": "embryo", "cid": 36942, "v": "exact"}
+{"q": "end of treatment", "cid": 4263, "v": "exact"}
+{"q": "endometrial thickness", "cid": 3039, "v": "exact"}
+{"q": "endoscopic submucosal dissection", "cid": 6015, "v": "not_exact"}
+{"q": "estrogen receptor positive", "cid": 5836, "v": "not_exact"}
+{"q": "extravasation", "cid": 36531, "v": "not_exact"}
+{"q": "financial assistance", "cid": 28979, "v": "not_exact"}
+{"q": "fluid balance", "cid": 38965, "v": "not_exact"}
+{"q": "foot examination", "cid": 189, "v": "exact"}
+{"q": "fracture reduction", "cid": 2462, "v": "exact"}
+{"q": "glucose in urine", "cid": 36501, "v": "exact"}
+{"q": "hair loss", "cid": 384, "v": "exact"}
+{"q": "health", "cid": 2774, "v": "not_exact"}
+{"q": "health behavior", "cid": 41962, "v": "exact"}
+{"q": "household member", "cid": 6038, "v": "not_exact"}
+{"q": "humidification", "cid": 24221, "v": "exact"}
+{"q": "infantile epileptic spasms", "cid": 38861, "v": "exact"}
+{"q": "intracerebral hemorrhage", "cid": 1850, "v": "not_exact"}
+{"q": "intrapartum antibiotic prophylaxis", "cid": 477, "v": "not_exact"}
+{"q": "intraperitoneal chemotherapy", "cid": 5108, "v": "exact"}
+{"q": "lymph node tuberculosis", "cid": 1798, "v": "exact"}
+{"q": "magnetic resonance imaging of head and orbits without contrast", "cid": 19568, "v": "exact"}
+{"q": "mobility impairment", "cid": 39466, "v": "exact"}
+{"q": "multidisciplinary consultation", "cid": 3889, "v": "exact"}
+{"q": "organ transplantation", "cid": 4816, "v": "not_exact"}
+{"q": "oxygenation", "cid": 37367, "v": "not_exact"}
+{"q": "palliative radiotherapy", "cid": 42294, "v": "exact"}
+{"q": "patient health questionnaire 9", "cid": 5903, "v": "exact"}
+{"q": "postnatal contact", "cid": 42017, "v": "exact"}
+{"q": "random plasma glucose", "cid": 211, "v": "exact"}
+{"q": "reduction", "cid": 2854, "v": "not_exact"}
+{"q": "rehabilitation plan", "cid": 35140, "v": "exact"}
+{"q": "specimen transport", "cid": 30907, "v": "exact"}
+{"q": "strength training", "cid": 7587, "v": "not_exact"}
+{"q": "sulfamethoxazole and trimethoprim", "cid": 22395, "v": "exact"}
+{"q": "superior vena cava obstruction", "cid": 28188, "v": "exact"}
+{"q": "toe brachial index", "cid": 34879, "v": "exact"}
+{"q": "tongue swab", "cid": 30169, "v": "exact"}
+{"q": "transgender woman", "cid": 35944, "v": "exact"}
+{"q": "transvaginal ultrasonography", "cid": 411, "v": "exact"}
+{"q": "ultrasound of bladder", "cid": 40776, "v": "exact"}
+{"q": "valvular disease", "cid": 7153, "v": "exact"}
+{"q": "vascular invasion", "cid": 6125, "v": "exact"}
+{"q": "vasospastic angina", "cid": 27503, "v": "exact"}
+{"q": "who clinical stage", "cid": 28164, "v": "exact"}
+{"q": "xray", "cid": 21, "v": "exact"}
+{"q": "abacavir and lamivudine", "cid": 39748, "v": "exact"}
+{"q": "action plan", "cid": 40045, "v": "exact"}
+{"q": "adenomyosis", "cid": 702, "v": "exact"}
+{"q": "aldosterone antagonist", "cid": 2428, "v": "exact"}
+{"q": "antenatal corticosteroid", "cid": 42807, "v": "not_exact"}
+{"q": "antimicrobial susceptibility", "cid": 1630, "v": "exact"}
+{"q": "aortic root aneurysm", "cid": 7686, "v": "exact"}
+{"q": "balloon aortic valvuloplasty", "cid": 27245, "v": "not_exact"}
+{"q": "blood glucose self monitoring", "cid": 177, "v": "exact"}
+{"q": "blood specimen collection", "cid": 9183, "v": "exact"}
+{"q": "cancer screening", "cid": 6036, "v": "exact"}
+{"q": "cardiology referral", "cid": 227, "v": "exact"}
+{"q": "care programme approach", "cid": 37240, "v": "not_exact"}
+{"q": "cervical ripening", "cid": 25979, "v": "exact"}
+{"q": "chloride in serum", "cid": 34220, "v": "exact"}
+{"q": "cholesterol in serum", "cid": 33700, "v": "exact"}
+{"q": "circulation", "cid": 954, "v": "exact"}
+{"q": "cognitive rehabilitation", "cid": 6415, "v": "exact"}
+{"q": "continuous glucose monitoring", "cid": 37347, "v": "exact"}
+{"q": "drug induced pulmonary arterial hypertension", "cid": 7849, "v": "exact"}
+{"q": "fasting blood sugar", "cid": 1464, "v": "exact"}
+{"q": "fasting glucose", "cid": 212, "v": "exact"}
+{"q": "fasting plasma glucose", "cid": 241, "v": "exact"}
+{"q": "fluid accumulation", "cid": 2909, "v": "exact"}
+{"q": "fluid therapy", "cid": 3745, "v": "exact"}
+{"q": "fresh frozen plasma transfusion", "cid": 3550, "v": "exact"}
+{"q": "radiation exposure", "cid": 28824, "v": "not_exact"}
+{"q": "rapid hiv test", "cid": 2291, "v": "exact"}
+{"q": "referral service", "cid": 28208, "v": "exact"}
+{"q": "resectable disease", "cid": 5328, "v": "exact"}
+{"q": "risk benefit assessment", "cid": 28354, "v": "exact"}
+{"q": "shunt closure", "cid": 39360, "v": "exact"}
+{"q": "sickness absence", "cid": 26852, "v": "exact"}
+{"q": "skin incision", "cid": 36732, "v": "exact"}
+{"q": "social circumstances", "cid": 33446, "v": "exact"}
+{"q": "swallowing assessment", "cid": 25632, "v": "exact"}
+{"q": "systolic blood pressure target", "cid": 7797, "v": "exact"}
+{"q": "text messaging", "cid": 39025, "v": "exact"}
+{"q": "thyroglobulin antibody", "cid": 6073, "v": "exact"}
+{"q": "transcutaneous bilirubinometry", "cid": 819, "v": "not_exact"}
+{"q": "treatment response", "cid": 2306, "v": "exact"}
+{"q": "triglyceride", "cid": 25532, "v": "exact"}
+{"q": "tuberculosis programme", "cid": 31279, "v": "exact"}
+{"q": "ultrasound of pancreas", "cid": 42532, "v": "exact"}
+{"q": "vasopressor", "cid": 24725, "v": "exact"}
+{"q": "abnormal electrocardiogram", "cid": 3531, "v": "exact"}
+{"q": "abortifacient", "cid": 28303, "v": "not_exact"}
+{"q": "abvd regimen", "cid": 6188, "v": "exact"}
+{"q": "advanced fibrosis", "cid": 33752, "v": "exact"}
+{"q": "advanced ovarian cancer", "cid": 6686, "v": "not_exact"}
+{"q": "alanine aminotransferase", "cid": 275, "v": "exact"}
+{"q": "general waste", "cid": 35345, "v": "exact"}
+{"q": "hemorrhage control", "cid": 1514, "v": "exact"}
+{"q": "hepatitis c antibody", "cid": 3671, "v": "exact"}
+{"q": "her2 negative", "cid": 31153, "v": "exact"}
+{"q": "hydrocele", "cid": 2674, "v": "exact"}
+{"q": "hyperactivity", "cid": 34780, "v": "exact"}
+{"q": "independent living", "cid": 28757, "v": "not_exact"}
+{"q": "laboratory personnel", "cid": 32564, "v": "exact"}
+{"q": "lateral flow lipoarabinomannan test", "cid": 8624, "v": "exact"}
+{"q": "leg elevation", "cid": 2137, "v": "exact"}
+{"q": "low density lipoprotein cholesterol target", "cid": 26868, "v": "exact"}
+{"q": "medical management", "cid": 2160, "v": "exact"}
+{"q": "medical review", "cid": 7175, "v": "exact"}
+{"q": "medication dispensing", "cid": 41216, "v": "exact"}
+{"q": "monomorphic ventricular tachycardia", "cid": 37507, "v": "exact"}
+{"q": "nutritional intervention", "cid": 3987, "v": "exact"}
+{"q": "patient participation", "cid": 8002, "v": "not_exact"}
+{"q": "patient positioning", "cid": 985, "v": "exact"}
+{"q": "physical injury", "cid": 1534, "v": "not_exact"}
+{"q": "potassium", "cid": 219, "v": "exact"}
+{"q": "prolactin in serum", "cid": 6572, "v": "exact"}
+{"q": "pulmonary valve replacement", "cid": 42560, "v": "exact"}
+{"q": "qt interval measurement", "cid": 38077, "v": "not_exact"}
+{"q": "quality control", "cid": 29923, "v": "not_exact"}
+{"q": "quality of care", "cid": 42794, "v": "not_exact"}
+{"q": "magnetic resonance imaging of heart with function and vasodilator stress perfusion with contrast", "cid": 19439, "v": "exact"}
+{"q": "malnutrition", "cid": 3682, "v": "not_exact"}
+{"q": "medical evaluation", "cid": 7175, "v": "exact"}
+{"q": "medication change", "cid": 30580, "v": "exact"}
+{"q": "medication history", "cid": 33486, "v": "exact"}
+{"q": "mobile radiography", "cid": 21, "v": "not_exact"}
+{"q": "nipple discharge", "cid": 5343, "v": "exact"}
+{"q": "nutritional supplementation", "cid": 3987, "v": "exact"}
+{"q": "open reduction internal fixation", "cid": 2502, "v": "exact"}
+{"q": "oral care", "cid": 8465, "v": "exact"}
+{"q": "parathyroid hormone", "cid": 28343, "v": "exact"}
+{"q": "prior radiation therapy", "cid": 1221, "v": "not_exact"}
+{"q": "proximal left anterior descending artery stenosis", "cid": 29746, "v": "exact"}
+{"q": "psychosocial stimulation", "cid": 7101, "v": "not_exact"}
+{"q": "rituximab cyclophosphamide doxorubicin vincristine prednisone", "cid": 4972, "v": "exact"}
+{"q": "search", "cid": 24180, "v": "exact"}
+{"q": "severe mitral regurgitation", "cid": 2407, "v": "exact"}
+{"q": "sore", "cid": 25359, "v": "exact"}
+{"q": "stage iii", "cid": 5134, "v": "exact"}
+{"q": "supported accommodation", "cid": 32989, "v": "exact"}
+{"q": "symptomatic hypotension", "cid": 642, "v": "not_exact"}
+{"q": "alanine aminotransferase abnormal", "cid": 8394, "v": "exact"}
+{"q": "aminotransferase platelet ratio index", "cid": 8204, "v": "exact"}
+{"q": "atazanavir ritonavir", "cid": 40532, "v": "exact"}
+{"q": "autologous hematopoietic stem cell transplantation", "cid": 4883, "v": "exact"}
+{"q": "blood glucose", "cid": 1710, "v": "exact"}
+{"q": "blood ph", "cid": 294, "v": "exact"}
+{"q": "cardiac evaluation", "cid": 1553, "v": "not_exact"}
+{"q": "cardiac resynchronization therapy pacemaker", "cid": 40046, "v": "exact"}
+{"q": "catch up vaccination", "cid": 3070, "v": "not_exact"}
+{"q": "central nervous system disease", "cid": 4971, "v": "exact"}
+{"q": "cerebrospinal fluid drainage", "cid": 5510, "v": "exact"}
+{"q": "cerebrospinal fluid white blood cell count", "cid": 2579, "v": "not_exact"}
+{"q": "chest tube insertion", "cid": 1530, "v": "exact"}
+{"q": "child development", "cid": 37286, "v": "exact"}
+{"q": "community rehabilitation", "cid": 34514, "v": "not_exact"}
+{"q": "community support", "cid": 33217, "v": "exact"}
+{"q": "computed tomography arthrography of knee", "cid": 9267, "v": "exact"}
+{"q": "corrected age", "cid": 40004, "v": "exact"}
+{"q": "crisis plan", "cid": 31314, "v": "exact"}
+{"q": "culprit lesion", "cid": 2938, "v": "exact"}
+{"q": "deep sedation", "cid": 32107, "v": "not_exact"}
+{"q": "defervescence", "cid": 8253, "v": "exact"}
+{"q": "discharge from care", "cid": 36575, "v": "exact"}
+{"q": "distant metastasis", "cid": 5307, "v": "exact"}
+{"q": "donor insemination", "cid": 42963, "v": "exact"}

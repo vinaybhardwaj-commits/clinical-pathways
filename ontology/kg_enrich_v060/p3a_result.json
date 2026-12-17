@@ -1,0 +1,34 @@
+{
+ "tier1_mentions": 2343,
+ "rejected_total": 1611,
+ "accepted_to_rejected": 841,
+ "needs_review_to_rejected": 770,
+ "unbound_flagged": 732,
+ "by_rule": {
+  "T1c_functional_training_staff": 319,
+  "T1a_bare_programmatic": 828,
+  "T1d_guideline_document_reference": 201,
+  "T1b_staff_training_supervision": 230,
+  "T1e_metadata_supplier_concept": 33
+ },
+ "by_rule_status": {
+  "needs_review|T1c_functional_training_staff": 107,
+  "accepted|T1a_bare_programmatic": 462,
+  "needs_review|T1d_guideline_document_reference": 119,
+  "needs_review|T1a_bare_programmatic": 366,
+  "needs_review|T1b_staff_training_supervision": 167,
+  "accepted|T1d_guideline_document_reference": 82,
+  "accepted|T1c_functional_training_staff": 212,
+  "needs_review|T1e_metadata_supplier_concept": 11,
+  "accepted|T1e_metadata_supplier_concept": 22,
+  "accepted|T1b_staff_training_supervision": 63
+ },
+ "by_source": {
+  "ICMR": 5,
+  "NCCN": 6,
+  "WHO": 856,
+  "NICE": 293,
+  "SIGN": 64,
+  "ESC": 37
+ }
+}
