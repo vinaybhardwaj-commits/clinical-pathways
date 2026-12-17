@@ -1,0 +1,713 @@
+#1 [ICMR] nonclinical | 'Mobile Apps'
+   gold: []
+   E1: []
+   E2 m0: 'Mobile Apps' q='mobile application' action -> NONE (pool 14, exact_in_pool=False)
+
+#2 [ICMR] clinical | 'Treat for cutaneous TB'
+   gold: ['cutaneous tuberculosis']
+   E1: [('cutaneous TB', 'SNOMED', 'Acute miliary cutaneous tuberculosis'), ('Pulmonary TB', 'SNOMED', 'Pulmonary tuberculosis'), ('DR-TB', 'SNOMED', 'Drug resistant tuberculosis'), ('steroids', 'SNOMED', 'Steroid')]
+   E2 m1: 'Treat for cutaneous TB' q='treatment of cutaneous tuberculosis' action -> SNOMED 66986005 Tuberculosis of skin (disorder) [sub_exact]
+   E2 m2: 'Pulmonary TB' q='pulmonary tuberculosis' condition -> SNOMED 154283005 Pulmonary tuberculosis (disorder) [exact]
+   E2 m3: 'DR-TB' q='drug-resistant tuberculosis' condition -> SNOMED 423709000 Drug resistant tuberculosis (disorder) [exact]
+   E2 m4: 'steroids' q='steroid' drug_class -> SNOMED 116566001 Steroid (substance) [exact]
+
+#3 [ICMR] nonclinical | 'Because of quick results, it has high abuse potential'
+   gold: []
+   E1: []
+
+#4 [ICMR] nonclinical | 'Treat'
+   gold: []
+   E1: []
+   E2 m5: 'Treat' q='treatment' action -> SNOMED 7922000 General treatment (procedure) [fts]
+
+#5 [ICMR] clinical | '2 mL/kg 10% calcium gluconate IV, diluted 1:1 with D5, D10 or DW over 10 min under cardiac monitoring'
+   gold: ['calcium gluconate', 'cardiac monitoring']
+   E1: [('calcium gluconate IV', 'RxNorm', 'calcium gluconate'), ('cardiac monitoring', 'SNOMED', 'Cardiac monitoring'), ('ionized Calcium', 'LOINC', 'Calcium.ionized [Mass/volume] in Serum or Plasma'), ('seizures', 'SNOMED', 'Seizure')]
+   E2 m6: 'calcium gluconate' q='calcium gluconate' drug -> RXNORM 1908 calcium gluconate (ingredient) [exact]
+   E2 m7: 'ionized Calcium' q='ionized calcium' lab -> LOINC 12180-6 Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE) (None) [fts]
+   E2 m8: 'seizures' q='seizure' symptom -> SNOMED 91175000 Seizure (finding) [exact]
+
+#6 [ICMR] clinical | 'Treatment for acute bleeding episode'
+   gold: ['bleeding', 'tranexamic acid']
+   E1: [('Tranexamic acid', 'RxNorm', 'tranexamic acid')]
+   E2 m9: 'Treatment for acute bleeding episode' q='treatment of acute bleeding' action -> NONE (pool 20, exact_in_pool=False)
+   E2 m10: 'Tranexamic acid' q='tranexamic acid' drug -> RXNORM 10691 tranexamic acid (ingredient) [exact]
+   E2 m11: 'Blood transfusion' q='blood transfusion' procedure -> SNOMED 116859006 Transfusion of blood product (procedure) [exact]
+   E2 m12: 'Hb' q='hemoglobin' lab -> LOINC 110885-1 Hemoglobin [Measurement] in Blood (None) [exact]
+
+#7 [ICMR] clinical | 'Antibiotic - which, when and for how long?'
+   gold: ['antibiotic']
+   E1: [('Cephalosporin', 'SNOMED', 'Cephalosporin'), ('cefuroxime', 'RxNorm', 'cefuroxime'), ('aminoglycoside', 'SNOMED', 'Aminoglycoside antibacterial'), ('gentamycin', 'RxNorm', 'gentamicin')]
+   E2 m13: 'Antibiotic' q='antibiotic' drug_class -> NONE (pool 14, exact_in_pool=False)
+   E2 m14: 'Cephalosporin' q='cephalosporin' drug_class -> SNOMED 764147003 Cephalosporin (substance) [exact]
+   E2 m15: 'cefuroxime' q='cefuroxime' drug -> RXNORM 2194 cefuroxime (ingredient) [exact]
+   E2 m16: 'aminoglycoside' q='aminoglycoside' drug_class -> SNOMED 14443002 Aminoglycoside antibacterial (substance) [fts]
+   E2 m17: 'gentamycin' q='gentamicin' drug -> RXNORM 1596450 gentamicin (ingredient) [exact]
+
+#8 [ICMR] clinical | '*Rapid correction of sodium is not advisable as it may lead to central pontine myelinosis'
+   gold: ['central pontine myelinolysis']
+   E1: [('sodium', 'RxNorm', 'sodium')]
+   E2 m18: 'Rapid correction of sodium' q='rapid sodium correction' action -> NONE (pool 16, exact_in_pool=False)
+   E2 m19: 'central pontine myelinosis' q='central pontine myelinolysis' condition -> SNOMED 6807001 Central pontine myelinolysis (disorder) [exact]
+
+#9 [ICMR] nonclinical | 'Unstable'
+   gold: []
+   E1: [('cholecystostomy', 'SNOMED', 'Cholecystostomy'), ('Lap cholecystectomy', 'SNOMED', 'Laparoscopic cholecystectomy')]
+   E2 m20: 'cholecystostomy' q='cholecystostomy' procedure -> SNOMED 35241000 Cholecystostomy (procedure) [exact]
+   E2 m21: 'Lap cholecystectomy' q='laparoscopic cholecystectomy' procedure -> SNOMED 45595009 Laparoscopic cholecystectomy (procedure) [exact]
+
+#10 [ICMR] clinical | 'Severe pancreatitis'
+   gold: ['severe pancreatitis']
+   E1: [('Lap cholecystectomy', 'SNOMED', 'Laparoscopic cholecystectomy')]
+   E2 m22: 'Severe pancreatitis' q='severe pancreatitis' condition -> NONE (pool 14, exact_in_pool=False)
+   E2 m23: 'Lap cholecystectomy' q='laparoscopic cholecystectomy' procedure -> SNOMED 45595009 Laparoscopic cholecystectomy (procedure) [exact]
+
+#11 [ICMR] clinical | 'DIAGNOSIS: DYSENTERY'
+   gold: ['dysentery']
+   E1: [('DYSENTERY', 'SNOMED', 'Amebic dysentery (disorder)'), ('Refer to hospital', 'SNOMED', 'Referral to hospital')]
+   E2 m24: 'DYSENTERY' q='dysentery' condition -> SNOMED 46799006 Dysenteric diarrhea (disorder) (disorder) [exact]
+   E2 m25: 'Refer to hospital' q='referral to hospital' action -> SNOMED 310449005 Referral to hospital (procedure) [exact]
+
+#12 [ICMR] clinical | 'Surgery'
+   gold: ['surgery']
+   E1: [('Surgery', 'SNOMED', 'Surgery')]
+   E2 m26: 'Surgery' q='surgery' procedure -> SNOMED 387713003 Surgical procedure (procedure) [exact]
+
+#13 [ICMR] clinical | 'Refer for FNAB'
+   gold: ['fine needle aspiration biopsy']
+   E1: []
+   E2 m27: 'Refer for FNAB' q='referral for fine needle aspiration biopsy' action -> SNOMED 48635004 Fine needle biopsy (procedure) [sub_exact]
+
+#14 [ICMR] nonclinical | 'SHARED DECISION MAKING'
+   gold: []
+   E1: []
+   E2 m28: 'SHARED DECISION MAKING' q='shared decision making' action -> SNOMED 247583006 Decision making (observable entity) [sub_exact]
+
+#15 [ICMR] clinical | 'Chest USG for quantifying effusion'
+   gold: ['chest ultrasound', 'pleural effusion']
+   E1: [('Chest USG for quantifying effusion', 'LOINC', 'US Chest - left'), ('effusion', 'SNOMED', 'Effusion')]
+   E2 m29: 'Chest USG for quantifying effusion' q='ultrasonography of chest' imaging -> SNOMED 13801000087100 Ultrasonography of chest and axilla (procedure) [fts]
+   E2 m30: 'effusion' q='effusion' condition -> SNOMED 41699000 Effusion (morphologic abnormality) [exact]
+
+#16 [ICMR] clinical | 'Is there Hypotension?, Tachycardia?, Respiratory Distress?'
+   gold: ['hypotension', 'tachycardia', 'respiratory distress']
+   E1: [('Hypotension', 'ICD10', 'Hypotension'), ('Tachycardia', 'SNOMED', 'Tachycardia'), ('Respiratory Distress', 'SNOMED', 'Respiratory distress')]
+   E2 m31: 'Hypotension' q='hypotension' symptom -> SNOMED 45007003 Low blood pressure (disorder) [exact]
+   E2 m32: 'Tachycardia' q='tachycardia' symptom -> SNOMED 3424008 Tachycardia (finding) [exact]
+   E2 m33: 'Respiratory Distress' q='respiratory distress' symptom -> SNOMED 271825005 Respiratory distress (finding) [exact]
+
+#17 [ICMR] clinical | 'TREATMENT IN CHILDREN'
+   gold: ['antifungal']
+   E1: [('anti fungal creams', 'RxNorm', 'clotrimazole Topical Cream [Cruex Antifungal]'), ('topical antifungals', 'RxNorm', 'Terpenicol Antifungal Topical Product'), ('Terbinafine', 'RxNorm', 'terbinafine')]
+   E2 m34: 'anti fungal creams' q='antifungal agent' drug -> SNOMED 373219008 Antifungal (substance) [sub_exact]
+   E2 m35: 'topical antifungals' q='antifungal agent' drug -> SNOMED 373219008 Antifungal (substance) [sub_exact]
+   E2 m36: 'Oral antifungals' q='antifungal agent' drug -> SNOMED 373219008 Antifungal (substance) [sub_exact]
+   E2 m37: 'Terbinafine' q='terbinafine' drug -> RXNORM 37801 terbinafine (ingredient) [exact]
+   E2 m38: 'infection in the parents/caregivers' q='infection' condition -> SNOMED 40733004 Infectious disease (disorder) [exact]
+
+#18 [ICMR] clinical | 'Roadmap for safe, effective and standardized hemodialysis'
+   gold: ['hemodialysis']
+   E1: []
+   E2 m39: 'hemodialysis' q='hemodialysis' procedure -> SNOMED 302497006 Hemodialysis (procedure) (procedure) [exact]
+
+#19 [ICMR] nonclinical | 'High-Risk'
+   gold: []
+   E1: [('Admit in ICU', 'SNOMED', 'Admission to intensive care unit'), ('non invasive PPV', 'SNOMED', 'Non-invasive positive pressure ventilation')]
+   E2 m40: 'Admit in ICU' q='admission to intensive care unit' action -> SNOMED 305351004 Admission to intensive care unit (procedure) [exact]
+   E2 m41: 'I/V Loop diuretic' q='loop diuretic' drug_class -> SNOMED 372691009 Loop diuretic (substance) [exact]
+   E2 m42: 'Inotrope/Vasodilator' q='inotrope' drug_class -> NONE (pool 6, exact_in_pool=False)
+   E2 m43: 'Inotrope/Vasodilator' q='vasodilator' drug_class -> SNOMED 372787008 Vasodilator (substance) [exact]
+   E2 m44: 'non invasive PPV' q='non-invasive positive pressure ventilation' procedure -> SNOMED 447837008 Non-invasive positive pressure ventilation (regime/therapy) [exact]
+
+#20 [ICMR] nonclinical | 'Intermediate'
+   gold: []
+   E1: [('Wean off', 'SNOMED', 'Weaning from mechanically assisted ventilation'), ('Ventilate', 'SNOMED', 'Invasive mechanical ventilation'), ('Epinephrine', 'RxNorm', 'epinephrine')]
+   E2 m45: 'Wean off' q='weaning' action -> SNOMED 37328000 Weaning (observable entity) [exact]
+   E2 m46: 'Ventilate' q='mechanical ventilation' procedure -> SNOMED 1258985005 Invasive mechanical ventilation (regime/therapy) [fts]
+   E2 m47: 'Epinephrine' q='epinephrine' drug -> RXNORM 3992 epinephrine (ingredient) [exact]
+
+#21 [ICMR] clinical | 'Red flag: signs of meningitis/intracranial complications'
+   gold: ['meningitis', 'intracranial complication']
+   E1: [('Frontal swelling', 'SNOMED', 'Swelling over frontal sinus'), ('Fever', 'SNOMED', 'Fever'), ('headache', 'SNOMED', 'Headache'), ('neck stiffness', 'SNOMED', 'Stiff neck'), ('photophobia', 'SNOMED', 'Photophobia'), ('vomiting', 'SNOMED', 'Vomiting'), ('displaced globe', 'SNOMED', 'Exophthalmos due to lateral displacement of globe'), ('ophthalmoplegia', 'SNOMED', 'Ophthalmoplegia'), ('invasive fungal sinusitis', 'SNOMED', 'Invasive fungal sinusitis'), ('diabetic', 'SNOMED', 'Diabetes mellitus'), ('immunosuppressive medications', 'LOINC', 'Type of immunosuppressive medication used')]
+   E2 m48: 'signs of meningitis/intracranial complications' q='meningitis' condition -> SNOMED 7180009 Meningitis (disorder) [exact]
+   E2 m49: 'Frontal swelling' q='frontal swelling' symptom -> SNOMED 277242001 Swelling over frontal sinus (finding) [fts]
+   E2 m50: 'Fever' q='fever' symptom -> SNOMED 386661006 Fever (finding) [exact]
+   E2 m51: 'headache' q='headache' symptom -> SNOMED 25064002 Headache (finding) [exact]
+   E2 m52: 'neck stiffness' q='neck stiffness' symptom -> SNOMED 161882006 Stiff neck (finding) [exact]
+   E2 m53: 'photophobia' q='photophobia' symptom -> SNOMED 409668002 Photophobia (finding) [exact]
+   E2 m54: 'altered sensorium' q='altered sensorium' symptom -> SNOMED 419284004 Altered mental status (finding) [fts_or]
+   E2 m55: 'vomiting' q='vomiting' symptom -> SNOMED 422400008 Vomiting (disorder) [exact]
+   E2 m56: 'periorbital edema' q='periorbital edema' symptom -> SNOMED 49563000 Periorbital edema (disorder) (disorder) [exact]
+   E2 m57: 'periorbital erythema' q='periorbital erythema' symptom -> SNOMED 412740002 Periorbital erythema (disorder) [exact]
+   E2 m58: 'displaced globe' q='displaced globe' symptom -> SNOMED 20842008 Luxation of eye (disorder) [fts_or]
+   E2 m59: 'double vision' q='diplopia' symptom -> SNOMED 24982008 Diplopia (disorder) [exact]
+   E2 m60: 'reduced vision' q='reduced vision' symptom -> SNOMED 7973008 Abnormal vision (finding) [fts_or]
+   E2 m61: 'ophthalmoplegia' q='ophthalmoplegia' symptom -> SNOMED 16110005 Ophthalmoplegia (disorder) [exact]
+   E2 m62: 'diabetic' q='diabetes mellitus' condition -> SNOMED 73211009 Diabetes mellitus (disorder) [exact]
+   E2 m63: 'AIDS' q='acquired immunodeficiency syndrome' condition -> SNOMED 62479008 AIDS (disorder) [exact]
+   E2 m64: 'immunosuppressive medications' q='immunosuppressive agent' drug_class -> LOINC 96769-5 Type of immunosuppressive medication used (None) [exact]
+   E2 m65: 'invasive fungal sinusitis' q='invasive fungal sinusitis' condition -> SNOMED 429427008 Invasive fungal sinusitis (disorder) [exact]
+
+#22 [ICMR] clinical | 'RED FLAGS POINTING FOR URGENT HEARING EVALUATION'
+   gold: ['hearing evaluation']
+   E1: [('not asking for', 'SNOMED', 'Does not ask questions')]
+   E2 m66: 'no head turning to the side of calling' q='absent head turning to sound' symptom -> NONE (pool 20, exact_in_pool=False)
+   E2 m67: 'no babbling' q='absent babbling' symptom -> NONE (pool 20, exact_in_pool=False)
+   E2 m68: 'speech like sound production' q='speech sound production' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m69: 'not saying mama/papa/dada or other names' q='absent speech production' symptom -> SNOMED 286369003 Unable to speak (finding) [fts_or]
+   E2 m70: 'not pointing to pictures' q='absent pointing to pictures' symptom -> NONE (pool 17, exact_in_pool=False)
+   E2 m71: 'not pointing to body parts when named' q='absent pointing to body parts' symptom -> NONE (pool 15, exact_in_pool=False)
+   E2 m72: 'speaking less than 10 words' q='reduced speech production' symptom -> SNOMED 162252005 Speech limited (finding) [fts_or]
+   E2 m73: 'does not understand action words' q='absent comprehension of action words' symptom -> NONE (pool 20, exact_in_pool=False)
+   E2 m74: 'not asking for' q='absent requesting behavior' symptom -> NONE (pool 20, exact_in_pool=False)
+
+#23 [ICMR] nonclinical | 'Risk Factors'
+   gold: []
+   E1: [('Osteoporosis', 'SNOMED', 'Osteoporosis'), ('increased number of comorbidities', 'SNOMED', 'Adult comorbidity evaluation-27')]
+   E2 m75: 'Osteoporosis' q='osteoporosis' condition -> SNOMED 64859006 Osteoporosis (disorder) [exact]
+   E2 m76: 'advancing age' q='advanced age' other -> SNOMED 49808004 Old-age (finding) [exact]
+   E2 m77: 'increased number of comorbidities' q='comorbidity' condition -> NONE (pool 14, exact_in_pool=False)
+   E2 m78: 'increased dependency with Activities of Daily Living' q='Activities of Daily Living dependency' other -> SNOMED 129025006 Activity of daily living (observable entity) [sub_exact]
+
+#24 [ICMR] clinical | 'Intervention: Aim of Glaucoma Management'
+   gold: ['glaucoma']
+   E1: [('IOP > 30', 'SNOMED', 'Intraocular pressure'), ('Single eyed patient with glaucoma', 'SNOMED', 'Glaucoma'), ('acute attack of angle closure glaucoma', 'SNOMED', 'Acute angle-closure glaucoma'), ('oral diamox', 'RxNorm', 'acetazolamide'), ('iv mannitol', 'RxNorm', 'mannitol'), ('pilocarpine 2 percent tds', 'RxNorm', 'pilocarpine')]
+   E2 m79: 'Acute angle closure attack' q='acute angle closure glaucoma' condition -> SNOMED 30041005 Acute angle-closure glaucoma (disorder) [exact]
+   E2 m80: 'IOP > 30' q='intraocular pressure' test -> SNOMED 41633001 Intraocular pressure (observable entity) [exact]
+   E2 m81: 'Loss of pupillary reflex' q='absent pupillary reflex' symptom -> SNOMED 840634007 Consensual pupillary reflex absent (finding) [fts]
+   E2 m82: 'visual impairment' q='visual impairment' symptom -> SNOMED 397540003 Visual impairment (disorder) [exact]
+   E2 m83: 'Single eyed patient' q='monocular vision' condition -> SNOMED 54055001 Monocular vision (observable entity) [exact]
+   E2 m84: 'glaucoma' q='glaucoma' condition -> SNOMED 23986001 Glaucoma (disorder) [exact]
+   E2 m85: 'acute attack of angle closure glaucoma' q='acute angle closure glaucoma' condition -> SNOMED 30041005 Acute angle-closure glaucoma (disorder) [exact]
+   E2 m86: 'diamox' q='acetazolamide' drug -> RXNORM 167 acetazolamide (ingredient) [exact]
+   E2 m87: 'mannitol' q='mannitol' drug -> RXNORM 6628 mannitol (ingredient) [exact]
+   E2 m88: 'pilocarpine 2 percent' q='pilocarpine' drug -> RXNORM 8328 pilocarpine (ingredient) [exact]
+
+#25 [ICMR] nonclinical | 'ICMR'
+   gold: []
+   E1: []
+
+#26 [ICMR] clinical | 'Haemorrhagic output should prompt an immediate evaluation to rule out vascular injury'
+   gold: ['vascular injury']
+   E1: [('cholangitis post PTBD', 'SNOMED', 'Cholangitis')]
+   E2 m89: 'Haemorrhagic output' q='hemorrhagic output' symptom -> SNOMED 251840008 Fluid output (observable entity) [fts_or]
+   E2 m90: 'vascular injury' q='vascular injury' condition -> SNOMED 57662003 Injury of blood vessel (disorder) [exact]
+   E2 m91: 'cholangitis' q='cholangitis' condition -> SNOMED 82403002 Cholangitis (disorder) [exact]
+   E2 m92: 'PTBD' q='percutaneous transhepatic biliary drainage' procedure -> SNOMED 235566000 Biliary drainage (procedure) [sub_exact]
+
+#27 [ICMR] clinical | 'HYPOXIA (SPO2 <90%)'
+   gold: ['hypoxia']
+   E1: [('HYPOXIA (SPO2 <90%)', 'SNOMED', 'Hypoxia'), ('Heart failure', 'SNOMED', 'Heart failure'), ('dyspnea or exertion or rest', 'SNOMED', 'Dyspnea (finding)'), ('chest pain', 'SNOMED', 'Chest pain'), ('wheezing', 'SNOMED', 'Wheezing'), ('fatigue', 'SNOMED', 'Fatigue'), ('tachycardia', 'SNOMED', 'Tachycardia'), ('pulsus alternans', 'SNOMED', 'Pulsus alternans'), ('cyanosis', 'SNOMED', 'Cyanosis'), ('pallor', 'ICD10', 'Pallor'), ('cough with or without sputum', 'SNOMED', 'Cough'), ('fever with chills', 'SNOMED', 'Fever'), ('malaise', 'SNOMED', 'Malaise')]
+   E2 m93: 'HYPOXIA' q='hypoxia' condition -> SNOMED 389086002 Hypoxia (disorder) [exact]
+   E2 m94: 'SPO2 <90%' q='oxygen saturation' test -> LOINC 20564-1 Oxygen saturation in Blood (None) [exact]
+   E2 m95: 'Heart failure' q='heart failure' condition -> SNOMED 84114007 Heart failure (disorder) [exact]
+   E2 m96: 'dyspnea on exertion' q='dyspnea on exertion' symptom -> SNOMED 60845006 Dyspnea on exertion (finding) (finding) [exact]
+   E2 m97: 'dyspnea at rest' q='dyspnea at rest' symptom -> SNOMED 161941007 Dyspnea at rest (finding) (finding) [exact]
+   E2 m98: 'chest pain' q='chest pain' symptom -> SNOMED 29857009 Chest pain (finding) [exact]
+   E2 m99: 'wheezing' q='wheezing' symptom -> SNOMED 56018004 Wheezing (finding) [exact]
+   E2 m100: 'fatigue' q='fatigue' symptom -> SNOMED 84229001 Fatigue (finding) [exact]
+   E2 m101: 'tachycardia' q='tachycardia' symptom -> SNOMED 3424008 Tachycardia (finding) [exact]
+   E2 m102: 'pulsus alternans' q='pulsus alternans' symptom -> SNOMED 42807005 Pulsus alternans (finding) [exact]
+   E2 m103: 'weak rapid thready pulse' q='weak rapid thready pulse' symptom -> SNOMED 64661000 Thready pulse (finding) [sub_exact]
+   E2 m104: 'pink frothy sputum' q='pink frothy sputum' symptom -> SNOMED 68423001 Frothy sputum (finding) [sub_exact]
+   E2 m105: 'cyanosis' q='cyanosis' symptom -> SNOMED 3415004 Cyanosis (finding) [exact]
+   E2 m106: 'pallor' q='pallor' symptom -> NONE (pool 9, exact_in_pool=True)
+   E2 m107: 'distended neck veins' q='distended neck veins' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m108: 'Pneumonia' q='pneumonia' condition -> SNOMED 233604007 Pneumonia (disorder) [exact]
+   E2 m109: 'LRTI' q='lower respiratory tract infection' condition -> SNOMED 50417007 Lower respiratory tract infection (disorder) [exact]
+   E2 m110: 'cough with sputum' q='cough with sputum' symptom -> SNOMED 49727002 Cough (finding) [fts_or]
+   E2 m111: 'cough without sputum' q='cough without sputum' symptom -> SNOMED 11833005 Dry cough (finding) [fts_or]
+   E2 m112: 'fever with chills' q='fever with chills' symptom -> SNOMED 274640006 Fever with chills (finding) [exact]
+   E2 m113: 'malaise' q='malaise' symptom -> SNOMED 367391008 Malaise (finding) [exact]
+
+#28 [ICMR] nonclinical | 'Primary'
+   gold: []
+   E1: []
+
+#29 [NCCN] clinical | 'TREATMENT OPTIONS FOR RELAPSE #2 OR GREATER'
+   gold: ['relapse']
+   E1: [('Clinical trial', 'SNOMED', 'Clinical trial'), ('Palliative RT', 'SNOMED', 'Radiotherapy for palliation of neoplasm')]
+   E2 m114: 'Clinical trial' q='clinical trial' action -> SNOMED 110465008 Clinical trial (procedure) [exact]
+   E2 m115: 'Alternative second-line therapy' q='second-line therapy' action -> NONE (pool 14, exact_in_pool=False)
+   E2 m116: 'Palliative RT' q='palliative radiation therapy' procedure -> SNOMED 1287742003 Radiotherapy (procedure) [sub_exact]
+   E2 m117: 'Best supportive care' q='best supportive care' action -> SNOMED 243114000 Support (regime/therapy) [sub_exact]
+
+#30 [NCCN] clinical | 'Mohs or other forms of PDEMA'
+   gold: ['Mohs surgery']
+   E1: [('Mohs', 'SNOMED', 'Mohs surgery'), ('second intention healing', 'SNOMED', 'Wound healing status: secondary intention')]
+   E2 m118: 'Mohs' q='Mohs micrographic surgery' procedure -> SNOMED 418024000 Mohs surgery (procedure) [exact]
+   E2 m119: 'PDEMA' q='peripheral and deep en face margin assessment' procedure -> NONE (pool 14, exact_in_pool=False)
+   E2 m120: 'Standard excision with wider surgical margins' q='surgical excision with wide margins' procedure -> SNOMED 65801008 Excision (procedure) [fts_or]
+   E2 m121: 'postoperative margin assessment' q='postoperative margin assessment' procedure -> SNOMED 386053000 Evaluation procedure (procedure) [sub_exact]
+   E2 m122: 'second intention healing' q='secondary intention healing' procedure -> SNOMED 405042003 Wound healing status: secondary intention (observable entity) [fts]
+   E2 m123: 'linear repair' q='linear repair' procedure -> SNOMED 4365001 Surgical repair (procedure) [sub_exact]
+   E2 m124: 'skin graft' q='skin graft' procedure -> SNOMED 784396007 Graft of skin to skin (procedure) [fts]
+
+#31 [NCCN] nonclinical | 'None'
+   gold: []
+   E1: []
+
+#32 [NCCN] clinical | 'Surveillance (BPDCN-4)'
+   gold: ['surveillance']
+   E1: [('Surveillance (BPDCN-4)', 'SNOMED', 'Surveillance')]
+   E2 m125: 'Surveillance' q='surveillance' action -> SNOMED 225419007 Surveillance (regime/therapy) [exact]
+
+#33 [NCCN] clinical | 'Extraperitoneal disease'
+   gold: ['extraperitoneal disease']
+   E1: [('Systemic therapy', 'LOINC', 'Systemic therapy/surgery sequence Cancer')]
+   E2 m126: 'Extraperitoneal disease' q='extraperitoneal disease' condition -> NONE (pool 14, exact_in_pool=False)
+
+#34 [NCCN] clinical | 'Subtotal resection or open biopsy or stereotactic biopsy'
+   gold: ['subtotal resection', 'open biopsy', 'stereotactic biopsy']
+   E1: [('open biopsy', 'SNOMED', 'Open biopsy')]
+   E2 m127: 'Subtotal resection' q='subtotal resection' procedure -> SNOMED 65801008 Excision (procedure) [sub_exact]
+   E2 m128: 'open biopsy' q='open biopsy' procedure -> SNOMED 119283008 Open biopsy (procedure) [exact]
+   E2 m129: 'stereotactic biopsy' q='stereotactic biopsy' procedure -> NONE (pool 14, exact_in_pool=False)
+
+#35 [NCCN] clinical | 'PCFCL, manage as Follicular Lymphoma in the NCCN Guidelines for B-Cell Lymphomas (FOLL-4) or PCMZL, manage as Nodal Marginal Zone Lymphoma in the NCCN Guideline'
+   gold: ['primary cutaneous follicle centre lymphoma', 'follicular lymphoma', 'primary cutaneous marginal zone lymphoma', 'nodal marginal zone lymphoma']
+   E1: [('PCFCL', 'SNOMED', 'Primary cutaneous follicle center cell lymphoma (morphologic abnormality)'), ('Follicular Lymphoma', 'SNOMED', 'Follicular lymphoma'), ('PCMZL', 'SNOMED', 'Primary cutaneous marginal zone B-cell lymphoma'), ('Nodal Marginal Zone Lymphoma', 'SNOMED', 'Nodal marginal zone B-cell lymphoma')]
+   E2 m130: 'PCFCL' q='primary cutaneous follicle center lymphoma' condition -> SNOMED 419662008 Primary cutaneous follicle center cell lymphoma (morphologic abnormality) (morphologic abnormality) [fts]
+   E2 m131: 'Follicular Lymphoma' q='follicular lymphoma' condition -> SNOMED 308121000 Follicular lymphoma (disorder) [exact]
+   E2 m132: 'PCMZL' q='primary cutaneous marginal zone lymphoma' condition -> SNOMED 404140004 Primary cutaneous marginal zone B-cell lymphoma (disorder) [fts]
+   E2 m133: 'Nodal Marginal Zone Lymphoma' q='nodal marginal zone lymphoma' condition -> SNOMED 726721002 Nodal marginal zone B-cell lymphoma (disorder) [fts]
+
+#36 [NCCN] clinical | 'Observation'
+   gold: ['observation']
+   E1: []
+   E2 m134: 'Observation' q='observation' action -> NONE (pool 14, exact_in_pool=True)
+
+#37 [NCCN] clinical | 'Repeat assessment after each subsequent cycle'
+   gold: ['assessment']
+   E1: []
+   E2 m135: 'Repeat assessment' q='repeat assessment' action -> SNOMED 386053000 Evaluation procedure (procedure) [sub_exact]
+
+#38 [NCCN] clinical | 'Concurrent systemic therapy/RT'
+   gold: ['systemic therapy', 'radiotherapy']
+   E1: []
+   E2 m136: 'Concurrent systemic therapy' q='concurrent systemic therapy' action -> SNOMED 416608005 Drug therapy (procedure) [fts_or]
+   E2 m137: 'RT' q='radiation therapy' procedure -> SNOMED 1287742003 Radiotherapy (procedure) [exact]
+
+#39 [NCCN] clinical | 'Central hypothyroidism management'
+   gold: ['central hypothyroidism']
+   E1: [('thyrotoxicosis', 'SNOMED', 'Thyrotoxicosis')]
+   E2 m138: 'Central hypothyroidism' q='central hypothyroidism' condition -> SNOMED 26692000 Central hypothyroidism (disorder) [exact]
+   E2 m139: 'management' q='management' action -> NONE (pool 14, exact_in_pool=False)
+
+#40 [NCCN] clinical | 'Standard consolidation: High-dose chemotherapy with autologous stem cell rescue, followed by Radiation therapy (RT)'
+   gold: ['high-dose chemotherapy', 'autologous stem cell transplant', 'radiotherapy']
+   E1: [('High-dose chemotherapy', 'SNOMED', 'High-dose chemotherapy with stem cell transplant'), ('Radiation therapy', 'ICD10', 'Encounter for antineoplastic radiation therapy')]
+   E2 m140: 'High-dose chemotherapy' q='high-dose chemotherapy' drug_class -> SNOMED 1172516002 High-dose chemotherapy with stem cell transplant (procedure) [fts]
+   E2 m141: 'autologous stem cell rescue' q='autologous stem cell rescue' procedure -> NONE (pool 14, exact_in_pool=False)
+   E2 m142: 'Radiation therapy' q='radiation therapy' procedure -> SNOMED 1287742003 Radiotherapy (procedure) [exact]
+
+#41 [NCCN] clinical | 'Treatment (NSCL-7)'
+   gold: ['non-small cell lung cancer']
+   E1: [('Stage IIB', 'SNOMED', 'American Joint Committee on Cancer stage IIB (qualifier value)'), ('Stage IIIA', 'SNOMED', 'American Joint Committee on Cancer stage IIIA (qualifier value)'), ('Stage IIIB', 'SNOMED', 'IIIB (UICC)'), ('Non-Small Cell Lung Cancer', 'SNOMED', 'Non-small cell lung cancer')]
+   E2 m143: 'Treatment' q='treatment' action -> SNOMED 7922000 General treatment (procedure) [fts]
+
+#42 [NCCN] clinical | 'Systemic Therapy (NSCL-K 1 of 6)'
+   gold: ['systemic therapy']
+   E1: [('Non-Small Cell Lung Cancer', 'SNOMED', 'Non-small cell lung cancer')]
+   E2 m144: 'Systemic Therapy' q='systemic therapy' regimen -> SNOMED 61371000210101 Systemic anti cancer therapy regimen (regime/therapy) [fts]
+
+#43 [NCCN] clinical | 'Ongoing reassessment'
+   gold: ['reassessment']
+   E1: [('palliative care services', 'SNOMED', 'Palliative care service'), ('hospice', 'SNOMED', 'Hospice'), ('social worker', 'SNOMED', 'Social worker'), ('psychologist', 'SNOMED', 'Psychologist'), ('psychiatrist', 'SNOMED', 'Psychiatrist')]
+   E2 m145: 'Ongoing reassessment' q='reassessment' action -> SNOMED 395101001 Ongoing review (procedure) [fts_or]
+   E2 m146: 'palliative care interventions' q='palliative care' action -> SNOMED 103735009 Palliative care (regime/therapy) [exact]
+   E2 m147: 'palliative care services' q='palliative care' action -> SNOMED 310073009 Palliative care service (qualifier value) [fts]
+   E2 m148: 'hospice' q='hospice' action -> SNOMED 385763009 Hospice care (regime/therapy) [fts]
+   E2 m149: 'ethics committee' q='ethics committee consultation' action -> SNOMED 61491000087109 Clinical ethics support service (qualifier value) [fts_or]
+   E2 m150: 'social worker' q='social work referral' action -> SNOMED 308440001 Referral to social worker (procedure) [fts]
+   E2 m151: 'psychologist' q='psychology referral' action -> SNOMED 309625004 Referral to psychology service (procedure) [fts]
+   E2 m152: 'psychiatrist' q='psychiatry referral' action -> SNOMED 183524004 Referral to psychiatry service (procedure) [fts]
+
+#44 [NCCN] clinical | 'Preferred'
+   gold: ['nab-paclitaxel', 'gemcitabine']
+   E1: [('Albumin-bound Paclitaxel/Gemcitabine', 'RxNorm', 'paclitaxel protein-bound'), ('Pancreatic Adenocarcinoma', 'SNOMED', 'Adenocarcinoma of pancreatic duct (disorder)')]
+   E2 m153: 'Albumin-bound Paclitaxel' q='paclitaxel albumin-bound' drug -> SNOMED 426653008 Albumin bound paclitaxel (substance) [fts]
+   E2 m154: 'Gemcitabine' q='gemcitabine' drug -> RXNORM 12574 gemcitabine (ingredient) [exact]
+
+#45 [NCCN] clinical | 'Other Recommended'
+   gold: ['reirradiation', 'dordaviprone']
+   E1: [('H3 K27M-mutated', 'SNOMED', 'Diffuse midline glioma, point mutation K27M in histone H3'), ('Dordaviprone', 'RxNorm', 'dordaviprone')]
+   E2 m155: 'Reirradiation' q='reirradiation' procedure -> NONE (pool 0, exact_in_pool=False)
+   E2 m156: 'Targeted therapy' q='targeted therapy' regimen -> NONE (pool 16, exact_in_pool=False)
+   E2 m157: 'H3 K27M-mutated' q='H3 K27M mutation' test -> SNOMED 733862004 Diffuse midline glioma, point mutation K27M in histone H3 (morphologic abnormality) [fts]
+   E2 m158: 'Dordaviprone' q='dordaviprone' drug -> RXNORM 2721194 dordaviprone (ingredient) [exact]
+
+#46 [NCCN] clinical | 'ILND'
+   gold: ['inguinal lymph node dissection']
+   E1: []
+   E2 m159: 'ILND' q='inguinal lymph node dissection' procedure -> SNOMED 56483007 Bassett operation for vulvectomy with inguinal lymph node dissection (procedure) [fts]
+
+#47 [NCCN] clinical | 'Workup and Treatment of Metachronous Oligometastatic CSPC (cN1M0 or M1) (PROS-13)'
+   gold: ['castration-sensitive prostate cancer', 'oligometastatic']
+   E1: [('Prostate Cancer', 'ICD10', 'Prostate cancer')]
+   E2 m160: 'Workup and Treatment' q='workup and treatment' action -> LOINC 46062-6 Treatments Set (None) [sub_exact]
+   E2 m161: 'Metachronous Oligometastatic' q='metachronous oligometastatic disease' condition -> SNOMED 1255358009 Oligometastatic malignant neoplasm (disorder) [sub_exact]
+   E2 m162: 'castration-sensitive prostate cancer' q='castration-sensitive prostate cancer' condition -> SNOMED 722103009 Hormone sensitive prostate cancer (disorder) [exact]
+
+#48 [NCCN] clinical | 'Systemic therapy (SCL-4)'
+   gold: ['systemic therapy']
+   E1: [('Small Cell Lung Cancer', 'ICD10', 'Small cell carcinoma')]
+   E2 m163: 'Systemic therapy' q='systemic therapy' regimen -> SNOMED 61371000210101 Systemic anti cancer therapy regimen (regime/therapy) [fts]
+
+#49 [NCCN] clinical | 'WT with anaplasia'
+   gold: ['Wilms tumor', 'anaplasia']
+   E1: []
+   E2 m164: 'WT with anaplasia' q='Wilms tumor with anaplasia' condition -> NONE (pool 19, exact_in_pool=False)
+
+#50 [NCCN] clinical | 'Progressive/positive findings'
+   gold: ['progression']
+   E1: [('percutaneous biopsy', 'SNOMED', 'Percutaneous needle biopsy')]
+   E2 m165: 'Progressive/positive findings' q='progressive or positive findings' symptom -> NONE (pool 16, exact_in_pool=False)
+   E2 m166: 'diagnostic laparoscopy' q='laparoscopy diagnostic' procedure -> SNOMED 73632009 Laparoscopy (procedure) [fts_or]
+   E2 m167: 'percutaneous biopsy' q='biopsy percutaneous' procedure -> SNOMED 274314005 Percutaneous needle biopsy (procedure) [fts]
+
+#51 [NCCN] clinical | 'Suspicion for angiosarcoma, especially in patients with prior history of RT'
+   gold: ['angiosarcoma', 'radiotherapy']
+   E1: [('Suspicion for angiosarcoma', 'SNOMED', 'Angiosarcoma'), ('prior history of RT', 'ICD10', 'Encounter for antineoplastic radiation therapy'), ('Skin thickening', 'SNOMED', 'Thickening of skin'), ('Skin discoloration', 'SNOMED', 'Discoloration of skin (finding)')]
+   E2 m168: 'angiosarcoma' q='angiosarcoma' condition -> SNOMED 403977003 Angiosarcoma (disorder) [exact]
+   E2 m169: 'prior history of RT' q='radiation therapy' procedure -> SNOMED 1287742003 Radiotherapy (procedure) [exact]
+   E2 m170: 'Skin thickening' q='skin thickening' symptom -> SNOMED 17417006 Thickening of skin (disorder) [fts]
+   E2 m171: 'Skin discoloration' q='skin discoloration' symptom -> SNOMED 3253007 Discoloration of skin (finding) (finding) [fts]
+
+#52 [NCCN] clinical | 'Unresectable'
+   gold: ['unresectable']
+   E1: []
+   E2 m172: 'Unresectable' q='unresectable' other -> SNOMED 711361003 Tumor surgically unresectable (finding) (finding) [fts]
+
+#53 [NCCN] nonclinical | 'Positive'
+   gold: []
+   E1: []
+   E2 m173: 'Positive' q='positive' other -> SNOMED 10828004 Positive (qualifier value) [exact]
+
+#54 [NCCN] clinical | 'Classical FAP phenotype'
+   gold: ['familial adenomatous polyposis']
+   E1: [('Classical FAP phenotype', 'ICD10', 'Familial adenomatous polyposis'), ('≥100 cumulative adenomas', 'SNOMED', 'Adenoma'), ('autosomal dominant', 'SNOMED', 'Autosomal dominant inheritance'), ('CHRPE', 'SNOMED', 'Congenital hypertrophy of retinal pigment epithelium'), ('osteomas', 'SNOMED', 'Osteoma'), ('duodenal adenomas', 'SNOMED', 'Adenoma of duodenum'), ('increased risk for CRC', 'ICD10', 'Colorectal cancer'), ('medulloblastoma', 'SNOMED', 'Medulloblastoma'), ('hepatoblastoma', 'SNOMED', 'Hepatoblastoma'), ('gastric cancer', 'ICD10', 'Gastric cancer'), ('duodenal/peri-ampullary cancer', 'SNOMED', 'History of cancer of ampulla of duodenum')]
+   E2 m174: 'Classical FAP phenotype' q='familial adenomatous polyposis' condition -> SNOMED 72900001 Familial multiple polyposis syndrome (disorder) [exact]
+   E2 m175: 'Germline APC PV' q='pathogenic variant in APC gene' test -> NONE (pool 20, exact_in_pool=False)
+   E2 m176: '≥100 cumulative adenomas' q='adenoma' condition -> SNOMED 1187379001 Adenoma (disorder) [exact]
+   E2 m177: 'autosomal dominant' q='autosomal dominant inheritance' other -> SNOMED 263681008 Autosomal dominant inheritance (qualifier value) [exact]
+   E2 m178: 'CHRPE' q='congenital hypertrophy of retinal pigment epithelium' condition -> SNOMED 232074003 Congenital hypertrophy of retinal pigment epithelium (disorder) [exact]
+   E2 m179: 'osteomas' q='osteoma' condition -> SNOMED 302858007 Osteoma (disorder) [exact]
+   E2 m180: 'desmoids' q='desmoid tumor' condition -> SNOMED 47284001 Aggressive fibromatosis (morphologic abnormality) [exact]
+   E2 m181: 'duodenal adenomas' q='adenoma of duodenum' condition -> SNOMED 447731000 Adenoma of duodenum (disorder) [exact]
+   E2 m182: 'gastric fundic gland polyps' q='fundic gland polyp of stomach' condition -> SNOMED 447420007 Fundic gland polyp (morphologic abnormality) [sub_exact]
+   E2 m183: 'increased risk for CRC' q='colorectal cancer' condition -> SNOMED 1286877004 Malignant colorectal neoplasm (disorder) [exact]
+   E2 m184: 'medulloblastoma' q='medulloblastoma' condition -> SNOMED 443333004 Medulloblastoma (disorder) [exact]
+   E2 m185: 'thyroid carcinoma' q='thyroid carcinoma' condition -> SNOMED 448216007 Carcinoma of thyroid (disorder) [fts]
+   E2 m186: 'hepatoblastoma' q='hepatoblastoma' condition -> SNOMED 109843000 Hepatoblastoma (disorder) [exact]
+   E2 m187: 'gastric cancer' q='gastric cancer' condition -> SNOMED 363349007 Malignant neoplasm of stomach (disorder) [exact]
+   E2 m188: 'duodenal/peri-ampullary cancer' q='duodenal cancer' condition -> SNOMED 363403002 Malignant neoplasm of duodenum (disorder) [exact]
+
+#55 [NCCN] clinical | 'Blast phase'
+   gold: ['blast phase']
+   E1: [('Blast phase', 'SNOMED', 'Blastic phase chronic myeloid leukemia (disorder)'), ('≥20% blasts in BM and/or PB', 'SNOMED', 'Blast count, blood'), ('AML', 'SNOMED', 'Acute myeloid leukemia (disorder)'), ('ALL', 'SNOMED', 'B-cell acute lymphoblastic leukemia (disorder)'), ('mixed phenotype acute leukemias', 'SNOMED', 'Mixed phenotype acute leukemia (disorder)'), ('T-cell or B-cell lymphoblastic lymphoma', 'SNOMED', 'Precursor cell lymphoblastic lymphoma'), ('myeloid/T-cell or B-cell lymphoid mixed phenotype acute leukemias', 'SNOMED', 'Mixed phenotype acute leukemia (disorder)')]
+   E2 m189: 'Blast phase' q='blast phase' condition -> SNOMED 278180008 Blast crisis (qualifier value) [fts_or]
+   E2 m190: '≥20% blasts in BM and/or PB' q='blast' lab -> SNOMED 165548000 Blast cell count procedure (procedure) [fts]
+   E2 m191: 'AML' q='acute myeloid leukemia' condition -> SNOMED 91861009 Acute myeloid leukemia (disorder) (disorder) [exact]
+   E2 m192: 'ALL' q='acute lymphoblastic leukemia' condition -> ICD10CM C91.0 Acute lymphoblastic leukemia [ALL] (category) [fts]
+   E2 m193: 'mixed phenotype acute leukemias' q='mixed phenotype acute leukemia' condition -> SNOMED 1187123005 Mixed phenotype acute leukemia (disorder) (disorder) [exact]
+   E2 m194: 'extramedullary myeloid sarcoma' q='myeloid sarcoma' condition -> SNOMED 94719007 Myeloid sarcoma (disorder) [exact]
+   E2 m195: 'T-cell lymphoblastic lymphoma' q='T-cell lymphoblastic lymphoma' condition -> SNOMED 421246008 T-lymphoblastic lymphoma (disorder) [fts]
+   E2 m196: 'B-cell lymphoblastic lymphoma' q='B-cell lymphoblastic lymphoma' condition -> SNOMED 1217301006 Precursor cell lymphoblastic lymphoma (disorder) [fts]
+   E2 m197: 'EMD' q='extramedullary disease' condition -> NONE (pool 17, exact_in_pool=False)
+
+#56 [NCCN] clinical | 'T1-3, N2 T4, N0-2'
+   gold: ['TNM staging']
+   E1: [('T1-3, N2 T4, N0-2', 'SNOMED', 'Tumor-node-metastasis (TNM) tumor staging classifications (tumor staging)')]
+   E2 m198: 'T1-3, N2 T4, N0-2' q='TNM staging' other -> SNOMED 263642008 TNM staging classification (attribute) [fts]
+   E2 m199: 'Definitive chemoradiation' q='chemoradiation' regimen -> SNOMED 703423002 Combined chemotherapy and radiation therapy (procedure) [exact]
+
+#57 [NCCN] clinical | 'Progression'
+   gold: ['progression']
+   E1: []
+   E2 m200: 'Progression' q='progression' other -> SNOMED 246450006 Progression (attribute) [exact]
+
+#58 [NCCN] nonclinical | 'EMZLG-6'
+   gold: []
+   E1: []
+
+#59 [NCCN] clinical | 'Less than complete resection'
+   gold: ['incomplete resection']
+   E1: []
+   E2 m201: 'Less than complete resection' q='resection' procedure -> SNOMED 86743009 Local excision (procedure) [fts]
+
+#60 [NCCN] clinical | 'HHV8-positive DLBCL, NOS (ICC)/Kaposi sarcoma (KS)-associated herpes virus (KSHV)/ HHV8-positive DLBCL (WHO) IgM lambda +) confirm by morphology'
+   gold: ['HHV8-positive DLBCL']
+   E1: [('IgM lambda', 'LOINC', 'IgM.lambda [Mass/volume] in Serum or Plasma'), ('confirm by morphology', 'SNOMED', 'Morphology')]
+   E2 m202: 'HHV8-positive DLBCL, NOS' q='HHV8-positive diffuse large B-cell lymphoma' condition -> SNOMED 109969005 Diffuse large B-cell lymphoma (disorder) [sub_exact]
+   E2 m203: 'Kaposi sarcoma (KS)-associated herpes virus (KSHV)' q='Kaposi sarcoma herpesvirus' other -> SNOMED 427605002 Human herpesvirus 8 (organism) [fts]
+   E2 m204: 'HHV8-positive DLBCL' q='HHV8-positive diffuse large B-cell lymphoma' condition -> SNOMED 109969005 Diffuse large B-cell lymphoma (disorder) [sub_exact]
+   E2 m205: 'IgM lambda' q='immunoglobulin M lambda' lab -> LOINC 74867-3 IgM.lambda [Mass/volume] in Serum or Plasma (None) [exact]
+   E2 m206: 'confirm by morphology' q='morphology' test -> SNOMED 3413006 Blood cell morphology (procedure) [fts]
+
+#61 [NCCN] nonclinical | 'Response Milestones and Treatment Options (CML-3)'
+   gold: []
+   E1: []
+
+#62 [NCCN] clinical | 'OCC-3'
+   gold: ['occult primary']
+   E1: []
+   E2 m207: 'Predominant and isolated cervical nodes' q='cervical lymph node' anatomy -> SNOMED 81105003 Cervical lymph node structure (body structure) [exact]
+   E2 m208: 'Supraclavicular nodes' q='supraclavicular lymph node' anatomy -> SNOMED 76838003 Structure of supraclavicular lymph node (body structure) [exact]
+   E2 m209: 'Axillary nodes' q='axillary lymph node' anatomy -> SNOMED 68171009 Axillary lymph node structure (body structure) [exact]
+
+#63 [NCCN] clinical | 'Local satellite/ in-transit recurrence'
+   gold: ['in-transit recurrence']
+   E1: []
+   E2 m210: 'Local satellite/ in-transit recurrence' q='local satellite recurrence' condition -> NONE (pool 19, exact_in_pool=False)
+   E2 m211: 'Local satellite/ in-transit recurrence' q='in-transit recurrence' condition -> NONE (pool 14, exact_in_pool=False)
+
+#64 [NCCN] clinical | 'Ventricular arrhythmias/ tachycardia, Conduction abnormalities/heart block, Heart failure, Cardiogenic shock, Pericardial effusion'
+   gold: ['ventricular arrhythmia', 'heart block', 'heart failure', 'cardiogenic shock', 'pericardial effusion']
+   E1: [('Heart failure', 'SNOMED', 'Heart failure'), ('Cardiogenic shock', 'SNOMED', 'Cardiogenic shock'), ('Pericardial effusion', 'SNOMED', 'Pericardial effusion'), ('Pulmonary embolism (PE)', 'SNOMED', 'Pulmonary embolism'), ('viral', 'ICD10', 'Viral infection')]
+   E2 m212: 'Ventricular arrhythmias/ tachycardia' q='ventricular arrhythmia' symptom -> SNOMED 44103008 Ventricular arrhythmia (disorder) [exact]
+   E2 m213: 'Ventricular arrhythmias/ tachycardia' q='ventricular tachycardia' symptom -> SNOMED 25569003 Ventricular tachycardia (disorder) [exact]
+   E2 m214: 'Conduction abnormalities/heart block' q='conduction abnormality' symptom -> SNOMED 233916004 Heart block (disorder) [sub_exact]
+   E2 m215: 'Conduction abnormalities/heart block' q='heart block' symptom -> SNOMED 233916004 Heart block (disorder) [exact]
+   E2 m216: 'Heart failure' q='heart failure' condition -> SNOMED 84114007 Heart failure (disorder) [exact]
+   E2 m217: 'Cardiogenic shock' q='cardiogenic shock' condition -> SNOMED 89138009 Cardiogenic shock (disorder) [exact]
+   E2 m218: 'Pericardial effusion' q='pericardial effusion' condition -> SNOMED 373945007 Pericardial effusion (disorder) [exact]
+   E2 m219: 'Myocardial infarction/ acute coronary syndrome' q='myocardial infarction' condition -> SNOMED 22298006 Myocardial infarction (disorder) [exact]
+   E2 m220: 'Myocardial infarction/ acute coronary syndrome' q='acute coronary syndrome' condition -> SNOMED 394659003 Acute coronary syndrome (disorder) [exact]
+   E2 m221: 'Pulmonary embolism (PE)' q='pulmonary embolism' condition -> SNOMED 59282003 Pulmonary embolism (disorder) [exact]
+   E2 m222: 'malignant involvement' q='malignant involvement' condition -> NONE (pool 14, exact_in_pool=False)
+   E2 m223: 'viral' q='viral infection' condition -> SNOMED 34014006 Viral disease (disorder) [exact]
+   E2 m224: 'post-vaccination' q='post-vaccination reaction' condition -> NONE (pool 20, exact_in_pool=False)
+
+#65 [NCCN] clinical | 'Life-threatening reaction'
+   gold: ['anaphylaxis']
+   E1: [('anaphylaxis', 'SNOMED', 'Anaphylaxis'), ('nausea, vomiting', 'SNOMED', 'Nausea and vomiting')]
+   E2 m225: 'Life-threatening reaction' q='life-threatening reaction' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m226: 'anaphylaxis' q='anaphylaxis' condition -> SNOMED 39579001 Anaphylaxis (disorder) [exact]
+   E2 m227: 'acute onset, generalized hives' q='hives' symptom -> SNOMED 247472004 Wheal (finding) [exact]
+   E2 m228: 'respiratory compromise' q='respiratory compromise' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m229: 'severe hypotension' q='hypotension' symptom -> SNOMED 45007003 Low blood pressure (disorder) [exact]
+   E2 m230: 'nausea, vomiting' q='nausea' symptom -> SNOMED 422587007 Nausea (finding) [exact]
+   E2 m231: 'nausea, vomiting' q='vomiting' symptom -> SNOMED 422400008 Vomiting (disorder) [exact]
+   E2 m232: 'pain in chest/abdomen/pelvis/back' q='chest pain' symptom -> SNOMED 29857009 Chest pain (finding) [exact]
+   E2 m233: 'pain in chest/abdomen/pelvis/back' q='abdominal pain' symptom -> SNOMED 21522001 Abdominal pain (finding) [exact]
+   E2 m234: 'pain in chest/abdomen/pelvis/back' q='pelvic pain' symptom -> SNOMED 274671002 Pelvic and perineal pain (finding) [fts]
+   E2 m235: 'pain in chest/abdomen/pelvis/back' q='back pain' symptom -> SNOMED 161891005 Backache (finding) [exact]
+   E2 m236: 'feeling of impending doom/anxiety/something wrong' q='anxiety' symptom -> SNOMED 48694002 Anxiety (finding) [exact]
+
+#66 [NCCN] clinical | 'Colonoscopy or CTC in 3 y'
+   gold: ['colonoscopy', 'CT colonography']
+   E1: [('Colonoscopy', 'SNOMED', 'Colonoscopy')]
+   E2 m237: 'Colonoscopy or CTC in 3 y' q='colonoscopy' procedure -> SNOMED 73761001 Colonoscopy (procedure) [exact]
+   E2 m238: 'Colonoscopy or CTC in 3 y' q='computed tomography colonography' imaging -> NONE (pool 20, exact_in_pool=False)
+
+#67 [NCCN] clinical | 'Bone marrow evaluation in the presence of unexplained CBC abnormality (to rule out hemophagocytic lymphohistiocytosis, ECD, and/or associated myeloid neoplasm)'
+   gold: ['bone marrow examination', 'CBC', 'hemophagocytic lymphohistiocytosis']
+   E1: [('hemophagocytic lymphohistiocytosis', 'SNOMED', 'Hemophagocytic lymphohistiocytosis (disorder)'), ('ECD', 'SNOMED', 'Erdheim-Chester disease')]
+   E2 m239: 'Bone marrow evaluation in the presence of unexplained CBC abnormality' q='bone marrow evaluation' procedure -> NONE (pool 20, exact_in_pool=False)
+   E2 m240: 'unexplained CBC abnormality' q='complete blood count abnormality' lab -> SNOMED 396550006 Blood test (procedure) [fts_or]
+   E2 m241: 'hemophagocytic lymphohistiocytosis' q='hemophagocytic lymphohistiocytosis' condition -> SNOMED 234437005 Hemophagocytic lymphohistiocytosis (disorder) (disorder) [exact]
+   E2 m242: 'ECD' q='Erdheim-Chester disease' condition -> SNOMED 699537002 Erdheim-Chester disease (disorder) [exact]
+   E2 m243: 'associated myeloid neoplasm' q='myeloid neoplasm' condition -> SNOMED 414792005 Myeloid neoplasm (morphologic abnormality) [exact]
+
+#68 [NCCN] clinical | 'Urgent dermatology consultation: if unavailable, consider skin biopsy and/or serum testing'
+   gold: ['dermatology consultation', 'skin biopsy']
+   E1: [('Urgent dermatology consultation', 'SNOMED', 'Dermatology consultation and report'), ('skin biopsy', 'SNOMED', 'Biopsy of skin'), ('serum testing', 'SNOMED', 'Serum blood tests')]
+   E2 m244: 'Urgent dermatology consultation' q='dermatology consultation' action -> SNOMED 73007006 Dermatology consultation and report (procedure) [fts]
+   E2 m245: 'skin biopsy' q='skin biopsy' procedure -> SNOMED 240977001 Biopsy of skin (procedure) [exact]
+   E2 m246: 'serum testing' q='serum testing' test -> NONE (pool 14, exact_in_pool=False)
+
+#69 [NCCN] clinical | 'Assess for PDGFRA rearrangement'
+   gold: ['PDGFRA rearrangement']
+   E1: [('Assess for PDGFRA rearrangement', 'LOINC', 'PDGFRA gene rearrangements [Presence] in Blood or Tissue by Molecular genetics method')]
+   E2 m247: 'Assess for PDGFRA rearrangement' q='PDGFRA rearrangement' test -> SNOMED 118115009 Gene rearrangement analysis (procedure) [fts_or]
+
+#70 [NCCN] nonclinical | 'Educational and informational needs; Cultural factors affecting care'
+   gold: []
+   E1: []
+   E2 m248: 'Educational and informational needs' q='educational and informational needs' other -> NONE (pool 14, exact_in_pool=False)
+   E2 m249: 'Cultural factors affecting care' q='cultural factors affecting care' other -> NONE (pool 14, exact_in_pool=False)
+
+#71 [NCCN] clinical | 'T1-2, N0, All histologies'
+   gold: ['TNM staging']
+   E1: []
+   E2 m250: 'T1-2, N0' q='tumor stage T1-2 N0' test -> SNOMED 78873005 T category (observable entity) [fts_or]
+
+#72 [SIGN] clinical | 'Optimise medical therapy'
+   gold: ['medical therapy']
+   E1: []
+   E2 m251: 'Optimise medical therapy' q='medical therapy optimization' action -> SNOMED 243121000 Medical therapy (procedure) [sub_exact]
+
+#73 [SIGN] clinical | 'Signs of severe asthma OR PEF <50%'
+   gold: ['severe asthma', 'peak expiratory flow']
+   E1: [('Signs of severe asthma', 'SNOMED', 'Severe asthma'), ('PEF <50%', 'SNOMED', 'Peak expiratory flow rate')]
+   E2 m252: 'Signs of severe asthma' q='severe asthma' condition -> SNOMED 370221004 Severe asthma (disorder) [exact]
+   E2 m253: 'PEF <50%' q='peak expiratory flow' test -> SNOMED 18491006 Peak expiratory flow rate (observable entity) [fts]
+
+#74 [SIGN] clinical | 'No FASD diagnosis'
+   gold: ['fetal alcohol spectrum disorder']
+   E1: [('No FASD diagnosis', 'SNOMED', 'Fetal Alcohol Spectrum Disorder')]
+   E2 m254: 'No FASD diagnosis' q='fetal alcohol spectrum disorder' condition -> SNOMED 609437000 Fetal Alcohol Spectrum Disorder (disorder) [exact]
+
+#75 [SIGN] clinical | 'Ongoing symptoms (NHYA II-IV)'
+   gold: ['NYHA class']
+   E1: []
+   E2 m255: 'Ongoing symptoms (NHYA II-IV)' q='symptom' symptom -> LOINC 75325-1 Symptom (None) [exact]
+
+#76 [SIGN] clinical | 'History of Acute Change – Think Delirium: Risk Factors for Delirium'
+   gold: ['delirium']
+   E1: [('History of Acute Change – Think Delirium', 'SNOMED', 'Delirium'), ('Acute illness', 'ICD10', 'Immunization not carried out because of acute illness of patient'), ('Sensory impairment', 'ICD10', 'Dual sensory impairment'), ('Restraint', 'SNOMED', 'Physical restraint'), ('Dementia', 'SNOMED', 'Dementia'), ('Polypharmacy', 'SNOMED', 'Polypharmacy'), ('Age over 70 years', 'SNOMED', 'Age'), ('Catheterised', 'SNOMED', 'Catheterization (procedure)')]
+   E2 m256: 'History of Acute Change' q='acute change' symptom -> NONE (pool 20, exact_in_pool=False)
+   E2 m257: 'Delirium' q='delirium' condition -> SNOMED 2776000 Delirium (disorder) [exact]
+   E2 m258: 'Acute illness' q='acute illness' condition -> SNOMED 39104002 Illness (finding) [sub_exact]
+   E2 m259: 'Sensory impairment' q='sensory impairment' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m260: 'Recent discharge from acute hospital' q='recent discharge from acute hospital' action -> NONE (pool 14, exact_in_pool=False)
+   E2 m261: 'Restraint' q='restraint' action -> NONE (pool 14, exact_in_pool=True)
+   E2 m262: 'Dementia' q='dementia' condition -> SNOMED 52448006 Dementia (disorder) [exact]
+   E2 m263: 'Polypharmacy' q='polypharmacy' other -> SNOMED 129846003 Polypharmacy (finding) [exact]
+   E2 m264: 'Recent anaesthetic/surgery' q='recent anesthesia' procedure -> SNOMED 386761002 Local anesthesia (procedure) (procedure) [fts_or]
+   E2 m265: 'Recent anaesthetic/surgery' q='recent surgery' procedure -> SNOMED 387713003 Surgical procedure (procedure) [sub_exact]
+   E2 m266: 'Use of opioids' q='opioid' drug_class -> NONE (pool 20, exact_in_pool=False)
+   E2 m267: 'Use of benzodiazepines' q='benzodiazepine' drug_class -> SNOMED 372664007 Benzodiazepine (substance) [exact]
+   E2 m268: 'Use of anticholinergics' q='anticholinergic agent' drug_class -> NONE (pool 20, exact_in_pool=False)
+   E2 m269: 'History of alcohol misuse' q='alcohol misuse' condition -> SNOMED 15167005 Harmful pattern of use of alcohol (disorder) [fts_or]
+   E2 m270: 'Age over 70 years' q='age over 70 years' other -> NONE (pool 14, exact_in_pool=False)
+   E2 m271: 'Catheterised' q='catheterization' procedure -> SNOMED 45211000 Catheterization (procedure) (procedure) [exact]
+
+#77 [ESC] clinical | 'Target DBP 70–79 mmHg (Class IIb)'
+   gold: ['diastolic blood pressure']
+   E1: [('Target DBP 70–79 mmHg', 'SNOMED', 'Target diastolic blood pressure')]
+   E2 m272: 'Target DBP 70–79 mmHg' q='diastolic blood pressure' test -> SNOMED 315613000 Target diastolic blood pressure (observable entity) [fts]
+
+#78 [ESC] clinical | 'Surgery (Class I)'
+   gold: ['surgery']
+   E1: [('Surgery', 'SNOMED', 'Surgery')]
+   E2 m273: 'Surgery' q='surgery' procedure -> SNOMED 387713003 Surgical procedure (procedure) [exact]
+
+#79 [ESC] clinical | 'In symptomatic patients with mismatched perfusion defects persisting on V/Q scan beyond 3 months after acute PE, referral to a PH/CTEPH expert centre is recomme'
+   gold: ['V/Q scan', 'pulmonary embolism', 'chronic thromboembolic pulmonary hypertension', 'pulmonary hypertension']
+   E1: [('natriuretic peptide levels', 'LOINC', 'Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma'), ('CPET', 'SNOMED', 'Cardiopulmonary exercise test')]
+   E2 m274: 'symptomatic patients' q='symptomatic patient' other -> SNOMED 116154003 Patient (person) [sub_exact]
+   E2 m275: 'mismatched perfusion defects' q='mismatched perfusion defect' imaging -> NONE (pool 18, exact_in_pool=False)
+   E2 m276: 'V/Q scan' q='ventilation perfusion scan' imaging -> SNOMED 37859006 Pulmonary ventilation perfusion study (procedure) [exact]
+   E2 m277: 'acute PE' q='acute pulmonary embolism' condition -> SNOMED 706870000 Acute pulmonary embolism (disorder) [exact]
+   E2 m278: 'referral to a PH/CTEPH expert centre' q='referral to pulmonary hypertension expert centre' action -> SNOMED 3457005 Patient referral (procedure) [fts_or]
+   E2 m279: 'referral to a PH/CTEPH expert centre' q='referral to chronic thromboembolic pulmonary hypertension expert centre' action -> SNOMED 3457005 Patient referral (procedure) [fts_or]
+   E2 m280: 'echocardiography' q='echocardiography' imaging -> SNOMED 40701008 Echocardiography (procedure) [exact]
+   E2 m281: 'natriuretic peptide levels' q='natriuretic peptide' lab -> LOINC 30934-4 Natriuretic peptide B [Mass/volume] in Serum or Plasma (None) [fts]
+   E2 m282: 'CPET' q='cardiopulmonary exercise testing' test -> NONE (pool 14, exact_in_pool=False)
+
+#80 [ESC] clinical | 'V1 positive'
+   gold: ['lead V1']
+   E1: []
+   E2 m283: 'V1 positive' q='V1 positive' test -> NONE (pool 14, exact_in_pool=False)
+
+#81 [ESC] clinical | 'PVR ≥5 WU and Qp:Qs >1.5'
+   gold: ['pulmonary vascular resistance', 'Qp/Qs']
+   E1: [('PVR ≥5 WU', 'SNOMED', 'Pulmonary vascular resistance'), ('Qp:Qs >1.5', 'SNOMED', 'Pulmonary to systemic flow ratio')]
+   E2 m284: 'PVR ≥5 WU' q='pulmonary vascular resistance' lab -> LOINC 8828-6 Pulmonary vascular Resistance (None) [exact]
+   E2 m285: 'Qp:Qs >1.5' q='pulmonary to systemic flow ratio' lab -> SNOMED 251050008 Pulmonary to systemic flow ratio (observable entity) [exact]
+
+#82 [ESC] clinical | 'SCORE <1%'
+   gold: ['SCORE']
+   E1: [('SCORE <1%', 'SNOMED', 'Systematic Coronary Risk Evaluation 2 score')]
+   E2 m286: 'SCORE <1%' q='Systemic Coronary Risk Estimation' test -> NONE (pool 20, exact_in_pool=False)
+
+#83 [ESC] clinical | 'CCS likely'
+   gold: ['chronic coronary syndrome']
+   E1: []
+   E2 m287: 'CCS likely' q='chronic coronary syndrome' condition -> NONE (pool 14, exact_in_pool=False)
+
+#84 [ESC] clinical | 'Symptoms or signs of myocardial ischaemia or sudden deterioration following a cardiac procedure'
+   gold: ['myocardial ischemia']
+   E1: [('Symptoms or signs of myocardial ischaemia', 'SNOMED', 'Myocardial ischemia (disorder)'), ('Rising cardiac troponin values', 'SNOMED', 'Troponin T cardiac measurement')]
+   E2 m288: 'Symptoms or signs of myocardial ischaemia' q='myocardial ischaemia' symptom -> SNOMED 414795007 Myocardial ischemia (disorder) (disorder) [exact]
+   E2 m289: 'sudden deterioration following a cardiac procedure' q='deterioration following cardiac procedure' symptom -> NONE (pool 14, exact_in_pool=False)
+   E2 m290: 'Rising cardiac troponin values' q='cardiac troponin' lab -> LOINC 10839-9 Troponin I.cardiac [Mass/volume] in Serum or Plasma (None) [fts]
+
+#85 [ESC] clinical | 'CCT and DUS/CEUS at 1 month and 1 year post-op'
+   gold: ['cardiac CT', 'duplex ultrasound', 'contrast-enhanced ultrasound']
+   E1: [('CCT', 'SNOMED', 'CT angiography of coronary artery with contrast')]
+   E2 m291: 'CCT' q='cardiac computed tomography' imaging -> SNOMED 241547009 Cardiac CT (procedure) [fts_or]
+   E2 m292: 'DUS' q='duplex ultrasonography' imaging -> SNOMED 1177191006 Duplex ultrasonography (procedure) [exact]
+   E2 m293: 'CEUS' q='contrast-enhanced ultrasonography' imaging -> NONE (pool 15, exact_in_pool=False)
+
+#86 [ESC] nonclinical | 'Low'
+   gold: []
+   E1: []
+
+#87 [NICE] clinical | 'Reassess the patient using the ABCDE approach'
+   gold: ['ABCDE assessment']
+   E1: [('fluid resuscitation', 'SNOMED', 'Resuscitation using intravenous fluid')]
+   E2 m294: 'Reassess the patient using the ABCDE approach' q='ABCDE approach assessment' action -> SNOMED 386053000 Evaluation procedure (procedure) [sub_exact]
+
+#88 [NICE] nonclinical | 'Midwife hours per week predicted over the next 6 months'
+   gold: []
+   E1: []
+
+#89 [NICE] clinical | 'Does the patient have signs of shock?'
+   gold: ['shock']
+   E1: [('signs of shock', 'SNOMED', 'Shock')]
+   E2 m295: 'signs of shock' q='shock' symptom -> SNOMED 27942005 Shock (disorder) [exact]
+
+#90 [WHO] clinical | '20 < 30 kg'
+   gold: ['amoxicillin']
+   E1: [('amoxicillin', 'RxNorm', 'amoxicillin')]
+   E2 m296: 'amoxicillin' q='amoxicillin' drug -> RXNORM 723 amoxicillin (ingredient) [exact]
+
+#91 [WHO] nonclinical | "If classified as 'Serious food shortage' then refer urgently to local services for Family Food Support"
+   gold: []
+   E1: []
+   E2 m297: 'Serious food shortage' q='serious food shortage' condition -> NONE (pool 14, exact_in_pool=False)
+   E2 m298: 'refer urgently to local services for Family Food Support' q='referral to family food support services' action -> SNOMED 3457005 Patient referral (procedure) [fts_or]
+
+#92 [WHO] clinical | 'Instruct in oral care'
+   gold: ['oral care']
+   E1: []
+   E2 m299: 'Instruct in oral care' q='oral care instruction' action -> SNOMED 409073007 Education (procedure) [sub_exact]
+
+#93 [WHO] clinical | 'Review treatment regimen based on DST results'
+   gold: ['drug susceptibility testing']
+   E1: []
+   E2 m300: 'Review treatment regimen based on DST results' q='review treatment regimen based on drug susceptibility test results' action -> NONE (pool 14, exact_in_pool=False)
+
+#94 [WHO] clinical | 'Patient presents with history of snakebite'
+   gold: ['snakebite']
+   E1: []
+   E2 m301: 'Patient presents with history of snakebite' q='snakebite' condition -> SNOMED 238456006 Snake bite (event) [exact]
+
+#95 [WHO] clinical | 'Patient at high risk of MDR-TB'
+   gold: ['multidrug-resistant tuberculosis']
+   E1: [('Patient at high risk of MDR-TB', 'SNOMED', 'Multidrug resistant tuberculosis')]
+   E2 m302: 'Patient at high risk of MDR-TB' q='multidrug resistant tuberculosis' condition -> SNOMED 423092005 Multidrug resistant tuberculosis (disorder) [exact]
+
+#96 [WHO] clinical | 'HIV infection not detected, but if infant/child is breastfed, the risk of acquiring HIV infection remains until complete cessation of breastfeeding'
+   gold: ['HIV infection', 'breastfeeding']
+   E1: [('HIV infection not detected', 'ICD10', 'HIV infection'), ('risk of acquiring HIV infection', 'SNOMED', 'Fear of contracting HIV infection'), ('breastfed', 'SNOMED', 'Maternal breastfeeding'), ('Regular clinical monitoring', 'SNOMED', 'Clinic monitoring call')]
+   E2 m303: 'HIV infection not detected' q='human immunodeficiency virus infection' condition -> SNOMED 86406008 Human immunodeficiency virus infection (disorder) [exact]
+   E2 m304: 'risk of acquiring HIV infection remains until complete cessation of breastfeeding' q='human immunodeficiency virus infection' condition -> SNOMED 86406008 Human immunodeficiency virus infection (disorder) [exact]
+
+#97 [WHO] nonclinical | 'Individual and family-level outcomes'
+   gold: []
+   E1: []
+   E2 m305: 'Individual and family-level outcomes' q='individual and family-level outcomes' other -> NONE (pool 14, exact_in_pool=False)
+
+#98 [WHO] clinical | 'Early syphilis in pregnant women allergic to penicillin'
+   gold: ['early syphilis', 'pregnancy', 'penicillin allergy']
+   E1: [('Early syphilis in pregnant women allergic to penicillin', 'SNOMED', 'Early symptomatic syphilis'), ('pregnant women', 'SNOMED', 'Pregnancy'), ('allergic to penicillin', 'SNOMED', 'Allergy to penicillin'), ('Erythromycin', 'RxNorm', 'erythromycin')]
+   E2 m306: 'Early syphilis in pregnant women allergic to penicillin' q='early syphilis' condition -> ICD10CM A51 Early syphilis (category) [exact]
+   E2 m307: 'Erythromycin' q='erythromycin' drug -> RXNORM 4053 erythromycin (ingredient) [exact]
+
+#99 [WHO] clinical | 'Assess growth in all children'
+   gold: ['growth assessment']
+   E1: [('Assess growth in all children', 'SNOMED', 'Growth and development care assessment')]
+   E2 m308: 'Assess growth in all children' q='growth assessment' test -> SNOMED 408984009 Growth and development care assessment (procedure) [fts]
+
+#100 [WHO] clinical | 'Assessment'
+   gold: ['assessment']
+   E1: [('HIV testing of exposed people and source if possible', 'LOINC', 'HIV 1 and 2 tests - FPAR 2.0 set'), ('Provision of first aid in case of broken skin or other wound', 'SNOMED', 'First aid')]
+   E2 m309: 'Clinical assessment of exposure' q='clinical assessment of exposure' test -> NONE (pool 14, exact_in_pool=False)
+   E2 m310: 'Eligibility assessment for HIV post-exposure prophylaxis' q='eligibility assessment for human immunodeficiency virus infection post-exposure prophylaxis' test -> SNOMED 409516001 Post-exposure prophylaxis (procedure) [sub_exact]
+   E2 m311: 'HIV testing of exposed people and source if possible' q='human immunodeficiency virus infection testing' test -> NONE (pool 19, exact_in_pool=False)
+   E2 m312: 'Provision of first aid in case of broken skin or other wound' q='first aid provision' action -> SNOMED 386308007 First aid (procedure) [fts_or]
+

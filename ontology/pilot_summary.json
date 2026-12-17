@@ -1,0 +1,179 @@
+{
+ "total_default_nodes": 30726,
+ "by_source": {
+  "ESC": 2710,
+  "ICMR": 9251,
+  "NCCN": 14858,
+  "SIGN": 741,
+  "NICE": 20,
+  "WHO": 3146
+ },
+ "by_kind": {
+  "symptom": 1554,
+  "test": 5217,
+  "action": 15859,
+  "decision": 5599,
+  "outcome": 2221,
+  "other": 276
+ },
+ "label_class_heuristic": {
+  "atomic": 14262,
+  "compound": 11173,
+  "generic_structural": 2245,
+  "admin_or_nav": 3030,
+  "empty": 16
+ },
+ "pilot_sample": {
+  "by_source": {
+   "ICMR": 28,
+   "NCCN": 43,
+   "SIGN": 5,
+   "ESC": 10,
+   "NICE": 3,
+   "WHO": 11
+  },
+  "by_kind": {
+   "action": 43,
+   "decision": 18,
+   "other": 3,
+   "outcome": 11,
+   "symptom": 9,
+   "test": 16
+  },
+  "label_class": {
+   "atomic": 42,
+   "compound": 38,
+   "generic_structural": 11,
+   "admin_or_nav": 9
+  }
+ },
+ "pilot_gold": {
+  "clinical_nodes": 81,
+  "nonclinical_nodes": 19,
+  "gold_mentions": 118,
+  "gold_label_scope": 109
+ },
+ "manual_node_level": {
+  "A_rules_split": {
+   "clinical_nodes": 81,
+   "fully_correct": 9,
+   "partial": 8,
+   "wrong_only": 7,
+   "no_binding": 57,
+   "fully_correct_rate": 0.111,
+   "correct_or_partial_rate": 0.21
+  },
+  "B_llm_mentions_lexical_exact": {
+   "clinical_nodes": 81,
+   "fully_correct": 20,
+   "partial": 6,
+   "wrong_only": 0,
+   "no_binding": 55,
+   "fully_correct_rate": 0.247,
+   "correct_or_partial_rate": 0.321
+  },
+  "C_llm_mentions_lexical_exact_or_close": {
+   "clinical_nodes": 81,
+   "fully_correct": 21,
+   "partial": 8,
+   "wrong_only": 4,
+   "no_binding": 48,
+   "fully_correct_rate": 0.259,
+   "correct_or_partial_rate": 0.358
+  },
+  "E_llm_mentions_llm_candidate_pick": {
+   "clinical_nodes": 81,
+   "fully_correct": 24,
+   "partial": 10,
+   "wrong_only": 3,
+   "no_binding": 44,
+   "fully_correct_rate": 0.296,
+   "correct_or_partial_rate": 0.42
+  }
+ },
+ "auto_mention_level": [
+  {
+   "method": "A_rules_split_strict",
+   "bindings": 36,
+   "correct_bindings": 23,
+   "precision": 0.639,
+   "gold_mentions": 118,
+   "gold_found": 23,
+   "recall": 0.195,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 18,
+   "node_coverage": 0.222,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 4,
+   "recall_label_scope_only": 0.211
+  },
+  {
+   "method": "A2_rules_split_accept_sim>=0.70",
+   "bindings": 79,
+   "correct_bindings": 37,
+   "precision": 0.468,
+   "gold_mentions": 118,
+   "gold_found": 37,
+   "recall": 0.314,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 30,
+   "node_coverage": 0.37,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 10,
+   "recall_label_scope_only": 0.339
+  },
+  {
+   "method": "B_llm_mentions_exact_only",
+   "bindings": 118,
+   "correct_bindings": 42,
+   "precision": 0.356,
+   "gold_mentions": 118,
+   "gold_found": 41,
+   "recall": 0.347,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 34,
+   "node_coverage": 0.42,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 4,
+   "recall_label_scope_only": 0.33
+  },
+  {
+   "method": "C_llm_mentions_exact_or_close",
+   "bindings": 151,
+   "correct_bindings": 51,
+   "precision": 0.338,
+   "gold_mentions": 118,
+   "gold_found": 50,
+   "recall": 0.424,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 36,
+   "node_coverage": 0.444,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 4,
+   "recall_label_scope_only": 0.413
+  },
+  {
+   "method": "D_llm_mentions_all_systems_exact_or_close",
+   "bindings": 222,
+   "correct_bindings": 71,
+   "precision": 0.32,
+   "gold_mentions": 118,
+   "gold_found": 50,
+   "recall": 0.424,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 36,
+   "node_coverage": 0.444,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 4,
+   "recall_label_scope_only": 0.413
+  }
+ ],
+ "E_mention_precision_manual": {
+  "picks": 173,
+  "correct": 142,
+  "partial": 16,
+  "wrong": 15,
+  "strict": 0.821,
+  "lenient": 0.913
+ }
+}

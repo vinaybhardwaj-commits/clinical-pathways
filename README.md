@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database. It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.2.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -23,6 +23,70 @@ Notes:
 - ACR rows come from the ACR web pages as text and structured variants, so they have no PDF.
 - The Even rows come from two internal Markdown files (`even/standards.md` and `even/governance.md`). Their `url` is a stable key of the form `even://standards/<slug>`.
 - `full_text` holds at most 400,000 characters. When a document is longer, `extra.full_text_truncated` is true, and the full document is the PDF in R2.
+
+## Flowchart graph (Run 7)
+
+The flowchart pages of the guideline PDFs are extracted into a graph. The raw tables are `extraction_runs`, `pages`, `flow_nodes`, `flow_edges` and `page_reviews`.
+
+- Run 7 (16–17 Dec 2026) merges two vision models (ft/26b-r7 and e4b) with merge-v1. Each node and edge has `provenance` (ft, e4b or both), `agreement` and `in_default`.
+- The default graph is `pages.run_id = 7` and `in_default = true`.
+- Run 7 counts: 2,268 flowcharts (2,267 pages with default nodes, in 413 pathways), 30,726 default nodes, 22,768 default edges.
+- Default nodes by source: NCCN 14,858; ICMR 9,251; WHO 3,146; ESC 2,710; SIGN 741; NICE 20.
+- The extraction and merge code is in `flowcharts/` (pilot, full run, follow-up fixes and the Modal driver).
+
+## Knowledge graph layer (kg schema)
+
+The `kg` schema is the single canonical layer over the raw tables. Applications must read clinical content from `kg`, not from the raw tables. The raw tables stay unchanged. `kg` refers to them by id.
+
+| Table | What it holds |
+| --- | --- |
+| `kg.units` | One row per knowledge unit from any source: flow node, flow edge, ACR scenario, ACR procedure rating, Even criterion, pathway. Each unit has a stable `uid`, its source, pathway, page, raw-row id, R2 key and text. |
+| `kg.unit_links` | Directed links between units: `flow` (flowchart edge), `scenario_recommends` (ACR scenario to rated procedure), `contains` (document to part). Each link has a stable `link_uid`. |
+| `kg.concepts` | Terminology concepts (SNOMED CT, RxNorm, LOINC, ICD-10-CM), with `kg.concept_synonyms` and `kg.concept_relations`. |
+| `kg.mentions` | Clinical mentions in a unit, with role, assertion (present, negated, conditional, ...) and origin (label, details, ...). |
+| `kg.mention_concepts` | Many-to-many links from a mention to concepts, with match method, score and review status. |
+| `kg.source_precedence` | Source order when sources disagree: Even 1, ICMR 2, NICE 3, SIGN 4, WHO 5, ESC 6, NCCN 7, ACR 8. |
+| `kg.abbreviation_overrides` | Corpus-derived and curated abbreviations (2,486 entries in abbr-v1). |
+| `kg.ingest_runs`, `kg.binding_runs`, `kg.schema_migrations` | Provenance of each load, binding run and schema change. |
+
+Views: `kg.v_unit_concepts`, `kg.v_concept_pathways`, `kg.v_concept_next_steps`, `kg.v_units_by_precedence`.
+
+Stable unit ids:
+
+| unit_type | uid pattern |
+| --- | --- |
+| flow_node | `<SRC>:<pathway_id>:<page_no>:node:<node_key>` |
+| flow_edge | `<SRC>:<pathway_id>:<page_no>:edge:<from_key>><to_key>` (`~2`, `~3` for repeat pairs) |
+| acr_scenario | `ACR:<pathway_id>:v<variant>` |
+| acr_procedure_rating | `ACR:<pathway_id>:v<variant>:proc:<ordinal>` |
+| even_criterion | `EVEN:<pathway_id>:<json key>[<index>]` |
+| pathway | `ACR:<pathway_id>:pathway`, `EVEN:<pathway_id>:pathway` |
+
+Counts on 17 Dec 2026:
+
+| kg table | Rows |
+| --- | ---: |
+| kg.units | 72,038 (30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
+| kg.unit_links | 41,000 (22,768 flow; 16,546 scenario_recommends; 1,686 contains); 0 orphans |
+| kg.source_precedence | 8 |
+| kg.abbreviation_overrides | 2,486 |
+| kg.concepts, kg.mentions, kg.mention_concepts | 0 (the full binding run has not started) |
+
+Rebuild the kg layer. All three scripts are idempotent.
+
+```bash
+python3 ontology/apply_schema.py        # needs pglast; applies ontology/schema_v1.sql and seeds kg.source_precedence
+python3 ontology/ingest_kg_units.py     # loads kg.units and kg.unit_links, then verifies counts and orphans
+python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.abbreviation_overrides
+```
+
+## Terminology index and concept binding
+
+- `ontology/terminology.db` is a local SQLite + FTS5 index (401 MB). It is not in Git. Rebuild it with the harvest scripts and `ontology/build_terminology_index.py`.
+- It holds SNOMED CT International (376,452 concepts), RxNorm (27,403), LOINC (112,405) and ICD-10-CM FY2027 (98,403), with 1,120,256 search terms.
+- `ontology/terminology.py` gives exact, abbreviation-expanded and full-text candidates.
+- Pilot results are in `ontology/PHASE1_REPORT.md` and `ontology/PHASE2A_REPILOT.md`. On the 100-node pilot, fully correct clinical nodes rose from 29.6% to 46.9%. Correct-or-partial nodes rose from 42.0% to 76.5%.
+
 
 ## Where the live database is
 
@@ -99,5 +163,13 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `data/items/` | Item lists that the crawlers made and the loaders used |
 | `data/logs/` | Small run logs |
 | `data/pathways-nccn-list.csv` | NCCN guideline list |
+| `flowcharts/` | Flowchart extraction (pilot, full Run 7, merge, follow-up fixes, Modal driver) |
+| `ontology/schema_v1.sql` | kg schema v1.1 (idempotent) |
+| `ontology/apply_schema.py`, `ontology/ingest_kg_units.py` | Apply the kg schema; load kg.units and kg.unit_links |
+| `ontology/build_abbreviations.py`, `ontology/abbreviations_v1.json` | Abbreviation dictionary builder and its output |
+| `ontology/harvest_*.py`, `ontology/build_terminology_index.py`, `ontology/terminology.py`, `ontology/termnorm.py` | Terminology harvest, local index build and lookup |
+| `ontology/*pilot*`, `ontology/gold_mentions.py`, `ontology/manual_*` | 100-node pilot: sample, scripts, outputs, gold and manual judgements |
+| `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md` | Phase reports |
+| `VERSION`, `CHANGELOG.md`, `BUILD_LOG.md` | Version, change history and dated build log |
 
 No secrets are in this repo. Never add connection strings, tokens or rclone keys.

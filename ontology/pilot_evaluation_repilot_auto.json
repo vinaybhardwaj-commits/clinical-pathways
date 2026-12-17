@@ -1,0 +1,2380 @@
+{
+ "E_phase1": {
+  "metrics": {
+   "method": "E_phase1",
+   "bindings": 173,
+   "correct_bindings": 58,
+   "precision": 0.335,
+   "gold_mentions": 118,
+   "gold_found": 56,
+   "recall": 0.475,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 43,
+   "node_coverage": 0.531,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 4,
+   "recall_label_scope_only": 0.45
+  },
+  "false_positives": [
+   [
+    2,
+    "Pulmonary TB",
+    "SNOMED",
+    "Pulmonary tuberculosis"
+   ],
+   [
+    2,
+    "DR-TB",
+    "SNOMED",
+    "Drug resistant tuberculosis"
+   ],
+   [
+    2,
+    "steroids",
+    "SNOMED",
+    "Steroid"
+   ],
+   [
+    5,
+    "ionized Calcium",
+    "LOINC",
+    "Calcium.ionized [Mass/volume] in Serum or Plasma"
+   ],
+   [
+    5,
+    "seizures",
+    "SNOMED",
+    "Seizure"
+   ],
+   [
+    7,
+    "Cephalosporin",
+    "SNOMED",
+    "Cephalosporin"
+   ],
+   [
+    7,
+    "cefuroxime",
+    "RxNorm",
+    "cefuroxime"
+   ],
+   [
+    7,
+    "aminoglycoside",
+    "SNOMED",
+    "Aminoglycoside antibacterial"
+   ],
+   [
+    7,
+    "gentamycin",
+    "RxNorm",
+    "gentamicin"
+   ],
+   [
+    8,
+    "sodium",
+    "RxNorm",
+    "sodium"
+   ],
+   [
+    9,
+    "cholecystostomy",
+    "SNOMED",
+    "Cholecystostomy"
+   ],
+   [
+    9,
+    "Lap cholecystectomy",
+    "SNOMED",
+    "Laparoscopic cholecystectomy"
+   ],
+   [
+    10,
+    "Lap cholecystectomy",
+    "SNOMED",
+    "Laparoscopic cholecystectomy"
+   ],
+   [
+    11,
+    "Refer to hospital",
+    "SNOMED",
+    "Referral to hospital"
+   ],
+   [
+    17,
+    "Terbinafine",
+    "RxNorm",
+    "terbinafine"
+   ],
+   [
+    19,
+    "Admit in ICU",
+    "SNOMED",
+    "Admission to intensive care unit"
+   ],
+   [
+    19,
+    "non invasive PPV",
+    "SNOMED",
+    "Non-invasive positive pressure ventilation"
+   ],
+   [
+    20,
+    "Wean off",
+    "SNOMED",
+    "Weaning from mechanically assisted ventilation"
+   ],
+   [
+    20,
+    "Ventilate",
+    "SNOMED",
+    "Invasive mechanical ventilation"
+   ],
+   [
+    20,
+    "Epinephrine",
+    "RxNorm",
+    "epinephrine"
+   ],
+   [
+    21,
+    "Frontal swelling",
+    "SNOMED",
+    "Swelling over frontal sinus"
+   ],
+   [
+    21,
+    "Fever",
+    "SNOMED",
+    "Fever"
+   ],
+   [
+    21,
+    "headache",
+    "SNOMED",
+    "Headache"
+   ],
+   [
+    21,
+    "neck stiffness",
+    "SNOMED",
+    "Stiff neck"
+   ],
+   [
+    21,
+    "photophobia",
+    "SNOMED",
+    "Photophobia"
+   ],
+   [
+    21,
+    "vomiting",
+    "SNOMED",
+    "Vomiting"
+   ],
+   [
+    21,
+    "displaced globe",
+    "SNOMED",
+    "Exophthalmos due to lateral displacement of globe"
+   ],
+   [
+    21,
+    "ophthalmoplegia",
+    "SNOMED",
+    "Ophthalmoplegia"
+   ],
+   [
+    21,
+    "invasive fungal sinusitis",
+    "SNOMED",
+    "Invasive fungal sinusitis"
+   ],
+   [
+    21,
+    "diabetic",
+    "SNOMED",
+    "Diabetes mellitus"
+   ],
+   [
+    21,
+    "immunosuppressive medications",
+    "LOINC",
+    "Type of immunosuppressive medication used"
+   ],
+   [
+    22,
+    "not asking for",
+    "SNOMED",
+    "Does not ask questions"
+   ],
+   [
+    23,
+    "Osteoporosis",
+    "SNOMED",
+    "Osteoporosis"
+   ],
+   [
+    23,
+    "increased number of comorbidities",
+    "SNOMED",
+    "Adult comorbidity evaluation-27"
+   ],
+   [
+    24,
+    "IOP > 30",
+    "SNOMED",
+    "Intraocular pressure"
+   ],
+   [
+    24,
+    "acute attack of angle closure glaucoma",
+    "SNOMED",
+    "Acute angle-closure glaucoma"
+   ],
+   [
+    24,
+    "oral diamox",
+    "RxNorm",
+    "acetazolamide"
+   ],
+   [
+    24,
+    "iv mannitol",
+    "RxNorm",
+    "mannitol"
+   ],
+   [
+    24,
+    "pilocarpine 2 percent tds",
+    "RxNorm",
+    "pilocarpine"
+   ],
+   [
+    26,
+    "cholangitis post PTBD",
+    "SNOMED",
+    "Cholangitis"
+   ],
+   [
+    27,
+    "Heart failure",
+    "SNOMED",
+    "Heart failure"
+   ],
+   [
+    27,
+    "dyspnea or exertion or rest",
+    "SNOMED",
+    "Dyspnea (finding)"
+   ],
+   [
+    27,
+    "chest pain",
+    "SNOMED",
+    "Chest pain"
+   ],
+   [
+    27,
+    "wheezing",
+    "SNOMED",
+    "Wheezing"
+   ],
+   [
+    27,
+    "fatigue",
+    "SNOMED",
+    "Fatigue"
+   ],
+   [
+    27,
+    "tachycardia",
+    "SNOMED",
+    "Tachycardia"
+   ],
+   [
+    27,
+    "pulsus alternans",
+    "SNOMED",
+    "Pulsus alternans"
+   ],
+   [
+    27,
+    "cyanosis",
+    "SNOMED",
+    "Cyanosis"
+   ],
+   [
+    27,
+    "pallor",
+    "ICD10",
+    "Pallor"
+   ],
+   [
+    27,
+    "cough with or without sputum",
+    "SNOMED",
+    "Cough"
+   ],
+   [
+    27,
+    "fever with chills",
+    "SNOMED",
+    "Fever"
+   ],
+   [
+    27,
+    "malaise",
+    "SNOMED",
+    "Malaise"
+   ],
+   [
+    29,
+    "Clinical trial",
+    "SNOMED",
+    "Clinical trial"
+   ],
+   [
+    29,
+    "Palliative RT",
+    "SNOMED",
+    "Radiotherapy for palliation of neoplasm"
+   ],
+   [
+    30,
+    "second intention healing",
+    "SNOMED",
+    "Wound healing status: secondary intention"
+   ],
+   [
+    33,
+    "Systemic therapy",
+    "LOINC",
+    "Systemic therapy/surgery sequence Cancer"
+   ],
+   [
+    39,
+    "thyrotoxicosis",
+    "SNOMED",
+    "Thyrotoxicosis"
+   ],
+   [
+    40,
+    "Radiation therapy",
+    "ICD10",
+    "Encounter for antineoplastic radiation therapy"
+   ],
+   [
+    41,
+    "Stage IIB",
+    "SNOMED",
+    "American Joint Committee on Cancer stage IIB (qualifier value)"
+   ],
+   [
+    41,
+    "Stage IIIA",
+    "SNOMED",
+    "American Joint Committee on Cancer stage IIIA (qualifier value)"
+   ],
+   [
+    41,
+    "Stage IIIB",
+    "SNOMED",
+    "IIIB (UICC)"
+   ],
+   [
+    42,
+    "Non-Small Cell Lung Cancer",
+    "SNOMED",
+    "Non-small cell lung cancer"
+   ],
+   [
+    43,
+    "palliative care services",
+    "SNOMED",
+    "Palliative care service"
+   ],
+   [
+    43,
+    "hospice",
+    "SNOMED",
+    "Hospice"
+   ],
+   [
+    43,
+    "social worker",
+    "SNOMED",
+    "Social worker"
+   ],
+   [
+    43,
+    "psychologist",
+    "SNOMED",
+    "Psychologist"
+   ],
+   [
+    43,
+    "psychiatrist",
+    "SNOMED",
+    "Psychiatrist"
+   ],
+   [
+    44,
+    "Pancreatic Adenocarcinoma",
+    "SNOMED",
+    "Adenocarcinoma of pancreatic duct (disorder)"
+   ],
+   [
+    45,
+    "H3 K27M-mutated",
+    "SNOMED",
+    "Diffuse midline glioma, point mutation K27M in histone H3"
+   ],
+   [
+    48,
+    "Small Cell Lung Cancer",
+    "ICD10",
+    "Small cell carcinoma"
+   ],
+   [
+    50,
+    "percutaneous biopsy",
+    "SNOMED",
+    "Percutaneous needle biopsy"
+   ],
+   [
+    51,
+    "prior history of RT",
+    "ICD10",
+    "Encounter for antineoplastic radiation therapy"
+   ],
+   [
+    51,
+    "Skin thickening",
+    "SNOMED",
+    "Thickening of skin"
+   ],
+   [
+    51,
+    "Skin discoloration",
+    "SNOMED",
+    "Discoloration of skin (finding)"
+   ],
+   [
+    54,
+    "\u2265100 cumulative adenomas",
+    "SNOMED",
+    "Adenoma"
+   ],
+   [
+    54,
+    "autosomal dominant",
+    "SNOMED",
+    "Autosomal dominant inheritance"
+   ],
+   [
+    54,
+    "CHRPE",
+    "SNOMED",
+    "Congenital hypertrophy of retinal pigment epithelium"
+   ],
+   [
+    54,
+    "osteomas",
+    "SNOMED",
+    "Osteoma"
+   ],
+   [
+    54,
+    "duodenal adenomas",
+    "SNOMED",
+    "Adenoma of duodenum"
+   ],
+   [
+    54,
+    "increased risk for CRC",
+    "ICD10",
+    "Colorectal cancer"
+   ],
+   [
+    54,
+    "medulloblastoma",
+    "SNOMED",
+    "Medulloblastoma"
+   ],
+   [
+    54,
+    "hepatoblastoma",
+    "SNOMED",
+    "Hepatoblastoma"
+   ],
+   [
+    54,
+    "gastric cancer",
+    "ICD10",
+    "Gastric cancer"
+   ],
+   [
+    54,
+    "duodenal/peri-ampullary cancer",
+    "SNOMED",
+    "History of cancer of ampulla of duodenum"
+   ],
+   [
+    55,
+    "\u226520% blasts in BM and/or PB",
+    "SNOMED",
+    "Blast count, blood"
+   ],
+   [
+    55,
+    "AML",
+    "SNOMED",
+    "Acute myeloid leukemia (disorder)"
+   ],
+   [
+    55,
+    "ALL",
+    "SNOMED",
+    "B-cell acute lymphoblastic leukemia (disorder)"
+   ],
+   [
+    55,
+    "mixed phenotype acute leukemias",
+    "SNOMED",
+    "Mixed phenotype acute leukemia (disorder)"
+   ],
+   [
+    55,
+    "T-cell or B-cell lymphoblastic lymphoma",
+    "SNOMED",
+    "Precursor cell lymphoblastic lymphoma"
+   ],
+   [
+    55,
+    "myeloid/T-cell or B-cell lymphoid mixed phenotype acute leukemias",
+    "SNOMED",
+    "Mixed phenotype acute leukemia (disorder)"
+   ],
+   [
+    60,
+    "IgM lambda",
+    "LOINC",
+    "IgM.lambda [Mass/volume] in Serum or Plasma"
+   ],
+   [
+    60,
+    "confirm by morphology",
+    "SNOMED",
+    "Morphology"
+   ],
+   [
+    64,
+    "Pulmonary embolism (PE)",
+    "SNOMED",
+    "Pulmonary embolism"
+   ],
+   [
+    64,
+    "viral",
+    "ICD10",
+    "Viral infection"
+   ],
+   [
+    65,
+    "nausea, vomiting",
+    "SNOMED",
+    "Nausea and vomiting"
+   ],
+   [
+    67,
+    "ECD",
+    "SNOMED",
+    "Erdheim-Chester disease"
+   ],
+   [
+    68,
+    "serum testing",
+    "SNOMED",
+    "Serum blood tests"
+   ],
+   [
+    76,
+    "Acute illness",
+    "ICD10",
+    "Immunization not carried out because of acute illness of patient"
+   ],
+   [
+    76,
+    "Sensory impairment",
+    "ICD10",
+    "Dual sensory impairment"
+   ],
+   [
+    76,
+    "Restraint",
+    "SNOMED",
+    "Physical restraint"
+   ],
+   [
+    76,
+    "Dementia",
+    "SNOMED",
+    "Dementia"
+   ],
+   [
+    76,
+    "Polypharmacy",
+    "SNOMED",
+    "Polypharmacy"
+   ],
+   [
+    76,
+    "Age over 70 years",
+    "SNOMED",
+    "Age"
+   ],
+   [
+    76,
+    "Catheterised",
+    "SNOMED",
+    "Catheterization (procedure)"
+   ],
+   [
+    77,
+    "Target DBP 70\u201379 mmHg",
+    "SNOMED",
+    "Target diastolic blood pressure"
+   ],
+   [
+    79,
+    "natriuretic peptide levels",
+    "LOINC",
+    "Natriuretic peptide.B prohormone N-Terminal [Measurement] in Serum or Plasma"
+   ],
+   [
+    79,
+    "CPET",
+    "SNOMED",
+    "Cardiopulmonary exercise test"
+   ],
+   [
+    84,
+    "Rising cardiac troponin values",
+    "SNOMED",
+    "Troponin T cardiac measurement"
+   ],
+   [
+    87,
+    "fluid resuscitation",
+    "SNOMED",
+    "Resuscitation using intravenous fluid"
+   ],
+   [
+    96,
+    "breastfed",
+    "SNOMED",
+    "Maternal breastfeeding"
+   ],
+   [
+    96,
+    "Regular clinical monitoring",
+    "SNOMED",
+    "Clinic monitoring call"
+   ],
+   [
+    98,
+    "Early syphilis in pregnant women allergic to penicillin",
+    "SNOMED",
+    "Early symptomatic syphilis"
+   ],
+   [
+    98,
+    "Erythromycin",
+    "RxNorm",
+    "erythromycin"
+   ],
+   [
+    100,
+    "HIV testing of exposed people and source if possible",
+    "LOINC",
+    "HIV 1 and 2 tests - FPAR 2.0 set"
+   ],
+   [
+    100,
+    "Provision of first aid in case of broken skin or other wound",
+    "SNOMED",
+    "First aid"
+   ]
+  ],
+  "missed": [
+   [
+    6,
+    "bleeding",
+    "label"
+   ],
+   [
+    7,
+    "antibiotic",
+    "label"
+   ],
+   [
+    8,
+    "central pontine myelinolysis",
+    "label"
+   ],
+   [
+    10,
+    "severe pancreatitis",
+    "label"
+   ],
+   [
+    13,
+    "fine needle aspiration biopsy",
+    "label"
+   ],
+   [
+    18,
+    "hemodialysis",
+    "label"
+   ],
+   [
+    21,
+    "meningitis",
+    "label"
+   ],
+   [
+    21,
+    "intracranial complication",
+    "label"
+   ],
+   [
+    22,
+    "hearing evaluation",
+    "label"
+   ],
+   [
+    26,
+    "vascular injury",
+    "label"
+   ],
+   [
+    29,
+    "relapse",
+    "label"
+   ],
+   [
+    33,
+    "extraperitoneal disease",
+    "label"
+   ],
+   [
+    34,
+    "subtotal resection",
+    "label"
+   ],
+   [
+    34,
+    "stereotactic biopsy",
+    "label"
+   ],
+   [
+    36,
+    "observation",
+    "label"
+   ],
+   [
+    37,
+    "assessment",
+    "label"
+   ],
+   [
+    38,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    38,
+    "radiotherapy",
+    "label"
+   ],
+   [
+    39,
+    "central hypothyroidism",
+    "label"
+   ],
+   [
+    40,
+    "autologous stem cell transplant",
+    "label"
+   ],
+   [
+    40,
+    "radiotherapy",
+    "label"
+   ],
+   [
+    42,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    43,
+    "reassessment",
+    "label"
+   ],
+   [
+    44,
+    "gemcitabine",
+    "details"
+   ],
+   [
+    45,
+    "reirradiation",
+    "details"
+   ],
+   [
+    46,
+    "inguinal lymph node dissection",
+    "label"
+   ],
+   [
+    47,
+    "oligometastatic",
+    "label"
+   ],
+   [
+    48,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    49,
+    "Wilms tumor",
+    "label"
+   ],
+   [
+    49,
+    "anaplasia",
+    "label"
+   ],
+   [
+    50,
+    "progression",
+    "label"
+   ],
+   [
+    51,
+    "radiotherapy",
+    "label"
+   ],
+   [
+    52,
+    "unresectable",
+    "label"
+   ],
+   [
+    57,
+    "progression",
+    "label"
+   ],
+   [
+    59,
+    "incomplete resection",
+    "label"
+   ],
+   [
+    60,
+    "HHV8-positive DLBCL",
+    "label"
+   ],
+   [
+    62,
+    "occult primary",
+    "label"
+   ],
+   [
+    63,
+    "in-transit recurrence",
+    "label"
+   ],
+   [
+    64,
+    "ventricular arrhythmia",
+    "label"
+   ],
+   [
+    64,
+    "heart block",
+    "label"
+   ],
+   [
+    66,
+    "CT colonography",
+    "label"
+   ],
+   [
+    67,
+    "bone marrow examination",
+    "label"
+   ],
+   [
+    67,
+    "CBC",
+    "label"
+   ],
+   [
+    71,
+    "TNM staging",
+    "label"
+   ],
+   [
+    72,
+    "medical therapy",
+    "label"
+   ],
+   [
+    75,
+    "NYHA class",
+    "label"
+   ],
+   [
+    77,
+    "diastolic blood pressure",
+    "label"
+   ],
+   [
+    79,
+    "V/Q scan",
+    "label"
+   ],
+   [
+    79,
+    "pulmonary embolism",
+    "label"
+   ],
+   [
+    79,
+    "chronic thromboembolic pulmonary hypertension",
+    "label"
+   ],
+   [
+    79,
+    "pulmonary hypertension",
+    "label"
+   ],
+   [
+    80,
+    "lead V1",
+    "label"
+   ],
+   [
+    83,
+    "chronic coronary syndrome",
+    "label"
+   ],
+   [
+    85,
+    "duplex ultrasound",
+    "label"
+   ],
+   [
+    85,
+    "contrast-enhanced ultrasound",
+    "label"
+   ],
+   [
+    87,
+    "ABCDE assessment",
+    "label"
+   ],
+   [
+    92,
+    "oral care",
+    "label"
+   ],
+   [
+    93,
+    "drug susceptibility testing",
+    "label"
+   ],
+   [
+    94,
+    "snakebite",
+    "label"
+   ],
+   [
+    96,
+    "breastfeeding",
+    "label"
+   ],
+   [
+    98,
+    "early syphilis",
+    "label"
+   ],
+   [
+    100,
+    "assessment",
+    "label"
+   ]
+  ]
+ },
+ "E2_phase2a": {
+  "metrics": {
+   "method": "E2_phase2a",
+   "bindings": 254,
+   "correct_bindings": 73,
+   "precision": 0.287,
+   "gold_mentions": 118,
+   "gold_found": 68,
+   "recall": 0.576,
+   "clinical_nodes": 81,
+   "clinical_nodes_with_>=1_correct": 49,
+   "node_coverage": 0.605,
+   "nonclinical_nodes": 19,
+   "nonclinical_nodes_with_binding": 8,
+   "recall_label_scope_only": 0.56
+  },
+  "false_positives": [
+   [
+    2,
+    "Treat for cutaneous TB",
+    "SNOMED",
+    "Tuberculosis of skin"
+   ],
+   [
+    2,
+    "Pulmonary TB",
+    "SNOMED",
+    "Pulmonary tuberculosis"
+   ],
+   [
+    2,
+    "DR-TB",
+    "SNOMED",
+    "Drug resistant tuberculosis"
+   ],
+   [
+    2,
+    "steroids",
+    "SNOMED",
+    "Steroid"
+   ],
+   [
+    4,
+    "Treat",
+    "SNOMED",
+    "General treatment"
+   ],
+   [
+    5,
+    "ionized Calcium",
+    "LOINC",
+    "Calcium.ionized [Moles/volume] in Serum or Plasma by Ion-selective membrane electrode (ISE)"
+   ],
+   [
+    5,
+    "seizures",
+    "SNOMED",
+    "Seizure"
+   ],
+   [
+    6,
+    "Blood transfusion",
+    "SNOMED",
+    "Transfusion of blood product"
+   ],
+   [
+    6,
+    "Hb",
+    "LOINC",
+    "Hemoglobin [Measurement] in Blood"
+   ],
+   [
+    7,
+    "Cephalosporin",
+    "SNOMED",
+    "Cephalosporin"
+   ],
+   [
+    7,
+    "cefuroxime",
+    "RXNORM",
+    "cefuroxime"
+   ],
+   [
+    7,
+    "aminoglycoside",
+    "SNOMED",
+    "Aminoglycoside antibacterial"
+   ],
+   [
+    7,
+    "gentamycin",
+    "RXNORM",
+    "gentamicin"
+   ],
+   [
+    9,
+    "cholecystostomy",
+    "SNOMED",
+    "Cholecystostomy"
+   ],
+   [
+    9,
+    "Lap cholecystectomy",
+    "SNOMED",
+    "Laparoscopic cholecystectomy"
+   ],
+   [
+    10,
+    "Lap cholecystectomy",
+    "SNOMED",
+    "Laparoscopic cholecystectomy"
+   ],
+   [
+    11,
+    "DYSENTERY",
+    "SNOMED",
+    "Dysenteric diarrhea (disorder)"
+   ],
+   [
+    11,
+    "Refer to hospital",
+    "SNOMED",
+    "Referral to hospital"
+   ],
+   [
+    13,
+    "Refer for FNAB",
+    "SNOMED",
+    "Fine needle biopsy"
+   ],
+   [
+    14,
+    "SHARED DECISION MAKING",
+    "SNOMED",
+    "Decision making"
+   ],
+   [
+    17,
+    "Terbinafine",
+    "RXNORM",
+    "terbinafine"
+   ],
+   [
+    17,
+    "infection in the parents/caregivers",
+    "SNOMED",
+    "Infectious disease"
+   ],
+   [
+    19,
+    "Admit in ICU",
+    "SNOMED",
+    "Admission to intensive care unit"
+   ],
+   [
+    19,
+    "I/V Loop diuretic",
+    "SNOMED",
+    "Loop diuretic"
+   ],
+   [
+    19,
+    "Inotrope/Vasodilator",
+    "SNOMED",
+    "Vasodilator"
+   ],
+   [
+    19,
+    "non invasive PPV",
+    "SNOMED",
+    "Non-invasive positive pressure ventilation"
+   ],
+   [
+    20,
+    "Wean off",
+    "SNOMED",
+    "Weaning"
+   ],
+   [
+    20,
+    "Ventilate",
+    "SNOMED",
+    "Invasive mechanical ventilation"
+   ],
+   [
+    20,
+    "Epinephrine",
+    "RXNORM",
+    "epinephrine"
+   ],
+   [
+    21,
+    "Frontal swelling",
+    "SNOMED",
+    "Swelling over frontal sinus"
+   ],
+   [
+    21,
+    "Fever",
+    "SNOMED",
+    "Fever"
+   ],
+   [
+    21,
+    "headache",
+    "SNOMED",
+    "Headache"
+   ],
+   [
+    21,
+    "neck stiffness",
+    "SNOMED",
+    "Stiff neck"
+   ],
+   [
+    21,
+    "photophobia",
+    "SNOMED",
+    "Photophobia"
+   ],
+   [
+    21,
+    "altered sensorium",
+    "SNOMED",
+    "Altered mental status"
+   ],
+   [
+    21,
+    "vomiting",
+    "SNOMED",
+    "Vomiting"
+   ],
+   [
+    21,
+    "periorbital edema",
+    "SNOMED",
+    "Periorbital edema (disorder)"
+   ],
+   [
+    21,
+    "periorbital erythema",
+    "SNOMED",
+    "Periorbital erythema"
+   ],
+   [
+    21,
+    "displaced globe",
+    "SNOMED",
+    "Luxation of eye"
+   ],
+   [
+    21,
+    "double vision",
+    "SNOMED",
+    "Diplopia"
+   ],
+   [
+    21,
+    "reduced vision",
+    "SNOMED",
+    "Abnormal vision"
+   ],
+   [
+    21,
+    "ophthalmoplegia",
+    "SNOMED",
+    "Ophthalmoplegia"
+   ],
+   [
+    21,
+    "diabetic",
+    "SNOMED",
+    "Diabetes mellitus"
+   ],
+   [
+    21,
+    "AIDS",
+    "SNOMED",
+    "AIDS"
+   ],
+   [
+    21,
+    "immunosuppressive medications",
+    "LOINC",
+    "Type of immunosuppressive medication used"
+   ],
+   [
+    21,
+    "invasive fungal sinusitis",
+    "SNOMED",
+    "Invasive fungal sinusitis"
+   ],
+   [
+    22,
+    "not saying mama/papa/dada or other names",
+    "SNOMED",
+    "Unable to speak"
+   ],
+   [
+    22,
+    "speaking less than 10 words",
+    "SNOMED",
+    "Speech limited"
+   ],
+   [
+    23,
+    "Osteoporosis",
+    "SNOMED",
+    "Osteoporosis"
+   ],
+   [
+    23,
+    "advancing age",
+    "SNOMED",
+    "Old-age"
+   ],
+   [
+    23,
+    "increased dependency with Activities of Daily Living",
+    "SNOMED",
+    "Activity of daily living"
+   ],
+   [
+    24,
+    "Acute angle closure attack",
+    "SNOMED",
+    "Acute angle-closure glaucoma"
+   ],
+   [
+    24,
+    "IOP > 30",
+    "SNOMED",
+    "Intraocular pressure"
+   ],
+   [
+    24,
+    "Loss of pupillary reflex",
+    "SNOMED",
+    "Consensual pupillary reflex absent"
+   ],
+   [
+    24,
+    "visual impairment",
+    "SNOMED",
+    "Visual impairment"
+   ],
+   [
+    24,
+    "Single eyed patient",
+    "SNOMED",
+    "Monocular vision"
+   ],
+   [
+    24,
+    "acute attack of angle closure glaucoma",
+    "SNOMED",
+    "Acute angle-closure glaucoma"
+   ],
+   [
+    24,
+    "diamox",
+    "RXNORM",
+    "acetazolamide"
+   ],
+   [
+    24,
+    "mannitol",
+    "RXNORM",
+    "mannitol"
+   ],
+   [
+    24,
+    "pilocarpine 2 percent",
+    "RXNORM",
+    "pilocarpine"
+   ],
+   [
+    26,
+    "Haemorrhagic output",
+    "SNOMED",
+    "Fluid output"
+   ],
+   [
+    26,
+    "cholangitis",
+    "SNOMED",
+    "Cholangitis"
+   ],
+   [
+    26,
+    "PTBD",
+    "SNOMED",
+    "Biliary drainage"
+   ],
+   [
+    27,
+    "SPO2 <90%",
+    "LOINC",
+    "Oxygen saturation in Blood"
+   ],
+   [
+    27,
+    "Heart failure",
+    "SNOMED",
+    "Heart failure"
+   ],
+   [
+    27,
+    "dyspnea on exertion",
+    "SNOMED",
+    "Dyspnea on exertion (finding)"
+   ],
+   [
+    27,
+    "dyspnea at rest",
+    "SNOMED",
+    "Dyspnea at rest (finding)"
+   ],
+   [
+    27,
+    "chest pain",
+    "SNOMED",
+    "Chest pain"
+   ],
+   [
+    27,
+    "wheezing",
+    "SNOMED",
+    "Wheezing"
+   ],
+   [
+    27,
+    "fatigue",
+    "SNOMED",
+    "Fatigue"
+   ],
+   [
+    27,
+    "tachycardia",
+    "SNOMED",
+    "Tachycardia"
+   ],
+   [
+    27,
+    "pulsus alternans",
+    "SNOMED",
+    "Pulsus alternans"
+   ],
+   [
+    27,
+    "weak rapid thready pulse",
+    "SNOMED",
+    "Thready pulse"
+   ],
+   [
+    27,
+    "pink frothy sputum",
+    "SNOMED",
+    "Frothy sputum"
+   ],
+   [
+    27,
+    "cyanosis",
+    "SNOMED",
+    "Cyanosis"
+   ],
+   [
+    27,
+    "Pneumonia",
+    "SNOMED",
+    "Pneumonia"
+   ],
+   [
+    27,
+    "LRTI",
+    "SNOMED",
+    "Lower respiratory tract infection"
+   ],
+   [
+    27,
+    "cough with sputum",
+    "SNOMED",
+    "Cough"
+   ],
+   [
+    27,
+    "cough without sputum",
+    "SNOMED",
+    "Dry cough"
+   ],
+   [
+    27,
+    "fever with chills",
+    "SNOMED",
+    "Fever with chills"
+   ],
+   [
+    27,
+    "malaise",
+    "SNOMED",
+    "Malaise"
+   ],
+   [
+    29,
+    "Clinical trial",
+    "SNOMED",
+    "Clinical trial"
+   ],
+   [
+    29,
+    "Palliative RT",
+    "SNOMED",
+    "Radiotherapy"
+   ],
+   [
+    29,
+    "Best supportive care",
+    "SNOMED",
+    "Support"
+   ],
+   [
+    30,
+    "Standard excision with wider surgical margins",
+    "SNOMED",
+    "Excision"
+   ],
+   [
+    30,
+    "postoperative margin assessment",
+    "SNOMED",
+    "Evaluation procedure"
+   ],
+   [
+    30,
+    "second intention healing",
+    "SNOMED",
+    "Wound healing status: secondary intention"
+   ],
+   [
+    30,
+    "linear repair",
+    "SNOMED",
+    "Surgical repair"
+   ],
+   [
+    30,
+    "skin graft",
+    "SNOMED",
+    "Graft of skin to skin"
+   ],
+   [
+    34,
+    "Subtotal resection",
+    "SNOMED",
+    "Excision"
+   ],
+   [
+    37,
+    "Repeat assessment",
+    "SNOMED",
+    "Evaluation procedure"
+   ],
+   [
+    38,
+    "Concurrent systemic therapy",
+    "SNOMED",
+    "Drug therapy"
+   ],
+   [
+    41,
+    "Treatment",
+    "SNOMED",
+    "General treatment"
+   ],
+   [
+    42,
+    "Systemic Therapy",
+    "SNOMED",
+    "Systemic anti cancer therapy regimen"
+   ],
+   [
+    43,
+    "Ongoing reassessment",
+    "SNOMED",
+    "Ongoing review"
+   ],
+   [
+    43,
+    "palliative care interventions",
+    "SNOMED",
+    "Palliative care"
+   ],
+   [
+    43,
+    "palliative care services",
+    "SNOMED",
+    "Palliative care service"
+   ],
+   [
+    43,
+    "hospice",
+    "SNOMED",
+    "Hospice care"
+   ],
+   [
+    43,
+    "ethics committee",
+    "SNOMED",
+    "Clinical ethics support service"
+   ],
+   [
+    43,
+    "social worker",
+    "SNOMED",
+    "Referral to social worker"
+   ],
+   [
+    43,
+    "psychologist",
+    "SNOMED",
+    "Referral to psychology service"
+   ],
+   [
+    43,
+    "psychiatrist",
+    "SNOMED",
+    "Referral to psychiatry service"
+   ],
+   [
+    45,
+    "H3 K27M-mutated",
+    "SNOMED",
+    "Diffuse midline glioma, point mutation K27M in histone H3"
+   ],
+   [
+    47,
+    "Workup and Treatment",
+    "LOINC",
+    "Treatments Set"
+   ],
+   [
+    48,
+    "Systemic therapy",
+    "SNOMED",
+    "Systemic anti cancer therapy regimen"
+   ],
+   [
+    50,
+    "diagnostic laparoscopy",
+    "SNOMED",
+    "Laparoscopy"
+   ],
+   [
+    50,
+    "percutaneous biopsy",
+    "SNOMED",
+    "Percutaneous needle biopsy"
+   ],
+   [
+    51,
+    "Skin thickening",
+    "SNOMED",
+    "Thickening of skin"
+   ],
+   [
+    51,
+    "Skin discoloration",
+    "SNOMED",
+    "Discoloration of skin (finding)"
+   ],
+   [
+    53,
+    "Positive",
+    "SNOMED",
+    "Positive"
+   ],
+   [
+    54,
+    "Classical FAP phenotype",
+    "SNOMED",
+    "Familial multiple polyposis syndrome"
+   ],
+   [
+    54,
+    "\u2265100 cumulative adenomas",
+    "SNOMED",
+    "Adenoma"
+   ],
+   [
+    54,
+    "autosomal dominant",
+    "SNOMED",
+    "Autosomal dominant inheritance"
+   ],
+   [
+    54,
+    "CHRPE",
+    "SNOMED",
+    "Congenital hypertrophy of retinal pigment epithelium"
+   ],
+   [
+    54,
+    "osteomas",
+    "SNOMED",
+    "Osteoma"
+   ],
+   [
+    54,
+    "desmoids",
+    "SNOMED",
+    "Aggressive fibromatosis"
+   ],
+   [
+    54,
+    "duodenal adenomas",
+    "SNOMED",
+    "Adenoma of duodenum"
+   ],
+   [
+    54,
+    "gastric fundic gland polyps",
+    "SNOMED",
+    "Fundic gland polyp"
+   ],
+   [
+    54,
+    "increased risk for CRC",
+    "SNOMED",
+    "Malignant colorectal neoplasm"
+   ],
+   [
+    54,
+    "medulloblastoma",
+    "SNOMED",
+    "Medulloblastoma"
+   ],
+   [
+    54,
+    "thyroid carcinoma",
+    "SNOMED",
+    "Carcinoma of thyroid"
+   ],
+   [
+    54,
+    "hepatoblastoma",
+    "SNOMED",
+    "Hepatoblastoma"
+   ],
+   [
+    54,
+    "gastric cancer",
+    "SNOMED",
+    "Malignant neoplasm of stomach"
+   ],
+   [
+    54,
+    "duodenal/peri-ampullary cancer",
+    "SNOMED",
+    "Malignant neoplasm of duodenum"
+   ],
+   [
+    55,
+    "Blast phase",
+    "SNOMED",
+    "Blast crisis"
+   ],
+   [
+    55,
+    "\u226520% blasts in BM and/or PB",
+    "SNOMED",
+    "Blast cell count procedure"
+   ],
+   [
+    55,
+    "AML",
+    "SNOMED",
+    "Acute myeloid leukemia (disorder)"
+   ],
+   [
+    55,
+    "ALL",
+    "ICD10CM",
+    "Acute lymphoblastic leukemia [ALL]"
+   ],
+   [
+    55,
+    "mixed phenotype acute leukemias",
+    "SNOMED",
+    "Mixed phenotype acute leukemia (disorder)"
+   ],
+   [
+    55,
+    "extramedullary myeloid sarcoma",
+    "SNOMED",
+    "Myeloid sarcoma"
+   ],
+   [
+    55,
+    "T-cell lymphoblastic lymphoma",
+    "SNOMED",
+    "T-lymphoblastic lymphoma"
+   ],
+   [
+    55,
+    "B-cell lymphoblastic lymphoma",
+    "SNOMED",
+    "Precursor cell lymphoblastic lymphoma"
+   ],
+   [
+    56,
+    "Definitive chemoradiation",
+    "SNOMED",
+    "Combined chemotherapy and radiation therapy"
+   ],
+   [
+    59,
+    "Less than complete resection",
+    "SNOMED",
+    "Local excision"
+   ],
+   [
+    60,
+    "HHV8-positive DLBCL, NOS",
+    "SNOMED",
+    "Diffuse large B-cell lymphoma"
+   ],
+   [
+    60,
+    "HHV8-positive DLBCL",
+    "SNOMED",
+    "Diffuse large B-cell lymphoma"
+   ],
+   [
+    60,
+    "IgM lambda",
+    "LOINC",
+    "IgM.lambda [Mass/volume] in Serum or Plasma"
+   ],
+   [
+    60,
+    "confirm by morphology",
+    "SNOMED",
+    "Blood cell morphology"
+   ],
+   [
+    62,
+    "Predominant and isolated cervical nodes",
+    "SNOMED",
+    "Cervical lymph node structure"
+   ],
+   [
+    62,
+    "Supraclavicular nodes",
+    "SNOMED",
+    "Structure of supraclavicular lymph node"
+   ],
+   [
+    62,
+    "Axillary nodes",
+    "SNOMED",
+    "Axillary lymph node structure"
+   ],
+   [
+    64,
+    "Myocardial infarction/ acute coronary syndrome",
+    "SNOMED",
+    "Myocardial infarction"
+   ],
+   [
+    64,
+    "Myocardial infarction/ acute coronary syndrome",
+    "SNOMED",
+    "Acute coronary syndrome"
+   ],
+   [
+    64,
+    "Pulmonary embolism (PE)",
+    "SNOMED",
+    "Pulmonary embolism"
+   ],
+   [
+    64,
+    "viral",
+    "SNOMED",
+    "Viral disease"
+   ],
+   [
+    65,
+    "acute onset, generalized hives",
+    "SNOMED",
+    "Wheal"
+   ],
+   [
+    65,
+    "severe hypotension",
+    "SNOMED",
+    "Low blood pressure"
+   ],
+   [
+    65,
+    "nausea, vomiting",
+    "SNOMED",
+    "Nausea"
+   ],
+   [
+    65,
+    "nausea, vomiting",
+    "SNOMED",
+    "Vomiting"
+   ],
+   [
+    65,
+    "pain in chest/abdomen/pelvis/back",
+    "SNOMED",
+    "Chest pain"
+   ],
+   [
+    65,
+    "pain in chest/abdomen/pelvis/back",
+    "SNOMED",
+    "Abdominal pain"
+   ],
+   [
+    65,
+    "pain in chest/abdomen/pelvis/back",
+    "SNOMED",
+    "Pelvic and perineal pain"
+   ],
+   [
+    65,
+    "pain in chest/abdomen/pelvis/back",
+    "SNOMED",
+    "Backache"
+   ],
+   [
+    65,
+    "feeling of impending doom/anxiety/something wrong",
+    "SNOMED",
+    "Anxiety"
+   ],
+   [
+    67,
+    "unexplained CBC abnormality",
+    "SNOMED",
+    "Blood test"
+   ],
+   [
+    67,
+    "ECD",
+    "SNOMED",
+    "Erdheim-Chester disease"
+   ],
+   [
+    67,
+    "associated myeloid neoplasm",
+    "SNOMED",
+    "Myeloid neoplasm"
+   ],
+   [
+    69,
+    "Assess for PDGFRA rearrangement",
+    "SNOMED",
+    "Gene rearrangement analysis"
+   ],
+   [
+    71,
+    "T1-2, N0",
+    "SNOMED",
+    "T category"
+   ],
+   [
+    75,
+    "Ongoing symptoms (NHYA II-IV)",
+    "LOINC",
+    "Symptom"
+   ],
+   [
+    76,
+    "Acute illness",
+    "SNOMED",
+    "Illness"
+   ],
+   [
+    76,
+    "Dementia",
+    "SNOMED",
+    "Dementia"
+   ],
+   [
+    76,
+    "Polypharmacy",
+    "SNOMED",
+    "Polypharmacy"
+   ],
+   [
+    76,
+    "Recent anaesthetic/surgery",
+    "SNOMED",
+    "Local anesthesia (procedure)"
+   ],
+   [
+    76,
+    "Recent anaesthetic/surgery",
+    "SNOMED",
+    "Surgical procedure"
+   ],
+   [
+    76,
+    "Use of benzodiazepines",
+    "SNOMED",
+    "Benzodiazepine"
+   ],
+   [
+    76,
+    "History of alcohol misuse",
+    "SNOMED",
+    "Harmful pattern of use of alcohol"
+   ],
+   [
+    76,
+    "Catheterised",
+    "SNOMED",
+    "Catheterization (procedure)"
+   ],
+   [
+    77,
+    "Target DBP 70\u201379 mmHg",
+    "SNOMED",
+    "Target diastolic blood pressure"
+   ],
+   [
+    79,
+    "symptomatic patients",
+    "SNOMED",
+    "Patient"
+   ],
+   [
+    79,
+    "referral to a PH/CTEPH expert centre",
+    "SNOMED",
+    "Patient referral"
+   ],
+   [
+    79,
+    "referral to a PH/CTEPH expert centre",
+    "SNOMED",
+    "Patient referral"
+   ],
+   [
+    79,
+    "echocardiography",
+    "SNOMED",
+    "Echocardiography"
+   ],
+   [
+    79,
+    "natriuretic peptide levels",
+    "LOINC",
+    "Natriuretic peptide B [Mass/volume] in Serum or Plasma"
+   ],
+   [
+    84,
+    "Rising cardiac troponin values",
+    "LOINC",
+    "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+   ],
+   [
+    87,
+    "Reassess the patient using the ABCDE approach",
+    "SNOMED",
+    "Evaluation procedure"
+   ],
+   [
+    91,
+    "refer urgently to local services for Family Food Support",
+    "SNOMED",
+    "Patient referral"
+   ],
+   [
+    92,
+    "Instruct in oral care",
+    "SNOMED",
+    "Education"
+   ],
+   [
+    98,
+    "Erythromycin",
+    "RXNORM",
+    "erythromycin"
+   ],
+   [
+    100,
+    "Eligibility assessment for HIV post-exposure prophylaxis",
+    "SNOMED",
+    "Post-exposure prophylaxis"
+   ],
+   [
+    100,
+    "Provision of first aid in case of broken skin or other wound",
+    "SNOMED",
+    "First aid"
+   ]
+  ],
+  "missed": [
+   [
+    2,
+    "cutaneous tuberculosis",
+    "label"
+   ],
+   [
+    5,
+    "cardiac monitoring",
+    "label"
+   ],
+   [
+    6,
+    "bleeding",
+    "label"
+   ],
+   [
+    7,
+    "antibiotic",
+    "label"
+   ],
+   [
+    10,
+    "severe pancreatitis",
+    "label"
+   ],
+   [
+    11,
+    "dysentery",
+    "label"
+   ],
+   [
+    13,
+    "fine needle aspiration biopsy",
+    "label"
+   ],
+   [
+    21,
+    "intracranial complication",
+    "label"
+   ],
+   [
+    22,
+    "hearing evaluation",
+    "label"
+   ],
+   [
+    29,
+    "relapse",
+    "label"
+   ],
+   [
+    33,
+    "extraperitoneal disease",
+    "label"
+   ],
+   [
+    34,
+    "subtotal resection",
+    "label"
+   ],
+   [
+    34,
+    "stereotactic biopsy",
+    "label"
+   ],
+   [
+    36,
+    "observation",
+    "label"
+   ],
+   [
+    37,
+    "assessment",
+    "label"
+   ],
+   [
+    38,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    40,
+    "autologous stem cell transplant",
+    "label"
+   ],
+   [
+    41,
+    "non-small cell lung cancer",
+    "details"
+   ],
+   [
+    42,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    43,
+    "reassessment",
+    "label"
+   ],
+   [
+    45,
+    "reirradiation",
+    "details"
+   ],
+   [
+    48,
+    "systemic therapy",
+    "label"
+   ],
+   [
+    49,
+    "Wilms tumor",
+    "label"
+   ],
+   [
+    49,
+    "anaplasia",
+    "label"
+   ],
+   [
+    50,
+    "progression",
+    "label"
+   ],
+   [
+    54,
+    "familial adenomatous polyposis",
+    "label"
+   ],
+   [
+    55,
+    "blast phase",
+    "label"
+   ],
+   [
+    59,
+    "incomplete resection",
+    "label"
+   ],
+   [
+    62,
+    "occult primary",
+    "label"
+   ],
+   [
+    63,
+    "in-transit recurrence",
+    "label"
+   ],
+   [
+    66,
+    "CT colonography",
+    "label"
+   ],
+   [
+    67,
+    "bone marrow examination",
+    "label"
+   ],
+   [
+    67,
+    "CBC",
+    "label"
+   ],
+   [
+    69,
+    "PDGFRA rearrangement",
+    "label"
+   ],
+   [
+    71,
+    "TNM staging",
+    "label"
+   ],
+   [
+    75,
+    "NYHA class",
+    "label"
+   ],
+   [
+    77,
+    "diastolic blood pressure",
+    "label"
+   ],
+   [
+    79,
+    "chronic thromboembolic pulmonary hypertension",
+    "label"
+   ],
+   [
+    79,
+    "pulmonary hypertension",
+    "label"
+   ],
+   [
+    80,
+    "lead V1",
+    "label"
+   ],
+   [
+    82,
+    "SCORE",
+    "label"
+   ],
+   [
+    83,
+    "chronic coronary syndrome",
+    "label"
+   ],
+   [
+    85,
+    "contrast-enhanced ultrasound",
+    "label"
+   ],
+   [
+    87,
+    "ABCDE assessment",
+    "label"
+   ],
+   [
+    92,
+    "oral care",
+    "label"
+   ],
+   [
+    93,
+    "drug susceptibility testing",
+    "label"
+   ],
+   [
+    96,
+    "breastfeeding",
+    "label"
+   ],
+   [
+    98,
+    "pregnancy",
+    "label"
+   ],
+   [
+    98,
+    "penicillin allergy",
+    "label"
+   ],
+   [
+    100,
+    "assessment",
+    "label"
+   ]
+  ]
+ }
+}

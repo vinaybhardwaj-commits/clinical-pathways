@@ -1,0 +1,184 @@
+#1 [ICMR/action/atomic] Mobile Apps
+    - 'Mobile Apps' rejected RxNorm:1311376 Chamaemelum nobile extract [0.432]
+#2 [ICMR/action/atomic] Treat for cutaneous TB
+    - 'cutaneous TB' rejected RxNorm:577961 amphetamine aspartate 5 MG / amphetamine sulfate 5 MG / dextroamphetamine saccharate 5 MG / dextroamphetamine sulfate 5 MG Oral Tablet [0.129]
+#3 [ICMR/action/compound] Because of quick results, it has high abuse potential
+#4 [ICMR/action/generic_structural] Treat
+    - 'Treat' rejected LOINC:96785-1 How are we doing: treat you kindly [0.643]
+#5 [ICMR/action/compound] 2 mL/kg 10% calcium gluconate IV, diluted 1:1 with D5, D10 or DW over 10 min under cardiac monitoring
+#6 [ICMR/action/atomic] Treatment for acute bleeding episode
+#7 [ICMR/action/compound] Antibiotic - which, when and for how long?
+    - 'Antibiotic - which, when and for how long' rejected SNOMED:11012701000119107 Long-term current use of antibiotics for prevention of recurrent infection [0.304]
+#8 [ICMR/action/compound] *Rapid correction of sodium is not advisable as it may lead to central pontine myelinosis
+#9 [ICMR/action/atomic] Unstable
+    - 'Unstable' rejected SNOMED:55633003 Unstable hemoglobin (substance) [0.75]
+#10 [ICMR/action/atomic] Severe pancreatitis
+    - 'Severe pancreatitis' rejected SNOMED:308868008 Severe pancreatic duct dysplasia [0.706]
+#11 [ICMR/action/atomic] DIAGNOSIS: DYSENTERY
+    - 'DYSENTERY' rejected SNOMED:387754006 Amebic dysentery (disorder) [0.75]
+#12 [ICMR/action/atomic] Surgery
+    + 'Surgery' (full) -> SNOMED:257556004 Surgery [1.0]
+#13 [ICMR/action/atomic] Refer for FNAB
+    + 'FNAB' (full) -> SNOMED:442973008 CT guided fine needle aspiration biopsy [0.853] exp=fine needle aspiration biopsy
+#14 [ICMR/decision/generic_structural] SHARED DECISION MAKING
+    - 'SHARED DECISION MAKING' rejected LOINC:99417-8 Shared decision making panel [R-Outcomes] [0.75]
+#15 [ICMR/decision/atomic] Chest USG for quantifying effusion
+#16 [ICMR/decision/compound] Is there Hypotension?, Tachycardia?, Respiratory Distress?
+    + 'Tachycardia' (split) -> SNOMED:3424008 Tachycardia [1.0]
+    + 'Respiratory Distress' (split) -> SNOMED:271825005 Respiratory distress [1.0]
+#17 [ICMR/other/atomic] TREATMENT IN CHILDREN
+    - 'TREATMENT IN CHILDREN' rejected LOINC:62684-6 Deprecated PhenX measure - eye diseases - treatment in young children [0.7]
+#18 [ICMR/other/compound] Roadmap for safe, effective and standardized hemodialysis
+    + 'effective' (split) -> SNOMED:254648000 Effective [1.0]
+#19 [ICMR/outcome/generic_structural] High-Risk
+    - 'High-Risk' rejected SNOMED:711365007 High risk immunization (finding) [0.8]
+#20 [ICMR/outcome/atomic] Intermediate
+    + 'Intermediate' (full) -> SNOMED:11896004 Intermediate [1.0]
+#21 [ICMR/symptom/compound] Red flag: signs of meningitis/intracranial complications
+    - 'meningitis/intracranial complications' rejected RxNorm:7288 Neisseria meningitidis [0.339]
+    + 'meningitis' (split) -> SNOMED:7180009 Meningitis [1.0]
+#22 [ICMR/symptom/compound] RED FLAGS POINTING FOR URGENT HEARING EVALUATION
+#23 [ICMR/symptom/generic_structural] Risk Factors
+    + 'Risk Factors' (full) -> LOINC:46467-7 Risk factors [1.0]
+#24 [ICMR/test/atomic] Intervention: Aim of Glaucoma Management
+    - 'Aim of Glaucoma Management' rejected RxNorm:1250713 Fiber Choice Weight Management [0.571]
+#25 [ICMR/test/atomic] ICMR
+#26 [ICMR/test/compound] Haemorrhagic output should prompt an immediate evaluation to rule out vascular injury
+#27 [ICMR/test/atomic] HYPOXIA (SPO2 <90%)
+    - 'HYPOXIA (SPO2 <90%' rejected RxNorm:1310069 Hypoxis hemerocallidea root extract [0.4]
+#28 [ICMR/test/atomic] Primary
+    - 'Primary' rejected SNOMED:11352009 Primary cryoglobulinemia (disorder) [0.75]
+#29 [NCCN/action/compound] TREATMENT OPTIONS FOR RELAPSE #2 OR GREATER
+    + 'RELAPSE 2' (split_prep) -> SNOMED:263855007 Relapse phase [0.875]
+    + 'GREATER' (split) -> SNOMED:263768009 Greater [1.0]
+#30 [NCCN/action/compound] Mohs or other forms of PDEMA
+#31 [NCCN/action/generic_structural] None
+    + 'None' (full) -> SNOMED:260413007 None [1.0]
+#32 [NCCN/action/admin_or_nav] Surveillance (BPDCN-4)
+    + 'Surveillance' (full) -> SNOMED:225419007 Surveillance [1.0]
+#33 [NCCN/action/atomic] Extraperitoneal disease
+    - 'Extraperitoneal disease' rejected RxNorm:54214 OspA protein [0.171]
+#34 [NCCN/action/compound] Subtotal resection or open biopsy or stereotactic biopsy
+    + 'open biopsy' (split) -> SNOMED:119283008 Open biopsy [1.0]
+#35 [NCCN/action/admin_or_nav] PCFCL, manage as Follicular Lymphoma in the NCCN Guidelines for B-Cell Lymphomas (FOLL-4) or PCMZL, manage as Nodal Marginal Zone Lymphoma in the NCCN
+    + 'B-Cell Lymphomas' (split_prep) -> SNOMED:109979007 B-cell lymphoma (clinical) [0.968]
+#36 [NCCN/action/generic_structural] Observation
+    - 'Observation' rejected LOINC:8838-5 Observation duration [0.75]
+#37 [NCCN/action/atomic] Repeat assessment after each subsequent cycle
+#38 [NCCN/action/atomic] Concurrent systemic therapy/RT
+    - 'Concurrent systemic therapy/RT' rejected RxNorm:1661172 Monistat Simple Therapy [0.528]
+    + 'RT' (split) -> SNOMED:1287742003 Radiotherapy [1.0] exp=radiotherapy
+#39 [NCCN/action/atomic] Central hypothyroidism management
+    - 'Central hypothyroidism management' rejected RxNorm:1250713 Fiber Choice Weight Management [0.444]
+#40 [NCCN/action/admin_or_nav] Standard consolidation: High-dose chemotherapy with autologous stem cell rescue, followed by Radiation therapy (RT)
+#41 [NCCN/action/admin_or_nav] Treatment (NSCL-7)
+    - 'Treatment' rejected LOINC:97338-8 Treatment effectiveness [0.75]
+#42 [NCCN/action/admin_or_nav] Systemic Therapy (NSCL-K 1 of 6)
+    - 'Systemic Therapy' rejected LOINC:42039-8 Systemic therapy/surgery sequence Cancer [0.72]
+#43 [NCCN/action/atomic] Ongoing reassessment
+#44 [NCCN/action/atomic] Preferred
+    + 'Preferred' (full) -> SNOMED:900000000000548007 Preferred [1.0]
+#45 [NCCN/action/generic_structural] Other Recommended
+    - 'Other Recommended' rejected SNOMED:183075005 Recommendation to mobilize part (procedure) [0.417]
+#46 [NCCN/action/atomic] ILND
+    - 'ILND' rejected SNOMED:56483007 Bassett operation for vulvectomy with inguinal lymph node dissection [0.733]
+#47 [NCCN/action/admin_or_nav] Workup and Treatment of Metachronous Oligometastatic CSPC (cN1M0 or M1) (PROS-13)
+#48 [NCCN/action/admin_or_nav] Systemic therapy (SCL-4)
+    - 'Systemic therapy' rejected LOINC:42039-8 Systemic therapy/surgery sequence Cancer [0.72]
+#49 [NCCN/decision/atomic] WT with anaplasia
+    - 'WT with anaplasia' rejected RxNorm:2168766 Anaplasma phagocytophilum [0.381]
+#50 [NCCN/decision/atomic] Progressive/positive findings
+    - 'Progressive/positive findings' rejected RxNorm:1307051 ethanol 0.75 ML/ML Medicated Pad [0.23]
+    + 'Progressive' (split) -> SNOMED:255314001 Progressive [1.0]
+#51 [NCCN/decision/compound] Suspicion for angiosarcoma, especially in patients with prior history of RT
+    + 'angiosarcoma' (split) -> SNOMED:403977003 Angiosarcoma [1.0]
+    + 'Suspicion' (split_prep) -> SNOMED:706876006 Suspicion [1.0]
+#52 [NCCN/decision/atomic] Unresectable
+    - 'Unresectable' rejected SNOMED:711361003 Tumor surgically unresectable (finding) [0.7]
+#53 [NCCN/decision/generic_structural] Positive
+    + 'Positive' (full) -> SNOMED:10828004 Positive [1.0]
+#54 [NCCN/decision/atomic] Classical FAP phenotype
+    - 'Classical FAP phenotype' rejected RxNorm:1038855 benzalkonium chloride 1 MG/ML Topical Foam [Keystone] [0.351]
+#55 [NCCN/decision/atomic] Blast phase
+    - 'Blast phase' rejected SNOMED:413656006 Blastic phase chronic myeloid leukemia (disorder) [0.449]
+#56 [NCCN/decision/compound] T1-3, N2 T4, N0-2
+    - 'T1-3, N2 T4, N0-2' rejected RxNorm:2120185 N2-(4-fluorobenzoyl)-L-arginine [0.318]
+#57 [NCCN/decision/generic_structural] Progression
+    + 'Progression' (full) -> SNOMED:246450006 Progression [1.0]
+#58 [NCCN/outcome/atomic] EMZLG-6
+#59 [NCCN/outcome/atomic] Less than complete resection
+    - 'Less than complete resection' rejected RxNorm:827176 Dramamine Less Drowsy [0.286]
+#60 [NCCN/outcome/admin_or_nav] HHV8-positive DLBCL, NOS (ICC)/Kaposi sarcoma (KS)-associated herpes virus (KSHV)/ HHV8-positive DLBCL (WHO) IgM lambda +) confirm by morphology
+#61 [NCCN/outcome/admin_or_nav] Response Milestones and Treatment Options (CML-3)
+#62 [NCCN/outcome/atomic] OCC-3
+    - 'OCC-3' rejected SNOMED:260471003 Occipitomental - 30 degree [0.345]
+#63 [NCCN/symptom/compound] Local satellite/ in-transit recurrence
+    - 'Local satellite/ in-transit recurrence' rejected RxNorm:1366789 lidocaine 50 MG/ML Rectal Cream [0.412]
+#64 [NCCN/symptom/compound] Ventricular arrhythmias/ tachycardia, Conduction abnormalities/heart block, Heart failure, Cardiogenic shock, Pericardial effusion
+    + 'Ventricular arrhythmias' (split) -> SNOMED:44103008 Ventricular arrhythmia [0.978]
+    + 'tachycardia' (split) -> SNOMED:3424008 Tachycardia [1.0]
+    + 'heart block' (split) -> SNOMED:233916004 Heart block [1.0]
+    + 'Heart failure' (split) -> SNOMED:84114007 Heart failure [1.0]
+    + 'Cardiogenic shock' (split) -> SNOMED:89138009 Cardiogenic shock [1.0]
+    + 'Pericardial effusion' (split) -> SNOMED:373945007 Pericardial effusion [1.0]
+#65 [NCCN/symptom/atomic] Life-threatening reaction
+    - 'Life-threatening reaction' rejected RxNorm:1729439 plasma protein fraction Injection [Plasmanate] [0.435]
+#66 [NCCN/test/compound] Colonoscopy or CTC in 3 y
+    + 'Colonoscopy' (split) -> SNOMED:73761001 Colonoscopy [1.0]
+#67 [NCCN/test/compound] Bone marrow evaluation in the presence of unexplained CBC abnormality (to rule out hemophagocytic lymphohistiocytosis, ECD, and/or associated myeloid 
+#68 [NCCN/test/compound] Urgent dermatology consultation: if unavailable, consider skin biopsy and/or serum testing
+    + 'unavailable' (split_prep) -> SNOMED:103329007 Unavailability of [1.0]
+#69 [NCCN/test/atomic] Assess for PDGFRA rearrangement
+    - 'for PDGFRA rearrangement' rejected SNOMED:450940003 Myeloid-lymphoid neoplasm with PDGFRA rearrangement (morphologic abnormality) [0.59]
+#70 [NCCN/test/compound] Educational and informational needs; Cultural factors affecting care
+#71 [NCCN/test/compound] T1-2, N0, All histologies
+    - 'T1-2, N0, All histologies' rejected RxNorm:470149 All Clear [0.375]
+#72 [SIGN/action/atomic] Optimise medical therapy
+    - 'Optimise medical therapy' rejected RxNorm:1661172 Monistat Simple Therapy [0.553]
+#73 [SIGN/decision/compound] Signs of severe asthma OR PEF <50%
+    + 'severe asthma' (split) -> SNOMED:370221004 Severe asthma [1.0]
+#74 [SIGN/outcome/atomic] No FASD diagnosis
+    - 'No FASD diagnosis' rejected RxNorm:202563 No Doz [0.435]
+#75 [SIGN/symptom/atomic] Ongoing symptoms (NHYA II-IV)
+    - 'Ongoing symptoms' rejected RxNorm:1052436 Pamprin Multi-Symptom [0.541]
+#76 [SIGN/test/compound] History of Acute Change – Think Delirium: Risk Factors for Delirium
+    + 'Delirium' (prep) -> SNOMED:2776000 Delirium [1.0]
+#77 [ESC/action/compound] Target DBP 70–79 mmHg (Class IIb)
+    - 'Target DBP 70–79 mmHg' rejected RxNorm:308688 benzoyl peroxide 25 MG/ML Topical Cream [0.2]
+#78 [ESC/action/atomic] Surgery (Class I)
+    + 'Surgery' (full) -> SNOMED:257556004 Surgery [1.0]
+#79 [ESC/action/compound] In symptomatic patients with mismatched perfusion defects persisting on V/Q scan beyond 3 months after acute PE, referral to a PH/CTEPH expert centre 
+#80 [ESC/decision/atomic] V1 positive
+    - 'V1 positive' rejected LOINC:67897-9 Neuro-Qol item bank - positive affect - version 1.0 [0.31]
+#81 [ESC/decision/compound] PVR ≥5 WU and Qp:Qs >1.5
+#82 [ESC/other/atomic] SCORE <1%
+    - 'SCORE <1%' rejected SNOMED:43610007 Apgar score 1 [0.8]
+#83 [ESC/outcome/atomic] CCS likely
+    - 'CCS likely' rejected RxNorm:1728770 insulin-like growth factor 2 [0.316]
+#84 [ESC/symptom/compound] Symptoms or signs of myocardial ischaemia or sudden deterioration following a cardiac procedure
+    + 'myocardial ischaemia' (split) -> SNOMED:414795007 Myocardial ischemia (disorder) [0.974]
+#85 [ESC/test/compound] CCT and DUS/CEUS at 1 month and 1 year post-op
+#86 [ESC/test/generic_structural] Low
+    - 'Low' rejected SNOMED:62482003 Low [1.0]
+#87 [NICE/action/compound] Reassess the patient using the ABCDE approach
+#88 [NICE/action/compound] Midwife hours per week predicted over the next 6 months
+#89 [NICE/decision/compound] Does the patient have signs of shock?
+#90 [WHO/action/compound] 20 < 30 kg
+    - '20 < 30 kg' rejected RxNorm:2630865 {14 (8.3 ML onasemnogene abeparvovec-xioi 20000000000000 VECTOR-GENOMES/ML Injection [Zolgensma]) } Pack [Zolgensma Kit 20.6 - 21.0 kg] [0.106]
+#91 [WHO/action/compound] If classified as 'Serious food shortage' then refer urgently to local services for Family Food Support
+#92 [WHO/action/atomic] Instruct in oral care
+    - 'Instruct in oral care' rejected RxNorm:1991418 Monistat Care [0.529]
+#93 [WHO/action/compound] Review treatment regimen based on DST results
+#94 [WHO/decision/compound] Patient presents with history of snakebite
+#95 [WHO/decision/atomic] Patient at high risk of MDR-TB
+    + 'MDR-TB' (full) -> SNOMED:423092005 Multidrug resistant tuberculosis [1.0] exp=multidrug resistant tuberculosis
+#96 [WHO/outcome/compound] HIV infection not detected, but if infant/child is breastfed, the risk of acquiring HIV infection remains until complete cessation of breastfeeding
+    + 'infant' (split_prep) -> SNOMED:133931009 Infant [1.0]
+#97 [WHO/outcome/compound] Individual and family-level outcomes
+    - 'Individual and family-level outcomes' rejected RxNorm:702050 carbamide peroxide 65 MG/ML Otic Solution [0.338]
+#98 [WHO/symptom/compound] Early syphilis in pregnant women allergic to penicillin
+    + 'penicillin' (prep) -> SNOMED:764146007 Penicillin [1.0]
+#99 [WHO/test/atomic] Assess growth in all children
+    - 'growth in all children' rejected RxNorm:7327 nerve growth factor [0.488]
+#100 [WHO/test/generic_structural] Assessment
+    - 'Assessment' rejected LOINC:39135-9 Wound assessment panel [0.7]

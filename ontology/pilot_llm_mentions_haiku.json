@@ -1,0 +1,2901 @@
+{
+ "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "items": [
+  {
+   "idx": 1,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 2,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "cutaneous TB",
+     "query": "cutaneous tuberculosis",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Pulmonary TB",
+     "query": "pulmonary tuberculosis",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "DR-TB",
+     "query": "drug-resistant tuberculosis",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "steroids",
+     "query": "steroid",
+     "type": "drug_class",
+     "role": "contraindication",
+     "assertion": "negated"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 3,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 4,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 5,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "calcium gluconate IV",
+     "query": "calcium gluconate",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "cardiac monitoring",
+     "query": "cardiac monitoring",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "ionized Calcium",
+     "query": "ionized calcium",
+     "type": "test",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "seizures",
+     "query": "seizure",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": [
+    "iCa <1.0 mmol/L"
+   ]
+  },
+  {
+   "idx": 6,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "acute bleeding episode",
+     "query": "acute bleeding",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Tranexamic acid",
+     "query": "tranexamic acid",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Blood transfusion",
+     "query": "blood transfusion",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Hb",
+     "query": "hemoglobin",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "Hb <7 g/dL"
+   ]
+  },
+  {
+   "idx": 7,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Antibiotic",
+     "query": "antibiotic",
+     "type": "drug_class",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "infection",
+     "query": "infection",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Cephalosporin",
+     "query": "cephalosporin",
+     "type": "drug_class",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "cefuroxime",
+     "query": "cefuroxime",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "aminoglycoside",
+     "query": "aminoglycoside",
+     "type": "drug_class",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "gentamycin",
+     "query": "gentamicin",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "wound closure",
+     "query": "wound closure",
+     "type": "procedure",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "soil contamination",
+     "query": "soil contamination",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 8,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "sodium",
+     "query": "sodium",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "central pontine myelinosis",
+     "query": "central pontine myelinosis",
+     "type": "condition",
+     "role": "risk_of",
+     "assertion": "risk_of"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 9,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Unstable",
+     "query": "unstable",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Non resolving symptoms",
+     "query": "non-resolving symptom",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "cholecystostomy",
+     "query": "cholecystostomy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Lap cholecystectomy",
+     "query": "laparoscopic cholecystectomy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 10,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Severe pancreatitis",
+     "query": "severe pancreatitis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Lap cholecystectomy",
+     "query": "laparoscopic cholecystectomy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "resolution of pancreatitis",
+     "query": "pancreatitis resolution",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 11,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "DYSENTERY",
+     "query": "dysentery",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Refer to hospital",
+     "query": "hospital referral",
+     "type": "action",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 12,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Surgery",
+     "query": "surgery",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 13,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Refer for FNAB",
+     "query": "fine needle aspiration biopsy referral",
+     "type": "action",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 14,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 15,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Chest USG for quantifying effusion",
+     "query": "chest ultrasound",
+     "type": "test",
+     "role": "target",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "effusion",
+     "query": "effusion",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 16,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Hypotension",
+     "query": "hypotension",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Tachycardia",
+     "query": "tachycardia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Respiratory Distress",
+     "query": "respiratory distress",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 17,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "anti fungal creams",
+     "query": "antifungal cream",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "topical antifungals",
+     "query": "topical antifungal",
+     "type": "drug_class",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Oral antifungals",
+     "query": "oral antifungal",
+     "type": "drug_class",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Terbinafine",
+     "query": "terbinafine",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "infection",
+     "query": "infection",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 18,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 19,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Admit in ICU",
+     "query": "intensive care unit admission",
+     "type": "action",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "I/V Loop diuretic",
+     "query": "intravenous loop diuretic",
+     "type": "drug_class",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Inotrope/Vasodilator",
+     "query": "inotrope vasodilator",
+     "type": "drug_class",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "non invasive PPV",
+     "query": "non-invasive positive pressure ventilation",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 20,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Wean off",
+     "query": "wean",
+     "type": "action",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Ventilate",
+     "query": "mechanical ventilation",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "Epinephrine",
+     "query": "epinephrine",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 21,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "signs of meningitis/intracranial complications",
+     "query": "meningitis or intracranial complication",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "Frontal swelling",
+     "query": "frontal swelling",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Fever",
+     "query": "fever",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "headache",
+     "query": "headache",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "neck stiffness",
+     "query": "neck stiffness",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "photophobia",
+     "query": "photophobia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "altered sensorium",
+     "query": "altered sensorium",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "vomiting",
+     "query": "vomiting",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "periorbital edema/erythema",
+     "query": "periorbital edema or erythema",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "displaced globe",
+     "query": "displaced globe",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "double or reduced vision",
+     "query": "double vision or reduced vision",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "ophthalmoplegia",
+     "query": "ophthalmoplegia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "invasive fungal sinusitis",
+     "query": "invasive fungal sinusitis",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "diabetic",
+     "query": "diabetes mellitus",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "historical"
+    },
+    {
+     "mention": "AIDS",
+     "query": "acquired immunodeficiency syndrome",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "historical"
+    },
+    {
+     "mention": "immunosuppressive medications",
+     "query": "immunosuppressive medication",
+     "type": "drug_class",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 22,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "RED FLAGS POINTING FOR URGENT HEARING EVALUATION",
+     "query": "hearing impairment",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "no head turning to the side of calling",
+     "query": "no head turning to sound",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "no babbling/ speech like sound production",
+     "query": "no babbling or speech sound production",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "not saying mama/papa/dada or other names",
+     "query": "not saying words",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "not pointing to pictures/ body parts when named",
+     "query": "not pointing to pictures or body parts when named",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "speaking less than 10 words",
+     "query": "speaking less than 10 word",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "does not understand action words",
+     "query": "does not understand action word",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "not asking for",
+     "query": "not asking",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "6 months - no head turning to the side of calling",
+    "1 year - no babbling or speech like sound production",
+    "1.5 years - not saying mama/papa/dada or other names",
+    "2 years - not pointing to pictures or body parts when named or speaking less than 10 words",
+    "3 years - does not understand action words or not asking"
+   ]
+  },
+  {
+   "idx": 23,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Osteoporosis",
+     "query": "osteoporosis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "advancing age",
+     "query": "advancing age",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "increased number of comorbidities",
+     "query": "comorbidity",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "increased dependency with Activities of Daily Living (ADL)",
+     "query": "increased dependency with activity of daily living",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 24,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Acute angle closure attack",
+     "query": "acute angle closure attack",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "IOP > 30",
+     "query": "intraocular pressure",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Loss of pupillary reflex with visual impairment",
+     "query": "loss of pupillary reflex with visual impairment",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Single eyed patient with glaucoma",
+     "query": "glaucoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "acute attack of angle closure glaucoma",
+     "query": "acute angle closure glaucoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "oral diamox",
+     "query": "acetazolamide",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "iv mannitol",
+     "query": "mannitol",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "pilocarpine 2 percent tds",
+     "query": "pilocarpine",
+     "type": "drug",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "IOP > 30"
+   ]
+  },
+  {
+   "idx": 25,
+   "node_class": "administrative",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 26,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Haemorrhagic output",
+     "query": "hemorrhagic output",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "vascular injury",
+     "query": "vascular injury",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "cholangitis post PTBD",
+     "query": "cholangitis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "PTBD",
+     "query": "percutaneous transhepatic biliary drainage",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "historical"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 27,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "HYPOXIA (SPO2 <90%)",
+     "query": "hypoxia",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Heart failure",
+     "query": "heart failure",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "dyspnea or exertion or rest",
+     "query": "dyspnea",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "chest pain",
+     "query": "chest pain",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "wheezing",
+     "query": "wheezing",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "fatigue",
+     "query": "fatigue",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "tachycardia",
+     "query": "tachycardia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "pulsus alternans",
+     "query": "pulsus alternans",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "weak rapid thready pulse",
+     "query": "weak rapid thready pulse",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "pink frothy sputum",
+     "query": "pink frothy sputum",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "cyanosis",
+     "query": "cyanosis",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "pallor",
+     "query": "pallor",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "distended neck veins",
+     "query": "distended neck vein",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Pneumonia/LRTI",
+     "query": "pneumonia or lower respiratory tract infection",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "cough with or without sputum",
+     "query": "cough",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "fever with chills",
+     "query": "fever",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "malaise",
+     "query": "malaise",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "SpO2 <90%"
+   ]
+  },
+  {
+   "idx": 28,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 29,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "RELAPSE #2 OR GREATER",
+     "query": "relapse",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Clinical trial",
+     "query": "clinical trial",
+     "type": "action",
+     "role": "target",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Alternative second-line therapy",
+     "query": "second-line therapy",
+     "type": "action",
+     "role": "target",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Palliative RT",
+     "query": "palliative radiotherapy",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Best supportive care",
+     "query": "best supportive care",
+     "type": "action",
+     "role": "target",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 30,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Mohs",
+     "query": "Mohs surgery",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "PDEMA",
+     "query": "PDEMA",
+     "type": "other",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Standard excision with wider surgical margins",
+     "query": "excision with wider surgical margin",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "postoperative margin assessment",
+     "query": "postoperative margin assessment",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "second intention healing",
+     "query": "second intention healing",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "linear repair",
+     "query": "linear repair",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "skin graft",
+     "query": "skin graft",
+     "type": "procedure",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 31,
+   "node_class": "generic_structural",
+   "mentions": []
+  },
+  {
+   "idx": 32,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Surveillance (BPDCN-4)",
+     "query": "surveillance",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 33,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Extraperitoneal disease",
+     "query": "extraperitoneal disease",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Management of Extraperitoneal Disease",
+     "query": "management",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Systemic therapy",
+     "query": "systemic therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 34,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Subtotal resection",
+     "query": "subtotal resection",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "open biopsy",
+     "query": "open biopsy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "stereotactic biopsy",
+     "query": "stereotactic biopsy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 35,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "PCFCL",
+     "query": "primary cutaneous follicle center lymphoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Follicular Lymphoma",
+     "query": "follicular lymphoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    },
+    {
+     "mention": "PCMZL",
+     "query": "primary cutaneous marginal zone lymphoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Nodal Marginal Zone Lymphoma",
+     "query": "nodal marginal zone lymphoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 36,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Observation",
+     "query": "observation",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "pTis",
+    "pT1a",
+    "N0",
+    "superficial pT1b"
+   ]
+  },
+  {
+   "idx": 37,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Repeat assessment",
+     "query": "repeat assessment",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 38,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Concurrent systemic therapy/RT",
+     "query": "concurrent systemic therapy and radiation therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 39,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Central hypothyroidism management",
+     "query": "central hypothyroidism management",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Hypophysitis/Central hypothyroidism",
+     "query": "hypophysitis and central hypothyroidism",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "thyrotoxicosis",
+     "query": "thyrotoxicosis",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "negated"
+    },
+    {
+     "mention": "non-thyroidal illness",
+     "query": "non-thyroidal illness",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "negated"
+    }
+   ]
+  },
+  {
+   "idx": 40,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Standard consolidation",
+     "query": "standard consolidation",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "High-dose chemotherapy",
+     "query": "high-dose chemotherapy",
+     "type": "regimen",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "autologous stem cell rescue",
+     "query": "autologous stem cell rescue",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Radiation therapy",
+     "query": "radiation therapy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ]
+  },
+  {
+   "idx": 41,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Treatment",
+     "query": "treatment",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Stage IIB",
+     "query": "stage IIB",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Stage IIIA",
+     "query": "stage IIIA",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Stage IIIB",
+     "query": "stage IIIB",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Non-Small Cell Lung Cancer",
+     "query": "non-small cell lung cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 42,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Systemic Therapy",
+     "query": "systemic therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Non-Small Cell Lung Cancer",
+     "query": "non-small cell lung cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 43,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Ongoing reassessment",
+     "query": "ongoing reassessment",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "palliative care interventions",
+     "query": "palliative care intervention",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "palliative care services",
+     "query": "palliative care service",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "hospice",
+     "query": "hospice",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "ethics committee",
+     "query": "ethics committee",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "social worker",
+     "query": "social worker",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "psychologist",
+     "query": "psychologist",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "psychiatrist",
+     "query": "psychiatrist",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 44,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Albumin-bound Paclitaxel/Gemcitabine",
+     "query": "albumin-bound paclitaxel and gemcitabine",
+     "type": "regimen",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Pancreatic Adenocarcinoma",
+     "query": "pancreatic adenocarcinoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 45,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Reirradiation",
+     "query": "reirradiation",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Targeted therapy",
+     "query": "targeted therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "H3 K27M-mutated",
+     "query": "H3 K27M mutation",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Dordaviprone",
+     "query": "dordaviprone",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Pediatric Central Nervous System Cancers",
+     "query": "pediatric central nervous system cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 46,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "ILND",
+     "query": "inguinolymph node dissection",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Penile Cancer",
+     "query": "penile cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 47,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Workup and Treatment of Metachronous Oligometastatic CSPC",
+     "query": "workup and treatment of metachronous oligometastatic castration-sensitive prostate cancer",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Prostate Cancer",
+     "query": "prostate cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 48,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Systemic therapy",
+     "query": "systemic therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Small Cell Lung Cancer",
+     "query": "small cell lung cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 49,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "WT with anaplasia",
+     "query": "Wilms tumor with anaplasia",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 50,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Progressive/positive findings",
+     "query": "progressive or positive finding",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "diagnostic laparoscopy",
+     "query": "diagnostic laparoscopy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "percutaneous biopsy",
+     "query": "percutaneous biopsy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "Appendiceal Neoplasms and Cancers",
+     "query": "appendiceal neoplasm and cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 51,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Suspicion for angiosarcoma",
+     "query": "angiosarcoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "prior history of RT",
+     "query": "radiation therapy",
+     "type": "procedure",
+     "role": "qualifier",
+     "assertion": "historical"
+    },
+    {
+     "mention": "Skin thickening",
+     "query": "skin thickening",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Skin discoloration",
+     "query": "skin discoloration",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 52,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 53,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 54,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Classical FAP phenotype",
+     "query": "familial adenomatous polyposis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Germline APC PV",
+     "query": "adenomatous polyposis coli pathogenic variant",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "\u2265100 cumulative adenomas",
+     "query": "adenoma",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "autosomal dominant",
+     "query": "autosomal dominant inheritance",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "CHRPE",
+     "query": "congenital hypertrophy of retinal pigment epithelium",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "osteomas",
+     "query": "osteoma",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "desmoids",
+     "query": "desmoid tumor",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "duodenal adenomas",
+     "query": "duodenal adenoma",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "gastric fundic gland polyps",
+     "query": "gastric fundic gland polyp",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "increased risk for CRC",
+     "query": "colorectal cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "medulloblastoma",
+     "query": "medulloblastoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "thyroid carcinoma",
+     "query": "thyroid carcinoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "hepatoblastoma",
+     "query": "hepatoblastoma",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "gastric cancer",
+     "query": "gastric cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "duodenal/peri-ampullary cancer",
+     "query": "duodenal cancer",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 55,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Blast phase",
+     "query": "blast phase",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "\u226520% blasts in BM and/or PB",
+     "query": "blast",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "AML",
+     "query": "acute myeloid leukemia",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "ALL",
+     "query": "acute lymphoblastic leukemia",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "mixed phenotype acute leukemias",
+     "query": "mixed phenotype acute leukemia",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "extramedullary myeloid sarcoma",
+     "query": "extramedullary myeloid sarcoma",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "T-cell or B-cell lymphoblastic lymphoma",
+     "query": "lymphoblastic lymphoma",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "myeloid/T-cell or B-cell lymphoid mixed phenotype acute leukemias",
+     "query": "mixed phenotype acute leukemia",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "EMD",
+     "query": "extramedullary disease",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 56,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "T1-3, N2 T4, N0-2",
+     "query": "tumor node metastasis staging",
+     "type": "other",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Definitive chemoradiation",
+     "query": "chemoradiation",
+     "type": "regimen",
+     "role": "target",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 57,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 58,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "EMZLG-6",
+     "query": "extranodal marginal zone lymphoma grade 6",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 59,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Less than complete resection",
+     "query": "resection",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 60,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "HHV8-positive DLBCL, NOS (ICC)",
+     "query": "human herpesvirus 8 positive diffuse large B-cell lymphoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Kaposi sarcoma (KS)-associated herpes virus (KSHV)",
+     "query": "Kaposi sarcoma-associated herpesvirus",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "HHV8-positive DLBCL (WHO)",
+     "query": "human herpesvirus 8 positive diffuse large B-cell lymphoma",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "IgM lambda",
+     "query": "immunoglobulin M lambda",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "confirm by morphology",
+     "query": "morphology",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 61,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 62,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Predominant and isolated cervical nodes",
+     "query": "cervical lymph node",
+     "type": "anatomy",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Supraclavicular nodes",
+     "query": "supraclavicular lymph node",
+     "type": "anatomy",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Axillary nodes",
+     "query": "axillary lymph node",
+     "type": "anatomy",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 63,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Local satellite/ in-transit recurrence",
+     "query": "local satellite in-transit recurrence",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 64,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Ventricular arrhythmias/ tachycardia",
+     "query": "ventricular arrhythmia tachycardia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Conduction abnormalities/heart block",
+     "query": "conduction abnormality heart block",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Heart failure",
+     "query": "heart failure",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Cardiogenic shock",
+     "query": "cardiogenic shock",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Pericardial effusion",
+     "query": "pericardial effusion",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Myocardial infarction/ acute coronary syndrome",
+     "query": "myocardial infarction acute coronary syndrome",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "Pulmonary embolism (PE)",
+     "query": "pulmonary embolism",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "malignant involvement",
+     "query": "malignant involvement",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "viral",
+     "query": "viral infection",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "post-vaccination",
+     "query": "post-vaccination",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "cardiotoxic medications",
+     "query": "cardiotoxic medication",
+     "type": "drug_class",
+     "role": "target",
+     "assertion": "suspected"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 65,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Life-threatening reaction",
+     "query": "life-threatening reaction",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "anaphylaxis",
+     "query": "anaphylaxis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "acute onset",
+     "query": "acute onset",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "generalized hives",
+     "query": "generalized hive",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "respiratory compromise",
+     "query": "respiratory compromise",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "severe hypotension",
+     "query": "severe hypotension",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "nausea, vomiting",
+     "query": "nausea vomiting",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "pain in chest/abdomen/pelvis/back",
+     "query": "pain chest abdomen pelvis back",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "feeling of impending doom/anxiety/something wrong",
+     "query": "impending doom anxiety",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 66,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Colonoscopy",
+     "query": "colonoscopy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "CTC",
+     "query": "computed tomographic colonography",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "in 3 years"
+   ]
+  },
+  {
+   "idx": 67,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Bone marrow evaluation",
+     "query": "bone marrow evaluation",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "unexplained CBC abnormality",
+     "query": "unexplained complete blood count abnormality",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "hemophagocytic lymphohistiocytosis",
+     "query": "hemophagocytic lymphohistiocytosis",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "ECD",
+     "query": "Erdheim-Chester disease",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "associated myeloid neoplasm",
+     "query": "associated myeloid neoplasm",
+     "type": "condition",
+     "role": "target",
+     "assertion": "suspected"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 68,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Urgent dermatology consultation",
+     "query": "dermatology consultation",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "skin biopsy",
+     "query": "skin biopsy",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "serum testing",
+     "query": "serum testing",
+     "type": "test",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 69,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Assess for PDGFRA rearrangement",
+     "query": "PDGFRA rearrangement",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 70,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 71,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "T1-2, N0",
+     "query": "tumor stage T1-2 N0",
+     "type": "other",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "All histologies",
+     "query": "histology",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 72,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Optimise medical therapy",
+     "query": "optimize medical therapy",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 73,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Signs of severe asthma",
+     "query": "severe asthma",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "PEF <50%",
+     "query": "peak expiratory flow",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "PEF <50%"
+   ]
+  },
+  {
+   "idx": 74,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "No FASD diagnosis",
+     "query": "fetal alcohol spectrum disorder",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "negated"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 75,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Ongoing symptoms (NHYA II-IV)",
+     "query": "symptom New York Heart Association class II-IV",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 76,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "History of Acute Change \u2013 Think Delirium",
+     "query": "delirium",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "suspected"
+    },
+    {
+     "mention": "Acute illness",
+     "query": "acute illness",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Sensory impairment",
+     "query": "sensory impairment",
+     "type": "symptom",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Recent discharge from acute hospital",
+     "query": "recent discharge from acute hospital",
+     "type": "action",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Restraint",
+     "query": "restraint",
+     "type": "action",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Dementia",
+     "query": "dementia",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Polypharmacy",
+     "query": "polypharmacy",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Recent anaesthetic/surgery",
+     "query": "recent anesthetic surgery",
+     "type": "procedure",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Use of opioids, benzodiazepines or anticholinergics",
+     "query": "opioid benzodiazepine anticholinergic",
+     "type": "drug_class",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "History of alcohol misuse",
+     "query": "alcohol misuse",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "historical"
+    },
+    {
+     "mention": "Age over 70 years",
+     "query": "age",
+     "type": "other",
+     "role": "qualifier",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "Catheterised",
+     "query": "catheterization",
+     "type": "procedure",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 77,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Target DBP 70\u201379 mmHg",
+     "query": "diastolic blood pressure",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "DBP 70-79 mmHg"
+   ]
+  },
+  {
+   "idx": 78,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Surgery",
+     "query": "surgery",
+     "type": "procedure",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 79,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "symptomatic patients with mismatched perfusion defects",
+     "query": "mismatched perfusion defect",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "V/Q scan",
+     "query": "ventilation perfusion scan",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "acute PE",
+     "query": "acute pulmonary embolism",
+     "type": "condition",
+     "role": "target",
+     "assertion": "historical"
+    },
+    {
+     "mention": "referral to a PH/CTEPH expert centre",
+     "query": "referral pulmonary hypertension chronic thromboembolic pulmonary hypertension expert center",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "echocardiography",
+     "query": "echocardiography",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "natriuretic peptide levels",
+     "query": "natriuretic peptide",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "CPET",
+     "query": "cardiopulmonary exercise test",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "beyond 3 months after acute PE"
+   ]
+  },
+  {
+   "idx": 80,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "V1 positive",
+     "query": "V1 positive",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 81,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "PVR \u22655 WU",
+     "query": "pulmonary vascular resistance",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Qp:Qs >1.5",
+     "query": "pulmonary to systemic flow ratio",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "PVR \u22655 WU",
+    "Qp:Qs >1.5"
+   ]
+  },
+  {
+   "idx": 82,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "SCORE <1%",
+     "query": "systematic coronary risk evaluation",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "SCORE <1%"
+   ]
+  },
+  {
+   "idx": 83,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "CCS likely",
+     "query": "chronic coronary syndrome",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "suspected"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 84,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Symptoms or signs of myocardial ischaemia",
+     "query": "myocardial ischemia",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "sudden deterioration following a cardiac procedure",
+     "query": "sudden deterioration",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Rising cardiac troponin values",
+     "query": "cardiac troponin",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "sex-specific 99th percentile",
+     "query": "sex-specific 99th percentile",
+     "type": "test",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "serial testing",
+     "query": "serial testing",
+     "type": "procedure",
+     "role": "qualifier",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "at least one value above the sex-specific 99th percentile"
+   ]
+  },
+  {
+   "idx": 85,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "CCT",
+     "query": "computed coronary tomography",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "DUS/CEUS",
+     "query": "duplex ultrasound/contrast-enhanced ultrasound",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "1 month post-op",
+    "1 year post-op"
+   ]
+  },
+  {
+   "idx": 86,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 87,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Reassess the patient using the ABCDE approach",
+     "query": "ABCDE approach",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "fluid resuscitation",
+     "query": "fluid resuscitation",
+     "type": "action",
+     "role": "qualifier",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 88,
+   "node_class": "administrative",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 89,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "signs of shock",
+     "query": "shock",
+     "type": "symptom",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 90,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "amoxicillin",
+     "query": "amoxicillin",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": [
+    "20 < 30 kg"
+   ]
+  },
+  {
+   "idx": 91,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Serious food shortage",
+     "query": "serious food shortage",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "conditional"
+    },
+    {
+     "mention": "refer urgently to local services for Family Food Support",
+     "query": "referral to family food support",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 92,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Instruct in oral care",
+     "query": "oral care instruction",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "HIV-related illness",
+     "query": "HIV-related illness",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 93,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Review treatment regimen based on DST results",
+     "query": "review treatment regimen based on drug susceptibility testing result",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 94,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "history of snakebite",
+     "query": "snakebite",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "historical"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 95,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Patient at high risk of MDR-TB",
+     "query": "multidrug-resistant tuberculosis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "risk_of"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 96,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "HIV infection not detected",
+     "query": "HIV infection",
+     "type": "condition",
+     "role": "target",
+     "assertion": "negated"
+    },
+    {
+     "mention": "risk of acquiring HIV infection",
+     "query": "HIV infection",
+     "type": "condition",
+     "role": "target",
+     "assertion": "risk_of"
+    },
+    {
+     "mention": "breastfed",
+     "query": "breastfeeding",
+     "type": "action",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "complete cessation of breastfeeding",
+     "query": "cessation of breastfeeding",
+     "type": "action",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "Regular clinical monitoring",
+     "query": "clinical monitoring",
+     "type": "action",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 97,
+   "node_class": "generic_structural",
+   "mentions": [],
+   "thresholds": []
+  },
+  {
+   "idx": 98,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Early syphilis in pregnant women allergic to penicillin",
+     "query": "early syphilis",
+     "type": "condition",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "pregnant women",
+     "query": "pregnancy",
+     "type": "condition",
+     "role": "qualifier",
+     "assertion": "present"
+    },
+    {
+     "mention": "allergic to penicillin",
+     "query": "penicillin allergy",
+     "type": "condition",
+     "role": "contraindication",
+     "assertion": "present"
+    },
+    {
+     "mention": "Erythromycin",
+     "query": "erythromycin",
+     "type": "drug",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 99,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Assess growth in all children",
+     "query": "growth assessment",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    }
+   ],
+   "thresholds": []
+  },
+  {
+   "idx": 100,
+   "node_class": "clinical",
+   "mentions": [
+    {
+     "mention": "Clinical assessment of exposure",
+     "query": "clinical assessment of exposure",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Eligibility assessment for HIV post-exposure prophylaxis",
+     "query": "eligibility assessment for HIV post-exposure prophylaxis",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "HIV testing of exposed people and source if possible",
+     "query": "HIV test",
+     "type": "test",
+     "role": "subject",
+     "assertion": "present"
+    },
+    {
+     "mention": "Provision of first aid in case of broken skin or other wound",
+     "query": "first aid",
+     "type": "action",
+     "role": "subject",
+     "assertion": "conditional"
+    }
+   ],
+   "thresholds": []
+  }
+ ],
+ "usage": {
+  "inputTokens": 11961,
+  "outputTokens": 21711
+ },
+ "secs": 19.8
+}

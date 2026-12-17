@@ -1,0 +1,54 @@
+{
+ "units_by_type": {
+  "acr_procedure_rating|ACR": 16546,
+  "acr_scenario|ACR": 1382,
+  "even_criterion|EVEN": 304,
+  "flow_edge|ESC": 2073,
+  "flow_edge|ICMR": 3769,
+  "flow_edge|NCCN": 13712,
+  "flow_edge|NICE": 18,
+  "flow_edge|SIGN": 564,
+  "flow_edge|WHO": 2632,
+  "flow_node|ESC": 2710,
+  "flow_node|ICMR": 9251,
+  "flow_node|NCCN": 14858,
+  "flow_node|NICE": 20,
+  "flow_node|SIGN": 741,
+  "flow_node|WHO": 3146,
+  "pathway|ACR": 280,
+  "pathway|EVEN": 32
+ },
+ "units_total": {
+  "pathway": 312,
+  "even_criterion": 304,
+  "flow_node": 30726,
+  "acr_scenario": 1382,
+  "flow_edge": 22768,
+  "acr_procedure_rating": 16546
+ },
+ "links_total": {
+  "flow": 22768,
+  "contains": 1686,
+  "scenario_recommends": 16546
+ },
+ "orphan_links": 0,
+ "flow_edges_without_link": 0,
+ "even_docs_with_criteria": 31,
+ "even_pathway_units": 32,
+ "node_class": {
+  "unknown": 16,
+  "generic_structural": 2245,
+  "clinical": 25435,
+  "administrative": 3030
+ },
+ "checks": {
+  "flow_node": true,
+  "flow_edge": true,
+  "flow_links": true,
+  "acr_scenario": true,
+  "acr_procedure_rating": true,
+  "even_docs": true,
+  "even_pathways": true,
+  "zero_orphans": true
+ }
+}

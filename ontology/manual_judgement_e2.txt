@@ -1,0 +1,101 @@
+# idx: node | wrong picks | partial picks | note
+1: n | | | nonclinical, no pick
+2: c | | | cutaneous TB -> Tuberculosis of skin
+3: n | | |
+4: n | 5 | | Treat -> General treatment on a generic box
+5: p | | 7 | cardiac monitoring missed; ionized Ca bound to method-specific LOINC
+6: p | | | bleeding missed; tranexamic acid, transfusion, Hb correct
+7: n | | | antibiotic not in pool; details drugs correct
+8: c | | | central pontine myelinolysis
+9: n | | | nonclinical; details picks correct
+10: n | | | severe pancreatitis has no exact SNOMED concept
+11: c | | | dysentery -> 46799006 (synonym Dysentery)
+12: c | | |
+13: c | | | FNAB -> Fine needle biopsy (synonym fine needle aspiration biopsy)
+14: n | 28 | | nonclinical header bound to Decision making
+15: p | 29 | 30 | chest USG -> US chest and axilla (wrong); effusion morphologic only
+16: c | | |
+17: c | | | antifungal class, terbinafine
+18: c | | |
+19: n | | | nonclinical; details picks correct
+20: n | | 45,46 | nonclinical; details picks
+21: c | 58,64 | 49,60 |
+22: n | | 69 | hearing evaluation not extracted
+23: n | | 78 | nonclinical; details picks
+24: c | | 81,83 |
+25: n | | |
+26: p | 89 | 92 | haemorrhagic output -> Fluid output
+27: c | | 103,104,110 |
+28: n | | |
+29: n | 117 | 116 | relapse not bound
+30: c | 121,122 | 120,123,124 | Mohs bound; detail picks weaker
+31: n | | |
+32: c | | |
+33: n | | | extraperitoneal disease no concept
+34: p | | 127 | stereotactic biopsy not in pool
+35: c | | 130 |
+36: n | | | observation not linked
+37: c | | |
+38: p | | 136 | systemic therapy -> Drug therapy (broader)
+39: c | | |
+40: c | | | HDCT with stem cell transplant concept
+41: w | 143 | | Treatment -> General treatment; NSCLC missed
+42: c | | | systemic therapy -> SACT regimen
+43: p | | 145,147,149 |
+44: c | | |
+45: p | | 157 | reirradiation missed
+46: w | 159 | | ILND -> Bassett operation (narrower, wrong)
+47: p | 160 | |
+48: c | | |
+49: n | | | Wilms tumour with anaplasia not split
+50: n | | 166 | progression not bound
+51: c | | |
+52: c | | | Tumor surgically unresectable
+53: n | 173 | | nonclinical Positive -> qualifier
+54: c | | 180,182 |
+55: p | | 189,190,196 | blast phase -> Blast crisis qualifier
+56: p | | 198 | TNM staging attribute
+57: p | | 200 | Progression attribute
+58: n | | | page code excluded
+59: w | 201 | | incomplete resection -> Local excision
+60: p | 206 | 202,204 | DLBCL broader
+61: n | | |
+62: n | | | occult primary not bound
+63: n | | | in-transit recurrence no concept
+64: c | | 214 |
+65: c | | 234 |
+66: p | | | CT colonography missed
+67: p | | 240,243 | bone marrow examination missed
+68: c | | |
+69: p | | 247 |
+70: n | | |
+71: p | | 250 |
+72: c | | |
+73: c | | |
+74: c | | | negated mention, correct concept
+75: w | 255 | | NYHA class missed; LOINC Symptom
+76: c | 264 | 258,269 |
+77: c | | | Target diastolic blood pressure
+78: c | | |
+79: p | 274 | 278,279,281 | CTEPH and PH missed
+80: n | | |
+81: c | | |
+82: n | | | SCORE risk tool not in index
+83: n | | | chronic coronary syndrome not in pool
+84: c | | 290 |
+85: p | | | CEUS missed
+86: n | | |
+87: p | | 294 |
+88: n | | |
+89: c | | |
+90: c | | |
+91: n | | 298 | nonclinical; details pick
+92: p | | 299 | oral care -> Education
+93: n | | | DST not bound
+94: c | | | snakebite -> Snake bite
+95: c | | |
+96: p | | | breastfeeding missed
+97: n | | |
+98: p | | | pregnancy and penicillin allergy missed
+99: p | | 308 |
+100: n | | 310 | assessment not bound
