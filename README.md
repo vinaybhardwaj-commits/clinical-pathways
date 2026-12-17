@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.4.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.4.1, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -67,9 +67,9 @@ Counts on 17 Dec 2026, after Phase 2B and Phase 3 (kg schema v1.2):
 
 | kg table | Rows |
 | --- | ---: |
-| kg.units | 266,366 (194,328 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
-| kg.unit_links | 193,770 (160,660 flow: 22,768 flowchart + 137,892 prose; 16,546 scenario_recommends; 13,701 alternative; 1,686 contains; 1,177 exception); 0 orphans |
-| kg.thresholds | 41,869 (numeric thresholds and doses from prose units) |
+| kg.units | 270,011 (197,973 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
+| kg.unit_links | 196,659 (163,174 flow: 22,768 flowchart + 140,406 prose; 16,546 scenario_recommends; 13,994 alternative; 1,686 contains; 1,259 exception); 0 orphans |
+| kg.thresholds | 43,133 (numeric thresholds and doses from prose units) |
 | kg.source_precedence | 8 |
 | kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
 | kg.concepts | 9,655 (SNOMED CT 8,213; RxNorm 742; LOINC 592; ICD-10-CM 108), with 20,405 synonyms and 3,395 relations |
@@ -107,8 +107,8 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 ### Phase 3: prose guideline extraction (17 Dec 2026)
 
 - `prose-steps/extract_prose_steps.py` (prompt prose-v3) reads guideline text (full R2 PDF text from `prose-steps/fetch_full_texts.py` where `full_text` was cut at 400k chars), chunks it, and asks Bedrock Claude Haiku 4.5 for structured steps, links and thresholds.
-- Scope: 737 guidelines. Output written for 734 (NICE 339, WHO 265, SIGN 73, ESC 31, ICMR 25, NCCN 1); 730 have units. WHO 959, 1400 and 878 were not finished when the run hit its USD 244 budget stop.
-- Result: 194,328 recommendation units, 152,770 links, 41,869 thresholds. Spend: full run USD 244.51, about USD 255.3 including the pilot and re-checks.
+- Scope: 737 guidelines. Output written for all 737 (NICE 339, WHO 268, SIGN 73, ESC 31, ICMR 25, NCCN 1); 733 have units. The first run stopped at its USD 244 budget with WHO 959, 1400 and 878 unfinished; a resumed run (USD 7.40) finished them.
+- Result: 197,973 recommendation units, 155,659 links, 43,133 thresholds. Spend: extraction USD 251.91 (full run USD 244.51 + resumed run USD 7.40), about USD 262.7 including the pilot and re-checks.
 - `prose-steps/ingest_prose_kg.py` loads the output into `kg.units` (`unit_type='recommendation'`, uid `<SRC>:<pathway_id>:recommendation:prose-v3-...`), `kg.unit_links` and `kg.thresholds`. It is idempotent and touches no other rows. `--verify-only` checks counts and orphans.
 - Reports: `prose-steps/PROSE_PILOT_REPORT.md`, `prose-steps/PROSE_FULL_REPORT.md`.
 

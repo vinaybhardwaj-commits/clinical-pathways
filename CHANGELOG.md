@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1 (17 Dec 2026)
+
+Added
+- Finished the last 3 WHO Tier A guidelines (959, 1400, 878) with a resumed `prose-steps/extract_prose_steps.py` run (32 workers, USD 25 cap, 55 saved chunks of 959 reused). Added 3,645 units, 2,889 links, 1,264 thresholds. Resumed-run spend USD 7.40.
+- Output now written for all 737 of 737 guidelines (733 with units). Totals: 197,973 recommendation units, 155,659 links, 43,133 thresholds. WHO: 268 guidelines, 101,857 units.
+- Neon load of only the 3 new guidelines (ingest run 7). `--verify-only` over all 737 files: exact match per source, 0 orphan links, 0 orphan thresholds. Earlier units, links, thresholds and Phase 2B binding tables unchanged (content fingerprints identical).
+- Spend: extraction USD 251.91; pilot and prose-v3 re-checks about USD 10.8; total about USD 262.7.
+
+Changed
+- kg totals: kg.units 270,011 (72,038 existing + 197,973 recommendation); kg.unit_links 196,659 (41,000 existing + 155,659 prose); kg.thresholds 43,133.
+- `prose-steps/PROSE_FULL_REPORT.md`, README.
+
 ## 0.4.0 (17 Dec 2026)
 
 Added

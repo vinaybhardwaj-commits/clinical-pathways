@@ -57,6 +57,16 @@ All times are IST (UTC+5:30).
 - kg totals: units 266,366; unit_links 193,770; thresholds 41,869. Phase 2B tables unchanged.
 - Report: `prose-steps/PROSE_FULL_REPORT.md`. Version 0.4.0.
 
+## 17 Dec 2026, 12:39 to 12:55: Phase 3 resumed run, final 3 WHO guidelines
+
+- Vinay approved finishing WHO 959, 1400 and 878.
+- 12:39: first launch with the system `python3` failed on every Bedrock call (`boto3` not installed there). No chunk processed or charged. Stopped; saved 959 chunks checked unchanged.
+- 12:44 to 12:47: relaunched with the cdmss-cohort-runner venv Python, 32 workers, `--budget-usd 25`. 959 resumed from its 55 saved chunks. All 3 finished in 180 s. New spend USD 7.404.
+- Added: 959: 903 units, 644 links, 351 thresholds; 1400: 1,058 units, 816 links, 417 thresholds; 878: 1,684 units, 1,429 links, 496 thresholds. Total 3,645 units, 2,889 links, 1,264 thresholds.
+- Ingest run 7 loaded only the 3 new files (37 s). Verification over all 737 files: exact match per source, 0 orphan links, 0 orphan thresholds. Prior data fingerprints unchanged.
+- Totals for 737 of 737: 197,973 units, 155,659 links, 43,133 thresholds. kg.units 270,011; kg.unit_links 196,659; kg.thresholds 43,133.
+- Report: `prose-steps/PROSE_FULL_REPORT.md`. Version 0.4.1.
+
 ## Open items
 
 

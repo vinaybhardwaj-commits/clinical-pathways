@@ -1,0 +1,46 @@
+{
+ "nonprose_units": {
+  "n": "72038",
+  "h": "6661dc1bbff97bc191164a013028a725"
+ },
+ "nonprose_links": {
+  "n": "41000",
+  "h": "551281fbf0a5a68731323f18f5633828"
+ },
+ "prose_units": {
+  "n": "197973",
+  "h": "270a6e954052d8a2fa465c4b517fd51e"
+ },
+ "prose_links": {
+  "n": "155659",
+  "h": "a2e6b19b96af7aaed7ab84a30121f5ec"
+ },
+ "prose_thresholds": {
+  "n": "43133",
+  "h": "491ac6fb054747a78bd2c75bd093e3bd"
+ },
+ "concepts": {
+  "n": "9655",
+  "h": "28e3fa83386be582818b210eee04a766"
+ },
+ "mentions": {
+  "n": "87642",
+  "h": "64f575ae87a5b38f49bce9d55dd7b0c3"
+ },
+ "mention_concepts": {
+  "n": "65137",
+  "h": "0413f7e092ec2afdeb4a6751c5674613"
+ },
+ "binding_review_queue": {
+  "n": "300",
+  "h": "94878f3241aad46280cd9d7efb65d400"
+ },
+ "concept_synonyms": {
+  "n": "20405",
+  "h": "efdf03c0403a3e72c3e0b9a8a7d7c503"
+ },
+ "concept_relations": {
+  "n": "3395",
+  "h": "d78bc0c30947cd665da6b5d97d0ad42a"
+ }
+}
