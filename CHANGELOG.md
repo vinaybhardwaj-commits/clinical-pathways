@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.4.0 (17 Dec 2026)
+
+Added
+- Phase 3 prose guideline extraction (`prose-steps/extract_prose_steps.py`, prompt prose-v3, Bedrock Claude Haiku 4.5). Scope 737 guidelines. Output written for 734 (730 with units). 3 WHO guidelines (959, 1400, 878) were not finished at the USD 244 budget stop.
+- Extracted: 194,328 recommendation units, 152,770 links, 41,869 thresholds. By source (guidelines / units): NICE 339 / 46,474; WHO 265 / 98,212; SIGN 73 / 14,980; ESC 31 / 32,140; ICMR 25 / 2,073; NCCN 1 / 449.
+- Spend: full run USD 244.51; pilot and prose-v3 re-checks about USD 10.8; total about USD 255.3.
+- Neon load (`prose-steps/ingest_prose_kg.py`, ingest run 5): counts match the files for every source, 0 orphan links. A 10-guideline reload (ingest run 6) left all row counts and content fingerprints unchanged.
+- `prose-steps/PROSE_PILOT_REPORT.md`, `prose-steps/PROSE_FULL_REPORT.md`, `prose-steps/fetch_full_texts.py`, `prose-steps/kg_counts.py`, `prose-steps/kg_schema_v1_2.sql`.
+
+Changed
+- kg schema v1.2 (additive): `kg.units` gains `recommendation_strength`, `strength_raw`, `evidence_level`, `section_heading`, `rec_id`.
+- kg totals: kg.units 266,366 (72,038 existing + 194,328 recommendation); kg.unit_links 193,770 (41,000 existing + 152,770 prose); kg.thresholds 41,869.
+- README: Phase 3 section, kg counts, layout.
+
+Not changed
+- The 72,038 existing units, 41,000 existing links, and all Phase 2B binding tables (9,655 concepts, 87,642 mentions, 65,137 bindings, 300 review queue rows).
+
 ## 0.3.0 (17 Dec 2026)
 
 Added

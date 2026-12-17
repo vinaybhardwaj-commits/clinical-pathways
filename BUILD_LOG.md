@@ -45,6 +45,18 @@ All times are IST (UTC+5:30).
 - 10:30: review sample of 300 bindings written to `ontology/review_sample_300.csv` and `kg.binding_review_queue`.
 - Report: `ontology/PHASE2B_BINDING_REPORT.md`.
 
+## 17 Dec 2026, 09:05 to 12:35: Phase 3 prose guideline extraction
+
+- 09:05 to 09:25: prose-gap audit and pilot on 12 guidelines (prose-v1, prose-v2). Pilot spend about USD 5.5. Report: `prose-steps/PROSE_PILOT_REPORT.md`.
+- 09:48 to 09:49: `prose-steps/fetch_full_texts.py` pulled full R2 PDF texts (no 400k cap) for truncated documents; missing texts were backfilled.
+- 09:57 to 10:02: prose-v3 re-check on the same 12 guidelines (USD 2.754 and USD 2.525).
+- 10:26: full run started with 32 workers and page triage for PDFs over 400k chars. 11:49: budget stop at USD 244.01 (projected USD 256.80). Full-run spend USD 244.51. Output written for 734 of 737 guidelines; WHO 959 (55 partial chunks), 1400 and 878 not finished.
+- 10:34: kg schema v1.2 applied (additive columns on kg.units). 10:35: load test of 40 guidelines (ingest run 3).
+- 11:50: first full load (ingest run 4) stopped before the end. 12:00 to 12:23: full load (ingest run 5) of 734 files: 194,328 units, 152,770 links, 41,869 thresholds. Verification: exact match per source, 0 orphan links.
+- 12:27: idempotency reload of 10 guidelines (ingest run 6). Row counts and content fingerprints unchanged.
+- kg totals: units 266,366; unit_links 193,770; thresholds 41,869. Phase 2B tables unchanged.
+- Report: `prose-steps/PROSE_FULL_REPORT.md`. Version 0.4.0.
+
 ## Open items
 
 

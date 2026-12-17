@@ -1,0 +1,55 @@
+{
+ "ingest_id": 6,
+ "guidelines": 10,
+ "sent": {
+  "units": 572,
+  "links": 417,
+  "thresholds": 175,
+  "deactivated_units": 0,
+  "removed_stale_links": 0
+ },
+ "verify": {
+  "by_source": [
+   {
+    "source_id": 1,
+    "units_expected": 38,
+    "units_db": 38,
+    "links_expected": 33,
+    "links_db": 33,
+    "thresholds_expected": 9,
+    "thresholds_db": 9
+   },
+   {
+    "source_id": 6,
+    "units_expected": 109,
+    "units_db": 109,
+    "links_expected": 90,
+    "links_db": 90,
+    "thresholds_expected": 105,
+    "thresholds_db": 105
+   },
+   {
+    "source_id": 7,
+    "units_expected": 395,
+    "units_db": 395,
+    "links_expected": 268,
+    "links_db": 268,
+    "thresholds_expected": 57,
+    "thresholds_db": 57
+   },
+   {
+    "source_id": 8,
+    "units_expected": 30,
+    "units_db": 30,
+    "links_expected": 26,
+    "links_db": 26,
+    "thresholds_expected": 4,
+    "thresholds_db": 4
+   }
+  ],
+  "orphan_links_all_kg": 0,
+  "prose_links_to_other_pathway_or_inactive": 0,
+  "exact_match": true
+ },
+ "secs": 15.777143
+}

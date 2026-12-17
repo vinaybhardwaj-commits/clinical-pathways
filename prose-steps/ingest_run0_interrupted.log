@@ -1,0 +1,12 @@
+loaded 10 .. 606 {'units': 2549, 'links': 2174, 'thresholds': 720, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 608 .. 637 {'units': 25109, 'links': 20682, 'thresholds': 6550, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 638 .. 672 {'units': 38733, 'links': 31111, 'thresholds': 9984, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 674 .. 715 {'units': 44430, 'links': 35522, 'thresholds': 11085, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 717 .. 758 {'units': 48989, 'links': 39082, 'thresholds': 12104, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 759 .. 788 {'units': 51344, 'links': 40950, 'thresholds': 12458, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 789 .. 884 {'units': 56278, 'links': 44801, 'thresholds': 13406, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 886 .. 916 {'units': 62110, 'links': 49340, 'thresholds': 14598, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 918 .. 947 {'units': 63045, 'links': 50069, 'thresholds': 14733, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 948 .. 973 {'units': 69492, 'links': 55083, 'thresholds': 16337, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 974 .. 1003 {'units': 76590, 'links': 60550, 'thresholds': 17788, 'deactivated_units': 0, 'removed_stale_links': 0}
+loaded 1004 .. 1029 {'units': 81332, 'links': 64340, 'thresholds': 18767, 'deactivated_units': 0, 'removed_stale_links': 0}

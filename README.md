@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.3.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.4.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -40,7 +40,7 @@ The `kg` schema is the single canonical layer over the raw tables. Applications 
 
 | Table | What it holds |
 | --- | --- |
-| `kg.units` | One row per knowledge unit from any source: flow node, flow edge, ACR scenario, ACR procedure rating, Even criterion, pathway. Each unit has a stable `uid`, its source, pathway, page, raw-row id, R2 key and text. |
+| `kg.units` | One row per knowledge unit from any source: flow node, flow edge, ACR scenario, ACR procedure rating, Even criterion, pathway, prose recommendation. Each unit has a stable `uid`, its source, pathway, page, raw-row id, R2 key and text. |
 | `kg.unit_links` | Directed links between units: `flow` (flowchart edge), `scenario_recommends` (ACR scenario to rated procedure), `contains` (document to part). Each link has a stable `link_uid`. |
 | `kg.concepts` | Terminology concepts (SNOMED CT, RxNorm, LOINC, ICD-10-CM), with `kg.concept_synonyms` and `kg.concept_relations`. |
 | `kg.mentions` | Clinical mentions in a unit, with role, assertion (present, negated, conditional, ...) and origin (label, details, ...). |
@@ -63,12 +63,13 @@ Stable unit ids:
 | even_criterion | `EVEN:<pathway_id>:<json key>[<index>]` |
 | pathway | `ACR:<pathway_id>:pathway`, `EVEN:<pathway_id>:pathway` |
 
-Counts on 17 Dec 2026, after Phase 2B:
+Counts on 17 Dec 2026, after Phase 2B and Phase 3 (kg schema v1.2):
 
 | kg table | Rows |
 | --- | ---: |
-| kg.units | 72,038 (30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
-| kg.unit_links | 41,000 (22,768 flow; 16,546 scenario_recommends; 1,686 contains); 0 orphans |
+| kg.units | 266,366 (194,328 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
+| kg.unit_links | 193,770 (160,660 flow: 22,768 flowchart + 137,892 prose; 16,546 scenario_recommends; 13,701 alternative; 1,686 contains; 1,177 exception); 0 orphans |
+| kg.thresholds | 41,869 (numeric thresholds and doses from prose units) |
 | kg.source_precedence | 8 |
 | kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
 | kg.concepts | 9,655 (SNOMED CT 8,213; RxNorm 742; LOINC 592; ICD-10-CM 108), with 20,405 synonyms and 3,395 relations |
@@ -102,6 +103,14 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 - Cross-source overlap (accepted): 1,225 concepts link 2 or more sources, 392 link 3 or more, 141 link 4 or more.
 - `ontology/load_bindings.py` loads the shards into Neon (idempotent). `ontology/review_sample_300.csv` is the clinician review sample.
 - Report: `ontology/PHASE2B_BINDING_REPORT.md`.
+
+### Phase 3: prose guideline extraction (17 Dec 2026)
+
+- `prose-steps/extract_prose_steps.py` (prompt prose-v3) reads guideline text (full R2 PDF text from `prose-steps/fetch_full_texts.py` where `full_text` was cut at 400k chars), chunks it, and asks Bedrock Claude Haiku 4.5 for structured steps, links and thresholds.
+- Scope: 737 guidelines. Output written for 734 (NICE 339, WHO 265, SIGN 73, ESC 31, ICMR 25, NCCN 1); 730 have units. WHO 959, 1400 and 878 were not finished when the run hit its USD 244 budget stop.
+- Result: 194,328 recommendation units, 152,770 links, 41,869 thresholds. Spend: full run USD 244.51, about USD 255.3 including the pilot and re-checks.
+- `prose-steps/ingest_prose_kg.py` loads the output into `kg.units` (`unit_type='recommendation'`, uid `<SRC>:<pathway_id>:recommendation:prose-v3-...`), `kg.unit_links` and `kg.thresholds`. It is idempotent and touches no other rows. `--verify-only` checks counts and orphans.
+- Reports: `prose-steps/PROSE_PILOT_REPORT.md`, `prose-steps/PROSE_FULL_REPORT.md`.
 
 ## Where the live database is
 
@@ -187,6 +196,7 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `ontology/full_binding.py`, `ontology/load_bindings.py`, `ontology/curated_aliases_v1.json` | Phase 2B binding run, Neon loader, curated aliases |
 | `ontology/full_binding/ledger.json`, `ontology/kg_binding_verify.json`, `ontology/review_sample_300.csv` | Phase 2B spend ledger, verification output, review sample (shard files stay on the box) |
 | `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md`, `ontology/PHASE2B_BINDING_REPORT.md` | Phase reports |
+| `prose-steps/` | Phase 3 prose extraction and Neon loader scripts, kg schema v1.2, pilot and full-run reports, small audit files (raw outputs stay on the box) |
 | `VERSION`, `CHANGELOG.md`, `BUILD_LOG.md` | Version, change history and dated build log |
 
 No secrets are in this repo. Never add connection strings, tokens or rclone keys.
