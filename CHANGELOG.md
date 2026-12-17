@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0 (17 Dec 2026)
+
+Added
+- Terminology index v2 (`ontology/build_terminology_index_v2.py`, `ontology/verify_terminology_v2.py`): official SNOMED CT International RF2 Snapshot 2025-12-01 (378,612 concepts, 659,915 terms, 627,451 IS-A edges, 533,389 defining relationships, 12,522 text definitions) and LOINC 2.83 (112,405 concepts, 641,653 terms, 98,519 panel rows, 49,621 RSNA Playbook rows). RxNorm and ICD-10-CM carried forward. Raw releases archived in R2. `ontology/TERMINOLOGY_V2_REPORT.md`.
+- Curated ACR procedure map (`ontology/acr_map.py`, `ontology/acr_procedure_map_v1.json`, binding run acr-procedure-map-v1): accepted ACR procedure mentions 29.8% -> 76.4%. USD 1.03.
+- Gated flow-node recovery (`ontology/recover_gated.py`, binding run phase2b-recovery-v1): 4,670 mentions, 3,311 bindings, 2,376 units. USD 6.58.
+- Prose concept binding (`ontology/prose_binding.py`, binding run prose-binding-v1): 183,585 distinct texts from 197,973 recommendation units; 68,201 unique pairs (11,174 deterministic, 56,608 Haiku pick, 419 no candidates). 362,617 mentions, 281,758 bindings (166,263 accepted, 115,495 needs_review), 18,945 concepts, 191,355 units. Pilot USD 0.53; full run USD 83.54 (extraction 53.79, picks 29.75).
+- Verification: exact match with local output, idempotent second load, 0 orphans, 0 mentions with 2+ primary bindings. Spot check of accepted prose bindings 21/25. `ontology/prose_review_sample_100.csv`.
+- Reports: `ontology/TOP15_CLEANUP_AND_PROSE_PILOT.md`, `ontology/PROSE_BINDING_REPORT.md`.
+
+Changed
+- `ontology/terminology.py` and `ontology/build_terminology_index.py` for the v2 index; `ontology/terminology_index_stats.json`.
+- kg totals: concepts 24,025; concept_synonyms 53,966; mentions 454,929; mention_concepts 364,363 (213,567 accepted, 145,318 needs_review, 5,478 rejected); binding_runs 4.
+- Cross-source overlap (accepted): 12,562 concepts; 4,935 link 2+ sources, 2,541 3+, 1,338 4+, 267 6+.
+
 ## 0.4.1 (17 Dec 2026)
 
 Added

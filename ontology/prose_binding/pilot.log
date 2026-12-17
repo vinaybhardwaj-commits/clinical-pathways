@@ -1,0 +1,116 @@
+extract shard 0 texts 500 extracted 500 usd 0.27237 total 0.272
+pairs 763 cached 0 new 763
+{
+ "texts": 500,
+ "units_covered": 523,
+ "by_src": {
+  "WHO": 84,
+  "NICE": 84,
+  "ESC": 83,
+  "SIGN": 83,
+  "ICMR": 83,
+  "NCCN": 83
+ },
+ "texts_extracted": 500,
+ "texts_with_mentions": 472,
+ "mentions": 914,
+ "mentions_per_text": 1.828,
+ "unique_pairs": 763,
+ "pairs_deterministic": 284,
+ "pairs_llm": 478,
+ "pairs_no_candidates": 1,
+ "mention_resolver": {
+  "llm": 579,
+  "det": 334,
+  "no_candidates": 1
+ },
+ "status": {
+  "None": 167,
+  "accepted": 417,
+  "needs_review": 330
+ },
+ "accepted_rate_of_mentions": 0.4562,
+ "bound_rate_of_mentions": 0.8173,
+ "step3_cache_hit_rate": 0.1744,
+ "pair_reuse_rate_all": 0.1652,
+ "det_rate_of_pairs": 0.3722,
+ "usage": {
+  "extract.in": 8440,
+  "in": 183236,
+  "extract.out": 27302,
+  "out": 40107,
+  "extract.cr": 0,
+  "cr": 181216,
+  "extract.cw": 101934,
+  "cw": 101934,
+  "extract.calls": 18,
+  "calls": 50,
+  "pick.in": 174796,
+  "pick.out": 12805,
+  "pick.cr": 181216,
+  "pick.cw": 0,
+  "pick.calls": 32,
+  "usd": 0.5293,
+  "usd_extract": 0.2724,
+  "usd_pick": 0.2569
+ },
+ "stopped": null,
+ "secs": {
+  "extract": 10.3,
+  "resolve": 16.8
+ },
+ "projection": {
+  "distinct_texts": 183585,
+  "units": 197973,
+  "usd_extract_per_text": 0.000545,
+  "usd_pick_per_llm_pair": 0.000537,
+  "heaps_beta_phase2b": 0.7899,
+  "heaps_points_phase2b": [
+   [
+    500,
+    469
+   ],
+   [
+    1000,
+    893
+   ],
+   [
+    2000,
+    1660
+   ],
+   [
+    5000,
+    3647
+   ],
+   [
+    10000,
+    6294
+   ],
+   [
+    20000,
+    10483
+   ],
+   [
+    40000,
+    16822
+   ],
+   [
+    60000,
+    21744
+   ],
+   [
+    72130,
+    24310
+   ]
+  ],
+  "projected_mentions": 335593,
+  "projected_unique_pairs_heaps": 81005,
+  "projected_unique_pairs_upper": 280151,
+  "llm_share_of_pairs": 0.6265,
+  "usd_extract_full": 100.02,
+  "usd_pick_full_heaps": 27.27,
+  "usd_pick_full_upper": 94.33,
+  "usd_total_full_heaps": 127.29,
+  "usd_total_full_upper": 194.35
+ }
+}

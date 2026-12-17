@@ -1,13 +1,490 @@
 {
- "SNOMED": 376452,
+ "SNOMED_concepts": 378612,
+ "SNOMED_active": 378290,
+ "SNOMED_terms": 659915,
+ "RXNORM_concepts": 27403,
+ "RXNORM_active": 27403,
+ "RXNORM_terms": 27403,
+ "LOINC_concepts": 112405,
+ "LOINC_active": 112405,
+ "LOINC_terms": 641653,
+ "ICD10CM_concepts": 98403,
+ "ICD10CM_active": 98403,
+ "ICD10CM_terms": 153933,
+ "terms": 1482904,
+ "snomed_isa_edges": 627451,
+ "rxnorm_has_ingredient": 8587,
+ "relations": 636038,
+ "abbreviations": 2486,
+ "aliases": 13,
+ "snomed_definitions": 12522,
+ "snomed_isa": 627451,
+ "snomed_relationships": 533389,
+ "loinc_details": 112405,
+ "loinc_panels": 98519,
+ "loinc_radiology_playbook": 49621,
+ "loinc_map_to": 4667,
+ "loinc_panels_distinct": 5213,
+ "loinc_radiology_playbook_codes": 7016,
+ "loinc_status": {
+  "ACTIVE": 99737,
+  "DEPRECATED": 5008,
+  "DISCOURAGED": 2224,
+  "TRIAL": 5436
+ },
+ "snomed_terms_by_kind": {
+  "fsn": 67013,
+  "preferred": 378607,
+  "preferred_gb": 24280,
+  "synonym": 190015
+ },
+ "loinc_terms_by_kind": {
+  "component": 105661,
+  "consumer": 69234,
+  "display": 69412,
+  "preferred": 112405,
+  "related": 188478,
+  "short": 96463
+ },
+ "size_mb": 684.4,
+ "integrity_check": "ok",
+ "index_version": "v2",
+ "snomed_release": "SNOMED CT International RF2 Snapshot 2025-12-01",
+ "loinc_release": "LOINC 2.83 (2026-08-19, MD5 057ddf203164705d5a4c3604257060a4)",
+ "rxnorm_source": "carried forward verbatim from v1 index (RxNav)",
+ "icd10cm_source": "carried forward verbatim from v1 index (ICD-10-CM FY2027)",
+ "SNOMED": 378612,
  "RXNORM": 27403,
  "LOINC": 112405,
  "ICD10CM": 98403,
- "aliases": 13,
- "terms": 1120256,
- "relations": 518106,
- "abbreviations": 2486,
- "built_at": "2026-12-17 09:48 IST",
- "size_mb": 420.4,
- "seconds": 51
+ "before_v1": {
+  "SNOMED_concepts": 376452,
+  "SNOMED_active": 376452,
+  "SNOMED_terms": 624420,
+  "RXNORM_concepts": 27403,
+  "RXNORM_active": 27403,
+  "RXNORM_terms": 27403,
+  "LOINC_concepts": 112405,
+  "LOINC_active": 112405,
+  "LOINC_terms": 314500,
+  "ICD10CM_concepts": 98403,
+  "ICD10CM_active": 98403,
+  "ICD10CM_terms": 153933,
+  "terms": 1120256,
+  "snomed_isa_edges": 509519,
+  "rxnorm_has_ingredient": 8587,
+  "relations": 518106,
+  "abbreviations": 2486,
+  "aliases": 13,
+  "snomed_terms_by_kind": {
+   "fsn": 84898,
+   "preferred": 376447,
+   "synonym": 163075
+  },
+  "loinc_terms_by_kind": {
+   "component": 106101,
+   "preferred": 112405,
+   "short": 95994
+  },
+  "size_mb": 420.4,
+  "integrity_check": "ok"
+ },
+ "r2_archive": {
+  "snomed": "box:tailnet-box/projects/clinical-pathways/terminology/snomed_rf2_20251201/ (5 files, rclone check: 0 differences)",
+  "loinc": "box:tailnet-box/projects/clinical-pathways/terminology/loinc_2.83/Loinc_2.83.zip (92,815,327 bytes, MD5 verified)"
+ },
+ "verification": {
+  "queries_20": [
+   {
+    "query": "anaemia",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:271737000 Anemia (disorder) [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:271737000 Anemia [exact/disorder]"
+    ]
+   },
+   {
+    "query": "anemia",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:271737000 Anemia (disorder) [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:271737000 Anemia [exact/disorder]"
+    ]
+   },
+   {
+    "query": "oesophageal varices",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:28670008 Esophageal varices (disorder) [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:28670008 Esophageal varices [exact/disorder]"
+    ]
+   },
+   {
+    "query": "esophageal varices",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:28670008 Esophageal varices (disorder) [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:28670008 Esophageal varices [exact/disorder]"
+    ]
+   },
+   {
+    "query": "dyspnoea",
+    "type": "finding",
+    "v1_top": [
+     "SNOMED:267036007 Dyspnea (finding) [exact/finding]"
+    ],
+    "v2_top": [
+     "SNOMED:267036007 Dyspnea [exact/finding]"
+    ]
+   },
+   {
+    "query": "haematuria",
+    "type": "finding",
+    "v1_top": [
+     "ICD10CM:R31 Hematuria [exact/category]"
+    ],
+    "v2_top": [
+     "SNOMED:34436003 Blood in urine [exact/finding]"
+    ]
+   },
+   {
+    "query": "type 2 diabetes mellitus",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:44054006 Type 2 diabetes mellitus [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:44054006 Type 2 diabetes mellitus [exact/disorder]"
+    ]
+   },
+   {
+    "query": "myocardial infarction",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:22298006 Myocardial infarction [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:22298006 Myocardial infarction [exact/disorder]"
+    ]
+   },
+   {
+    "query": "chronic kidney disease",
+    "type": "condition",
+    "v1_top": [
+     "SNOMED:709044004 Chronic kidney disease [exact/disorder]"
+    ],
+    "v2_top": [
+     "SNOMED:709044004 Chronic kidney disease [exact/disorder]"
+    ]
+   },
+   {
+    "query": "haemoglobin",
+    "type": "lab",
+    "v1_top": [
+     "LOINC:28539-5 MCH [Entitic mass] [exact/None]"
+    ],
+    "v2_top": [
+     "LOINC:28539-5 MCH [Entitic mass] [exact/None]"
+    ]
+   },
+   {
+    "query": "HbA1c",
+    "type": "lab",
+    "v1_top": [
+     "LOINC:55454-3 Deprecated Hemoglobin A1c in Blood [abbr_exact/None]"
+    ],
+    "v2_top": [
+     "LOINC:86910-7 Hemoglobin A1c/Hemoglobin.total goal Blood [exact/None]"
+    ]
+   },
+   {
+    "query": "serum creatinine",
+    "type": "lab",
+    "v1_top": [
+     "SNOMED:113075003 Creatinine measurement, serum [exact/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:113075003 Creatinine measurement, serum [exact/procedure]"
+    ]
+   },
+   {
+    "query": "CBC",
+    "type": "lab",
+    "v1_top": [
+     "SNOMED:26604007 Complete blood count [abbr_exact/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:26604007 Complete blood count [abbr_exact/procedure]"
+    ]
+   },
+   {
+    "query": "lipid panel",
+    "type": "lab",
+    "v1_top": [
+     "SNOMED:16254007 Lipid panel [exact/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:16254007 Lipid panel [exact/procedure]"
+    ]
+   },
+   {
+    "query": "chest x-ray",
+    "type": "imaging",
+    "v1_top": [
+     "SNOMED:399208008 Plain X-ray of chest [fts/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:399208008 Plain X-ray of chest [fts/procedure]"
+    ]
+   },
+   {
+    "query": "CT abdomen with contrast",
+    "type": "imaging",
+    "v1_top": [
+     "SNOMED:32962002 CT of abdomen with contrast [fts/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:32962002 CT of abdomen with contrast [fts/procedure]"
+    ]
+   },
+   {
+    "query": "MRI brain",
+    "type": "imaging",
+    "v1_top": [
+     "SNOMED:816077007 MRI of brain [fts/procedure]"
+    ],
+    "v2_top": [
+     "SNOMED:816077007 MRI of brain [fts/procedure]"
+    ]
+   },
+   {
+    "query": "metformin",
+    "type": "drug",
+    "v1_top": [
+     "RXNORM:6809 metformin [exact/ingredient]"
+    ],
+    "v2_top": [
+     "RXNORM:6809 metformin [exact/ingredient]"
+    ]
+   },
+   {
+    "query": "atorvastatin",
+    "type": "drug",
+    "v1_top": [
+     "RXNORM:83367 atorvastatin [exact/ingredient]"
+    ],
+    "v2_top": [
+     "RXNORM:83367 atorvastatin [exact/ingredient]"
+    ]
+   },
+   {
+    "query": "paracetamol",
+    "type": "drug",
+    "v1_top": [
+     "RXNORM:161 acetaminophen [exact/ingredient]"
+    ],
+    "v2_top": [
+     "RXNORM:161 acetaminophen [exact/ingredient]"
+    ]
+   }
+  ],
+  "timing_candidates_ms": {
+   "v1": {
+    "median": 1.59,
+    "p90": 4.59,
+    "max": 20.69
+   },
+   "v2": {
+    "median": 1.7,
+    "p90": 4.65,
+    "max": 14.83
+   }
+  },
+  "snomed_hierarchy": {
+   "has_diabetes_mellitus": true,
+   "has_disorder_of_glucose_metabolism": true,
+   "children_of_diabetes_mellitus": 13,
+   "descendants_of_diabetes_mellitus": 123
+  },
+  "spelling_pairs": {
+   "anaemia/anemia": {
+    "gb_concepts": 1,
+    "us_concepts": 1,
+    "concepts_with_both": 1
+   },
+   "oesophagus/esophagus": {
+    "gb_concepts": 1,
+    "us_concepts": 1,
+    "concepts_with_both": 1
+   },
+   "haemoglobin/hemoglobin": {
+    "gb_concepts": 1,
+    "us_concepts": 1,
+    "concepts_with_both": 1
+   },
+   "oedema/edema": {
+    "gb_concepts": 2,
+    "us_concepts": 2,
+    "concepts_with_both": 2
+   },
+   "tumour/tumor": {
+    "gb_concepts": 1,
+    "us_concepts": 1,
+    "concepts_with_both": 1
+   }
+  },
+  "loinc_panels": {
+   "58410-2": {
+    "name": "CBC panel - Blood by Automated count",
+    "members": 11
+   },
+   "57021-8": {
+    "name": "CBC W Auto Differential panel - Blood",
+    "members": 2
+   },
+   "24331-1": {
+    "name": "Lipid 1996 panel - Serum or Plasma",
+    "members": 7
+   },
+   "24323-8": {
+    "name": "Comprehensive metabolic 2000 panel - Serum or Plasma",
+    "members": 23
+   },
+   "57698-3": {
+    "name": "Lipid panel with direct LDL - Serum or Plasma",
+    "members": 7
+   }
+  },
+  "loinc_radiology": {
+   "36643-5": {
+    "name": "XR Chest 2 Views",
+    "rpid": [
+     "RPID2503"
+    ],
+    "parts": [
+     [
+      "Rad.Anatomic Location.Region Imaged",
+      "Chest"
+     ],
+     [
+      "Rad.Modality.Modality Type",
+      "XR"
+     ],
+     [
+      "Rad.View.Aggregation",
+      "Views 2"
+     ]
+    ]
+   },
+   "24627-2": {
+    "name": "CT Chest",
+    "rpid": [
+     ""
+    ],
+    "parts": [
+     [
+      "Rad.Anatomic Location.Region Imaged",
+      "Chest"
+     ],
+     [
+      "Rad.Modality.Modality Type",
+      "CT"
+     ]
+    ]
+   },
+   "30799-1": {
+    "name": "CT Head WO contrast",
+    "rpid": [
+     "RPID22"
+    ],
+    "parts": [
+     [
+      "Rad.Anatomic Location.Region Imaged",
+      "Head"
+     ],
+     [
+      "Rad.Modality.Modality Type",
+      "CT"
+     ],
+     [
+      "Rad.Pharmaceutical.Substance Given",
+      "Contrast"
+     ],
+     [
+      "Rad.Timing",
+      "WO"
+     ]
+    ]
+   }
+  },
+  "loinc_map_to": [
+   {
+    "loinc": "1009-0",
+    "status": "DEPRECATED",
+    "replacement": [
+     {
+      "map_to": "1007-4",
+      "comment": "",
+      "pt": "Direct antiglobulin test.polyspecific reagent [Presence] on Red Blood Cells"
+     }
+    ]
+   },
+   {
+    "loinc": "101408-3",
+    "status": "DEPRECATED",
+    "replacement": [
+     {
+      "map_to": "102124-5",
+      "comment": "",
+      "pt": "Sesamum indicum 1 IgE Ab [Presence] in Serum by Radioallergosorbent test (RAST)"
+     }
+    ]
+   },
+   {
+    "loinc": "10165-9",
+    "status": "DEPRECATED",
+    "replacement": [
+     {
+      "map_to": "11358-9",
+      "comment": "",
+      "pt": "History of Psychiatric disorders Narrative"
+     }
+    ]
+   }
+  ],
+  "prose_binding_50_texts": {
+   "texts": 50,
+   "mentions": 88,
+   "errors": 0,
+   "v1_with_candidates": 88,
+   "v2_with_candidates": 88,
+   "v1_deterministic": 36,
+   "v2_deterministic": 37,
+   "deterministic_same_concept": 36,
+   "top_candidate_same": 80,
+   "seconds_v1": 3.72,
+   "seconds_v2": 3.39,
+   "deterministic_changes": [
+    {
+     "mention": "labour stage",
+     "type": "test",
+     "v1": null,
+     "v2": [
+      "SNOMED",
+      "1371734004",
+      "Stage of labor"
+     ]
+    }
+   ],
+   "n_deterministic_changes": 1
+  }
+ }
 }

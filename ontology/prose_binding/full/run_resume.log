@@ -1,0 +1,18 @@
+pairs 68201 cached 68167 new 34
+{
+ "pick.in": 11163,
+ "in": 11163,
+ "pick.out": 922,
+ "out": 922,
+ "pick.cr": 17109,
+ "cr": 17109,
+ "pick.cw": 0,
+ "cw": 0,
+ "pick.calls": 3,
+ "calls": 3,
+ "usd": 0.0175,
+ "usd_extract": 0.0,
+ "usd_pick": 0.0175,
+ "total_usd_incl_resumed": 53.8038,
+ "stopped": null
+}

@@ -1,0 +1,66 @@
+{
+ "counts": {
+  "concepts": 10468,
+  "concept_synonyms": 22488,
+  "mentions": 92312,
+  "mention_concepts": 82605,
+  "binding_runs": 3,
+  "units": 270011,
+  "unit_links": 196659,
+  "thresholds": 43133,
+  "binding_review_queue": 300
+ },
+ "status": {
+  "needs_review": 29823,
+  "rejected": 5478,
+  "accepted": 47304
+ },
+ "orphans": {
+  "mentions_without_unit": 0,
+  "mc_without_mention": 0,
+  "mc_without_concept": 0,
+  "mentions_without_run": 0,
+  "synonyms_without_concept": 0,
+  "mentions_with_2plus_primary": 0
+ },
+ "runs": [
+  {
+   "run_id": 1,
+   "tag": "phase2b-full-v1",
+   "cost_usd": "74.81"
+  },
+  {
+   "run_id": 2,
+   "tag": "acr-procedure-map-v1",
+   "cost_usd": "0.5006"
+  },
+  {
+   "run_id": 3,
+   "tag": "phase2b-recovery-v1",
+   "cost_usd": "6.5849"
+  }
+ ],
+ "by_run": [
+  {
+   "run_id": 1,
+   "mentions": "87642",
+   "bindings": "79294",
+   "acc": "45964",
+   "units": "37612"
+  },
+  {
+   "run_id": 3,
+   "mentions": "4670",
+   "bindings": "3311",
+   "acc": "1340",
+   "units": "2376"
+  }
+ ],
+ "flow_nodes": [
+  {
+   "clinical_nodes": "25435",
+   "with_mentions": "21793",
+   "with_accepted": "13006"
+  }
+ ]
+}

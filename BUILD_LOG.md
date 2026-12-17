@@ -67,7 +67,20 @@ All times are IST (UTC+5:30).
 - Totals for 737 of 737: 197,973 units, 155,659 links, 43,133 thresholds. kg.units 270,011; kg.unit_links 196,659; kg.thresholds 43,133.
 - Report: `prose-steps/PROSE_FULL_REPORT.md`. Version 0.4.1.
 
+## 17 Dec 2026, about 13:00 to 18:40: TOP-14 terminology v2 and TOP-15 cleanup and prose concept binding
+
+- TOP-15 cleanup: curated ACR procedure map loaded (run 2, USD 1.03); 6,012 gated flow nodes re-triaged and 3,237 re-bound (run 3, USD 6.58). Both idempotent; 0 orphans. kg after cleanup: 10,468 concepts, 92,312 mentions, 82,605 bindings.
+- Prose binding pilot on 500 texts: 81.7% bound, 45.6% accepted, USD 0.53. Projection USD 84 expected.
+- TOP-14: SNOMED CT RF2 2025-12-01 and LOINC 2.83 archived to R2; terminology.db v2 built 16:37 IST (684 MB) and verified.
+- 16:40 to 17:41: full prose extraction, 132 shards, 183,584 of 183,585 texts, USD 53.79 (a stall at shard 23 was fixed with socket timeouts and resumed from saved shards).
+- 17:42 to 18:08: 68,201 unique pairs; candidates (4 processes) then Haiku picks, USD 29.73. Then a resume for 34 missing picks, USD 0.02. Full run USD 83.54.
+- `prose_binding.py load --dry-run`, load, verify; a second load and verify gave identical results (idempotent); 0 orphans. 362,617 mentions, 281,758 bindings (166,263 accepted, 115,495 needs_review).
+- kg totals: concepts 24,025; concept_synonyms 53,966; mentions 454,929; mention_concepts 364,363; binding_runs 4. Accepted concepts linking 2+ sources: 4,935.
+- Review sample `ontology/prose_review_sample_100.csv`; spot check 21/25 accepted correct. Report: `ontology/PROSE_BINDING_REPORT.md`. Version 0.5.0.
+
 ## Open items
 
 
 - `db/export/` holds the 16 Dec export of `sources` and `pathways` only. The flowchart tables and `kg` are not in the export yet.
+- Prose binding: 115,495 needs_review bindings and the 100-row prose review sample await clinician review. Generic action words (support, supervision) bind too easily; add a stop-list.
+- RxNorm was not upgraded to the latest monthly release (carried forward from v1).

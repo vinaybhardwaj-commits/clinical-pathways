@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.4.1, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.5.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -63,7 +63,7 @@ Stable unit ids:
 | even_criterion | `EVEN:<pathway_id>:<json key>[<index>]` |
 | pathway | `ACR:<pathway_id>:pathway`, `EVEN:<pathway_id>:pathway` |
 
-Counts on 17 Dec 2026, after Phase 2B and Phase 3 (kg schema v1.2):
+Counts on 17 Dec 2026, after Phase 2B, Phase 3, the TOP-15 cleanup and prose concept binding (kg schema v1.2):
 
 | kg table | Rows |
 | --- | ---: |
@@ -72,10 +72,10 @@ Counts on 17 Dec 2026, after Phase 2B and Phase 3 (kg schema v1.2):
 | kg.thresholds | 43,133 (numeric thresholds and doses from prose units) |
 | kg.source_precedence | 8 |
 | kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
-| kg.concepts | 9,655 (SNOMED CT 8,213; RxNorm 742; LOINC 592; ICD-10-CM 108), with 20,405 synonyms and 3,395 relations |
-| kg.mentions | 87,642 (label 31,374; details 33,506; ACR scenario 4,939; ACR procedure 16,601; Even text 1,222) |
-| kg.mention_concepts | 65,137 (35,737 accepted; 29,400 needs_review); 0 orphans |
-| kg.binding_runs | 1 (Phase 2B, USD 74.81) |
+| kg.concepts | 24,025 (SNOMED CT 19,790; LOINC 2,595; RxNorm 1,365; ICD-10-CM 275), with 53,966 synonyms and 3,395 relations |
+| kg.mentions | 454,929 (prose text 362,617; Even text 1,222; details 35,217; label 34,333; ACR procedure 16,601; ACR scenario 4,939) |
+| kg.mention_concepts | 364,363 (213,567 accepted; 145,318 needs_review; 5,478 rejected); 0 orphans; 0 mentions with 2+ primary bindings |
+| kg.binding_runs | 4 (Phase 2B USD 74.81; acr-procedure-map-v1 USD 1.03; phase2b-recovery-v1 USD 6.58; prose-binding-v1 USD 83.54) |
 | kg.binding_review_queue | 300 (clinician review sample) |
 
 Rebuild the kg layer. All three scripts are idempotent.
@@ -88,8 +88,7 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 
 ## Terminology index and concept binding
 
-- `ontology/terminology.db` is a local SQLite + FTS5 index (401 MB). It is not in Git. Rebuild it with the harvest scripts and `ontology/build_terminology_index.py`.
-- It holds SNOMED CT International (376,452 concepts), RxNorm (27,403), LOINC (112,405) and ICD-10-CM FY2027 (98,403), with 1,120,256 search terms.
+- `ontology/terminology.db` is a local SQLite + FTS5 index (v2, 684 MB, about 1.48M search terms). It is not in Git. v2 is built by `ontology/build_terminology_index_v2.py` from the official SNOMED CT International RF2 Snapshot (2025-12-01: 378,612 concepts, IS-A hierarchy, US/GB synonyms, text definitions) and LOINC 2.83 (112,405 concepts, panels, RSNA Radiology Playbook), with RxNorm and ICD-10-CM FY2027 carried forward from v1. The raw releases are archived in R2 under `projects/clinical-pathways/terminology/`. `ontology/verify_terminology_v2.py` checks it. Report: `ontology/TERMINOLOGY_V2_REPORT.md`. The v1 build is `ontology/build_terminology_index_v1.py`.
 - `ontology/terminology.py` gives exact, abbreviation-expanded and full-text candidates.
 - Pilot results are in `ontology/PHASE1_REPORT.md` and `ontology/PHASE2A_REPILOT.md`. On the 100-node pilot, fully correct clinical nodes rose from 29.6% to 46.9%. Correct-or-partial nodes rose from 42.0% to 76.5%.
 
@@ -103,6 +102,16 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 - Cross-source overlap (accepted): 1,225 concepts link 2 or more sources, 392 link 3 or more, 141 link 4 or more.
 - `ontology/load_bindings.py` loads the shards into Neon (idempotent). `ontology/review_sample_300.csv` is the clinician review sample.
 - Report: `ontology/PHASE2B_BINDING_REPORT.md`.
+
+### TOP-15: Phase 2B cleanup and prose concept binding (17 Dec 2026)
+
+- Curated ACR procedure map (`ontology/acr_map.py`, `ontology/acr_procedure_map_v1.json`): ACR procedure-rating mentions with an accepted binding rose from 29.8% to 76.4% (12,689 of 16,601). Replaced bindings are kept as `rejected` (5,478).
+- Gated flow-node recovery (`ontology/recover_gated.py`): 3,237 of the 6,012 gated nodes re-triaged as clinical and re-bound; 2,376 more units have mentions (clinical flow nodes with mentions 19,417 -> 21,793 of 25,435).
+- Prose binding (`ontology/prose_binding.py`): 197,973 recommendation units (183,585 distinct texts), 68,201 unique (query, type) pairs. 362,617 mentions in 191,355 units; 281,758 bindings (77.7% bound): 166,263 accepted (45.9%), 115,495 needs_review. Spot check of accepted: 21/25.
+- Cross-source overlap (accepted): 12,562 concepts; 4,935 link 2+ sources, 2,541 link 3+, 1,338 link 4+, 267 link 6+; max 8.
+- Spend: cleanup USD 7.61, pilot USD 0.53, full prose run USD 83.54 (total USD 91.68).
+- `python ontology/prose_binding.py load` is idempotent; `verify` checks counts, orphans and linkage; `sample` writes `ontology/prose_review_sample_100.csv`.
+- Reports: `ontology/TOP15_CLEANUP_AND_PROSE_PILOT.md`, `ontology/PROSE_BINDING_REPORT.md`.
 
 ### Phase 3: prose guideline extraction (17 Dec 2026)
 
@@ -195,6 +204,9 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `ontology/*pilot*`, `ontology/gold_mentions.py`, `ontology/manual_*` | 100-node pilot: sample, scripts, outputs, gold and manual judgements |
 | `ontology/full_binding.py`, `ontology/load_bindings.py`, `ontology/curated_aliases_v1.json` | Phase 2B binding run, Neon loader, curated aliases |
 | `ontology/full_binding/ledger.json`, `ontology/kg_binding_verify.json`, `ontology/review_sample_300.csv` | Phase 2B spend ledger, verification output, review sample (shard files stay on the box) |
+| `ontology/build_terminology_index_v2.py`, `ontology/verify_terminology_v2.py`, `ontology/terminology_v2.db.stats.json` | Terminology index v2 build (SNOMED CT RF2 + LOINC 2.83) and checks |
+| `ontology/acr_map.py`, `ontology/acr_procedure_map_v1.json`, `ontology/acr_map/`, `ontology/recover_gated.py`, `ontology/gated_recovery/`, `ontology/cleanup_verify.json` | TOP-15 ACR procedure map and gated flow-node recovery |
+| `ontology/prose_binding.py`, `ontology/prose_binding/`, `ontology/prose_binding_verify.json`, `ontology/prose_review_sample_100.csv` | Prose concept binding: script, ledgers, logs, verification, review sample (extract shards and pair cache stay on the box) |
 | `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md`, `ontology/PHASE2B_BINDING_REPORT.md` | Phase reports |
 | `prose-steps/` | Phase 3 prose extraction and Neon loader scripts, kg schema v1.2, pilot and full-run reports, small audit files (raw outputs stay on the box) |
 | `VERSION`, `CHANGELOG.md`, `BUILD_LOG.md` | Version, change history and dated build log |

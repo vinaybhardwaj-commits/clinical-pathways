@@ -1,0 +1,15 @@
+{
+ "run_id": 3,
+ "mentions": 4670,
+ "bindings": 3311,
+ "accepted": 1340,
+ "concepts_new_or_existing": 1471,
+ "units_with_mentions": 2376,
+ "usd": 6.5849,
+ "neon": {
+  "mentions": 4670,
+  "bindings": 3311,
+  "accepted": 1340,
+  "units": 2376
+ }
+}

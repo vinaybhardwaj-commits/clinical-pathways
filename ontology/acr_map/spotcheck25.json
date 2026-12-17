@@ -1,0 +1,202 @@
+[
+ {
+  "acr_procedure": "Fluoroscopy single-contrast esophagram",
+  "system": "LOINC",
+  "code": "24678-5",
+  "pt": "RF Esophagus Views W contrast PO",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 15
+ },
+ {
+  "acr_procedure": "MRI chest and abdomen without and with IV contrast",
+  "system": "LOINC",
+  "code": "36284-8",
+  "pt": "MR Chest and Abdomen WO and W contrast IV",
+  "method": "acr_map_v1:det",
+  "n_ratings": 5
+ },
+ {
+  "acr_procedure": "DTPA renal scan",
+  "system": "LOINC",
+  "code": "43667-5",
+  "pt": "NM Kidney+Renal vessels Views W Tc-99m DTPA IV",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 18
+ },
+ {
+  "acr_procedure": "CT hand with IV contrast",
+  "system": "LOINC",
+  "code": "36191-5",
+  "pt": "CT Hand W contrast IV",
+  "method": "acr_map_v1:det",
+  "n_ratings": 3
+ },
+ {
+  "acr_procedure": "Fluoroscopy single contrast esophagram",
+  "system": "LOINC",
+  "code": "24678-5",
+  "pt": "RF Esophagus Views W contrast PO",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 1
+ },
+ {
+  "acr_procedure": "MRI lumbosacral plexus without and with IV contrast",
+  "system": "LOINC",
+  "code": "105160-6",
+  "pt": "MR Lumbosacral plexus WO and W contrast IV",
+  "method": "acr_map_v1:det",
+  "n_ratings": 4
+ },
+ {
+  "acr_procedure": "CT cone beam paranasal sinuses without IV contrast",
+  "system": "LOINC",
+  "code": "36529-6",
+  "pt": "CT Sinuses WO contrast",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 6
+ },
+ {
+  "acr_procedure": "US duplex Doppler kidneys retroperitoneal",
+  "system": "LOINC",
+  "code": "39435-3",
+  "pt": "US.doppler Renal artery",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 9
+ },
+ {
+  "acr_procedure": "MRI complete spine with IV contrast",
+  "system": "LOINC",
+  "code": "36256-6",
+  "pt": "MR Spine W contrast IV",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 18
+ },
+ {
+  "acr_procedure": "MRI chest without and with IV contrast",
+  "system": "LOINC",
+  "code": "36283-0",
+  "pt": "MR Chest WO and W contrast IV",
+  "method": "acr_map_v1:det",
+  "n_ratings": 126
+ },
+ {
+  "acr_procedure": "CT abdomen and pelvis without IV contrast",
+  "system": "LOINC",
+  "code": "36952-0",
+  "pt": "CT Abdomen and Pelvis WO contrast",
+  "method": "acr_map_v1:det",
+  "n_ratings": 275
+ },
+ {
+  "acr_procedure": "Ovarian vein embolization",
+  "system": "SNOMED",
+  "code": "432583003",
+  "pt": "Embolization of ovarian vein (procedure)",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 1
+ },
+ {
+  "acr_procedure": "US area of interest",
+  "system": "LOINC",
+  "code": "25061-3",
+  "pt": "US Unspecified body region",
+  "method": "acr_map_v1:det",
+  "n_ratings": 51
+ },
+ {
+  "acr_procedure": "CTA abdomen and pelvis with IV contrast",
+  "system": "LOINC",
+  "code": "69908-2",
+  "pt": "CTA Abdominal vessels and Pelvis vessels W contrast IV",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 50
+ },
+ {
+  "acr_procedure": "Arteriography pulmonary",
+  "system": "SNOMED",
+  "code": "84200003",
+  "pt": "Angiography of pulmonary arteries",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 18
+ },
+ {
+  "acr_procedure": "CT area of interest without IV contrast",
+  "system": "LOINC",
+  "code": "43525-5",
+  "pt": "CT Unspecified body region WO contrast",
+  "method": "acr_map_v1:det",
+  "n_ratings": 53
+ },
+ {
+  "acr_procedure": "Image-guided transthoracic needle biopsy",
+  "system": "SNOMED",
+  "code": "396901009",
+  "pt": "Transthoracic needle biopsy",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 13
+ },
+ {
+  "acr_procedure": "Gallium scan whole body",
+  "system": "SNOMED",
+  "code": "16548181000119109",
+  "pt": "Radionuclide scan of whole body using gallium for localization of neoplasm (procedure)",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 9
+ },
+ {
+  "acr_procedure": "MRI shoulder without IV contrast",
+  "system": "LOINC",
+  "code": "30693-6",
+  "pt": "MR Shoulder WO contrast",
+  "method": "acr_map_v1:det",
+  "n_ratings": 19
+ },
+ {
+  "acr_procedure": "Extracorporeal membrane oxygenation",
+  "system": "SNOMED",
+  "code": "233573008",
+  "pt": "Extracorporeal membrane oxygenation",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 6
+ },
+ {
+  "acr_procedure": "CT cervical and thoracic spine without IV contrast",
+  "system": "LOINC",
+  "code": "83304-6",
+  "pt": "CT Cervical and thoracic spine WO contrast",
+  "method": "acr_map_v1:det",
+  "n_ratings": 5
+ },
+ {
+  "acr_procedure": "Surgical management",
+  "system": "SNOMED",
+  "code": "387713003",
+  "pt": "Surgical procedure",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 15
+ },
+ {
+  "acr_procedure": "Bone scan area of interest",
+  "system": "LOINC",
+  "code": "25031-6",
+  "pt": "NM Bone Views",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 12
+ },
+ {
+  "acr_procedure": "MRI elbow without and with IV contrast",
+  "system": "LOINC",
+  "code": "24675-1",
+  "pt": "MR Elbow WO and W contrast IV",
+  "method": "acr_map_v1:det",
+  "n_ratings": 6
+ },
+ {
+  "acr_procedure": "Fluoroscopy knee",
+  "system": "LOINC",
+  "code": "24800-5",
+  "pt": "RF Knee Arthrogram",
+  "method": "acr_map_v1:llm",
+  "n_ratings": 6
+ }
+]

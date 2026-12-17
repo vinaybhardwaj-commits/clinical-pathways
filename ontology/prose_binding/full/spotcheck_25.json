@@ -1,0 +1,44 @@
+{
+ "sample_ids": [
+  "ps100-025",
+  "ps100-001",
+  "ps100-014",
+  "ps100-020",
+  "ps100-041",
+  "ps100-031",
+  "ps100-003",
+  "ps100-017",
+  "ps100-044",
+  "ps100-047",
+  "ps100-037",
+  "ps100-028",
+  "ps100-007",
+  "ps100-008",
+  "ps100-013",
+  "ps100-033",
+  "ps100-021",
+  "ps100-012",
+  "ps100-023",
+  "ps100-043",
+  "ps100-016",
+  "ps100-045",
+  "ps100-004",
+  "ps100-027",
+  "ps100-034"
+ ],
+ "reviewed_on": "2026-12-17",
+ "reviewer": "Topol (automated assistant review)",
+ "incorrect": {
+  "ps100-037": "supervisory visits -> Supervision (regime/therapy): programme-management sense, not clinical",
+  "ps100-021": "support -> Support (regime/therapy): too generic to be useful",
+  "ps100-043": "smoking (ban in storage areas) -> Smoker (finding): wrong sense",
+  "ps100-016": "supportive care -> Support: should be a supportive-care concept"
+ },
+ "broader_but_acceptable": {
+  "ps100-003": "Transient new-onset AF -> Atrial fibrillation",
+  "ps100-017": "PWH -> HIV infection"
+ },
+ "correct": 21,
+ "n": 25,
+ "precision": 0.84
+}

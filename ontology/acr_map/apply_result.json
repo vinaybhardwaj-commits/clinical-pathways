@@ -1,0 +1,18 @@
+{
+ "before": {
+  "mentions": 16601,
+  "acc": 12689,
+  "nr": 3142,
+  "unbound": 770,
+  "accepted_rate": 0.7644
+ },
+ "after": {
+  "mentions": 16601,
+  "acc": 12689,
+  "nr": 3142,
+  "unbound": 770,
+  "accepted_rate": 0.7644
+ },
+ "run_id": 2,
+ "actions": 1271
+}

@@ -1,0 +1,14 @@
+{
+ "units": 197973,
+ "distinct_texts": 183585,
+ "avg_chars": 54.6,
+ "by_src_texts": {
+  "ICMR": 1945,
+  "NICE": 45338,
+  "WHO": 90851,
+  "SIGN": 14068,
+  "ESC": 30946,
+  "NCCN": 437
+ },
+ "exported_at": "2026-12-17 13:42 IST"
+}

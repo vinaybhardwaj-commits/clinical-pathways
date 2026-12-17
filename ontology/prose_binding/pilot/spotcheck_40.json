@@ -1,0 +1,806 @@
+{
+ "accepted": [
+  {
+   "tid": "7d4be4b943370da7",
+   "src": "SIGN",
+   "text": "Freedom from AF: pulmonary vein isolation versus biatrial maze",
+   "n_units": 1,
+   "mention": "Freedom from AF",
+   "query": "atrial fibrillation",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "49436004",
+    "pt": "Atrial fibrillation",
+    "tag": "disorder",
+    "matched": "Atrial fibrillation",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "823f40b9f5c1aef9",
+   "src": "ICMR",
+   "text": "Monitor vitals every 10 minutes for 30 minutes, then every 15 minutes for next 30 minutes, then every 30 minutes for next 3-6 hours",
+   "n_units": 1,
+   "mention": "Monitor vitals",
+   "query": "vital signs monitoring",
+   "type": "action",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "304495004",
+    "pt": "Monitoring of blood pressure, temperature, pulse rate and respiratory rate",
+    "tag": "regime/therapy",
+    "matched": "Vital signs monitoring",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "9a6d7f1a5b1cc8a6",
+   "src": "SIGN",
+   "text": "Is patient's pre-existing preference for either methadone or buprenorphine documented?",
+   "n_units": 1,
+   "mention": "methadone",
+   "query": "methadone",
+   "type": "drug",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "RXNORM",
+    "code": "6813",
+    "pt": "methadone",
+    "tag": "ingredient",
+    "matched": "methadone",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "38ff7574c01c3ce1",
+   "src": "WHO",
+   "text": "Administer hydrocortisone 200–300 mg/day intravenous to adults",
+   "n_units": 2,
+   "mention": "adults",
+   "query": "adult",
+   "type": "population",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "133936004",
+    "pt": "Adult",
+    "tag": "person",
+    "matched": "Adult",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "1b6035028a558e6e",
+   "src": "NICE",
+   "text": "Refer for psychological assessment with practitioner psychologist or liaison psychiatry",
+   "n_units": 1,
+   "mention": "practitioner psychologist",
+   "query": "psychologist",
+   "type": "population",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "59944000",
+    "pt": "Psychologist",
+    "tag": "occupation",
+    "matched": "Psychologist",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "09ebd834afdb2dda",
+   "src": "ESC",
+   "text": "Family history of BrS or SADS?",
+   "n_units": 1,
+   "mention": "BrS",
+   "query": "Brugada syndrome",
+   "type": "condition",
+   "assertion": "risk_of",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "418818005",
+    "pt": "Brugada syndrome",
+    "tag": "disorder",
+    "matched": "Brugada syndrome",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "da89039bba8326a7",
+   "src": "ICMR",
+   "text": "Post-operative X-ray after proximal femoral nail fixation",
+   "n_units": 1,
+   "mention": "Post-operative X-ray",
+   "query": "X-ray",
+   "type": "imaging",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "363680008",
+    "pt": "Radiographic imaging procedure",
+    "tag": "procedure",
+    "matched": "X-ray",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "19bb5e3207727611",
+   "src": "ICMR",
+   "text": "Discharge within 24-48 hours after laparoscopic orchiopexy",
+   "n_units": 1,
+   "mention": "24-48 hours",
+   "query": "duration",
+   "type": "other",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "103335007",
+    "pt": "Duration",
+    "tag": "attribute",
+    "matched": "Duration",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "b2128ac16a257e0e",
+   "src": "NICE",
+   "text": "Do GLP-1 receptor agonist or tirzepatide help reach glycaemic targets or provide cardiovascular benefits?",
+   "n_units": 1,
+   "mention": "GLP-1 receptor agonist",
+   "query": "glucagon-like peptide-1 receptor agonist",
+   "type": "drug_class",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "416171004",
+    "pt": "Glucagon-like peptide 1 receptor agonist",
+    "tag": "substance",
+    "matched": "Glucagon-like peptide 1 receptor agonist",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "671f0bdc99f2f5c1",
+   "src": "NICE",
+   "text": "Inform about link between gambling-related harms and suicide",
+   "n_units": 1,
+   "mention": "suicide",
+   "query": "suicide",
+   "type": "condition",
+   "assertion": "risk_of",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "44301001",
+    "pt": "Suicide",
+    "tag": "event",
+    "matched": "Suicide",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "ea31505bc6ed5bac",
+   "src": "NCCN",
+   "text": "Perform excisional biopsy of lymphadenopathy",
+   "n_units": 1,
+   "mention": "excisional biopsy",
+   "query": "excisional biopsy",
+   "type": "procedure",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "8889005",
+    "pt": "Excisional biopsy",
+    "tag": "procedure",
+    "matched": "Excisional biopsy",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "114888a20948569f",
+   "src": "ESC",
+   "text": "Women with Fontan circulation and any complication",
+   "n_units": 1,
+   "mention": "Women",
+   "query": "woman",
+   "type": "population",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "224526002",
+    "pt": "Woman",
+    "tag": "person",
+    "matched": "Woman",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "1e59910de85e7a24",
+   "src": "ESC",
+   "text": "Diabetes diagnosed (HbA1c ≥48 mmol/mol)",
+   "n_units": 1,
+   "mention": "Diabetes",
+   "query": "diabetes mellitus",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "73211009",
+    "pt": "Diabetes mellitus",
+    "tag": "disorder",
+    "matched": "Diabetes mellitus",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "f2211b48ee00257c",
+   "src": "NCCN",
+   "text": "Office-based hyfrecation as first-line treatment of HSIL",
+   "n_units": 1,
+   "mention": "HSIL",
+   "query": "high-grade squamous intraepithelial lesion",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "22725004",
+    "pt": "High-grade squamous intraepithelial lesion",
+    "tag": "morphologic abnormality",
+    "matched": "High-grade squamous intraepithelial lesion",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "b4b6dce10fa64d5c",
+   "src": "SIGN",
+   "text": "Brain injury with challenging or aggressive behaviour",
+   "n_units": 1,
+   "mention": "challenging or aggressive behaviour",
+   "query": "aggressive behavior",
+   "type": "symptom",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "61372001",
+    "pt": "Aggressive behavior (finding)",
+    "tag": "finding",
+    "matched": "Aggressive behavior",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "dd2ff4b8e27811b5",
+   "src": "WHO",
+   "text": "Prioritize procurement of oxytocin, carbetocin, or misoprostol for PPH prevention",
+   "n_units": 1,
+   "mention": "misoprostol",
+   "query": "misoprostol",
+   "type": "drug",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "RXNORM",
+    "code": "42331",
+    "pt": "misoprostol",
+    "tag": "ingredient",
+    "matched": "misoprostol",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "bb4272b9ea65142f",
+   "src": "SIGN",
+   "text": "Women with pre-existing severe or complex mental health problems",
+   "n_units": 1,
+   "mention": "Women",
+   "query": "woman",
+   "type": "population",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "224526002",
+    "pt": "Woman",
+    "tag": "person",
+    "matched": "Woman",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "5f675cee95733a40",
+   "src": "NCCN",
+   "text": "Assess if patient is on lenacapavir as PrEP or ART",
+   "n_units": 1,
+   "mention": "PrEP",
+   "query": "pre-exposure prophylaxis",
+   "type": "action",
+   "assertion": "conditional",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "1137457009",
+    "pt": "Pre-exposure prophylaxis",
+    "tag": "procedure",
+    "matched": "Pre-exposure prophylaxis",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "ae9caf12b64a929c",
+   "src": "NICE",
+   "text": "Check for drug interactions and off-licence prescribing",
+   "n_units": 1,
+   "mention": "drug interactions",
+   "query": "drug interaction",
+   "type": "test",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "79899007",
+    "pt": "Drug interaction (finding)",
+    "tag": "finding",
+    "matched": "Drug interaction",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "7c3840f979ef363d",
+   "src": "WHO",
+   "text": "Resting collections of adult Ae. aegypti",
+   "n_units": 1,
+   "mention": "Resting collections of adult Ae. aegypti",
+   "query": "Aedes aegypti",
+   "type": "organism",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "55488006",
+    "pt": "Aedes aegypti",
+    "tag": "organism",
+    "matched": "Aedes aegypti",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "4736424ab42129ea",
+   "src": "ICMR",
+   "text": "Adequate urine output >1 ml/kg/hr",
+   "n_units": 1,
+   "mention": "urine output",
+   "query": "urine output",
+   "type": "lab",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "364202003",
+    "pt": "Measure of urine output",
+    "tag": "observable entity",
+    "matched": "Urine output",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "9b82a910a297f9dd",
+   "src": "NICE",
+   "text": "Is neurosurgical or orthopaedic procedure being considered that may affect daily activities?",
+   "n_units": 1,
+   "mention": "daily activities",
+   "query": "activities of daily living",
+   "type": "action",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "129025006",
+    "pt": "Activity of daily living",
+    "tag": "observable entity",
+    "matched": "Activity of daily living",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "87b490c8a2e7809a",
+   "src": "ICMR",
+   "text": "Inspect placenta for completeness",
+   "n_units": 1,
+   "mention": "placenta",
+   "query": "placenta",
+   "type": "anatomy",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "78067005",
+    "pt": "Placental structure",
+    "tag": "body structure",
+    "matched": "Placenta",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "d8a8001ad37bb179",
+   "src": "NCCN",
+   "text": "Is the drug a CYP450 inhibitor or enzyme/transporter inhibitor?",
+   "n_units": 1,
+   "mention": "enzyme/transporter inhibitor",
+   "query": "enzyme inhibitor",
+   "type": "drug_class",
+   "assertion": "conditional",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "407312007",
+    "pt": "Enzyme inhibitor",
+    "tag": "substance",
+    "matched": "Enzyme inhibitor",
+    "how": "exact"
+   }
+  },
+  {
+   "tid": "7d4be4b943370da7",
+   "src": "SIGN",
+   "text": "Freedom from AF: pulmonary vein isolation versus biatrial maze",
+   "n_units": 1,
+   "mention": "biatrial maze",
+   "query": "maze procedure",
+   "type": "procedure",
+   "assertion": "present",
+   "resolver": "det",
+   "status": "accepted",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "233167002",
+    "pt": "Maze procedure",
+    "tag": "procedure",
+    "matched": "Maze procedure",
+    "how": "exact"
+   }
+  }
+ ],
+ "needs_review": [
+  {
+   "tid": "8a8429e95ad239e6",
+   "src": "WHO",
+   "text": "Comb survivor's pubic hair for foreign hairs",
+   "n_units": 1,
+   "mention": "pubic hair",
+   "query": "pubic hair",
+   "type": "anatomy",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "256893008",
+    "pt": "Entire hair of pubis",
+    "tag": "body structure",
+    "matched": "Entire pubic hair",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "ebe2bac70149c3e6",
+   "src": "NICE",
+   "text": "Consider open surgical repair for ruptured infrarenal AAA",
+   "n_units": 1,
+   "mention": "ruptured infrarenal AAA",
+   "query": "ruptured infrarenal abdominal aortic aneurysm",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "ICD10CM",
+    "code": "I71.33",
+    "pt": "Infrarenal abdominal aortic aneurysm, ruptured",
+    "tag": "billable",
+    "matched": "Infrarenal abdominal aortic aneurysm, ruptured",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "882ddf27b28d6d71",
+   "src": "NCCN",
+   "text": "PWH with HBV and HIV coinfection",
+   "n_units": 1,
+   "mention": "HBV",
+   "query": "hepatitis B virus infection",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "442134007",
+    "pt": "Hepatitis B associated with Human immunodeficiency virus infection",
+    "tag": "disorder",
+    "matched": "Hepatitis B associated with Human immunodeficiency virus infection",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "87a69cbb5edfecce",
+   "src": "SIGN",
+   "text": "Stereotypic behaviours, resistance to change or restricted interests",
+   "n_units": 1,
+   "mention": "Stereotypic behaviours",
+   "query": "stereotyped behavior",
+   "type": "symptom",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "5507002",
+    "pt": "Stereotypy habit disorder",
+    "tag": "disorder",
+    "matched": "Stereotypic movement disorder",
+    "how": "fts_or"
+   }
+  },
+  {
+   "tid": "ea403fcd27b4656e",
+   "src": "NICE",
+   "text": "Clinical Outcomes in Routine Evaluation – Outcome Measure",
+   "n_units": 1,
+   "mention": "Clinical Outcomes in Routine Evaluation – Outcome Measure",
+   "query": "CORE-OM",
+   "type": "test",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "714350005",
+    "pt": "Assessment using Clinical Outcomes in Routine Evaluation Outcome Measure",
+    "tag": "procedure",
+    "matched": "Assessment using CORE-OM (Clinical Outcomes in Routine Evaluation - Outcome Measure)",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "7bcf92d445707359",
+   "src": "ESC",
+   "text": "Prescribe appropriate exercise volume for lowered endurance capacity in coronary artery disease",
+   "n_units": 1,
+   "mention": "exercise",
+   "query": "exercise",
+   "type": "action",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "229080003",
+    "pt": "Exercise regime",
+    "tag": "regime/therapy",
+    "matched": "Exercise regime",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "4fa1068be3d05b3d",
+   "src": "SIGN",
+   "text": "Inform about diagnostic tests and procedures for arrhythmias",
+   "n_units": 1,
+   "mention": "diagnostic tests and procedures for arrhythmias",
+   "query": "arrhythmia test",
+   "type": "test",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "233154000",
+    "pt": "Procedure for arrhythmia",
+    "tag": "procedure",
+    "matched": "Procedure for arrhythmia",
+    "how": "sub_exact"
+   }
+  },
+  {
+   "tid": "fb9940009cb290ff",
+   "src": "NICE",
+   "text": "HER2-negative advanced breast cancer with germline BRCA1 or BRCA2 pathogenic variants after anthracycline and taxane",
+   "n_units": 1,
+   "mention": "HER2-negative advanced breast cancer",
+   "query": "HER2-negative advanced breast cancer",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "254837009",
+    "pt": "Malignant neoplasm of breast",
+    "tag": "disorder",
+    "matched": "Breast cancer",
+    "how": "sub_exact"
+   }
+  },
+  {
+   "tid": "2f4bb5485eb18dd5",
+   "src": "NCCN",
+   "text": "Electrocautery (ablation) for anal dysplasia",
+   "n_units": 1,
+   "mention": "anal dysplasia",
+   "query": "anal dysplasia",
+   "type": "condition",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "25723000",
+    "pt": "Dysplasia",
+    "tag": "morphologic abnormality",
+    "matched": "Dysplasia",
+    "how": "sub_exact"
+   }
+  },
+  {
+   "tid": "3d590264ce24bc21",
+   "src": "NCCN",
+   "text": "Assess if cancer therapy is expected to be myelosuppressive",
+   "n_units": 1,
+   "mention": "cancer therapy",
+   "query": "cancer therapy",
+   "type": "procedure",
+   "assertion": "conditional",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "61371000210101",
+    "pt": "Systemic anti cancer therapy regimen",
+    "tag": "regime/therapy",
+    "matched": "Systemic anti cancer therapy regimen",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "6b91fa321b8b75a1",
+   "src": "NICE",
+   "text": "Refer to tertiary level fetal medicine centre",
+   "n_units": 1,
+   "mention": "tertiary level fetal medicine centre",
+   "query": "fetal medicine service",
+   "type": "other",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "2451000175103",
+    "pt": "Perinatology service",
+    "tag": "qualifier value",
+    "matched": "Maternal fetal medicine service",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "9b58a3263716ebf0",
+   "src": "SIGN",
+   "text": "Describe how glaucoma medication works to prevent optic nerve damage",
+   "n_units": 1,
+   "mention": "optic nerve damage",
+   "query": "optic nerve damage",
+   "type": "symptom",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "57182000",
+    "pt": "Nerve injury",
+    "tag": "disorder",
+    "matched": "Nerve damage",
+    "how": "sub_exact"
+   }
+  },
+  {
+   "tid": "5ff2740d3da6dfdf",
+   "src": "WHO",
+   "text": "Point-of-care nucleic acid testing for HIV diagnosis in infants and children <18 months",
+   "n_units": 1,
+   "mention": "Point-of-care nucleic acid testing",
+   "query": "nucleic acid amplification test",
+   "type": "test",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "69363007",
+    "pt": "Nucleic acid amplification",
+    "tag": "procedure",
+    "matched": "Nucleic acid amplification",
+    "how": "sub_exact"
+   }
+  },
+  {
+   "tid": "87a69cbb5edfecce",
+   "src": "SIGN",
+   "text": "Stereotypic behaviours, resistance to change or restricted interests",
+   "n_units": 1,
+   "mention": "restricted interests",
+   "query": "restricted interests",
+   "type": "symptom",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "SNOMED",
+    "code": "1141960001",
+    "pt": "Restrictive behavior (finding)",
+    "tag": "finding",
+    "matched": "Restricted interests and activities",
+    "how": "fts"
+   }
+  },
+  {
+   "tid": "a4e2384f635a8151",
+   "src": "SIGN",
+   "text": "High-sensitivity troponin I measurement",
+   "n_units": 1,
+   "mention": "High-sensitivity troponin I measurement",
+   "query": "troponin I in serum",
+   "type": "lab",
+   "assertion": "present",
+   "resolver": "llm",
+   "status": "needs_review",
+   "chosen": {
+    "system": "LOINC",
+    "code": "10839-9",
+    "pt": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+    "tag": null,
+    "matched": "Troponin I.cardiac [Mass/volume] in Serum or Plasma",
+    "how": "fts"
+   }
+  }
+ ]
+}
