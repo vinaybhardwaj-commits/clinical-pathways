@@ -1,0 +1,23 @@
+rule,lemma_threshold,even_units,guideline_units,note
+1c,NSAID or sedative at 60 to 64,EVEN:1591:red_flag_medicines[1],NICE:1156:recommendation:prose-v3-c001-u25,Beers from 65 sits with even-ddi
+1d,"Creatinine and potassium in 12 months before an ACEi, ARB or diuretic starts",EVEN:1591:red_flag_medicines[2],WHO:1207:recommendation:prose-v3-c014-u20,NICE NG203 adds a recheck 1-2 weeks after a RAS blocker starts (NICE:1058:recommendation:prose-v3-c006-u53)
+1e,Potassium in 3 months on ACEi or ARB plus MRA,EVEN:1552:protocol_lines[42],NICE:996:recommendation:prose-v3-c009-u13,3-month window not written in the Even protocol
+1j,"Systemic antibiotic for viral URTI or undifferentiated fever, unless SOS with conditions or Centor 3+/FeverPAIN 2+",EVEN:1570:protocol_lines[11]; EVEN:1591:opd_parameters[3]; EVEN:1591:zero_tolerance[3],NICE:972:recommendation:prose-v3-c000-u17; NICE:1190:recommendation:prose-v3-c000-u9; ICMR:68:1:node:m18,Centor exemption ruled by V 17 Dec 2026
+2a,"Surgery advised without urgency, indication or specialty investigation",EVEN:1516:procedure_indications[0]; EVEN:1591:ipd_parameters[2]; EVEN:1591:zero_tolerance[4],,66 procedure-indication criteria across 7 specialties = list L13
+2b,Five counselling items,EVEN:1515:form_fields; EVEN:1591:opd_parameters[4],,
+3a,"HbA1c 6.5% or more, no diabetes on record",EVEN:1551:protocol_lines[9]; EVEN:1551:protocol_lines[3],ICMR:439:1:node:m2,Even asks for FBS plus repeat HbA1c before diagnosing
+3b,"HbA1c due: 90 days if last 7% or more, 6 months if below 7%",EVEN:1551:protocol_lines[34]; EVEN:1591:opd_parameters[1],ICMR:439:1:node:m9; NICE:1130:recommendation:prose-v3-c001-u11,"V ruled ICMR 17 Dec 2026, knowing Even has a 3-month package"
+"3c,3d",HbA1c 8% or more,EVEN:1551:protocol_lines[38],SIGN:700:recommendation:prose-v3-c003-u16,"Matches Even bands <8, 8-10, >10"
+3e,UACR or eGFR missing in 12 months,EVEN:1551:protocol_lines[42],ICMR:439:1:node:m9; WHO:1104:recommendation:prose-v3-c005-u9,Matches
+3f,"LDL 70 or more, TG 150 or more",EVEN:1553:protocol_lines[10]; EVEN:1553:protocol_lines[11]; EVEN:1553:protocol_lines[53],ESC:647:recommendation:prose-v3-c037-u14,"Even uses LDL 77 in established CVD, 100 without CVD"
+3g,Diabetes screening: BMI 23+ with an ICMR risk factor; lipids from 40,EVEN:1551:protocol_lines[2]; EVEN:1553:protocol_lines[0],ICMR:439:1:node:m12; WHO:1104:recommendation:prose-v3-c006-au3,"V ruled ICMR 17 Dec 2026, knowing Even screens every adult"
+3h,HbA1c above 9%,EVEN:1591:opd_parameters[1],NICE:1130:recommendation:prose-v3-c023-u3,Matches
+5a,"BP 180/120, or repeats averaging 180/110",EVEN:1552:protocol_lines[9]; EVEN:1552:protocol_lines[34],NICE:996:recommendation:prose-v3-c010-u8; ESC:628:recommendation:prose-v3-c019-u3,Matches
+5b,"130/80 high-risk, 140/90 others",EVEN:1552:protocol_lines[49]; EVEN:1552:protocol_lines[32],WHO:1207:recommendation:prose-v3-c013-u12; ESC:632:recommendation:prose-v3-c068-u4,
+5c,"Known hypertension, no BP today",EVEN:1552:protocol_lines[6]; EVEN:1591:red_flag_medicines[2],ESC:628:recommendation:prose-v3-c051-u2,
+5d,"Glucose below 70 on insulin, sulfonylurea or glinide",EVEN:1551:protocol_lines[45],WHO:1104:recommendation:prose-v3-c003-u55,Matches
+5e,Hb below 8 g/dL,EVEN:1578:image_lines[14]; EVEN:1578:image_lines[15],ESC:637:recommendation:prose-v3-c084-u5,Even table: severe below 7 g/dL in pregnancy and children under 5
+5f,eGFR below 30,EVEN:1586:protocol_lines[15],ICMR:98:recommendation:prose-v3-c001-u50,Matches
+5g,"TG above 880, LDL above 190, TC above 290",EVEN:1553:protocol_lines[47]; EVEN:1553:protocol_lines[2]; EVEN:1553:protocol_lines[18],ESC:647:recommendation:prose-v3-c071-u9; ESC:620:recommendation:prose-v3-c007-u41; NICE:907:recommendation:prose-v3-c000-u1,Matches exactly
+1i,Scheduled drug review,EVEN:1591:red_flag_medicines[1],,Needs Schedule H1/X list L12
+"6a,6b",Preventive care,EVEN:1591:opd_parameters[5],,Even preventive protocol not in the Clinical Protocols doc

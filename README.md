@@ -1,12 +1,12 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.5.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.7.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
 The database holds diagnostic and treatment pathways and guidelines from 8 sources: one row per document in the `pathways` table, with one row per source in the `sources` table. Each row has a title, specialty, condition, document type, version or date, web link, PDF link, summary, and the extracted full text. Some rows also hold structured steps (`diagnostic_steps`, JSON). A full-text search index (`search`) covers title, condition, specialty and text.
 
-Counts on 16 Dec 2026 (8 sources, 1,371 rows):
+Counts on 17 Dec 2026 (8 sources, 1,413 rows):
 
 | Source | Rows | With full text | With PDF in R2 | With structured steps |
 | --- | ---: | ---: | ---: | ---: |
@@ -16,12 +16,12 @@ Counts on 16 Dec 2026 (8 sources, 1,371 rows):
 | ICMR Standard Treatment Workflows | 192 | 160 | 192 | 0 |
 | NCCN Guidelines | 92 | 92 | 92 | 0 |
 | SIGN (Scottish Intercollegiate Guidelines Network) | 75 | 70 | 70 | 0 |
-| Even Healthcare care standards (internal) | 32 | 32 | 32 | 31 |
+| Even Healthcare care standards (internal) | 74 | 74 | 32 | 73 |
 | ESC Clinical Practice Guidelines | 31 | 31 | 31 | 0 |
 
 Notes:
 - ACR rows come from the ACR web pages as text and structured variants, so they have no PDF.
-- The Even rows come from two internal Markdown files (`even/standards.md` and `even/governance.md`). Their `url` is a stable key of the form `even://standards/<slug>`.
+- 32 Even rows come from two internal Markdown files (`even/standards.md` and `even/governance.md`), with `url` keys `even://standards/<slug>`. Since v0.7.0, 42 more come from Even's OPD protocols and governance metrics (Google Docs), with keys `even://protocols/<slug>` and `even://governance/clinical-gov-metrics-monitoring`. Those 42 have no PDF in R2; `extra.google_doc_id` names the source doc. See "Even OPD protocols and governance metrics" below.
 - `full_text` holds at most 400,000 characters. When a document is longer, `extra.full_text_truncated` is true, and the full document is the PDF in R2.
 
 ## Flowchart graph (Run 7)
@@ -63,19 +63,19 @@ Stable unit ids:
 | even_criterion | `EVEN:<pathway_id>:<json key>[<index>]` |
 | pathway | `ACR:<pathway_id>:pathway`, `EVEN:<pathway_id>:pathway` |
 
-Counts on 17 Dec 2026, after Phase 2B, Phase 3, the TOP-15 cleanup and prose concept binding (kg schema v1.2):
+Counts on 17 Dec 2026 after v0.7.0 (kg schema v1.3; the v0.6.0 enrichment plus the Even protocol load):
 
 | kg table | Rows |
 | --- | ---: |
-| kg.units | 270,011 (197,973 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
-| kg.unit_links | 196,659 (163,174 flow: 22,768 flowchart + 140,406 prose; 16,546 scenario_recommends; 13,994 alternative; 1,686 contains; 1,259 exception); 0 orphans |
+| kg.units | 274,678 (197,973 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 354 pathway; 4,929 even_criterion) |
+| kg.unit_links | 201,284 (163,174 flow: 22,768 flowchart + 140,406 prose; 16,546 scenario_recommends; 13,994 alternative; 6,311 contains; 1,259 exception); 0 orphans |
 | kg.thresholds | 43,133 (numeric thresholds and doses from prose units) |
 | kg.source_precedence | 8 |
 | kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
 | kg.concepts | 24,025 (SNOMED CT 19,790; LOINC 2,595; RxNorm 1,365; ICD-10-CM 275), with 53,966 synonyms and 3,395 relations |
-| kg.mentions | 454,929 (prose text 362,617; Even text 1,222; details 35,217; label 34,333; ACR procedure 16,601; ACR scenario 4,939) |
-| kg.mention_concepts | 364,363 (213,567 accepted; 145,318 needs_review; 5,478 rejected); 0 orphans; 0 mentions with 2+ primary bindings |
-| kg.binding_runs | 4 (Phase 2B USD 74.81; acr-procedure-map-v1 USD 1.03; phase2b-recovery-v1 USD 6.58; prose-binding-v1 USD 83.54) |
+| kg.mentions | 465,379 (prose text 362,617; Even text 11,672, of which 10,450 from the v0.7.0 protocol tagging; details 35,217; label 34,333; ACR procedure 16,601; ACR scenario 4,939) |
+| kg.mention_concepts | 376,004 (251,551 accepted; 109,544 needs_review; 14,909 rejected); 0 orphans; 0 mentions with 2+ primary bindings |
+| kg.binding_runs | 8 (Phase 2B USD 74.81; acr-procedure-map-v1 USD 1.03; phase2b-recovery-v1 USD 6.58; prose-binding-v1 USD 83.54; v0.6.0 runs 5 to 7; run 9 Even lexicon and alias tagging, USD 0) |
 | kg.binding_review_queue | 300 (clinician review sample) |
 
 Rebuild the kg layer. All three scripts are idempotent.
@@ -132,6 +132,36 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 - Result: 197,973 recommendation units, 155,659 links, 43,133 thresholds. Spend: extraction USD 251.91 (full run USD 244.51 + resumed run USD 7.40), about USD 262.7 including the pilot and re-checks.
 - `prose-steps/ingest_prose_kg.py` loads the output into `kg.units` (`unit_type='recommendation'`, uid `<SRC>:<pathway_id>:recommendation:prose-v3-...`), `kg.unit_links` and `kg.thresholds`. It is idempotent and touches no other rows. `--verify-only` checks counts and orphans.
 - Reports: `prose-steps/PROSE_PILOT_REPORT.md`, `prose-steps/PROSE_FULL_REPORT.md`.
+
+## Even OPD protocols and governance metrics (v0.7.0, 17 Dec 2026)
+
+Loaded so that the Lemma nudge rules (Even's live consult copilot) can cite the exact Even line each rule enforces, ahead of ICMR, NICE and the other sources.
+
+- **Sources** (Google Docs, read 17 Dec 2026): *Clinical Protocols at EVEN -FINAL* (doc `1nCtTaFW74dqj_b7bTzdJmkwyGzRpr5zlFim-EeH5gG0`) and *Clinical Gov Metrics - Monitoring*, 13 Dec version (doc `1UDkRs5r958iy7KqbxqTAgEazIxc--kVCb7m1VtTtgL0`).
+- **Rows:** 42 pathways (ids 1550 to 1591, source 22). One per protocol section (40 disease sections, telemedicine and teleconsult script, chronic programme templates), plus one for the governance doc. `document_type` is `care standard` (protocols) or `policy` (governance).
+- **Citable lines (`even_criterion` units):** 4,625.
+  - `protocol_lines[i]`: 3,195 paragraphs and table rows from the protocol text, each with its heading path.
+  - `image_lines[i]`: 1,408 lines transcribed from 144 of the 152 images in the protocol doc (tables, flowcharts, charts), word for word, by four Sonnet 5.5 agents (`claude-sonnet-5-5`). Each line keeps its image number, kind and title. Not loaded: 2 drawings the Docs API gives no download for (images 82 and 99), 6 photos or logos with no clinical text. Images 3, 42, 51, 59, 75, 84, 85, 86, 91, 144, 145, 149 and 151 are cropped or low resolution in the source and carry `[illegible]` where unreadable.
+  - Governance: `ipd_parameters` I1 to I6, `opd_parameters` O1 to O6, `zero_tolerance` Z1 to Z6, `red_flag_medicines` (4 classes).
+- **Ingest runs:** 8 (text, 1.0.0) and 9 (text plus image lines, 1.1.0). `contains` links from each pathway unit to its lines: 4,625.
+- **Medical codes (binding run 9, no LLM, USD 0):**
+  - `even-lexicon-v1`: longest word-bounded exact match of `kg.concept_synonyms` (kinds preferred, synonym, short, display, consumer, preferred_gb, brand, prescribable_name). Hierarchy-ancestor concepts and non-clinical semantic tags (qualifier value, physical object, occupation and similar) are excluded, plus a stop list of generic words. Three-letter capitalised abbreviations match case-sensitively. One candidate concept = `accepted`; several = `needs_review`. 10,060 mentions: 8,458 accepted, 1,602 needs_review.
+  - `even-alias-v1`: curated Even abbreviations on spans the lexicon left empty (HbA1c, DM, T2DM, HTN, CKD, ACEi, ARB, NSAID, statin, eGFR, UACR, TG, LDL, URTI, antibiotics, benzodiazepines, OHA). 390 mentions, all accepted.
+  - 3,516 of the 4,625 lines carry at least one code; most of the rest are headings or administrative text. Drugs the graph does not hold (for example olmesartan, cilnidipine) get no code until the RxNorm members are added.
+- **Rebuild** (from the repo root, `DATABASE_URL` set):
+  ```bash
+  cd even/protocols
+  python3 -I parse_gdoc_json.py <documents.get JSON of the protocols doc>      # writes blocks.json
+  python3 -I build_items.py <gov metrics Markdown export> even_protocol_items.json
+  python3 -I merge_image_lines.py even_protocol_items.json                     # adds image_transcriptions/out*.jsonl
+  python3 -I load_even_protocols.py                                            # pathways + kg units + contains links
+  python3 -I bind_even_lexicon.py && RUN=<new run id> python3 -I bind_even_alias.py
+  ```
+  `even_protocol_items.json` is the loaded snapshot, so the last two steps can run from it directly. Image files are not in the repo; `image_transcriptions/img_manifest.json` maps each image number to its section and Docs object id.
+
+## Lemma rule sources
+
+`lemma/lemma_rule_sources.csv` maps each Lemma nudge rule to its threshold, the Even unit uids it cites first and the supporting guideline unit uids, with notes where Even and the guidelines differ. The full rulebook and its CQL version are Claude Docs: *Lemma: rulebook* and *Lemma: rulebook in CQL*. Clinical rulings recorded there (17 Dec 2026, Dr Vinay Bhardwaj): rule 3b (HbA1c interval) and rule 3g (diabetes screening) follow ICMR rather than Even's own protocol; rule 1j exempts sore throat with Centor 3 or more or FeverPAIN 2 or more.
 
 ## Where the live database is
 
@@ -205,6 +235,8 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `scripts/` | Loaders and crawlers (`db.py` is the HTTP SQL helper; it reads the connection string from a private file outside the repo) |
 | `esc_ft/` | ESC full-text fetch scripts and candidate lists |
 | `even/` | Even internal standards: source files, parser (`build.py`) and loader (`load.py`) |
+| `even/protocols/` | v0.7.0 Even OPD protocols and governance metrics: Google Docs parsers, item builder, image transcriptions, loader, code tagging, loaded snapshot `even_protocol_items.json` |
+| `lemma/lemma_rule_sources.csv` | Lemma rule to Even and guideline citations |
 | `data/items/` | Item lists that the crawlers made and the loaders used |
 | `data/logs/` | Small run logs |
 | `data/pathways-nccn-list.csv` | NCCN guideline list |

@@ -1,0 +1,1218 @@
+[
+{
+"n": 0,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.c96ctjt5awmn",
+"file": "img/000.png",
+"w": 1402,
+"h": 843
+},
+{
+"n": 1,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.7izdxr7syb62",
+"file": "img/001.png",
+"w": 1090,
+"h": 258
+},
+{
+"n": 2,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.2jx5nzn43rru",
+"file": "img/002.png",
+"w": 1083,
+"h": 152
+},
+{
+"n": 3,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.cmrbj08z8l7t",
+"file": "img/003.png",
+"w": 1083,
+"h": 696
+},
+{
+"n": 4,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.vlakuj4p1dug",
+"file": "img/004.png",
+"w": 1012,
+"h": 147
+},
+{
+"n": 5,
+"section": "Diabetes Mellitus (DM) and prediabetes",
+"object_id": "kix.v044j28dxmoo",
+"file": "img/005.png",
+"w": 1536,
+"h": 782
+},
+{
+"n": 6,
+"section": "Hypertension",
+"object_id": "kix.mz6vn9rly4r0",
+"file": "img/006.png",
+"w": 801,
+"h": 1106
+},
+{
+"n": 7,
+"section": "Dyslipidemia",
+"object_id": "kix.qxdys31n1skc",
+"file": "img/007.png",
+"w": 1116,
+"h": 850
+},
+{
+"n": 8,
+"section": "Dyslipidemia",
+"object_id": "kix.nk1x8zxcf4aw",
+"file": "img/008.png",
+"w": 1346,
+"h": 764
+},
+{
+"n": 9,
+"section": "CVD Risk Assessment",
+"object_id": "kix.cnnbhtaslhkk",
+"file": "img/009.png",
+"w": 628,
+"h": 353
+},
+{
+"n": 10,
+"section": "CVD Risk Assessment",
+"object_id": "kix.2dnu9g7bfhry",
+"file": "img/010.png",
+"w": 720,
+"h": 405
+},
+{
+"n": 11,
+"section": "CVD Risk Assessment",
+"object_id": "kix.lwtjkbr6b8w0",
+"file": "img/011.png",
+"w": 720,
+"h": 405
+},
+{
+"n": 12,
+"section": "CVD Risk Assessment",
+"object_id": "kix.xv8od58g3cgv",
+"file": "img/012.png",
+"w": 235,
+"h": 65
+},
+{
+"n": 13,
+"section": "CVD Risk Assessment",
+"object_id": "kix.j6rkxdoijb2s",
+"file": "img/013.png",
+"w": 720,
+"h": 405
+},
+{
+"n": 14,
+"section": "Uric acid abnormalities and associated conditions",
+"object_id": "kix.oujcl6w77ry7",
+"file": "img/014.png",
+"w": 451,
+"h": 300
+},
+{
+"n": 15,
+"section": "Obesity",
+"object_id": "kix.vu4o5pg4e0ml",
+"file": "img/015.png",
+"w": 451,
+"h": 244
+},
+{
+"n": 16,
+"section": "Hypothyroidism/thyroid test interpretation",
+"object_id": "kix.1p3lnyoqq04g",
+"file": "img/016.png",
+"w": 720,
+"h": 405
+},
+{
+"n": 17,
+"section": "Hypothyroidism/thyroid test interpretation",
+"object_id": "kix.s09klgeuna2u",
+"file": "img/017.png",
+"w": 725,
+"h": 405
+},
+{
+"n": 18,
+"section": "Hypothyroidism/thyroid test interpretation",
+"object_id": "kix.lc72rshg8llo",
+"file": "img/018.png",
+"w": 720,
+"h": 405
+},
+{
+"n": 19,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.uewix8713hoh",
+"file": "img/019.png",
+"w": 1536,
+"h": 509
+},
+{
+"n": 20,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.flx5ka6xfvzc",
+"file": "img/020.png",
+"w": 591,
+"h": 910
+},
+{
+"n": 21,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.fcsdtohwe3b",
+"file": "img/021.png",
+"w": 598,
+"h": 207
+},
+{
+"n": 22,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.rd8n0l5xz2x8",
+"file": "img/022.png",
+"w": 1536,
+"h": 490
+},
+{
+"n": 23,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.8iu881725hbm",
+"file": "img/023.png",
+"w": 1011,
+"h": 951
+},
+{
+"n": 24,
+"section": "Fatty liver and Non-Alcoholic Fatty Liver Disease (NAFLD)/Metabolic Dysfunction-Associated Fatty Liver Disease (MAFLD)",
+"object_id": "kix.6j16fnjw0jlu",
+"file": "img/024.png",
+"w": 1077,
+"h": 762
+},
+{
+"n": 25,
+"section": "Incidental Abnormal Liver Function Test",
+"object_id": "kix.p74puucs5i9i",
+"file": "img/025.png",
+"w": 1408,
+"h": 846
+},
+{
+"n": 26,
+"section": "Irritable bowel syndrome",
+"object_id": "kix.q93lbby6iocl",
+"file": "img/026.png",
+"w": 349,
+"h": 359
+},
+{
+"n": 27,
+"section": "Diarrhoea",
+"object_id": "kix.dm3e8q19n80f",
+"file": "img/027.png",
+"w": 451,
+"h": 415
+},
+{
+"n": 28,
+"section": "Polycystic Ovarian Syndrome/disease",
+"object_id": "kix.jkpu6t6471x8",
+"file": "img/028.png",
+"w": 442,
+"h": 419
+},
+{
+"n": 29,
+"section": "Polycystic Ovarian Syndrome/disease",
+"object_id": "kix.pxi3u0mk3ma3",
+"file": "img/029.png",
+"w": 451,
+"h": 507
+},
+{
+"n": 30,
+"section": "Polycystic Ovarian Syndrome/disease",
+"object_id": "kix.32w3xdgush0f",
+"file": "img/030.png",
+"w": 521,
+"h": 356
+},
+{
+"n": 31,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.mfzznhlrnxjs",
+"file": "img/031.png",
+"w": 507,
+"h": 280
+},
+{
+"n": 32,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.bvbgd7mnxepm",
+"file": "img/032.png",
+"w": 451,
+"h": 290
+},
+{
+"n": 33,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.w9xrl9lzvapz",
+"file": "img/033.png",
+"w": 451,
+"h": 233
+},
+{
+"n": 34,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.zeodq2on629w",
+"file": "img/034.png",
+"w": 451,
+"h": 248
+},
+{
+"n": 35,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.pm1betlxpzz",
+"file": "img/035.png",
+"w": 451,
+"h": 139
+},
+{
+"n": 36,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.vht0302z9t7m",
+"file": "img/036.png",
+"w": 451,
+"h": 223
+},
+{
+"n": 37,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.mvoqld2jtjzl",
+"file": "img/037.png",
+"w": 451,
+"h": 236
+},
+{
+"n": 38,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.82jbzzkpx7jj",
+"file": "img/038.png",
+"w": 1138,
+"h": 474
+},
+{
+"n": 39,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.9re90a29eivl",
+"file": "img/039.png",
+"w": 451,
+"h": 175
+},
+{
+"n": 40,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.m43s56hiza5f",
+"file": "img/040.png",
+"w": 503,
+"h": 311
+},
+{
+"n": 41,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.x27h18u0suqj",
+"file": "img/041.png",
+"w": 515,
+"h": 488
+},
+{
+"n": 42,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.mz965cky420q",
+"file": "img/042.png",
+"w": 512,
+"h": 168
+},
+{
+"n": 43,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.7kfdo6m93i6r",
+"file": "img/043.png",
+"w": 451,
+"h": 236
+},
+{
+"n": 44,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.3hioakkm01kw",
+"file": "img/044.png",
+"w": 451,
+"h": 329
+},
+{
+"n": 45,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.bz2ko898b2vn",
+"file": "img/045.png",
+"w": 1080,
+"h": 802
+},
+{
+"n": 46,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.ifdi03yzkb1l",
+"file": "img/046.png",
+"w": 1012,
+"h": 396
+},
+{
+"n": 47,
+"section": "FEVER IN ADULTS",
+"object_id": "kix.he8ueu40nx3k",
+"file": "img/047.png",
+"w": 1020,
+"h": 219
+},
+{
+"n": 48,
+"section": "Malaria",
+"object_id": "kix.vo73hyl7bbn7",
+"file": "img/048.png",
+"w": 451,
+"h": 50
+},
+{
+"n": 49,
+"section": "Malaria",
+"object_id": "kix.q9rinmr23w39",
+"file": "img/049.png",
+"w": 509,
+"h": 232
+},
+{
+"n": 50,
+"section": "Malaria",
+"object_id": "kix.ff0uea3ewpd3",
+"file": "img/050.png",
+"w": 503,
+"h": 193
+},
+{
+"n": 51,
+"section": "Malaria",
+"object_id": "kix.o0x44pijheqr",
+"file": "img/051.png",
+"w": 451,
+"h": 246
+},
+{
+"n": 52,
+"section": "Malaria",
+"object_id": "kix.xqq71k9z0zc4",
+"file": "img/052.png",
+"w": 451,
+"h": 534
+},
+{
+"n": 53,
+"section": "FEVER IN CHILDREN",
+"object_id": "kix.cxtc0qieyp8t",
+"file": "img/053.png",
+"w": 1000,
+"h": 180
+},
+{
+"n": 54,
+"section": "FEVER IN CHILDREN",
+"object_id": "kix.gzofv4mdblou",
+"file": "img/054.jpg",
+"w": 828,
+"h": 480
+},
+{
+"n": 55,
+"section": "FEVER IN CHILDREN",
+"object_id": "kix.965duyzcr7ww",
+"file": "img/055.png",
+"w": 606,
+"h": 341
+},
+{
+"n": 56,
+"section": "URTI",
+"object_id": "kix.wqow4jgweg8q",
+"file": "img/056.png",
+"w": 802,
+"h": 262
+},
+{
+"n": 57,
+"section": "Management of cough",
+"object_id": "kix.wa7onis6a9vw",
+"file": "img/057.png",
+"w": 1341,
+"h": 933
+},
+{
+"n": 58,
+"section": "Management of cough",
+"object_id": "kix.vz7rxy7abnpl",
+"file": "img/058.png",
+"w": 451,
+"h": 575
+},
+{
+"n": 59,
+"section": "Acute rhinosinusitis",
+"object_id": "kix.qd10gvuwenie",
+"file": "img/059.png",
+"w": 451,
+"h": 355
+},
+{
+"n": 60,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.b1a864beyk9f",
+"file": "img/060.png",
+"w": 519,
+"h": 374
+},
+{
+"n": 61,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.suh2j5qgcq8",
+"file": "img/061.png",
+"w": 540,
+"h": 304
+},
+{
+"n": 62,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.3ch2ca79u2mt",
+"file": "img/062.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 63,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.ufogskaespdi",
+"file": "img/063.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 64,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.q9fbhaprqisf",
+"file": "img/064.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 65,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.kab3ad9emabe",
+"file": "img/065.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 66,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.l90at7581s8f",
+"file": "img/066.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 67,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.j4kjwmpud1ag",
+"file": "img/067.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 68,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.jc4lsbizbyp5",
+"file": "img/068.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 69,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.azq1fjgpsjfz",
+"file": "img/069.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 70,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.ayq7bfhnld3u",
+"file": "img/070.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 71,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.3op0wplusz6y",
+"file": "img/071.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 72,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.hutjp0db7edw",
+"file": "img/072.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 73,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.cqbiifw48ppv",
+"file": "img/073.png",
+"w": 960,
+"h": 540
+},
+{
+"n": 74,
+"section": "Allergic rhinitis/Hay fever",
+"object_id": "kix.8tve5s9e9k5n",
+"file": "img/074.png",
+"w": 516,
+"h": 543
+},
+{
+"n": 75,
+"section": "Allergy",
+"object_id": "kix.rhia8979y9gh",
+"file": "img/075.png",
+"w": 502,
+"h": 550
+},
+{
+"n": 76,
+"section": "Neck pain",
+"object_id": "kix.5g0jdygagb7c",
+"file": "img/076.jpg",
+"w": 477,
+"h": 582
+},
+{
+"n": 77,
+"section": "Neck pain",
+"object_id": "kix.8i2pwcfillo7",
+"file": "img/077.jpg",
+"w": 442,
+"h": 646
+},
+{
+"n": 78,
+"section": "Neck pain",
+"object_id": "kix.18n44pm3sk6i",
+"file": "img/078.jpg",
+"w": 423,
+"h": 318
+},
+{
+"n": 79,
+"section": "Neck pain",
+"object_id": "kix.ewod8vgayw7",
+"file": "img/079.png",
+"w": 451,
+"h": 278
+},
+{
+"n": 80,
+"section": "Neck pain",
+"object_id": "kix.3uadmo50fram",
+"file": "img/080.jpg",
+"w": 356,
+"h": 436
+},
+{
+"n": 81,
+"section": "Neck pain",
+"object_id": "kix.mdqdt9ukcgax",
+"file": "img/081.png",
+"w": 325,
+"h": 397
+},
+{
+"n": 82,
+"section": "Neck pain",
+"object_id": "kix.crw442tfd4ee",
+"file": "img/082.png",
+"w": 451,
+"h": 351
+},
+{
+"n": 83,
+"section": "Neck pain",
+"object_id": "kix.2esvaij9h9cv",
+"file": "img/083.jpg",
+"w": 543,
+"h": 480
+},
+{
+"n": 84,
+"section": "Neck pain",
+"object_id": "kix.da8f1zghi1rn",
+"file": "img/084.jpg",
+"w": 519,
+"h": 488
+},
+{
+"n": 85,
+"section": "Neck pain",
+"object_id": "kix.k1zgp6c2gnky",
+"file": "img/085.jpg",
+"w": 527,
+"h": 534
+},
+{
+"n": 86,
+"section": "Neck pain",
+"object_id": "kix.ukcv6xa40s9g",
+"file": "img/086.jpg",
+"w": 516,
+"h": 502
+},
+{
+"n": 87,
+"section": "Neck pain",
+"object_id": "kix.hc287vhoxj17",
+"file": "img/087.jpg",
+"w": 494,
+"h": 162
+},
+{
+"n": 88,
+"section": "Neck pain",
+"object_id": "kix.6iravzlk61i3",
+"file": "img/088.jpg",
+"w": 422,
+"h": 230
+},
+{
+"n": 89,
+"section": "Neck pain",
+"object_id": "kix.snsih5b1e8cs",
+"file": "img/089.png",
+"w": 451,
+"h": 405
+},
+{
+"n": 90,
+"section": "Neck pain",
+"object_id": "kix.ccxesrn488yq",
+"file": "img/090.png",
+"w": 451,
+"h": 393
+},
+{
+"n": 91,
+"section": "Neck pain",
+"object_id": "kix.kpgw49ojjbkj",
+"file": "img/091.png",
+"w": 451,
+"h": 485
+},
+{
+"n": 92,
+"section": "Neck pain",
+"object_id": "kix.h7a20dczul3c",
+"file": "img/092.png",
+"w": 451,
+"h": 403
+},
+{
+"n": 93,
+"section": "Neck pain",
+"object_id": "kix.n2v6gjexxauv",
+"file": "img/093.png",
+"w": 451,
+"h": 413
+},
+{
+"n": 94,
+"section": "Back pain",
+"object_id": "kix.jtai5uj8491b",
+"file": "img/094.jpg",
+"w": 451,
+"h": 389
+},
+{
+"n": 95,
+"section": "Back pain",
+"object_id": "kix.ojatzbvhusqx",
+"file": "img/095.png",
+"w": 647,
+"h": 730
+},
+{
+"n": 96,
+"section": "Back pain",
+"object_id": "kix.s6kkmjxkw07f",
+"file": "img/096.jpg",
+"w": 451,
+"h": 328
+},
+{
+"n": 97,
+"section": "Back pain",
+"object_id": "kix.e5k52k1uw956",
+"file": "img/097.png",
+"w": 451,
+"h": 577
+},
+{
+"n": 98,
+"section": "Back pain",
+"object_id": "kix.q3jw9whi5fds",
+"file": "img/098.jpg",
+"w": 451,
+"h": 317
+},
+{
+"n": 99,
+"section": "Back pain",
+"object_id": "kix.oh5pc1aik85y",
+"file": "img/099.png",
+"w": 451,
+"h": 351
+},
+{
+"n": 100,
+"section": "Anaemia",
+"object_id": "kix.hk9lkm39ybcj",
+"file": "img/100.jpg",
+"w": 640,
+"h": 328
+},
+{
+"n": 101,
+"section": "Anaemia",
+"object_id": "kix.bb5mtnhvz0gn",
+"file": "img/101.png",
+"w": 1500,
+"h": 568
+},
+{
+"n": 102,
+"section": "Anaemia",
+"object_id": "kix.dhpnpfcophm3",
+"file": "img/102.png",
+"w": 297,
+"h": 574
+},
+{
+"n": 103,
+"section": "Anaemia",
+"object_id": "kix.il55jgaiyddy",
+"file": "img/103.jpg",
+"w": 677,
+"h": 485
+},
+{
+"n": 104,
+"section": "Anaemia",
+"object_id": "kix.5vxyjbkn7spy",
+"file": "img/104.jpg",
+"w": 935,
+"h": 315
+},
+{
+"n": 105,
+"section": "Fatigue",
+"object_id": "kix.lbc990elug1h",
+"file": "img/105.png",
+"w": 603,
+"h": 193
+},
+{
+"n": 106,
+"section": "Fatigue",
+"object_id": "kix.v1ksm48pvuc9",
+"file": "img/106.png",
+"w": 603,
+"h": 113
+},
+{
+"n": 107,
+"section": "Fatigue",
+"object_id": "kix.3exouiym06xc",
+"file": "img/107.png",
+"w": 531,
+"h": 301
+},
+{
+"n": 108,
+"section": "Fatigue",
+"object_id": "kix.wughdqx92o8b",
+"file": "img/108.png",
+"w": 614,
+"h": 222
+},
+{
+"n": 109,
+"section": "Fatigue",
+"object_id": "kix.iop6d2f5a6dx",
+"file": "img/109.png",
+"w": 696,
+"h": 52
+},
+{
+"n": 110,
+"section": "Fatigue",
+"object_id": "kix.h0eu76z0wp4s",
+"file": "img/110.png",
+"w": 696,
+"h": 17
+},
+{
+"n": 111,
+"section": "Fatigue",
+"object_id": "kix.tj823l6nlpzs",
+"file": "img/111.png",
+"w": 696,
+"h": 112
+},
+{
+"n": 112,
+"section": "Fatigue",
+"object_id": "kix.1b9q0xedmsnm",
+"file": "img/112.png",
+"w": 696,
+"h": 191
+},
+{
+"n": 113,
+"section": "Fatigue",
+"object_id": "kix.f8m2ggosq5pl",
+"file": "img/113.png",
+"w": 696,
+"h": 54
+},
+{
+"n": 114,
+"section": "Osteoporosis",
+"object_id": "kix.z34iq8i0s6jk",
+"file": "img/114.png",
+"w": 486,
+"h": 277
+},
+{
+"n": 115,
+"section": "ANIMAL BITE",
+"object_id": "kix.wml3s56mmnbq",
+"file": "img/115.png",
+"w": 477,
+"h": 454
+},
+{
+"n": 116,
+"section": "ANIMAL BITE",
+"object_id": "kix.dpqb85dst5hb",
+"file": "img/116.png",
+"w": 468,
+"h": 670
+},
+{
+"n": 117,
+"section": "Abnormal Renal/Kidney Function Test",
+"object_id": "kix.cvamjyi1dt2m",
+"file": "img/117.jpg",
+"w": 395,
+"h": 600
+},
+{
+"n": 118,
+"section": "Asthma",
+"object_id": "kix.mkggpbrbnr5h",
+"file": "img/118.png",
+"w": 451,
+"h": 380
+},
+{
+"n": 119,
+"section": "Asthma",
+"object_id": "kix.otvr535lmp3j",
+"file": "img/119.png",
+"w": 451,
+"h": 224
+},
+{
+"n": 120,
+"section": "Asthma",
+"object_id": "kix.cbd7apskcqcu",
+"file": "img/120.png",
+"w": 451,
+"h": 93
+},
+{
+"n": 121,
+"section": "Asthma",
+"object_id": "kix.4wwpxhse8ycz",
+"file": "img/121.png",
+"w": 270,
+"h": 183
+},
+{
+"n": 122,
+"section": "Asthma",
+"object_id": "kix.cu6t6o6or0j5",
+"file": "img/122.png",
+"w": 169,
+"h": 84
+},
+{
+"n": 123,
+"section": "Asthma",
+"object_id": "kix.88cq78v7o9j0",
+"file": "img/123.png",
+"w": 451,
+"h": 324
+},
+{
+"n": 124,
+"section": "Asthma",
+"object_id": "kix.xc9vq0b2v4i8",
+"file": "img/124.png",
+"w": 451,
+"h": 166
+},
+{
+"n": 125,
+"section": "Asthma",
+"object_id": "kix.u3ndlgxenf90",
+"file": "img/125.png",
+"w": 451,
+"h": 302
+},
+{
+"n": 126,
+"section": "Asthma",
+"object_id": "kix.jqomngyg809j",
+"file": "img/126.png",
+"w": 451,
+"h": 272
+},
+{
+"n": 127,
+"section": "Asthma",
+"object_id": "kix.xrzofq9jgjog",
+"file": "img/127.png",
+"w": 451,
+"h": 179
+},
+{
+"n": 128,
+"section": "Asthma",
+"object_id": "kix.17pjd8u62z46",
+"file": "img/128.png",
+"w": 451,
+"h": 126
+},
+{
+"n": 129,
+"section": "Asthma",
+"object_id": "kix.lksm2h3kgkgc",
+"file": "img/129.png",
+"w": 451,
+"h": 297
+},
+{
+"n": 130,
+"section": "Asthma",
+"object_id": "kix.i4q703jev9hd",
+"file": "img/130.png",
+"w": 451,
+"h": 626
+},
+{
+"n": 131,
+"section": "Asthma",
+"object_id": "kix.tg06jyc9lz2w",
+"file": "img/131.png",
+"w": 451,
+"h": 184
+},
+{
+"n": 132,
+"section": "Asthma",
+"object_id": "kix.14pabbo8tbu7",
+"file": "img/132.png",
+"w": 451,
+"h": 264
+},
+{
+"n": 133,
+"section": "Asthma",
+"object_id": "kix.ppe4mkif7l8k",
+"file": "img/133.png",
+"w": 451,
+"h": 168
+},
+{
+"n": 134,
+"section": "Asthma",
+"object_id": "kix.5ykv6s50nja3",
+"file": "img/134.png",
+"w": 511,
+"h": 397
+},
+{
+"n": 135,
+"section": "Asthma",
+"object_id": "kix.1z375fjzbaln",
+"file": "img/135.png",
+"w": 451,
+"h": 299
+},
+{
+"n": 136,
+"section": "Asthma",
+"object_id": "kix.o6katfpo7u54",
+"file": "img/136.png",
+"w": 936,
+"h": 1204
+},
+{
+"n": 137,
+"section": "Asthma",
+"object_id": "kix.kh2r93i1dbi1",
+"file": "img/137.png",
+"w": 451,
+"h": 138
+},
+{
+"n": 138,
+"section": "Asthma",
+"object_id": "kix.geyvtg34nfw3",
+"file": "img/138.png",
+"w": 451,
+"h": 270
+},
+{
+"n": 139,
+"section": "Asthma",
+"object_id": "kix.p5xmhyoheeo4",
+"file": "img/139.png",
+"w": 451,
+"h": 229
+},
+{
+"n": 140,
+"section": "Asthma",
+"object_id": "kix.r8a90y1fvxdb",
+"file": "img/140.png",
+"w": 451,
+"h": 121
+},
+{
+"n": 141,
+"section": "Headache/migraine",
+"object_id": "kix.89u0au69yt3h",
+"file": "img/141.png",
+"w": 1536,
+"h": 905
+},
+{
+"n": 142,
+"section": "Headache/migraine",
+"object_id": "kix.v042t61t1bg0",
+"file": "img/142.png",
+"w": 1536,
+"h": 669
+},
+{
+"n": 143,
+"section": "Headache/migraine",
+"object_id": "kix.88eiai63cngu",
+"file": "img/143.png",
+"w": 1371,
+"h": 1017
+},
+{
+"n": 144,
+"section": "Headache/migraine",
+"object_id": "kix.jpm4q5dgu2hh",
+"file": "img/144.png",
+"w": 780,
+"h": 1155
+},
+{
+"n": 145,
+"section": "Headache/migraine",
+"object_id": "kix.4xnpz3es6u49",
+"file": "img/145.png",
+"w": 1202,
+"h": 852
+},
+{
+"n": 146,
+"section": "Headache/migraine",
+"object_id": "kix.yykw9292ik94",
+"file": "img/146.png",
+"w": 1536,
+"h": 907
+},
+{
+"n": 147,
+"section": "Headache/migraine",
+"object_id": "kix.7ek0hnifgzz5",
+"file": "img/147.png",
+"w": 908,
+"h": 1150
+},
+{
+"n": 148,
+"section": "Headache/migraine",
+"object_id": "kix.mxs3jbig31x2",
+"file": "img/148.png",
+"w": 1509,
+"h": 1120
+},
+{
+"n": 149,
+"section": "Headache/migraine",
+"object_id": "kix.958harfj1z0b",
+"file": "img/149.png",
+"w": 1125,
+"h": 1122
+},
+{
+"n": 150,
+"section": "Headache/migraine",
+"object_id": "kix.z6uq747th20r",
+"file": "img/150.png",
+"w": 398,
+"h": 1160
+},
+{
+"n": 151,
+"section": "Headache/migraine",
+"object_id": "kix.fwvghwfwk3xl",
+"file": "img/151.png",
+"w": 398,
+"h": 1160
+}
+]

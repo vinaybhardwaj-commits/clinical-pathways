@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.0 (17 Dec 2026)
+
+Added
+- Even OPD protocols and governance metrics from Google Docs (*Clinical Protocols at EVEN -FINAL*; *Clinical Gov Metrics - Monitoring*, 13 Dec version): 42 pathways (ids 1550 to 1591, source 22), 4,625 even_criterion units (3,195 protocol lines, 1,408 image lines, 22 governance rows), 42 pathway units, 4,625 contains links. Ingest runs 8 and 9. `even/protocols/`.
+- Image transcription of 144 of 152 protocol images by four Sonnet 5.5 agents, kept word for word with image number, kind and title (`even/protocols/image_transcriptions/`).
+- Code tagging of the Even lines (binding run 9, no LLM): even-lexicon-v1 10,060 mentions (8,458 accepted, 1,602 needs_review) and even-alias-v1 390 mentions (accepted). 3,516 lines carry a code.
+- `lemma/lemma_rule_sources.csv`: Lemma nudge rules mapped to Even and guideline citations.
+
+Changed
+- pathways 1,371 -> 1,413; kg.units 270,011 -> 274,678; kg.unit_links 196,659 -> 201,284; kg.mentions 454,929 -> 465,379; kg.mention_concepts 365,554 -> 376,004 (251,551 accepted, 109,544 needs_review, 14,909 rejected).
+- `db/export/` refreshed on 17 Dec 2026 (8 sources, 1,413 pathways).
+
 ## 0.6.0 (17 Dec 2026)
 
 Added

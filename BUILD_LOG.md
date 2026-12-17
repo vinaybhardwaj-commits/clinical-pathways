@@ -2,6 +2,14 @@
 
 All times are IST (UTC+5:30).
 
+## 17 Dec 2026, 20:45 to 21:50: v0.7.0 Even OPD protocols, governance metrics and code tagging
+
+- Read both Google Docs through the Drive and Docs connectors. The protocols doc is too large for Markdown export, so its structure came from the Docs API JSON (headings, bullets, table rows).
+- Ingest run 8: 42 pathways and 3,217 text lines. Ingest run 9: re-load with 1,408 image lines (4,625 lines in total). Counts verified: 42 pathways, 4,625 criteria, 42 pathway units, 4,625 contains links.
+- 150 of 152 images downloaded; four Sonnet 5.5 agents transcribed 38 each. 8 not loaded (2 not downloadable, 6 photos or logos).
+- Binding run 9: lexicon dry runs and a 30-item spot check before writing; generic words added to the stop list. An empty first run (8) failed on the mentions origin check and was deleted before rerun.
+- db/export refreshed after the load.
+
 ## 16 Dec 2026, 17:33 to 17 Dec 2026, 06:51: Run 7 flowchart extraction
 
 - Two vision models ran on all candidate pages: ft/26b-r7 (extraction run 5) and e4b (run 6). Prompt: flow-v2.
