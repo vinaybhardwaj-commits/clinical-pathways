@@ -1,0 +1,1141 @@
+mention_id	unit_uid	mention_text	decision	concept_id	system	code	preferred_term	reason
+86440	EVEN:1513:criteria[5]	Care of the current episode/symptom	reject_all					scoring criterion label; care plan artifact is wrong sense
+86448	EVEN:1513:criteria[7]	chronic care management	reject_all					coordination activity, not a patient finding
+86455	EVEN:1514:outcome_checklist[1]	Clinical indication documentation	reject_all					documentation criterion; clinical report artifact too generic
+87351	EVEN:1531:outcome_checklist[1]	Clinical indication documentation	reject_all					documentation criterion; clinical report artifact too generic
+86777	EVEN:1517:procedure_indications[17]	failed conservative therapy	reject_all					candidate drops the failure; inverts meaning
+824498	EVEN:1561:protocol_lines[68]	prognosis	reject_all					narrative explaining prognosis to patient, not a procedure
+825876	EVEN:1564:image_lines[112]	prognosis	reject_all					narrative correlate-with-prognosis, not a procedure
+826485	EVEN:1567:protocol_lines[35]	prognosis	accept	6830	SNOMED	20481000	Determination of prognosis	investigations done to determine prognosis
+87157	EVEN:1529:risk_adjustment[3]	treatment plans	accept	9642	SNOMED	225292002	Developing a treatment plan	adjust treatment plans matches developing a plan
+87265	EVEN:1530:risk_adjustment[3]	treatment plans	accept	9642	SNOMED	225292002	Developing a treatment plan	adjust treatment plans matches developing a plan
+828676	EVEN:1576:image_lines[80]	dissection	reject_all					arterial dissection is a disorder, not a procedure
+826650	EVEN:1568:protocol_lines[46]	drainage	accept	1448	SNOMED	122462000	Drainage procedure	quinsy drainage is a drainage procedure
+827006	EVEN:1571:protocol_lines[23]	drainage	reject_all					physiological sinus drainage, not a procedure
+827035	EVEN:1571:protocol_lines[26]	drainage	reject_all					physiological drainage of secretions, not a procedure
+827194	EVEN:1573:image_lines[71]	drainage	reject_all					nasal drainage as adverse effect, not a procedure
+827222	EVEN:1573:protocol_lines[56]	drainage	reject_all					physiological sinus drainage, not a procedure
+827436	EVEN:1573:protocol_lines[44]	drainage	reject_all					nasal discharge symptom, not a procedure
+827437	EVEN:1573:protocol_lines[44]	drainage	reject_all					nasal discharge symptom, not a procedure
+830608	EVEN:1585:protocol_lines[30]	drainage	accept	1448	SNOMED	122462000	Drainage procedure	stent or nephrostomy drainage is a procedure
+826919	EVEN:1571:image_lines[3]	education	accept	1953	SNOMED	409073007	Education	self-education as self-care action
+829992	EVEN:1579:protocol_lines[55]	education	reject_all					physical education class, not patient education
+86789	EVEN:1524:quality_metrics[0]	emergency visits	accept	9587	SNOMED	4525004	Emergency department patient visit	emergency department visit metric
+86952	EVEN:1526:risk_adjustment[1]	readmission	reject_all					readmission threshold, not a risk score instrument
+86427	EVEN:1513:criteria[2]	Hospital stay	reject_all					metric category label; hospital care too generic
+830555	EVEN:1584:protocol_lines[29]	Infiltration	accept	6201	SNOMED	231287002	Infiltration	wound infiltration with immunoglobulin is the procedure
+830568	EVEN:1584:protocol_lines[33]	infiltration	accept	6201	SNOMED	231287002	Infiltration	wound infiltration with immunoglobulin is the procedure
+86453	EVEN:1513:criteria[19]	patients admitted	reject_all					admission count metric; CMS assessment item wrong
+87349	EVEN:1531:scoring_tiers[2]	Audit recommended	accept	9650	SNOMED	50659003	Medical audit procedure	audit recommended means medical audit
+87151	EVEN:1529:risk_adjustment[2]	infection monitoring	accept	9640	SNOMED	370835007	Monitoring for signs and symptoms of infection	monitoring for infection matches
+87260	EVEN:1530:risk_adjustment[2]	infection monitoring	accept	9640	SNOMED	370835007	Monitoring for signs and symptoms of infection	monitoring for infection matches
+86429	EVEN:1513:criteria[3]	chronic care management	reject_all					coordination criterion, not minutes count
+825534	EVEN:1564:image_lines[88]	arterial oxygen saturation	accept	9653	SNOMED	113080007	Oxygen saturation measurement, arterial	arterial oxygen saturation measurement; procedure form acceptable
+86433	EVEN:1513:criteria[4]	referral/coordination for comorbidities	accept	101	SNOMED	3457005	Patient referral	referral to other specialties
+86452	EVEN:1513:criteria[11]	PX section adherence	reject_all					prescription section adherence metric; prescription too generic
+86451	EVEN:1513:criteria[10]	Time taken to write PX	reject_all					prescription writing time metric; prescription too generic
+86671	EVEN:1517:risk_adjustment[2]	readmission	accept	9572	LOINC	107099-4	Readmission indicator	readmission indicator fits readmission metric
+86665	EVEN:1517:quality_metrics[3]	30-Day Readmission	reject_all					LOINC term is cancer surgery specific
+86864	EVEN:1525:quality_metrics[2]	30-Day Readmission	reject_all					LOINC term is cancer surgery specific
+87074	EVEN:1528:quality_metrics[0]	discharge criteria	reject_all					criteria set, not the ready-for-discharge finding
+86431	EVEN:1513:criteria[4]	Completion of rehab process	accept	1114	SNOMED	52052004	Rehabilitation therapy	completion of rehabilitation therapy
+86421	EVEN:1513:criteria[0]	Symptom relief	accept	1805	SNOMED	225353007	Symptom control	symptom relief equals symptom control
+86426	EVEN:1513:criteria[2]	Unexpected ICU stay	accept	9504	SNOMED	397945004	Unexpected admission to intensive care unit	unexpected ICU admission matches
+86590	EVEN:1516:procedure_indications[8]	Spine – Cervicothoracic	reject_all					surgery region, not junction joint structure
+86897	EVEN:1525:procedure_indications[3]	Adenoid hyperthrophy	accept	9602	SNOMED	195797002	Adenoid vegetations	adenoid vegetations is adenoid hypertrophy
+824679	EVEN:1562:protocol_lines[122]	adenoma	accept	5654	SNOMED	1187379001	Adenoma	colonic adenoma; generic adenoma correct
+824681	EVEN:1562:protocol_lines[122]	adenoma	accept	5654	SNOMED	1187379001	Adenoma	colonic adenoma; generic adenoma correct
+824905	EVEN:1562:protocol_lines[115]	adenoma	accept	5654	SNOMED	1187379001	Adenoma	advanced adenoma; generic adenoma correct
+825003	EVEN:1563:image_lines[33]	adenoma	accept	5654	SNOMED	1187379001	Adenoma	liver adenoma; generic adenoma correct
+87310	EVEN:1530:admission_discharge_criteria[3]	Severe anaemia	accept	674	SNOMED	271737000	Anemia (disorder)	anaemia correct; severity qualifier lost
+87535	EVEN:1542:admission_criteria	Severe anaemia	accept	674	SNOMED	271737000	Anemia (disorder)	anaemia correct; severity qualifier lost
+86962	EVEN:1526:procedure_indications[0]	Fetal asphyxia	reject_all					antepartum qualifier not in line; intrapartum likely
+828964	EVEN:1577:protocol_lines[46]	sleeping	reject_all					sleeping position, not asleep finding
+830924	EVEN:1587:protocol_lines[22]	sleeping	reject_all					sleeping altitude, not asleep finding
+830954	EVEN:1587:protocol_lines[18]	sleeping	reject_all					sleeping altitude, not asleep finding
+830987	EVEN:1587:protocol_lines[15]	sleeping	reject_all					sleeping altitude, not asleep finding
+824669	EVEN:1562:protocol_lines[119]	bleeding	accept	473	SNOMED	131148009	Bleeding	GI bleeding; generic bleeding correct
+824876	EVEN:1562:protocol_lines[107]	bleeding	accept	473	SNOMED	131148009	Bleeding	rectal bleeding; generic bleeding correct
+824877	EVEN:1562:protocol_lines[107]	bleeding	accept	473	SNOMED	131148009	Bleeding	rectal bleeding; generic bleeding correct
+825467	EVEN:1564:image_lines[61]	bleeding	accept	473	SNOMED	131148009	Bleeding	intestinal bleeding; generic bleeding correct
+825829	EVEN:1564:image_lines[102]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding in dengue
+825833	EVEN:1564:image_lines[102]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding in dengue
+826286	EVEN:1566:protocol_lines[32]	Bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding sign
+826441	EVEN:1567:protocol_lines[15]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding tendency
+826443	EVEN:1567:protocol_lines[15]	bleeding	accept	473	SNOMED	131148009	Bleeding	gum bleeding; generic bleeding correct
+826498	EVEN:1567:protocol_lines[48]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding; negated context but concept correct
+826499	EVEN:1567:protocol_lines[49]	bleeding	accept	473	SNOMED	131148009	Bleeding	moderate to severe bleeding
+826519	EVEN:1567:protocol_lines[64]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding tendency
+826521	EVEN:1567:protocol_lines[64]	bleeding	accept	473	SNOMED	131148009	Bleeding	gum bleeding; generic bleeding correct
+826987	EVEN:1571:protocol_lines[19]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding risk of NSAIDs
+827193	EVEN:1573:image_lines[71]	bleeding	accept	473	SNOMED	131148009	Bleeding	nose bleeding adverse effect
+827538	EVEN:1573:protocol_lines[98]	bleeding	accept	473	SNOMED	131148009	Bleeding	mucosal bleeding
+829480	EVEN:1578:image_lines[21]	bleeding	accept	473	SNOMED	131148009	Bleeding	gynaecological bleeding; generic correct
+829519	EVEN:1578:image_lines[33]	bleeding	accept	473	SNOMED	131148009	Bleeding	active bleeding
+829565	EVEN:1578:protocol_lines[3]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding
+829706	EVEN:1578:protocol_lines[47]	bleeding	accept	473	SNOMED	131148009	Bleeding	active bleeding
+830365	EVEN:1584:image_lines[16]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding; negated context but concept correct
+830397	EVEN:1584:image_lines[2]	bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding; negated context but concept correct
+832267	EVEN:1591:red_flag_medicines[0]	Bleeding	accept	473	SNOMED	131148009	Bleeding	bleeding risk note
+825479	EVEN:1564:image_lines[70]	Hemorrhage	accept	473	SNOMED	131148009	Bleeding	hemorrhage equals bleeding
+827835	EVEN:1574:protocol_lines[43]	hemorrhage	accept	473	SNOMED	131148009	Bleeding	cerebrovascular hemorrhage; generic bleeding, specific code absent
+824670	EVEN:1562:protocol_lines[119]	coagulation	reject_all					endoscopic coagulation is a procedure, not a finding
+826458	EVEN:1567:protocol_lines[19]	coagulation	accept	8080	SNOMED	250327000	Blood coagulation pathway finding	deranged coagulation is a coagulation pathway finding
+826531	EVEN:1567:protocol_lines[68]	coagulation	accept	8080	SNOMED	250327000	Blood coagulation pathway finding	deranged coagulation is a coagulation pathway finding
+826555	EVEN:1567:protocol_lines[84]	Coagulation	reject_all					coagulation profile is a lab panel, not finding
+822700	EVEN:1552:protocol_lines[38]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825384	EVEN:1564:image_lines[12]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825496	EVEN:1564:image_lines[77]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825585	EVEN:1564:protocol_lines[47]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825633	EVEN:1564:protocol_lines[48]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825850	EVEN:1564:image_lines[108]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+826291	EVEN:1566:protocol_lines[33]	Hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+826445	EVEN:1567:protocol_lines[15]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+826523	EVEN:1567:protocol_lines[64]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+827507	EVEN:1573:protocol_lines[90]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+827670	EVEN:1573:protocol_lines[144]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+827672	EVEN:1573:protocol_lines[144]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+829925	EVEN:1579:protocol_lines[14]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+830015	EVEN:1579:protocol_lines[77]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+830784	EVEN:1586:protocol_lines[14]	hematuria	accept	2625	SNOMED	34436003	Blood in urine	hematuria
+825391	EVEN:1564:image_lines[16]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19
+825738	EVEN:1564:image_lines[32]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19
+825768	EVEN:1564:image_lines[38]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19 glossary entry
+826660	EVEN:1568:protocol_lines[30]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19
+826702	EVEN:1568:protocol_lines[4]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19
+826809	EVEN:1569:protocol_lines[1]	COVID-19	accept	9113	SNOMED	840539006	COVID-19	COVID-19 as cause of cough
+828747	EVEN:1576:image_lines[99]	carpal tunnel	accept	8873	SNOMED	57406009	Carpal tunnel syndrome	nerve compression in carpal tunnel is the syndrome
+828751	EVEN:1576:image_lines[100]	carpal tunnel	accept	8873	SNOMED	57406009	Carpal tunnel syndrome	Tinel test for carpal tunnel syndrome
+87235	EVEN:1529:admission_discharge_criteria[6]	sinus venous thrombosis	accept	1856	SNOMED	192759008	Cerebral venous sinus thrombosis	rhinosinusitis complication is cerebral venous sinus thrombosis
+87342	EVEN:1530:admission_discharge_criteria[7]	sinus venous thrombosis	accept	1856	SNOMED	192759008	Cerebral venous sinus thrombosis	rhinosinusitis complication is cerebral venous sinus thrombosis
+87461	EVEN:1538:admission_criteria	sinus venous thrombosis	accept	1856	SNOMED	192759008	Cerebral venous sinus thrombosis	rhinosinusitis complication is cerebral venous sinus thrombosis
+87590	EVEN:1546:admission_criteria	sinus venous thrombosis	accept	1856	SNOMED	192759008	Cerebral venous sinus thrombosis	rhinosinusitis complication is cerebral venous sinus thrombosis
+86920	EVEN:1525:procedure_indications[7]	Chronic otitis media with cholesteatoma	accept	1159	SNOMED	363668000	Cholesteatoma	cholesteatoma correct; otitis media context lost
+86898	EVEN:1525:procedure_indications[3]	recurrent otitis media with effusion	reject_all					candidate adds chronic mucoid qualifiers; OME concept absent
+827786	EVEN:1574:protocol_lines[13]	collapse	accept	8913	SNOMED	271787007	Collapse	collapse as hypoperfusion sign
+86983	EVEN:1526:procedure_indications[4]	Complex cyst	accept	9621	SNOMED	421000119103	Complex ovarian cyst	ovarian cystectomy context makes complex ovarian cyst
+86537	EVEN:1516:procedure_indications[1]	hip dysplasia	accept	2589	SNOMED	52781008	Congenital hip dysplasia	adult hip dysplasia codes as congenital hip dysplasia
+86604	EVEN:1516:procedure_indications[9]	Congenital Scoliosis	accept	9079	SNOMED	1367987003	Congenital scoliosis deformity of spine	congenital scoliosis
+826632	EVEN:1568:protocol_lines[38]	consciousness	accept	5499	SNOMED	106167005	Consciousness related finding	change in consciousness; generic finding correct
+826967	EVEN:1571:protocol_lines[12]	consciousness	accept	5499	SNOMED	106167005	Consciousness related finding	compromised consciousness; generic finding correct
+826195	EVEN:1566:image_lines[1]	crying	accept	1975	SNOMED	304534000	Crying	inconsolable crying; generic crying correct
+826290	EVEN:1566:protocol_lines[33]	Crying	accept	1975	SNOMED	304534000	Crying	crying during micturition
+831387	EVEN:1588:image_lines[170]	crying	accept	1975	SNOMED	304534000	Crying	crying as asthma trigger
+831394	EVEN:1588:image_lines[171]	crying	accept	1975	SNOMED	304534000	Crying	crying as asthma trigger
+831399	EVEN:1588:image_lines[172]	crying	accept	1975	SNOMED	304534000	Crying	crying as asthma trigger
+827422	EVEN:1573:protocol_lines[29]	deformity	accept	2218	SNOMED	417893002	Deformity	saddle-nose deformity; generic deformity correct
+828196	EVEN:1576:image_lines[29]	deformity	accept	2218	SNOMED	417893002	Deformity	neck deformity; generic deformity correct
+828208	EVEN:1576:image_lines[30]	deformity	accept	2218	SNOMED	417893002	Deformity	joint deformity; generic deformity correct
+86603	EVEN:1516:procedure_indications[9]	disc degeneration	accept	9549	SNOMED	77547008	Degeneration of intervertebral disc	disc degeneration
+87128	EVEN:1528:procedure_indications[5]	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87192	EVEN:1529:admission_discharge_criteria[2]	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87216	EVEN:1529:admission_discharge_criteria[4]	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87299	EVEN:1530:admission_discharge_criteria[2]	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87329	EVEN:1530:admission_discharge_criteria[5]	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87396	EVEN:1534:admission_criteria	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87519	EVEN:1541:admission_criteria	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87566	EVEN:1544:admission_criteria	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87609	EVEN:1547:admission_criteria	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87626	EVEN:1548:admission_criteria	Uncontrolled diabetes	accept	923	SNOMED	268519009	Diabetic - poor control	uncontrolled diabetes is poor control
+87576	EVEN:1545:admission_criteria	significant underlying disease	reject_all					disease root concept too generic to help
+826356	EVEN:1566:protocol_lines[96]	drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+827032	EVEN:1571:protocol_lines[25]	drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+827037	EVEN:1571:protocol_lines[26]	drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+828817	EVEN:1576:protocol_lines[78]	drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831662	EVEN:1589:image_lines[168]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831663	EVEN:1589:image_lines[169]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831673	EVEN:1589:image_lines[173]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831689	EVEN:1589:image_lines[180]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831699	EVEN:1589:image_lines[183]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831723	EVEN:1589:image_lines[205]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831733	EVEN:1589:image_lines[208]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831870	EVEN:1589:image_lines[193]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+831881	EVEN:1589:image_lines[198]	Drowsiness	accept	207	SNOMED	271782001	Drowsy	drowsiness side effect
+829921	EVEN:1579:protocol_lines[5]	sleepiness	accept	207	SNOMED	271782001	Drowsy	daytime sleepiness is drowsy
+829956	EVEN:1579:protocol_lines[31]	sleepiness	accept	207	SNOMED	271782001	Drowsy	daytime sleepiness is drowsy
+831779	EVEN:1589:image_lines[113]	sleepiness	accept	207	SNOMED	271782001	Drowsy	sleepiness in migraine prodrome
+827427	EVEN:1573:protocol_lines[31]	eosinophil count	reject_all					eosinophil count ordered as test, not finding
+827723	EVEN:1574:protocol_lines[162]	Eosinophil Count	reject_all					eosinophil count ordered as test, not finding
+831428	EVEN:1588:protocol_lines[11]	eosinophil count	reject_all					sputum eosinophil quantification is a test, not finding
+825435	EVEN:1564:image_lines[46]	rash	accept	504	SNOMED	271807003	Eruption	rash is eruption
+825470	EVEN:1564:image_lines[63]	rash	accept	504	SNOMED	271807003	Eruption	rash is eruption
+825643	EVEN:1564:protocol_lines[8]	Rash	accept	504	SNOMED	271807003	Eruption	rash is eruption
+826234	EVEN:1566:protocol_lines[22]	Rash	accept	504	SNOMED	271807003	Eruption	rash is eruption
+826285	EVEN:1566:protocol_lines[32]	Rash	accept	504	SNOMED	271807003	Eruption	rash is eruption
+822557	EVEN:1552:protocol_lines[8]	diaphoresis	accept	3972	SNOMED	52613005	Excessive sweating	diaphoresis is excessive sweating
+822258	EVEN:1551:image_lines[0]	Fasting	reject_all					fasting sample requirement checkbox, not patient finding
+822259	EVEN:1551:image_lines[1]	Fasting	reject_all					fasting sample requirement checkbox, not patient finding
+822266	EVEN:1551:image_lines[3]	Fasting	reject_all					fasting sample requirement checkbox, not patient finding
+822268	EVEN:1551:image_lines[4]	Fasting	reject_all					lab test qualifier, not a fasting state
+822293	EVEN:1551:protocol_lines[18]	Fasting	reject_all					lab test qualifier, not a fasting state
+822297	EVEN:1551:protocol_lines[21]	Fasting	reject_all					lab test qualifier, not a fasting state
+822360	EVEN:1551:protocol_lines[40]	Fasting	reject_all					lab test qualifier, not a fasting state
+822369	EVEN:1551:image_lines[11]	Fasting	reject_all					lab test qualifier, not a fasting state
+822383	EVEN:1551:protocol_lines[25]	fasting	reject_all					lab test qualifier, not a fasting state
+822398	EVEN:1551:protocol_lines[28]	fasting	reject_all					lab test qualifier, not a fasting state
+822448	EVEN:1551:protocol_lines[41]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+822451	EVEN:1551:protocol_lines[41]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+822455	EVEN:1551:protocol_lines[41]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+822876	EVEN:1553:image_lines[8]	FASTING	reject_all					lab test qualifier, not a fasting state
+822880	EVEN:1553:image_lines[9]	FASTING	reject_all					lab test qualifier, not a fasting state
+822888	EVEN:1553:protocol_lines[0]	fasting	reject_all					lab test qualifier, not a fasting state
+822944	EVEN:1553:protocol_lines[32]	fasting	reject_all					lab test qualifier, not a fasting state
+822979	EVEN:1553:protocol_lines[43]	fasting	reject_all					lab test qualifier, not a fasting state
+822987	EVEN:1553:protocol_lines[47]	Fasting	reject_all					lab test qualifier, not a fasting state
+822990	EVEN:1553:protocol_lines[48]	Fasting	reject_all					lab test qualifier, not a fasting state
+822992	EVEN:1553:protocol_lines[49]	Fasting	reject_all					lab test qualifier, not a fasting state
+822994	EVEN:1553:protocol_lines[50]	Fasting	reject_all					lab test qualifier, not a fasting state
+823043	EVEN:1553:protocol_lines[65]	fasting	reject_all					lab test qualifier, not a fasting state
+823048	EVEN:1553:protocol_lines[65]	fasting	reject_all					lab test qualifier, not a fasting state
+823050	EVEN:1553:protocol_lines[65]	fasting	reject_all					lab test qualifier, not a fasting state
+823052	EVEN:1553:protocol_lines[66]	Fasting	reject_all					lab test qualifier, not a fasting state
+823054	EVEN:1553:protocol_lines[66]	Fasting	reject_all					lab test qualifier, not a fasting state
+823694	EVEN:1557:protocol_lines[26]	fasting	accept	33046	SNOMED	16985007	Fasting	fasting state of subjects
+823798	EVEN:1558:image_lines[14]	fasting	reject_all					lab test qualifier, not a fasting state
+823923	EVEN:1558:protocol_lines[48]	Fasting	reject_all					pre-scan preparation instruction, not a condition
+824041	EVEN:1560:protocol_lines[7]	fasting	accept	33046	SNOMED	16985007	Fasting	pain occurring while fasting; fasting state
+824326	EVEN:1560:protocol_lines[66]	fasting	accept	33046	SNOMED	16985007	Fasting	diarrhea during fasting; fasting state
+824625	EVEN:1562:protocol_lines[85]	fasting	accept	33046	SNOMED	16985007	Fasting	improves with fasting; fasting state
+827810	EVEN:1574:protocol_lines[22]	fasting	accept	33046	SNOMED	16985007	Fasting	fasting as anaphylaxis cofactor; fasting state
+831946	EVEN:1590:protocol_lines[46]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+831963	EVEN:1590:protocol_lines[82]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+831988	EVEN:1590:protocol_lines[184]	fasting	reject_all					glucometer timing qualifier, not a fasting state
+87163	EVEN:1529:admission_discharge_criteria[0]	Acute undifferentiated Febrile Illness	accept	3456	SNOMED	416113008	Febrile disorder (disorder)	AUFI is a febrile disorder; no specific concept
+87271	EVEN:1530:admission_discharge_criteria[0]	Acute undifferentiated Febrile Illness	accept	3456	SNOMED	416113008	Febrile disorder (disorder)	AUFI is a febrile disorder; no specific concept
+87578	EVEN:1545:admission_criteria	febrile urinary tract infection	accept	9093	SNOMED	99631000119101	Febrile urinary tract infection	febrile UTI
+825126	EVEN:1563:protocol_lines[122]	response to treatment	accept	5782	SNOMED	118208006	Finding related to therapeutic response	response to treatment finding; generic correct
+827374	EVEN:1573:protocol_lines[21]	response to treatment	accept	5782	SNOMED	118208006	Finding related to therapeutic response	positive response to treatment; generic correct
+823253	EVEN:1555:protocol_lines[80]	fish	accept	27733	SNOMED	90580008	Fish	fish as food; organism concept acceptable
+823422	EVEN:1555:protocol_lines[69]	Fish	accept	27733	SNOMED	90580008	Fish	fish as food; organism concept acceptable
+824776	EVEN:1562:protocol_lines[206]	fish	accept	27733	SNOMED	90580008	Fish	fish as food trigger; organism concept acceptable
+824778	EVEN:1562:protocol_lines[208]	fish	accept	27733	SNOMED	90580008	Fish	fish as food trigger; organism concept acceptable
+828015	EVEN:1574:protocol_lines[131]	fish	accept	27733	SNOMED	90580008	Fish	fish as food allergen; organism concept acceptable
+830147	EVEN:1581:protocol_lines[58]	fish	accept	27733	SNOMED	90580008	Fish	tuna fish food; organism concept acceptable
+830299	EVEN:1582:protocol_lines[2]	fish	reject_all					fish tapeworm infection; fish organism is wrong
+827400	EVEN:1573:protocol_lines[25]	foreign body	accept	1533	SNOMED	125670008	Foreign body	nasal foreign body; generic correct
+831138	EVEN:1588:image_lines[160]	foreign body	accept	1533	SNOMED	125670008	Foreign body	inhaled foreign body; generic correct
+831249	EVEN:1588:image_lines[29]	foreign body	accept	1533	SNOMED	125670008	Foreign body	endobronchial foreign body; generic correct
+86615	EVEN:1516:procedure_indications[10]	fracture-dislocations	accept	9552	SNOMED	263063009	Fracture dislocation of joint	fracture-dislocation
+829035	EVEN:1577:protocol_lines[0]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+829037	EVEN:1577:protocol_lines[0]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830071	EVEN:1580:protocol_lines[5]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830119	EVEN:1581:protocol_lines[39]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture risk; generic correct
+830161	EVEN:1581:image_lines[0]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture risk; generic correct
+830163	EVEN:1581:image_lines[6]	Fracture	accept	307	SNOMED	125605004	Fracture of bone	previous fracture; generic correct
+830169	EVEN:1581:image_lines[16]	FRACTURE	accept	307	SNOMED	125605004	Fracture of bone	fracture probability; generic correct
+830178	EVEN:1581:protocol_lines[8]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fragility fracture; generic correct
+830179	EVEN:1581:protocol_lines[8]	Fracture	accept	307	SNOMED	125605004	Fracture of bone	fragility fracture; generic correct
+830185	EVEN:1581:protocol_lines[10]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture risk; generic correct
+830199	EVEN:1581:protocol_lines[38]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fragility fracture; generic correct
+830209	EVEN:1581:protocol_lines[16]	fracture	accept	307	SNOMED	125605004	Fracture of bone	previous fracture; generic correct
+830210	EVEN:1581:protocol_lines[16]	fracture	accept	307	SNOMED	125605004	Fracture of bone	previous fracture; generic correct
+830211	EVEN:1581:protocol_lines[16]	fracture	accept	307	SNOMED	125605004	Fracture of bone	previous fracture; generic correct
+830213	EVEN:1581:protocol_lines[16]	fracture	accept	307	SNOMED	125605004	Fracture of bone	previous fracture; generic correct
+830215	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	vertebral fracture; generic correct
+830216	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	vertebral fracture; generic correct
+830217	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	vertebral fracture; generic correct
+830218	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	vertebral fracture; generic correct
+830219	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	vertebral fracture; generic correct
+830222	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830223	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830225	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830226	EVEN:1581:protocol_lines[17]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fracture; generic correct
+830243	EVEN:1581:protocol_lines[31]	fracture	accept	307	SNOMED	125605004	Fracture of bone	fragility fracture; generic correct
+86613	EVEN:1516:procedure_indications[10]	comminuted fractures	accept	2512	SNOMED	13321001	Fracture, comminuted	comminuted fracture morphology
+829579	EVEN:1578:protocol_lines[5]	haemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	haemolysis in anaemia workup
+825589	EVEN:1564:protocol_lines[49]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+825596	EVEN:1564:protocol_lines[53]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829310	EVEN:1578:image_lines[32]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829319	EVEN:1578:image_lines[49]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	mechanical hemolysis
+829337	EVEN:1578:protocol_lines[53]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829338	EVEN:1578:protocol_lines[53]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829356	EVEN:1578:protocol_lines[59]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	footstrike hemolysis
+829392	EVEN:1578:protocol_lines[75]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829396	EVEN:1578:protocol_lines[97]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829408	EVEN:1578:protocol_lines[105]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis assessment
+829411	EVEN:1578:protocol_lines[106]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829414	EVEN:1578:protocol_lines[107]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	immune hemolysis
+829459	EVEN:1578:image_lines[6]	Hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829529	EVEN:1578:image_lines[36]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829531	EVEN:1578:image_lines[37]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	drug-induced hemolysis
+829536	EVEN:1578:image_lines[43]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	drug-induced hemolysis
+829546	EVEN:1578:image_lines[61]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+829704	EVEN:1578:protocol_lines[47]	hemolysis	accept	3605	SNOMED	73320003	Hemolysis (finding)	hemolysis
+87125	EVEN:1528:procedure_indications[5]	Severe hepatosplenomegaly	accept	1268	SNOMED	36760000	Hepatosplenomegaly	hepatosplenomegaly correct; severity qualifier lost
+87564	EVEN:1544:admission_criteria	Severe hepatosplenomegaly	accept	1268	SNOMED	36760000	Hepatosplenomegaly	hepatosplenomegaly correct; severity qualifier lost
+86583	EVEN:1516:procedure_indications[7]	disc herniation	reject_all					generic hernia collides with abdominal hernia; disc concept absent
+86593	EVEN:1516:procedure_indications[8]	disc herniation	reject_all					generic hernia collides with abdominal hernia; disc concept absent
+86692	EVEN:1517:procedure_indications[2]	uncomplicated hernia	accept	2117	SNOMED	414403008	Hernia	abdominal wall hernia; generic hernia morphology correct
+86698	EVEN:1517:procedure_indications[3]	uncomplicated hernia	accept	2117	SNOMED	414403008	Hernia	abdominal wall hernia; generic hernia morphology correct
+830807	EVEN:1586:image_lines[0]	fluid overload	accept	344	SNOMED	21639008	Hypervolemia (finding)	fluid overload is hypervolemia
+824528	EVEN:1562:protocol_lines[12]	immunosuppression	accept	114	SNOMED	38013005	Immunosuppression	immunosuppression
+824580	EVEN:1562:protocol_lines[45]	immunosuppression	accept	114	SNOMED	38013005	Immunosuppression	immunosuppression
+824596	EVEN:1562:protocol_lines[51]	immunosuppression	accept	114	SNOMED	38013005	Immunosuppression	immunosuppression
+829018	EVEN:1577:protocol_lines[0]	Immunosuppression	accept	114	SNOMED	38013005	Immunosuppression	immunosuppression
+829172	EVEN:1577:image_lines[16]	immunosuppression	accept	114	SNOMED	38013005	Immunosuppression	immunosuppression
+86546	EVEN:1516:procedure_indications[2]	impingement	accept	9535	SNOMED	239960007	Impingement syndrome of shoulder region	shoulder arthroscopy context makes shoulder impingement
+87234	EVEN:1529:admission_discharge_criteria[6]	cranial abscess	accept	2544	SNOMED	192737006	Intracranial and intraspinal abscesses	rhinosinusitis complication is intracranial abscess
+87341	EVEN:1530:admission_discharge_criteria[7]	cranial abscess	accept	2544	SNOMED	192737006	Intracranial and intraspinal abscesses	rhinosinusitis complication is intracranial abscess
+87460	EVEN:1538:admission_criteria	cranial abscess	accept	2544	SNOMED	192737006	Intracranial and intraspinal abscesses	rhinosinusitis complication is intracranial abscess
+87589	EVEN:1546:admission_criteria	cranial abscess	accept	2544	SNOMED	192737006	Intracranial and intraspinal abscesses	rhinosinusitis complication is intracranial abscess
+825377	EVEN:1564:image_lines[8]	Japanese encephalitis	accept	36389	SNOMED	52947006	Japanese encephalitis virus disease	Japanese encephalitis
+825608	EVEN:1564:protocol_lines[59]	japanese encephalitis	accept	36389	SNOMED	52947006	Japanese encephalitis virus disease	Japanese encephalitis
+825941	EVEN:1564:image_lines[151]	Japanese encephalitis	accept	36389	SNOMED	52947006	Japanese encephalitis virus disease	Japanese encephalitis
+825948	EVEN:1564:image_lines[152]	Japanese encephalitis	accept	36389	SNOMED	52947006	Japanese encephalitis virus disease	Japanese encephalitis
+826869	EVEN:1570:protocol_lines[14]	maculopapular rash	accept	660	SNOMED	247471006	Maculopapular eruption	maculopapular eruption
+86764	EVEN:1517:procedure_indications[15]	infertility concerns	accept	3038	SNOMED	2904007	Male infertility	varicocele context makes male infertility
+86769	EVEN:1517:procedure_indications[16]	infertility concerns	accept	3038	SNOMED	2904007	Male infertility	orchidopexy context makes male infertility
+86840	EVEN:1524:procedure_indications[4]	Infertility concerns	accept	3038	SNOMED	2904007	Male infertility	varicocele context makes male infertility
+86845	EVEN:1524:procedure_indications[5]	Infertility concerns	accept	3038	SNOMED	2904007	Male infertility	orchidopexy context makes male infertility
+824219	EVEN:1560:protocol_lines[23]	adenocarcinoma	accept	5918	SNOMED	443961001	Malignant adenomatous neoplasm	esophageal adenocarcinoma; generic correct
+824276	EVEN:1560:protocol_lines[30]	adenocarcinoma	accept	5918	SNOMED	443961001	Malignant adenomatous neoplasm	adenocarcinoma; generic correct
+823470	EVEN:1556:image_lines[6]	carcinoma	accept	4720	SNOMED	722688002	Malignant epithelial neoplasm	thyroid carcinoma; generic epithelial malignancy correct
+825076	EVEN:1563:protocol_lines[57]	carcinoma	accept	4720	SNOMED	722688002	Malignant epithelial neoplasm	endometrial carcinoma; generic correct
+829110	EVEN:1577:image_lines[2]	carcinoma	accept	4720	SNOMED	722688002	Malignant epithelial neoplasm	metastatic carcinoma; generic correct
+823957	EVEN:1558:protocol_lines[60]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+824048	EVEN:1560:protocol_lines[15]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+824887	EVEN:1562:protocol_lines[108]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+824891	EVEN:1562:protocol_lines[110]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+825044	EVEN:1563:protocol_lines[47]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+825112	EVEN:1563:protocol_lines[95]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+825114	EVEN:1563:protocol_lines[95]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+828991	EVEN:1577:protocol_lines[0]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+828995	EVEN:1577:protocol_lines[0]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+829001	EVEN:1577:protocol_lines[0]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+829004	EVEN:1577:protocol_lines[0]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+829005	EVEN:1577:protocol_lines[0]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer
+829152	EVEN:1577:image_lines[10]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer history
+829160	EVEN:1577:image_lines[12]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer risk
+829164	EVEN:1577:image_lines[14]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	possible cancer
+829190	EVEN:1577:image_lines[24]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer risk
+829203	EVEN:1577:image_lines[27]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	concern for cancer
+832236	EVEN:1591:opd_parameters[5]	cancer	accept	2009	SNOMED	363346000	Malignant neoplastic disease	cancer screening parameter; cancer concept correct
+823465	EVEN:1556:image_lines[4]	malignant neoplasm	accept	2009	SNOMED	363346000	Malignant neoplastic disease	malignant neoplasm
+87254	EVEN:1530:risk_adjustment[1]	Malnutrition	accept	3682	SNOMED	272588001	Malnutrition (calorie)	malnutrition; calorie subtype acceptable
+87323	EVEN:1530:admission_discharge_criteria[5]	Malnutrition	accept	3682	SNOMED	272588001	Malnutrition (calorie)	malnutrition; calorie subtype acceptable
+87560	EVEN:1544:admission_criteria	Malnutrition	accept	3682	SNOMED	272588001	Malnutrition (calorie)	malnutrition; calorie subtype acceptable
+824240	EVEN:1560:protocol_lines[29]	Lump	accept	1419	SNOMED	300848003	Mass of body structure	abdominal lump is a mass
+823487	EVEN:1556:image_lines[10]	mass	reject_all					muscle mass quantity, not a mass lesion
+823547	EVEN:1556:protocol_lines[38]	mass	reject_all					muscle mass quantity, not a mass lesion
+823550	EVEN:1556:protocol_lines[38]	mass	reject_all					muscle mass quantity, not a mass lesion
+823552	EVEN:1556:protocol_lines[38]	mass	reject_all					muscle mass quantity, not a mass lesion
+823576	EVEN:1556:protocol_lines[57]	mass	reject_all					muscle and fat mass quantity, not a mass lesion
+823577	EVEN:1556:protocol_lines[57]	mass	reject_all					muscle and fat mass quantity, not a mass lesion
+823594	EVEN:1556:protocol_lines[65]	mass	reject_all					muscle mass quantity, not a mass lesion
+823932	EVEN:1558:protocol_lines[50]	Mass	accept	1419	SNOMED	300848003	Mass of body structure	mass lesion
+824127	EVEN:1560:protocol_lines[61]	mass	accept	1419	SNOMED	300848003	Mass of body structure	anal mass
+824211	EVEN:1560:protocol_lines[23]	mass	accept	1419	SNOMED	300848003	Mass of body structure	mass as alarm feature
+824241	EVEN:1560:protocol_lines[29]	mass	accept	1419	SNOMED	300848003	Mass of body structure	abdominal mass
+824268	EVEN:1560:protocol_lines[30]	mass	accept	1419	SNOMED	300848003	Mass of body structure	mass as alarm feature
+824889	EVEN:1562:protocol_lines[109]	mass	accept	1419	SNOMED	300848003	Mass of body structure	colonic mass
+825373	EVEN:1563:protocol_lines[128]	mass	reject_all					fat mass quantity, not a mass lesion
+828609	EVEN:1576:image_lines[67]	mass	accept	1419	SNOMED	300848003	Mass of body structure	enhancing mass on spine MRI
+830101	EVEN:1580:protocol_lines[19]	mass	reject_all					bone mass density, not a mass lesion
+830171	EVEN:1581:protocol_lines[0]	mass	reject_all					bone mass density, not a mass lesion
+830883	EVEN:1586:protocol_lines[1]	mass	reject_all					muscle mass quantity, not a mass lesion
+86958	EVEN:1526:procedure_indications[0]	Maternal pelvic deformity	accept	9614	ICD10CM	O33.0	Maternal care for disproportion due to deformity of maternal pelvic bones	ICD-10 maternal pelvic bone deformity fits LSCS indication
+823661	EVEN:1557:image_lines[38]	Menopause	accept	28766	SNOMED	289903006	Menopause present	menopause present
+86887	EVEN:1525:procedure_indications[0]	anatomic obstruction	accept	1012	SNOMED	232209000	Nasal obstruction	septoplasty context makes anatomic nasal obstruction
+86891	EVEN:1525:procedure_indications[1]	Sinus Mucoceles	accept	9024	SNOMED	195825009	Nasal sinus mucocele	sinus mucocele
+828973	EVEN:1577:protocol_lines[11]	neoplasm	accept	1166	SNOMED	55342001	Neoplastic disease	suspected neoplasm
+828193	EVEN:1576:image_lines[27]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828210	EVEN:1576:image_lines[31]	Radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828306	EVEN:1576:protocol_lines[13]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828328	EVEN:1576:protocol_lines[21]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828541	EVEN:1576:image_lines[59]	Radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828572	EVEN:1576:image_lines[62]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828974	EVEN:1577:protocol_lines[9]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828975	EVEN:1577:protocol_lines[10]	Radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+828989	EVEN:1577:protocol_lines[5]	radiculopathy	accept	8936	SNOMED	72274001	Nerve root disorder	radiculopathy is nerve root disorder
+86966	EVEN:1526:procedure_indications[0]	Abnormal lie and presentation	reject_all					oblique lie is one subtype; malpresentation concept absent
+86535	EVEN:1516:procedure_indications[1]	Severe OA	accept	4221	SNOMED	396275006	Osteoarthritis	hip osteoarthritis; severity and site lost
+86529	EVEN:1516:procedure_indications[0]	Tricompartmental OA	accept	3254	SNOMED	239873007	Osteoarthritis of knee	knee osteoarthritis; tricompartmental qualifier lost
+86929	EVEN:1526:outcome_mcid[1]	PCS	reject_all					PCS here is physical component summary score
+87065	EVEN:1528:outcome_mcid[1]	PCS	reject_all					PCS here is physical component summary score
+87068	EVEN:1528:outcome_mcid[2]	PCS	reject_all					PCS here is physical component summary score
+86902	EVEN:1525:procedure_indications[4]	TM perforation	accept	1096	SNOMED	60442001	Perforation of tympanic membrane	tympanic membrane perforation
+826190	EVEN:1566:image_lines[0]	Petechiae	accept	8447	SNOMED	271813007	Petechiae	petechiae
+826408	EVEN:1566:protocol_lines[35]	petechiae	accept	8447	SNOMED	271813007	Petechiae	petechiae
+826442	EVEN:1567:protocol_lines[15]	petechiae	accept	8447	SNOMED	271813007	Petechiae	petechiae
+826520	EVEN:1567:protocol_lines[64]	petechiae	accept	8447	SNOMED	271813007	Petechiae	petechiae
+827750	EVEN:1574:protocol_lines[178]	phenotype	reject_all					asthma phenotype classification, not a patient finding
+827755	EVEN:1574:protocol_lines[180]	phenotype	reject_all					asthma phenotype classification, not a patient finding
+823839	EVEN:1558:image_lines[30]	platelet count	reject_all					platelet count as score input, not a finding
+826440	EVEN:1567:protocol_lines[14]	Platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count below threshold is a finding
+826447	EVEN:1567:protocol_lines[15]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	at any platelet count; finding context
+826475	EVEN:1567:protocol_lines[31]	Platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count above threshold is a finding
+826488	EVEN:1567:protocol_lines[37]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count recovery is a finding
+826497	EVEN:1567:protocol_lines[48]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count below threshold is a finding
+826518	EVEN:1567:protocol_lines[63]	Platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count below threshold is a finding
+826525	EVEN:1567:protocol_lines[64]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	at any platelet count; finding context
+826536	EVEN:1567:protocol_lines[73]	Platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count above threshold is a finding
+826546	EVEN:1567:protocol_lines[81]	Platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count trend is a finding
+826548	EVEN:1567:protocol_lines[81]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count below threshold is a finding
+826562	EVEN:1567:protocol_lines[94]	platelet count	reject_all					platelet count reports as test, not finding
+829567	EVEN:1578:protocol_lines[3]	platelet count	accept	3524	SNOMED	365632008	Platelet count - finding	platelet count below threshold is a finding
+830834	EVEN:1586:image_lines[11]	platelet count	reject_all					CBC with platelet count ordered as test
+830860	EVEN:1586:image_lines[14]	platelet count	reject_all					CBC with platelet count ordered as test
+823433	EVEN:1556:protocol_lines[22]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+823514	EVEN:1556:protocol_lines[23]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+823516	EVEN:1556:protocol_lines[23]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+823525	EVEN:1556:protocol_lines[24]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy contraindication
+823560	EVEN:1556:protocol_lines[51]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+823660	EVEN:1557:image_lines[38]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+824607	EVEN:1562:protocol_lines[78]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+824611	EVEN:1562:protocol_lines[80]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy contraindication
+824806	EVEN:1562:protocol_lines[5]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy red flag
+825078	EVEN:1563:protocol_lines[58]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+825082	EVEN:1563:protocol_lines[59]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+825208	EVEN:1563:protocol_lines[21]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	rule out pregnancy
+825258	EVEN:1563:protocol_lines[90]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+825272	EVEN:1563:protocol_lines[94]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+825278	EVEN:1563:protocol_lines[94]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+825367	EVEN:1563:protocol_lines[127]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	avoid pregnancy
+826090	EVEN:1565:protocol_lines[25]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy contraindication
+826097	EVEN:1565:protocol_lines[32]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+826100	EVEN:1565:protocol_lines[34]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+826945	EVEN:1571:protocol_lines[16]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827122	EVEN:1572:protocol_lines[42]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827127	EVEN:1572:protocol_lines[43]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827134	EVEN:1572:protocol_lines[45]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827169	EVEN:1573:image_lines[46]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827170	EVEN:1573:image_lines[46]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+827424	EVEN:1573:protocol_lines[30]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy as rhinitis trigger
+828782	EVEN:1576:protocol_lines[61]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy contraindication
+828783	EVEN:1576:protocol_lines[61]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy contraindication
+829305	EVEN:1578:image_lines[17]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy trimester row; pregnancy concept correct
+829306	EVEN:1578:image_lines[18]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy trimester row; pregnancy concept correct
+829390	EVEN:1578:protocol_lines[75]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+829475	EVEN:1578:image_lines[16]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy trimester row; pregnancy concept correct
+829665	EVEN:1578:protocol_lines[31]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	anaemia in pregnancy
+829757	EVEN:1578:protocol_lines[87]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+830334	EVEN:1582:protocol_lines[30]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+830343	EVEN:1582:protocol_lines[34]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+830612	EVEN:1585:protocol_lines[31]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+830701	EVEN:1585:protocol_lines[11]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	pregnancy
+832220	EVEN:1591:opd_parameters[2]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	prescribing in pregnancy; pregnancy concept correct
+832246	EVEN:1591:zero_tolerance[1]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	prescribing in pregnancy; pregnancy concept correct
+832250	EVEN:1591:zero_tolerance[1]	Pregnancy	accept	113	SNOMED	77386006	Pregnancy	prescribing in pregnancy; pregnancy concept correct
+832275	EVEN:1591:red_flag_medicines[3]	pregnancy	accept	113	SNOMED	77386006	Pregnancy	prescribing in pregnancy; pregnancy concept correct
+827517	EVEN:1573:protocol_lines[91]	Costovertebral angle tenderness	accept	2982	SNOMED	102830001	Renal angle tenderness	costovertebral angle tenderness is renal angle tenderness
+87338	EVEN:1530:admission_discharge_criteria[7]	Complicated rhinosinusitis	accept	9649	SNOMED	897656009	Rhinosinusitis	rhinosinusitis correct; complicated qualifier lost
+87457	EVEN:1538:admission_criteria	Complicated rhinosinusitis	accept	9649	SNOMED	897656009	Rhinosinusitis	rhinosinusitis correct; complicated qualifier lost
+87586	EVEN:1546:admission_criteria	Complicated rhinosinusitis	accept	9649	SNOMED	897656009	Rhinosinusitis	rhinosinusitis correct; complicated qualifier lost
+830522	EVEN:1584:protocol_lines[8]	scar	accept	7579	SNOMED	275322007	Scar	scar formation
+822861	EVEN:1553:protocol_lines[68]	sensitivity	reject_all					insulin sensitivity metabolic parameter, wrong sense
+823078	EVEN:1553:protocol_lines[81]	sensitivity	reject_all					insulin receptor sensitivity, wrong sense
+823091	EVEN:1553:protocol_lines[82]	sensitivity	reject_all					insulin sensitivity metabolic parameter, wrong sense
+823126	EVEN:1553:protocol_lines[90]	sensitivity	reject_all					insulin sensitivity metabolic parameter, wrong sense
+823805	EVEN:1558:image_lines[16]	sensitivity	reject_all					part of high-sensitivity CRP test name
+824142	EVEN:1560:protocol_lines[76]	sensitivity	reject_all					gluten sensitivity is an intolerance; generic sensitivity wrong
+824435	EVEN:1561:protocol_lines[57]	sensitivity	reject_all					nonceliac gluten sensitivity; generic sensitivity wrong
+824929	EVEN:1562:protocol_lines[195]	sensitivity	reject_all					nonceliac gluten sensitivity; generic sensitivity wrong
+825118	EVEN:1563:protocol_lines[108]	sensitivity	reject_all					androgen receptor sensitivity, wrong sense
+825375	EVEN:1563:protocol_lines[128]	sensitivity	reject_all					insulin sensitivity metabolic parameter, wrong sense
+825609	EVEN:1564:protocol_lines[59]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+825634	EVEN:1564:protocol_lines[68]	Sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+826491	EVEN:1567:protocol_lines[42]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+827292	EVEN:1573:image_lines[57]	sensitivity	reject_all					IgE sensitization; generic sensitivity wrong sense
+827711	EVEN:1574:protocol_lines[151]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+827740	EVEN:1574:protocol_lines[171]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+827953	EVEN:1574:protocol_lines[73]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+828284	EVEN:1576:protocol_lines[6]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+828527	EVEN:1576:image_lines[55]	sensitivity	reject_all					pressure sensitivity means tenderness; generic sensitivity wrong
+828779	EVEN:1576:protocol_lines[60]	Sensitivity	reject_all					aspirin hypersensitivity; generic sensitivity wrong sense
+829065	EVEN:1577:protocol_lines[0]	sensitivity	reject_all					diagnostic test sensitivity statistic, wrong sense
+830268	EVEN:1582:protocol_lines[24]	sensitivity	reject_all					assay sensitivity statistic, wrong sense
+831636	EVEN:1589:image_lines[119]	sensitivity	reject_all					sensory sensitivity category; generic sensitivity unhelpful
+823683	EVEN:1557:protocol_lines[20]	separation	reject_all					dose timing separation, not a finding
+87522	EVEN:1541:admission_criteria	severe dehydration	accept	957	SNOMED	450316000	Severe dehydration	severe dehydration
+87311	EVEN:1530:admission_discharge_criteria[3]	Severe malnutrition	accept	3163	SNOMED	360549009	Severe protein-calorie malnutrition (Gomez: less than 60 percent of standard weight)	severe malnutrition; Gomez parenthetical is FSN detail
+87537	EVEN:1542:admission_criteria	Severe malnutrition	accept	3163	SNOMED	360549009	Severe protein-calorie malnutrition (Gomez: less than 60 percent of standard weight)	severe malnutrition; Gomez parenthetical is FSN detail
+87470	EVEN:1538:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+87486	EVEN:1539:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+87506	EVEN:1540:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+87527	EVEN:1541:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+87599	EVEN:1546:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+87616	EVEN:1547:discharge_criteria	recovery from shock	accept	785	SNOMED	27942005	Shock	shock referenced in recovery criterion
+86899	EVEN:1525:procedure_indications[3]	obstructive sleep-disordered breathing	accept	2364	SNOMED	73430006	Sleep apnea (disorder)	obstructive sleep-disordered breathing codes as sleep apnea
+86595	EVEN:1516:procedure_indications[8]	compression	accept	5691	SNOMED	71286001	Spinal cord compression	cervicothoracic MRI compression; cord compression plausible
+86594	EVEN:1516:procedure_indications[8]	canal stenosis	accept	9546	SNOMED	321091000119102	Spinal stenosis of cervicothoracic region	cervicothoracic surgery context fixes region
+86602	EVEN:1516:procedure_indications[9]	lumbar stenosis	accept	9548	SNOMED	18347007	Spinal stenosis of lumbar region	lumbar spinal stenosis
+86584	EVEN:1516:procedure_indications[7]	canal stenosis	accept	9542	SNOMED	321111000119105	Spinal stenosis of thoracolumbar region	thoracolumbar surgery context fixes region
+87106	EVEN:1528:procedure_indications[2]	bile duct strictures	accept	9637	SNOMED	43797002	Stricture of bile duct	bile duct stricture
+86566	EVEN:1516:procedure_indications[5]	joint subluxation	accept	9537	SNOMED	263031003	Subluxation of joint	joint subluxation
+86577	EVEN:1516:procedure_indications[6]	joint subluxation	accept	9537	SNOMED	263031003	Subluxation of joint	joint subluxation
+822680	EVEN:1552:protocol_lines[38]	sweating	accept	197	SNOMED	415690000	Sweating	sweating
+825680	EVEN:1564:image_lines[20]	sweating	accept	197	SNOMED	415690000	Sweating	sweating
+826222	EVEN:1566:protocol_lines[9]	sweating	accept	197	SNOMED	415690000	Sweating	sweating
+830659	EVEN:1585:protocol_lines[64]	sweating	accept	197	SNOMED	415690000	Sweating	fluid loss from sweating
+86968	EVEN:1526:procedure_indications[1]	Full term pregnancy	accept	9619	SNOMED	87527008	Term pregnancy	term pregnancy
+826105	EVEN:1565:protocol_lines[35]	termination of pregnancy	accept	3644	SNOMED	57797005	Termination of pregnancy	termination of pregnancy
+86587	EVEN:1516:procedure_indications[7]	instability	accept	9544	SNOMED	321081000119100	Thoracolumbar spinal instability	thoracolumbar surgery context fixes instability region
+86986	EVEN:1526:procedure_indications[4]	Torsion	accept	9622	SNOMED	13595002	Torsion of ovary	ovarian cystectomy context makes ovarian torsion
+86539	EVEN:1516:procedure_indications[1]	post-traumatic arthritis	accept	9533	SNOMED	1344898003	Traumatic arthritis	post-traumatic arthritis
+824245	EVEN:1560:protocol_lines[30]	ulcer	accept	591	SNOMED	429040005	Ulcer	ulcer; negated context but concept correct
+824298	EVEN:1560:protocol_lines[31]	ulcer	accept	591	SNOMED	429040005	Ulcer	peptic ulcer; generic ulcer correct
+824299	EVEN:1560:protocol_lines[31]	ulcer	accept	591	SNOMED	429040005	Ulcer	peptic ulcer; generic ulcer correct
+824302	EVEN:1560:protocol_lines[31]	ulcer	accept	591	SNOMED	429040005	Ulcer	gastric ulcer; generic ulcer correct
+829131	EVEN:1577:image_lines[3]	ulcer	accept	591	SNOMED	429040005	Ulcer	penetrating ulcer; generic ulcer correct
+86767	EVEN:1517:procedure_indications[16]	Undescended testes	accept	2866	SNOMED	204878001	Undescended testicle	undescended testicle
+87219	EVEN:1529:admission_discharge_criteria[5]	Complicated UTI	accept	760	SNOMED	68566005	Urinary tract infectious disease	UTI correct; complicated qualifier lost
+87439	EVEN:1537:admission_criteria	Complicated UTI	accept	760	SNOMED	68566005	Urinary tract infectious disease	UTI correct; complicated qualifier lost
+87333	EVEN:1530:admission_discharge_criteria[6]	urinary obstruction	accept	2956	SNOMED	7163005	Urinary tract obstruction	urinary tract obstruction
+86980	EVEN:1526:procedure_indications[3]	Symptomatic fibroid	accept	415	SNOMED	95315005	Uterine leiomyoma	fibroid is uterine leiomyoma
+823457	EVEN:1556:image_lines[1]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+823584	EVEN:1556:protocol_lines[64]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824117	EVEN:1560:protocol_lines[56]	Vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824182	EVEN:1560:protocol_lines[0]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824191	EVEN:1560:protocol_lines[3]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824209	EVEN:1560:protocol_lines[23]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824266	EVEN:1560:protocol_lines[30]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824837	EVEN:1562:protocol_lines[34]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824947	EVEN:1562:protocol_lines[222]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+824979	EVEN:1562:protocol_lines[229]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+825387	EVEN:1564:image_lines[13]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+825452	EVEN:1564:image_lines[53]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+825511	EVEN:1564:image_lines[81]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+825674	EVEN:1564:image_lines[2]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+825996	EVEN:1564:protocol_lines[15]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+826185	EVEN:1565:protocol_lines[7]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+826271	EVEN:1566:protocol_lines[29]	Vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+826363	EVEN:1566:protocol_lines[102]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+827790	EVEN:1574:protocol_lines[14]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+827818	EVEN:1574:protocol_lines[26]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+827996	EVEN:1574:protocol_lines[125]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+828010	EVEN:1574:protocol_lines[129]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+828030	EVEN:1574:protocol_lines[139]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+828109	EVEN:1575:protocol_lines[33]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+828826	EVEN:1576:protocol_lines[79]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+829827	EVEN:1579:image_lines[12]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+829870	EVEN:1579:image_lines[19]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+829947	EVEN:1579:protocol_lines[29]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+830945	EVEN:1587:protocol_lines[31]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+831407	EVEN:1588:image_lines[177]	Vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+831504	EVEN:1589:image_lines[16]	Vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+831573	EVEN:1589:image_lines[51]	vomiting	accept	34	SNOMED	422400008	Vomiting	cyclical vomiting; generic vomiting correct
+831635	EVEN:1589:image_lines[118]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+831803	EVEN:1589:image_lines[105]	vomiting	accept	34	SNOMED	422400008	Vomiting	vomiting
+822870	EVEN:1553:protocol_lines[71]	weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+823434	EVEN:1556:protocol_lines[41]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	drug-induced weight decrease as measured outcome
+823436	EVEN:1556:protocol_lines[42]	Weight loss	reject_all					weight management indication, not weight decreased finding
+823440	EVEN:1556:protocol_lines[42]	Weight loss	reject_all					weight management indication, not weight decreased finding
+823524	EVEN:1556:protocol_lines[24]	weight loss	reject_all					weight-loss drug class qualifier, not a finding
+823538	EVEN:1556:protocol_lines[35]	weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+823539	EVEN:1556:protocol_lines[35]	weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+823541	EVEN:1556:protocol_lines[36]	weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+823554	EVEN:1556:protocol_lines[39]	weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+823565	EVEN:1556:protocol_lines[54]	weight loss	reject_all					weight-loss programme, not weight decreased finding
+823570	EVEN:1556:protocol_lines[55]	weight loss	reject_all					weight-loss programme, not weight decreased finding
+823711	EVEN:1558:protocol_lines[55]	Weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+823712	EVEN:1558:protocol_lines[55]	weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+823769	EVEN:1558:image_lines[3]	weight loss	accept	290	SNOMED	262285001	Weight decreased	surgical weight loss as event; weight decreased
+823934	EVEN:1558:protocol_lines[56]	weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+824137	EVEN:1560:protocol_lines[75]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+824198	EVEN:1560:protocol_lines[22]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss alarm feature
+824207	EVEN:1560:protocol_lines[23]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss alarm feature
+824264	EVEN:1560:protocol_lines[30]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss alarm feature
+824561	EVEN:1562:protocol_lines[40]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+824618	EVEN:1562:protocol_lines[83]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+824642	EVEN:1562:protocol_lines[95]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+824648	EVEN:1562:protocol_lines[96]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss alarm sign
+824946	EVEN:1562:protocol_lines[222]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+824949	EVEN:1562:protocol_lines[222]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+825264	EVEN:1563:protocol_lines[91]	weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+825277	EVEN:1563:protocol_lines[94]	weight loss	reject_all					intentional weight-loss therapy, not weight decreased finding
+828020	EVEN:1574:protocol_lines[137]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+828236	EVEN:1576:image_lines[3]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss red flag
+828242	EVEN:1576:image_lines[4]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss red flag
+829008	EVEN:1577:protocol_lines[0]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss red flag
+829731	EVEN:1578:protocol_lines[79]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829804	EVEN:1579:image_lines[8]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829818	EVEN:1579:image_lines[11]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829843	EVEN:1579:image_lines[14]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829878	EVEN:1579:image_lines[20]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829889	EVEN:1579:image_lines[22]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+829948	EVEN:1579:protocol_lines[30]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+831151	EVEN:1588:image_lines[163]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+831216	EVEN:1588:image_lines[17]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+831669	EVEN:1589:image_lines[172]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss side effect
+831877	EVEN:1589:image_lines[197]	Weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss side effect
+831904	EVEN:1589:protocol_lines[7]	weight loss	accept	290	SNOMED	262285001	Weight decreased	weight loss symptom
+831999	EVEN:1590:protocol_lines[251]	Weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+832010	EVEN:1590:protocol_lines[266]	Weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+832019	EVEN:1590:protocol_lines[280]	Weight loss	reject_all					intentional weight-loss target, not weight decreased finding
+823599	EVEN:1556:protocol_lines[66]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight regain is weight increased
+823666	EVEN:1557:image_lines[38]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain
+823701	EVEN:1557:protocol_lines[27]	weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain
+823949	EVEN:1558:protocol_lines[59]	weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+825171	EVEN:1563:protocol_lines[4]	weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain
+829808	EVEN:1579:image_lines[10]	weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain
+831674	EVEN:1589:image_lines[173]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+831678	EVEN:1589:image_lines[174]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+831690	EVEN:1589:image_lines[180]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+831712	EVEN:1589:image_lines[199]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+831724	EVEN:1589:image_lines[205]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+831882	EVEN:1589:image_lines[198]	Weight gain	accept	382	SNOMED	262286000	Weight increased	weight gain side effect
+830398	EVEN:1584:image_lines[2]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830403	EVEN:1584:image_lines[3]	Wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830432	EVEN:1584:image_lines[9]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830447	EVEN:1584:image_lines[10]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830449	EVEN:1584:image_lines[10]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830451	EVEN:1584:image_lines[10]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830472	EVEN:1584:image_lines[20]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830482	EVEN:1584:image_lines[25]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830485	EVEN:1584:image_lines[26]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830492	EVEN:1584:image_lines[28]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830515	EVEN:1584:protocol_lines[7]	Wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830517	EVEN:1584:protocol_lines[8]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830520	EVEN:1584:protocol_lines[8]	Wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830524	EVEN:1584:protocol_lines[9]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830538	EVEN:1584:protocol_lines[22]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830552	EVEN:1584:protocol_lines[28]	WOUND	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830556	EVEN:1584:protocol_lines[30]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830559	EVEN:1584:protocol_lines[30]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+830560	EVEN:1584:protocol_lines[30]	wound	accept	3249	SNOMED	416462003	Wound	bite wound; generic wound correct
+86586	EVEN:1516:procedure_indications[7]	dynamic X-ray	reject_all					thoracolumbar surgery; candidate is cervical X-ray
+86597	EVEN:1516:procedure_indications[8]	dynamic X-ray	accept	9543	SNOMED	1362050003	Dynamic plain X-ray of cervical vertebral column region	cervicothoracic surgery; cervical dynamic X-ray fits
+86918	EVEN:1525:procedure_indications[7]	HRCT	reject_all					temporal bone HRCT; candidate is lung CT
+86733	EVEN:1517:procedure_indications[9]	MRI fistulogram	reject_all					imaging root concept too generic; MRI fistulogram absent
+86545	EVEN:1516:procedure_indications[2]	acromial spur	accept	2600	SNOMED	88998003	Osteophyte	acromial spur is an osteophyte
+86556	EVEN:1516:procedure_indications[4]	X-ray	accept	21	SNOMED	168537006	Plain X-ray	plain X-ray
+86574	EVEN:1516:procedure_indications[6]	X-ray	accept	21	SNOMED	168537006	Plain X-ray	plain X-ray
+86681	EVEN:1517:procedure_indications[0]	large polyp GB	accept	1500	SNOMED	197433003	Polyp of gallbladder	gallbladder polyp
+86680	EVEN:1517:procedure_indications[0]	gallbladder wall thickening	reject_all					LOINC region-of-interest thickening is not gallbladder wall thickening
+86609	EVEN:1516:procedure_indications[9]	flexion-extension views	reject_all					cervical-only LOINC; spondylolisthesis views are usually lumbar
+87293	EVEN:1530:admission_discharge_criteria[1]	SGPT	accept	275	SNOMED	34608000	Alanine aminotransferase measurement	SGPT is ALT measurement
+87511	EVEN:1540:discharge_criteria	SGPT	accept	275	SNOMED	34608000	Alanine aminotransferase measurement	SGPT is ALT measurement
+87292	EVEN:1530:admission_discharge_criteria[1]	SGOT	accept	276	SNOMED	45896001	Aspartate aminotransferase measurement	SGOT is AST measurement
+87510	EVEN:1540:discharge_criteria	SGOT	accept	276	SNOMED	45896001	Aspartate aminotransferase measurement	SGOT is AST measurement
+87033	EVEN:1527:risk_adjustment[1]	BMI ≥ 30	accept	9627	SNOMED	162864005	Body mass index 30+ - obesity	BMI 30 plus obesity finding
+86776	EVEN:1517:procedure_indications[17]	BMI> 27.5+ uncontrolled DM	reject_all					compound BMI plus diabetes criterion; DM alone misrepresents it
+87049	EVEN:1527:procedure_indications[2]	estimated glomerular filtration rate	accept	8134	LOINC	69405-9	Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M	eGFR LOINC
+87498	EVEN:1540:admission_criteria	Hematocrit rise : >41% OR drop of 10% or more over baseline	accept	2925	SNOMED	28317006	Hematocrit determination (procedure)	hematocrit test concept; threshold not codable
+87021	EVEN:1527:outcome_mcid[3]	Kt/V	accept	9625	LOINC	70960-0	Kt/V.Peritoneal Dialysis	peritoneal dialysis Kt/V LOINC
+87536	EVEN:1542:admission_criteria	SPo2<92%	accept	2722	SNOMED	250554003	Measurement of oxygen saturation at periphery	peripheral oxygen saturation measurement
+86521	EVEN:1516:risk_adjustment[1]	BMI ≥ 35	accept	9530	SNOMED	443381000124105	Obese class II	BMI 35 or more is obese class II threshold
+86667	EVEN:1517:risk_adjustment[1]	BMI ≥ 35	accept	9530	SNOMED	443381000124105	Obese class II	BMI 35 or more is obese class II threshold
+86798	EVEN:1524:risk_adjustment[1]	BMI ≥ 35	accept	9530	SNOMED	443381000124105	Obese class II	BMI 35 or more is obese class II threshold
+87019	EVEN:1527:outcome_mcid[2]	Kt/V	accept	3598	SNOMED	251868007	kt/V	Kt/V observable
+87054	EVEN:1527:procedure_indications[3]	Kt/V ≥ 1.2	accept	3598	SNOMED	251868007	kt/V	Kt/V observable
+87057	EVEN:1527:procedure_indications[4]	Kt/V ≥ 1.7	accept	3598	SNOMED	251868007	kt/V	Kt/V observable
+825984	EVEN:1564:protocol_lines[11]	body temperature	accept	2731	SNOMED	386725007	Body temperature	body temperature
+822363	EVEN:1551:protocol_lines[40]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+822483	EVEN:1551:protocol_lines[42]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+823435	EVEN:1556:protocol_lines[41]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+823609	EVEN:1556:protocol_lines[76]	Body weight	accept	163	SNOMED	27113001	Body weight	body weight
+823649	EVEN:1557:protocol_lines[6]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+823667	EVEN:1557:image_lines[38]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+825372	EVEN:1563:protocol_lines[128]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+825969	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825971	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825974	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825977	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825978	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825980	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+825983	EVEN:1564:image_lines[155]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826063	EVEN:1565:image_lines[3]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826117	EVEN:1565:image_lines[6]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826126	EVEN:1565:image_lines[9]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826133	EVEN:1565:image_lines[12]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826140	EVEN:1565:image_lines[13]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826141	EVEN:1565:image_lines[13]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826148	EVEN:1565:image_lines[14]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826149	EVEN:1565:image_lines[14]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826151	EVEN:1565:image_lines[14]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826153	EVEN:1565:image_lines[14]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826159	EVEN:1565:image_lines[16]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826162	EVEN:1565:image_lines[16]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826166	EVEN:1565:image_lines[17]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826169	EVEN:1565:image_lines[17]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+826174	EVEN:1565:image_lines[18]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+830488	EVEN:1584:image_lines[28]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+830489	EVEN:1584:image_lines[28]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+831666	EVEN:1589:image_lines[170]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+831872	EVEN:1589:image_lines[194]	body weight	accept	163	SNOMED	27113001	Body weight	body weight for dosing
+832000	EVEN:1590:protocol_lines[251]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+832002	EVEN:1590:protocol_lines[253]	body weight	accept	163	SNOMED	27113001	Body weight	body weight management programme
+832011	EVEN:1590:protocol_lines[266]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+832020	EVEN:1590:protocol_lines[280]	body weight	accept	163	SNOMED	27113001	Body weight	body weight
+822580	EVEN:1552:protocol_lines[15]	diastolic blood pressure	accept	3565	SNOMED	271650006	Diastolic blood pressure	diastolic blood pressure
+824976	EVEN:1562:protocol_lines[229]	feeding	accept	3773	SNOMED	129007004	Feeding	feeding disorders; feeding observable acceptable
+830388	EVEN:1584:image_lines[1]	feeding	reject_all					feeding animals, not patient feeding
+830463	EVEN:1584:image_lines[14]	feeding	reject_all					feeding animals, not patient feeding
+823703	EVEN:1557:protocol_lines[27]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+825985	EVEN:1564:protocol_lines[11]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+827067	EVEN:1572:protocol_lines[32]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+827097	EVEN:1572:protocol_lines[8]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+831105	EVEN:1588:image_lines[108]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+831310	EVEN:1588:image_lines[109]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+831321	EVEN:1588:image_lines[114]	heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+831331	EVEN:1588:image_lines[123]	Heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+831337	EVEN:1588:image_lines[124]	Heart rate	accept	854	SNOMED	364075005	Heart rate	heart rate
+825995	EVEN:1564:protocol_lines[15]	urine output	accept	296	SNOMED	364202003	Measure of urine output	urine output
+830858	EVEN:1586:protocol_lines[11]	urine output	accept	296	SNOMED	364202003	Measure of urine output	urine output
+825509	EVEN:1564:image_lines[81]	Breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+825735	EVEN:1564:image_lines[31]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+825961	EVEN:1564:protocol_lines[24]	breathing	reject_all					laboured breathing is dyspnea; respiratory function too generic
+826257	EVEN:1566:protocol_lines[27]	breathing	reject_all					fast breathing is tachypnea; respiratory function too generic
+826642	EVEN:1568:protocol_lines[44]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+826854	EVEN:1570:protocol_lines[3]	breathing	reject_all					noisy breathing is stridor; respiratory function too generic
+827106	EVEN:1572:protocol_lines[11]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+827875	EVEN:1574:protocol_lines[9]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+827935	EVEN:1574:protocol_lines[60]	breathing	accept	4057	SNOMED	78064003	Respiratory function	airway and breathing assessment; respiratory function fits
+829790	EVEN:1579:image_lines[4]	breathing	reject_all					interrupted breathing is apnea; respiratory function too generic
+831112	EVEN:1588:image_lines[148]	Breathing	accept	4057	SNOMED	78064003	Respiratory function	breathing status good; respiratory function fits
+831125	EVEN:1588:image_lines[154]	Breathing	reject_all					hard fast breathing is dyspnea; respiratory function too generic
+831155	EVEN:1588:image_lines[164]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831194	EVEN:1588:image_lines[11]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831363	EVEN:1588:image_lines[165]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831366	EVEN:1588:image_lines[165]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831370	EVEN:1588:image_lines[166]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831373	EVEN:1588:image_lines[166]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831384	EVEN:1588:image_lines[170]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+831396	EVEN:1588:image_lines[172]	breathing	reject_all					heavy breathing is dyspnea; respiratory function too generic
+831941	EVEN:1590:protocol_lines[24]	breathing	reject_all					breathing difficulty is dyspnea; respiratory function too generic
+825532	EVEN:1564:image_lines[88]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+827050	EVEN:1572:protocol_lines[18]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+827066	EVEN:1572:protocol_lines[31]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+827093	EVEN:1572:protocol_lines[6]	Respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+827098	EVEN:1572:protocol_lines[8]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+831309	EVEN:1588:image_lines[109]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+831322	EVEN:1588:image_lines[114]	respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+831330	EVEN:1588:image_lines[123]	Respiratory rate	accept	855	SNOMED	86290005	Respiratory rate	respiratory rate
+822578	EVEN:1552:protocol_lines[15]	systolic blood pressure	accept	2399	SNOMED	271649006	Systolic blood pressure	systolic blood pressure
+823168	EVEN:1554:image_lines[34]	systolic blood pressure	accept	2399	SNOMED	271649006	Systolic blood pressure	systolic blood pressure
+827068	EVEN:1572:protocol_lines[33]	systolic blood pressure	accept	2399	SNOMED	271649006	Systolic blood pressure	systolic blood pressure
+87032	EVEN:1527:risk_adjustment[0]	Age > 60	reject_all					age over 60 is not the 60 to 64 band
+87077	EVEN:1528:risk_adjustment[0]	Age > 60	reject_all					age over 60 is not the 60 to 64 band
+86872	EVEN:1525:risk_adjustment[2]	Age > 65	accept	3796	SNOMED	102528008	Age more than 65 years	age more than 65
+86876	EVEN:1525:risk_adjustment[3]	Age > 65	accept	3796	SNOMED	102528008	Age more than 65 years	age more than 65
+86879	EVEN:1525:risk_adjustment[4]	Age > 65	accept	3796	SNOMED	102528008	Age more than 65 years	age more than 65
+87141	EVEN:1529:risk_adjustment[0]	Age > 65	accept	3796	SNOMED	102528008	Age more than 65 years	age more than 65
+87445	EVEN:1537:admission_criteria	age>65 years	accept	3796	SNOMED	102528008	Age more than 65 years	age more than 65
+86472	EVEN:1516:outcome_mcid[3]	Excellent Outcome	reject_all					outcome tier label; qualifier value unhelpful
+86478	EVEN:1516:outcome_mcid[4]	Excellent Outcome	reject_all					outcome tier label; qualifier value unhelpful
+86484	EVEN:1516:outcome_mcid[5]	Excellent Outcome	reject_all					outcome tier label; qualifier value unhelpful
+86491	EVEN:1516:outcome_mcid[6]	Excellent Outcome	reject_all					outcome tier label; qualifier value unhelpful
+825777	EVEN:1564:image_lines[90]	Glasgow Coma Scale	accept	33149	LOINC	35088-4	Glasgow coma scale	Glasgow coma scale
+86458	EVEN:1515:form_fields[0]	Indication	reject_all					form field label; indication narrative LOINC unhelpful
+86423	EVEN:1513:criteria[0]	radiological indications	accept	4610	SNOMED	432678004	Indication for procedure	indication for procedure observable
+825151	EVEN:1563:image_lines[8]	patch	reject_all					contraceptive patch, not a plaque
+86471	EVEN:1516:outcome_mcid[3]	Good Outcome	reject_all					outcome tier label, not prognosis
+86477	EVEN:1516:outcome_mcid[4]	Good Outcome	reject_all					outcome tier label, not prognosis
+86483	EVEN:1516:outcome_mcid[5]	Good Outcome	reject_all					outcome tier label, not prognosis
+86490	EVEN:1516:outcome_mcid[6]	Good Outcome	reject_all					outcome tier label, not prognosis
+86457	EVEN:1514:outcome_checklist[3]	Quality metrics adjusted for risk factors	reject_all					metric adjustment criterion; risk factor observable unhelpful
+87162	EVEN:1529:outcome_checklist[2]	Quality metrics adjusted for risk factors	reject_all					metric adjustment criterion; risk factor observable unhelpful
+86430	EVEN:1513:criteria[4]	Readmission 30 and 90 days	reject_all					LOINC term is cancer surgery specific and 30-day only
+87023	EVEN:1527:outcome_mcid[4]	AV Fistula	accept	3578	SNOMED	27929005	Arteriovenous fistulization (procedure)	arteriovenous fistula creation
+86476	EVEN:1516:outcome_mcid[4]	Knee Arthroscopy	accept	9520	SNOMED	309431009	Arthroscopy of knee	knee arthroscopy
+86548	EVEN:1516:procedure_indications[3]	Knee Arthroscopy	accept	9520	SNOMED	309431009	Arthroscopy of knee	knee arthroscopy
+86468	EVEN:1516:outcome_mcid[2]	Shoulder Arthroscopy	accept	9517	SNOMED	281812007	Arthroscopy of shoulder	shoulder arthroscopy
+86470	EVEN:1516:outcome_mcid[3]	Shoulder Arthroscopy	accept	9517	SNOMED	281812007	Arthroscopy of shoulder	shoulder arthroscopy
+86542	EVEN:1516:procedure_indications[2]	Shoulder Arthroscopy	accept	9517	SNOMED	281812007	Arthroscopy of shoulder	shoulder arthroscopy
+86930	EVEN:1526:outcome_mcid[1]	MCS	reject_all					MCS here is mental component summary score
+87066	EVEN:1528:outcome_mcid[1]	MCS	reject_all					MCS here is mental component summary score
+87069	EVEN:1528:outcome_mcid[2]	MCS	reject_all					MCS here is mental component summary score
+86580	EVEN:1516:procedure_indications[7]	Spinal Decompression	accept	9540	SNOMED	10836008	Decompression of spinal cord	spinal decompression
+86591	EVEN:1516:procedure_indications[8]	Spinal Decompression	accept	9540	SNOMED	10836008	Decompression of spinal cord	spinal decompression
+86631	EVEN:1517:outcome_mcid[6]	Hiatal Hernia Repair	accept	9561	SNOMED	9292007	Esophageal hiatus hernia repair (procedure)	hiatal hernia repair
+86711	EVEN:1517:procedure_indications[6]	Hiatal Hernia Repair	accept	9561	SNOMED	9292007	Esophageal hiatus hernia repair (procedure)	hiatal hernia repair
+86494	EVEN:1516:outcome_mcid[7]	Bunion Correction	accept	9523	SNOMED	27480002	Excision of bunion	bunion correction is bunionectomy
+86573	EVEN:1516:procedure_indications[6]	Bunion Correction	accept	9523	SNOMED	27480002	Excision of bunion	bunion correction is bunionectomy
+86563	EVEN:1516:procedure_indications[5]	Wrist/Hand Surgery	reject_all					qualifier value, not a procedure; wrist dropped
+86937	EVEN:1526:outcome_mcid[4]	LSCS	accept	9608	SNOMED	788180009	Lower uterine segment cesarean section (procedure)	LSCS
+86942	EVEN:1526:quality_metrics[0]	LSCS	accept	9608	SNOMED	788180009	Lower uterine segment cesarean section (procedure)	LSCS
+86949	EVEN:1526:risk_adjustment[0]	LSCS	accept	9608	SNOMED	788180009	Lower uterine segment cesarean section (procedure)	LSCS
+86754	EVEN:1517:procedure_indications[13]	Breast Lump Excision	accept	9581	SNOMED	392021009	Lumpectomy of breast	breast lumpectomy
+86904	EVEN:1525:procedure_indications[5]	Myringotomy + Grommets	reject_all					candidate is discharge education, not the procedure
+86849	EVEN:1525:outcome_mcid[0]	Septoplasty	accept	9594	SNOMED	13529000	Nasal septoplasty	septoplasty
+86883	EVEN:1525:procedure_indications[0]	Septoplasty	accept	9594	SNOMED	13529000	Nasal septoplasty	septoplasty
+86938	EVEN:1526:outcome_mcid[5]	NVD	accept	696	SNOMED	177184002	Normal delivery procedure	normal vaginal delivery
+86970	EVEN:1526:procedure_indications[1]	NVD	accept	696	SNOMED	177184002	Normal delivery procedure	normal vaginal delivery
+86611	EVEN:1516:procedure_indications[10]	ORIF	accept	2502	SNOMED	20701002	Open reduction of fracture with internal fixation	ORIF
+86661	EVEN:1517:quality_metrics[1]	Appendix	accept	9571	SNOMED	8613002	Operation on appendix	appendix surgery; operation on appendix
+86513	EVEN:1516:quality_metrics[0]	Wrist	accept	9526	SNOMED	24112000	Operative procedure on wrist	wrist surgery; operative procedure on wrist
+86657	EVEN:1517:quality_metrics[1]	Pilonidal	accept	9569	SNOMED	174396007	Pilonidal sinus operation	pilonidal sinus operation
+86861	EVEN:1525:outcome_mcid[3]	MRM	accept	9598	SNOMED	29656003	Radical mastoidectomy, modified	modified radical mastoidectomy
+86629	EVEN:1517:outcome_mcid[5]	Ventral Hernia Repair	accept	9560	SNOMED	238192002	Repair of hernia of anterior abdominal wall	ventral hernia repair
+86705	EVEN:1517:procedure_indications[5]	Ventral Hernia Repair	accept	9560	SNOMED	238192002	Repair of hernia of anterior abdominal wall	ventral hernia repair
+86626	EVEN:1517:outcome_mcid[3]	Incisional Hernia Repair	accept	9558	SNOMED	238187004	Repair of incisional hernia	incisional hernia repair
+86696	EVEN:1517:procedure_indications[3]	Incisional Hernia Repair	accept	9558	SNOMED	238187004	Repair of incisional hernia	incisional hernia repair
+86622	EVEN:1517:outcome_mcid[1]	Inguinal Hernia Repair	accept	9556	SNOMED	44558001	Repair of inguinal hernia	inguinal hernia repair
+86684	EVEN:1517:procedure_indications[1]	Inguinal Hernia Repair	accept	9556	SNOMED	44558001	Repair of inguinal hernia	inguinal hernia repair
+86624	EVEN:1517:outcome_mcid[2]	Umbilical Hernia Repair	accept	9557	SNOMED	44946007	Repair of umbilical hernia	umbilical hernia repair
+86690	EVEN:1517:procedure_indications[2]	Umbilical Hernia Repair	accept	9557	SNOMED	44946007	Repair of umbilical hernia	umbilical hernia repair
+86877	EVEN:1525:risk_adjustment[3]	Complex Revision Cases	accept	4209	SNOMED	118635009	Revision	revision surgery; generic revision correct
+86525	EVEN:1516:risk_adjustment[3]	Revision	accept	4209	SNOMED	118635009	Revision	revision surgery; generic revision correct
+86953	EVEN:1526:risk_adjustment[2]	Prior Surgeries	accept	409	SNOMED	387713003	Surgical procedure	prior surgery; generic surgical procedure
+86934	EVEN:1526:outcome_mcid[3]	Prolapse Surgery	reject_all					surgical procedure root too generic; prolapse repair absent
+86780	EVEN:1524:outcome_mcid[0]	TURP	accept	5303	SNOMED	90199006	Transurethral prostatectomy	TURP
+86806	EVEN:1524:procedure_indications[0]	TURP	accept	5303	SNOMED	90199006	Transurethral prostatectomy	TURP
+86907	EVEN:1525:procedure_indications[5]	persistent over 3 months	accept	9606	SNOMED	62459000	Chronic persistent	persistent over three months is chronic persistent
+87177	EVEN:1529:admission_discharge_criteria[1]	Severe abdominal pain	accept	245	SNOMED	21522001	Abdominal pain	abdominal pain; severity qualifier lost
+87285	EVEN:1530:admission_discharge_criteria[1]	Severe abdominal pain	accept	245	SNOMED	21522001	Abdominal pain	abdominal pain; severity qualifier lost
+87371	EVEN:1533:admission_criteria	Severe abdominal pain	accept	245	SNOMED	21522001	Abdominal pain	abdominal pain; severity qualifier lost
+87493	EVEN:1540:admission_criteria	Severe abdominal pain	accept	245	SNOMED	21522001	Abdominal pain	abdominal pain; severity qualifier lost
+87468	EVEN:1538:admission_criteria	Changes in vision	accept	6315	SNOMED	7973008	Abnormal vision	vision change is abnormal vision
+87597	EVEN:1546:admission_criteria	Changes in vision	accept	6315	SNOMED	7973008	Abnormal vision	vision change is abnormal vision
+87539	EVEN:1542:admission_criteria	Intermittent apnea	accept	790	SNOMED	1023001	Apnea (finding)	apnea
+87378	EVEN:1533:admission_criteria	Active bleeding tendencies	accept	473	SNOMED	131148009	Bleeding	bleeding tendency
+87497	EVEN:1540:admission_criteria	Active bleeding tendencies	accept	473	SNOMED	131148009	Bleeding	bleeding tendency
+86975	EVEN:1526:procedure_indications[2]	Chronic pelvic pain	accept	2318	SNOMED	237067000	Chronic pelvic pain of female	chronic pelvic pain of female
+86992	EVEN:1526:procedure_indications[5]	chronic pelvic pain	accept	2318	SNOMED	237067000	Chronic pelvic pain of female	chronic pelvic pain of female
+86906	EVEN:1525:procedure_indications[5]	bilateral conductive hearing loss >25-30dB	accept	9605	SNOMED	194417009	Conductive hearing loss, bilateral	bilateral conductive hearing loss
+86732	EVEN:1517:procedure_indications[9]	discharge	reject_all					fistula discharge is perianal, not from anus finding
+87465	EVEN:1538:admission_criteria	Confusion or change in consciousness	accept	1058	SNOMED	3006004	Disturbance of consciousness	disturbance of consciousness
+87594	EVEN:1546:admission_criteria	Confusion or change in consciousness	accept	1058	SNOMED	3006004	Disturbance of consciousness	disturbance of consciousness
+87466	EVEN:1538:admission_criteria	Swelling around your eyes	accept	9652	SNOMED	278528006	Facial swelling	periorbital swelling; facial swelling acceptable
+87595	EVEN:1546:admission_criteria	Swelling around your eyes	accept	9652	SNOMED	278528006	Facial swelling	periorbital swelling; facial swelling acceptable
+87220	EVEN:1529:admission_discharge_criteria[5]	High fever	accept	117	SNOMED	386661006	Fever	fever; grade qualifier lost
+87440	EVEN:1537:admission_criteria	High fever	accept	117	SNOMED	386661006	Fever	fever; grade qualifier lost
+87208	EVEN:1529:admission_discharge_criteria[4]	High-grade fever	accept	117	SNOMED	386661006	Fever	fever; grade qualifier lost
+87120	EVEN:1528:procedure_indications[5]	High-grade fever (>102°F) persisting for more than 48 hours despite oral antibiotics	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87319	EVEN:1530:admission_discharge_criteria[5]	High-grade fever (>102°F) persisting for more than 48 hours despite oral antibiotics	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87420	EVEN:1536:admission_criteria	High-grade fever (>102°F) persisting for more than 48 hours despite oral antibiotics	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87556	EVEN:1544:admission_criteria	High-grade fever (>102°F) persisting for more than 48 hours despite oral antibiotics	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87619	EVEN:1548:admission_criteria	High-grade fever (>102°F) persisting for more than 48 hours despite oral antibiotics	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87176	EVEN:1529:admission_discharge_criteria[1]	Persistent high fever	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87284	EVEN:1530:admission_discharge_criteria[1]	Persistent high fever	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87370	EVEN:1533:admission_criteria	Persistent high fever	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87492	EVEN:1540:admission_criteria	Persistent high fever (>102°F) for more than 5 days	accept	117	SNOMED	386661006	Fever	fever; persistence and grade qualifiers lost
+87624	EVEN:1548:admission_criteria	Severe hepatosplenomegaly	accept	1268	SNOMED	36760000	Hepatosplenomegaly	hepatosplenomegaly correct; severity qualifier lost
+87205	EVEN:1529:admission_discharge_criteria[3]	Abnormal mental status	reject_all					generic mental state finding includes normal; altered status absent
+87462	EVEN:1538:admission_criteria	Neck pain or stiffness	accept	10	SNOMED	81680005	Neck pain	neck pain; stiffness component lost
+87591	EVEN:1546:admission_criteria	Neck pain or stiffness	accept	10	SNOMED	81680005	Neck pain	neck pain; stiffness component lost
+87437	EVEN:1536:discharge_criteria	Oral intake OK	accept	3949	SNOMED	870690008	Oral intake	oral intake observable with OK value
+86831	EVEN:1524:procedure_indications[2]	persistent pain	accept	416	SNOMED	22253000	Pain	persistent pain; generic pain correct
+87467	EVEN:1538:admission_criteria	Difficulty moving the eyes, or severe pain on movement	accept	2194	SNOMED	41652007	Pain in eye	eye pain component only; ophthalmoplegia lost
+87596	EVEN:1546:admission_criteria	Difficulty moving the eyes, or severe pain on movement	accept	2194	SNOMED	41652007	Pain in eye	eye pain component only; ophthalmoplegia lost
+86755	EVEN:1517:procedure_indications[13]	Palpable lump	accept	1416	SNOMED	443607001	Palpable mass	palpable mass
+87483	EVEN:1539:admission_criteria	Petechial or purpuric rash	accept	661	SNOMED	284078000	Purpuric rash	purpuric rash
+86884	EVEN:1525:procedure_indications[0]	frequent nosebleeds	accept	9600	SNOMED	2571000112102	Recurrent bleeding of nose	recurrent nosebleeds
+86763	EVEN:1517:procedure_indications[15]	Scrotal swelling	accept	9585	SNOMED	53929009	Scrotal mass	scrotal swelling as scrotal mass; hydrocele context
+87398	EVEN:1534:admission_criteria	severe dehydration	accept	957	SNOMED	450316000	Severe dehydration	severe dehydration
+87110	EVEN:1528:procedure_indications[4]	severe diarrhea	accept	6878	SNOMED	409587002	Severe diarrhea (finding)	severe diarrhea
+87391	EVEN:1534:admission_criteria	Severe diarrhea	accept	6878	SNOMED	409587002	Severe diarrhea (finding)	severe diarrhea
+87515	EVEN:1541:admission_criteria	Severe diarrhea	accept	6878	SNOMED	409587002	Severe diarrhea (finding)	severe diarrhea
+87451	EVEN:1537:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87575	EVEN:1545:admission_criteria	signs of urinary obstruction	accept	2956	SNOMED	7163005	Urinary tract obstruction	urinary tract obstruction
+87034	EVEN:1527:risk_adjustment[1]	dialysis adequacy	accept	9628	SNOMED	251866006	Adequacy of dialysis	dialysis adequacy
+87038	EVEN:1527:risk_adjustment[2]	dialysis adequacy	accept	9628	SNOMED	251866006	Adequacy of dialysis	dialysis adequacy
+87052	EVEN:1527:procedure_indications[3]	Dialysis Adequacy (Kt/V)	accept	9628	SNOMED	251866006	Adequacy of dialysis	dialysis adequacy
+87055	EVEN:1527:procedure_indications[4]	PD Adequacy (Kt/V, Ultrafiltration)	accept	9629	SNOMED	251867002	Adequacy of peritoneal dialysis	peritoneal dialysis adequacy
+86444	EVEN:1513:criteria[7]	prescription adherence	reject_all					prescription-format adherence by doctor, not patient compliance
+86734	EVEN:1517:procedure_indications[9]	HSS	reject_all					HSS for anal fistula is not Harris hip score
+86487	EVEN:1516:outcome_mcid[6]	PRWE	accept	9521	SNOMED	445791004	Assessment using patient rated wrist evaluation scale	PRWE assessment
+86562	EVEN:1516:procedure_indications[5]	PRWE	accept	9521	SNOMED	445791004	Assessment using patient rated wrist evaluation scale	PRWE assessment
+86941	EVEN:1526:quality_metrics[0]	Length of Stay	reject_all					maternity booking concept, not length of stay metric
+86716	EVEN:1517:procedure_indications[6]	manometry	accept	9576	SNOMED	20816008	Esophageal manometry (procedure)	esophageal manometry for hiatal hernia
+86675	EVEN:1517:procedure_indications[0]	EQ-5D-5L	accept	9574	SNOMED	73041000052103	EuroQoL five dimension five level questionnaire	EQ-5D-5L
+86741	EVEN:1517:procedure_indications[10]	EQ-5D-5L	accept	9574	SNOMED	73041000052103	EuroQoL five dimension five level questionnaire	EQ-5D-5L
+86748	EVEN:1517:procedure_indications[11]	EQ-5D-5L	accept	9574	SNOMED	73041000052103	EuroQoL five dimension five level questionnaire	EQ-5D-5L
+86753	EVEN:1517:procedure_indications[12]	EQ-5D-5L	accept	9574	SNOMED	73041000052103	EuroQoL five dimension five level questionnaire	EQ-5D-5L
+86437	EVEN:1513:criteria[5]	high value investigations	reject_all					evaluation procedure too generic to help
+86632	EVEN:1517:outcome_mcid[6]	GERD-HRQL	accept	9562	SNOMED	870183002	Gastroesophageal Reflux Disease-Health Related Quality of Life questionnaire	GERD-HRQL
+86710	EVEN:1517:procedure_indications[6]	GERD-HRQL	accept	9562	SNOMED	870183002	Gastroesophageal Reflux Disease-Health Related Quality of Life questionnaire	GERD-HRQL
+86940	EVEN:1526:outcome_mcid[5]	ICHOM based PROM	reject_all					measurement root concept too generic to help
+86636	EVEN:1517:outcome_mcid[8]	Pain VAS	accept	9565	LOINC	38214-3	Pain severity [Score] Visual analog score	pain VAS LOINC
+86456	EVEN:1514:outcome_checklist[2]	PROM	accept	9514	LOINC	89196-0	Patient reported outcome measure panel	PROM panel LOINC
+87160	EVEN:1529:outcome_checklist[0]	patient feedback	reject_all					patient review is clinician review, not patient feedback
+87268	EVEN:1530:outcome_checklist[0]	patient feedback	reject_all					patient review is clinician review, not patient feedback
+86449	EVEN:1513:criteria[8]	Call transcript audit	accept	9511	SNOMED	34837004	Process audit	call audit is a process audit
+86638	EVEN:1517:outcome_mcid[9]	health-related quality of life	accept	6815	SNOMED	405152002	Quality of life satisfaction	HRQL as quality of life observable
+87031	EVEN:1527:quality_metrics[2]	30-Day Readmission	reject_all					LOINC term is cancer surgery specific
+87037	EVEN:1527:risk_adjustment[2]	post-transplant renal function	accept	581	SNOMED	11953005	Renal function	renal function observable
+86493	EVEN:1516:outcome_mcid[7]	AOFAS	reject_all					score attribute too generic; AOFAS concept absent
+87401	EVEN:1534:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87469	EVEN:1538:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87485	EVEN:1539:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87525	EVEN:1541:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87567	EVEN:1544:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87581	EVEN:1545:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87598	EVEN:1546:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87614	EVEN:1547:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+87630	EVEN:1548:discharge_criteria	Vitally stable	reject_all					qualifier value; vital signs stable finding absent
+86425	EVEN:1513:criteria[1]	Surgery/procedure time	reject_all					procedure duration, not test duration
+86756	EVEN:1517:procedure_indications[13]	suspicious features on triple assessment	reject_all					SNOMED triple test is antenatal serum screen
+86618	EVEN:1517:outcome_mcid[0]	MCS	unsure					PROM instrument unnamed; VR-12 versus SF-12 needs Even decision
+86617	EVEN:1517:outcome_mcid[0]	PCS	unsure					PROM instrument unnamed; VR-12 versus SF-12 needs Even decision
+87064	EVEN:1528:outcome_mcid[0]	MCS	unsure					PROM instrument unnamed; VR-36 versus SF-36 needs Even decision
+87063	EVEN:1528:outcome_mcid[0]	PCS	unsure					PROM instrument unnamed; VR-36 versus SF-36 needs Even decision
+87434	EVEN:1536:discharge_criteria	antipyretics	reject_all					ICD-10 poisoning category, not the drug class
+87454	EVEN:1537:discharge_criteria	antipyretics	reject_all					ICD-10 poisoning category, not the drug class
+824486	EVEN:1561:protocol_lines[53]	caffeine	accept	5941	RXNORM	1886	caffeine	dietary caffeine to limit; ingredient correct
+831652	EVEN:1589:image_lines[142]	caffeine	accept	5941	RXNORM	1886	caffeine	caffeine in combination analgesic
+822702	EVEN:1552:protocol_lines[38]	calcium	reject_all					serum calcium lab analyte, not a drug
+822720	EVEN:1552:protocol_lines[42]	calcium	reject_all					serum calcium lab analyte, not a drug
+823213	EVEN:1555:protocol_lines[3]	calcium	reject_all					calcium pyrophosphate crystals, not a drug
+824184	EVEN:1560:protocol_lines[1]	calcium	reject_all					fragment of calcium antagonists drug class
+824232	EVEN:1560:protocol_lines[28]	calcium	reject_all					fragment of calcium antagonists drug class
+829493	EVEN:1578:image_lines[24]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium inhibiting iron absorption
+829639	EVEN:1578:protocol_lines[17]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium inhibiting iron absorption
+829860	EVEN:1579:image_lines[17]	calcium	reject_all					serum calcium lab analyte, not a drug
+830016	EVEN:1580:protocol_lines[54]	Calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake table
+830044	EVEN:1580:protocol_lines[51]	calcium	accept	334	RXNORM	1895	calcium	calcium intake upper level
+830045	EVEN:1580:protocol_lines[52]	calcium	accept	334	RXNORM	1895	calcium	calcium dose in malabsorption
+830048	EVEN:1580:protocol_lines[53]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake table
+830051	EVEN:1580:protocol_lines[57]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake table
+830052	EVEN:1580:protocol_lines[58]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake table
+830055	EVEN:1580:protocol_lines[59]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake table
+830061	EVEN:1580:protocol_lines[4]	calcium	reject_all					physiological calcium absorption, not administered substance
+830087	EVEN:1580:protocol_lines[14]	calcium	accept	334	RXNORM	1895	calcium	ingested calcium amounts
+830096	EVEN:1580:protocol_lines[19]	calcium	reject_all					serum calcium lab analyte, not a drug
+830120	EVEN:1581:protocol_lines[40]	Calcium	accept	334	RXNORM	1895	calcium	calcium supplementation
+830123	EVEN:1581:protocol_lines[40]	calcium	accept	334	RXNORM	1895	calcium	calcium supplementation
+830126	EVEN:1581:protocol_lines[41]	calcium	accept	334	RXNORM	1895	calcium	calcium citrate supplementation; calcium ingredient acceptable
+830134	EVEN:1581:protocol_lines[49]	Calcium	accept	334	RXNORM	1895	calcium	calcium citrate in combination product
+830139	EVEN:1581:protocol_lines[50]	Calcium	accept	334	RXNORM	1895	calcium	calcium citrate in combination product
+830235	EVEN:1581:protocol_lines[28]	calcium	accept	334	RXNORM	1895	calcium	calcium daily intake recommendation
+830240	EVEN:1581:protocol_lines[29]	calcium	accept	334	RXNORM	1895	calcium	calcium daily intake recommendation
+830622	EVEN:1585:protocol_lines[37]	Calcium	reject_all					calcium phosphate crystals, not a drug
+830624	EVEN:1585:protocol_lines[37]	calcium	reject_all					calcium phosphate crystals, not a drug
+830627	EVEN:1585:protocol_lines[38]	Calcium	reject_all					calcium oxalate crystals, not a drug
+830629	EVEN:1585:protocol_lines[38]	calcium	reject_all					calcium oxalate crystals, not a drug
+830642	EVEN:1585:protocol_lines[56]	calcium	reject_all					stone composition, not a drug
+830665	EVEN:1585:protocol_lines[65]	calcium	reject_all					urinary calcium excretion, not a drug
+830670	EVEN:1585:protocol_lines[66]	calcium	reject_all					urinary calcium excretion, not a drug
+830719	EVEN:1585:protocol_lines[41]	calcium	reject_all					serum calcium lab analyte, not a drug
+830722	EVEN:1585:protocol_lines[42]	calcium	reject_all					serum calcium lab analyte, not a drug
+830725	EVEN:1585:protocol_lines[43]	calcium	reject_all					serum calcium lab analyte, not a drug
+830728	EVEN:1585:protocol_lines[44]	calcium	reject_all					serum and urine calcium analyte, not a drug
+830731	EVEN:1585:protocol_lines[44]	calcium	reject_all					serum and urine calcium analyte, not a drug
+830733	EVEN:1585:protocol_lines[45]	calcium	reject_all					serum calcium lab analyte, not a drug
+830748	EVEN:1585:protocol_lines[50]	calcium	reject_all					urine calcium analyte, not a drug
+830763	EVEN:1585:protocol_lines[68]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake
+830769	EVEN:1585:protocol_lines[68]	calcium	accept	334	RXNORM	1895	calcium	dietary calcium intake
+830773	EVEN:1585:protocol_lines[69]	calcium	reject_all					urinary calcium excretion, not a drug
+830776	EVEN:1585:protocol_lines[70]	calcium	reject_all					urinary calcium excretion, not a drug
+830837	EVEN:1586:image_lines[11]	calcium	reject_all					serum calcium lab analyte, not a drug
+830863	EVEN:1586:image_lines[14]	calcium	reject_all					serum calcium lab analyte, not a drug
+829616	EVEN:1578:protocol_lines[12]	citrate	reject_all					salt component of ferric ammonium citrate
+829618	EVEN:1578:protocol_lines[12]	citrate	reject_all					salt component of ferric ammonium citrate
+830124	EVEN:1581:protocol_lines[40]	citrate	reject_all					salt component of calcium citrate
+830127	EVEN:1581:protocol_lines[41]	citrate	reject_all					salt component of calcium citrate
+830668	EVEN:1585:protocol_lines[65]	citrate	reject_all					urine citrate analyte, not a drug
+830749	EVEN:1585:protocol_lines[50]	citrate	reject_all					urine citrate analyte, not a drug
+822712	EVEN:1552:protocol_lines[40]	cocaine	accept	35670	RXNORM	2653	cocaine	cocaine as hypertension-inducing stimulant
+829361	EVEN:1578:protocol_lines[62]	copper	reject_all					copper toxicity exposure, not a drug
+825354	EVEN:1563:protocol_lines[124]	cream	reject_all					dosage form fragment of urea cream
+830057	EVEN:1580:protocol_lines[61]	cream	reject_all					ice cream food, not a cream substance
+823202	EVEN:1555:image_lines[16]	Cytotoxic	accept	5412	SNOMED	373526007	Cytotoxic	cytotoxic drugs class causing hyperuricemia
+827767	EVEN:1574:protocol_lines[185]	cytotoxic	reject_all					cytotoxic test, not a substance
+827769	EVEN:1574:protocol_lines[186]	cytotoxic	reject_all					cytotoxic test, not a substance
+826535	EVEN:1567:protocol_lines[72]	Discharge	reject_all					hospital discharge, not a substance
+826607	EVEN:1567:protocol_lines[88]	Discharge	reject_all					hospital discharge summary, not a substance
+826666	EVEN:1568:protocol_lines[20]	discharge	accept	31175	SNOMED	307488001	Discharge - substance	ear discharge; substance sense correct, finding would be better
+826693	EVEN:1568:protocol_lines[2]	discharge	accept	31175	SNOMED	307488001	Discharge - substance	nasal discharge; substance sense correct, finding would be better
+826831	EVEN:1570:protocol_lines[30]	Discharge	accept	31175	SNOMED	307488001	Discharge - substance	ear discharge; substance sense correct, finding would be better
+826914	EVEN:1571:image_lines[0]	discharge	accept	31175	SNOMED	307488001	Discharge - substance	nasal discharge; substance sense correct, finding would be better
+827063	EVEN:1572:protocol_lines[29]	discharge	reject_all					hospital discharge, not a substance
+827150	EVEN:1573:image_lines[14]	Discharge	accept	31175	SNOMED	307488001	Discharge - substance	nasal discharge symptom column; substance sense correct
+827580	EVEN:1573:protocol_lines[116]	Discharge	accept	31175	SNOMED	307488001	Discharge - substance	urethral discharge; substance sense correct, finding would be better
+827622	EVEN:1573:protocol_lines[123]	discharge	accept	31175	SNOMED	307488001	Discharge - substance	endocervical discharge; substance sense correct, finding would be better
+827969	EVEN:1574:protocol_lines[110]	Discharge	reject_all					hospital discharge, not a substance
+831107	EVEN:1588:image_lines[130]	Discharge	reject_all					hospital discharge, not a substance
+831175	EVEN:1588:protocol_lines[52]	discharge	reject_all					emergency department discharge, not a substance
+831319	EVEN:1588:image_lines[114]	Discharge	reject_all					hospital discharge, not a substance
+832190	EVEN:1591:ipd_parameters[0]	discharge	reject_all					discharge audit, not a substance
+832195	EVEN:1591:ipd_parameters[1]	discharge	reject_all					discharge audit, not a substance
+832205	EVEN:1591:ipd_parameters[3]	discharge	reject_all					discharge audit and summary, not a substance
+832209	EVEN:1591:ipd_parameters[3]	discharge	reject_all					discharge audit and summary, not a substance
+832210	EVEN:1591:ipd_parameters[3]	Discharge	reject_all					discharge summary, not a substance
+827928	EVEN:1574:protocol_lines[55]	dopamine	accept	2366	RXNORM	3628	dopamine	dopamine infusion for shock
+831855	EVEN:1589:image_lines[164]	Dopamine	reject_all					fragment of dopamine receptor antagonists class heading
+825342	EVEN:1563:protocol_lines[120]	estradiol	accept	29696	RXNORM	4083	estradiol	estradiol in oral contraceptive
+823198	EVEN:1555:image_lines[13]	ethanol	accept	3819	RXNORM	448	ethanol	ethanol ingestion
+826818	EVEN:1570:protocol_lines[7]	exudate	accept	2170	SNOMED	247450001	Exudate	tonsillar exudate; substance sense correct, finding would be better
+826824	EVEN:1570:protocol_lines[8]	exudate	accept	2170	SNOMED	247450001	Exudate	tonsillar exudate; substance sense correct, finding would be better
+826829	EVEN:1570:protocol_lines[27]	exudate	accept	2170	SNOMED	247450001	Exudate	tonsillar exudate; substance sense correct, finding would be better
+829865	EVEN:1579:image_lines[18]	exudate	accept	2170	SNOMED	247450001	Exudate	pharyngeal exudate; substance sense correct, finding would be better
+823590	EVEN:1556:protocol_lines[64]	fiber	accept	4525	RXNORM	70727	fiber	dietary fiber consumption advice
+824361	EVEN:1561:image_lines[5]	FIBER	reject_all					stool form descriptor, not fiber intake
+824481	EVEN:1561:protocol_lines[53]	fiber	accept	4525	RXNORM	70727	fiber	high-fiber food intake
+824482	EVEN:1561:protocol_lines[53]	fiber	accept	4525	RXNORM	70727	fiber	high-fiber food intake
+829640	EVEN:1578:protocol_lines[17]	fiber	accept	4525	RXNORM	70727	fiber	high-fiber food intake
+829624	EVEN:1578:protocol_lines[14]	Folic acid	accept	406	RXNORM	4511	folic acid	folic acid in iron combination
+829631	EVEN:1578:protocol_lines[15]	Folic Acid	accept	406	RXNORM	4511	folic acid	folic acid in iron combination
+830346	EVEN:1582:protocol_lines[34]	folic acid	accept	406	RXNORM	4511	folic acid	parenteral folic acid
+822512	EVEN:1551:protocol_lines[48]	glucagon	accept	205	RXNORM	4832	glucagon	glucagon for hypoglycemia
+822513	EVEN:1551:protocol_lines[48]	Glucagon	accept	205	RXNORM	4832	glucagon	glucagon prescribed for hypoglycemia
+827839	EVEN:1574:protocol_lines[45]	Glucagon	accept	205	RXNORM	4832	glucagon	glucagon for refractory anaphylaxis
+827840	EVEN:1574:protocol_lines[45]	glucagon	accept	205	RXNORM	4832	glucagon	glucagon for refractory anaphylaxis
+827929	EVEN:1574:protocol_lines[56]	Glucagon	accept	205	RXNORM	4832	glucagon	glucagon for refractory anaphylaxis
+827931	EVEN:1574:protocol_lines[57]	glucagon	accept	205	RXNORM	4832	glucagon	glucagon for refractory anaphylaxis
+822269	EVEN:1551:image_lines[4]	Glucose	reject_all					fasting glucose lab test, not a drug
+822273	EVEN:1551:image_lines[9]	glucose	reject_all					blood glucose level, not a drug
+822275	EVEN:1551:image_lines[9]	glucose	reject_all					blood glucose level, not a drug
+822277	EVEN:1551:image_lines[10]	glucose	reject_all					blood glucose level, not a drug
+822278	EVEN:1551:image_lines[26]	Glucose	reject_all					glucose monitoring metric, not a drug
+822279	EVEN:1551:image_lines[27]	Glucose	reject_all					glucose monitoring metric, not a drug
+822281	EVEN:1551:image_lines[29]	Glucose	reject_all					glucose monitoring metric, not a drug
+822296	EVEN:1551:protocol_lines[20]	glucose	reject_all					blood glucose level, not a drug
+822300	EVEN:1551:protocol_lines[23]	glucose	reject_all					blood glucose level, not a drug
+822302	EVEN:1551:protocol_lines[43]	Glucose	reject_all					glucose monitoring, not a drug
+822375	EVEN:1551:image_lines[14]	glucose	reject_all					glucose control target, not a drug
+822403	EVEN:1551:protocol_lines[29]	glucose	reject_all					blood glucose level, not a drug
+822410	EVEN:1551:protocol_lines[30]	glucose	reject_all					blood glucose control, not a drug
+822458	EVEN:1551:protocol_lines[42]	glucose	reject_all					blood glucose control, not a drug
+822496	EVEN:1551:protocol_lines[46]	glucose	reject_all					blood glucose level, not a drug
+822498	EVEN:1551:protocol_lines[46]	glucose	reject_all					blood glucose level, not a drug
+822503	EVEN:1551:protocol_lines[47]	glucose	accept	204	RXNORM	4850	glucose	glucose tablets for hypoglycemia
+822873	EVEN:1553:protocol_lines[94]	glucose	reject_all					glucose physiology, not a drug
+822875	EVEN:1553:protocol_lines[94]	glucose	reject_all					glucose physiology, not a drug
+823051	EVEN:1553:protocol_lines[65]	glucose	reject_all					fasting glucose lab analyte, not a drug
+823055	EVEN:1553:protocol_lines[66]	Glucose	reject_all					fasting glucose lab analyte, not a drug
+823062	EVEN:1553:protocol_lines[75]	Glucose	reject_all					blood glucose level, not a drug
+823068	EVEN:1553:protocol_lines[77]	glucose	reject_all					glucose regulation physiology, not a drug
+823072	EVEN:1553:protocol_lines[78]	glucose	reject_all					fragment of glucose-lowering drugs class
+823074	EVEN:1553:protocol_lines[79]	glucose	reject_all					blood glucose level, not a drug
+823086	EVEN:1553:protocol_lines[82]	glucose	reject_all					glucose physiology, not a drug
+823190	EVEN:1555:image_lines[3]	Glucose	reject_all					fragment of glucose-6-phosphatase enzyme name
+823448	EVEN:1556:protocol_lines[61]	glucose	reject_all					fragment of glucose-lowering medications class
+823477	EVEN:1556:image_lines[7]	glucose	reject_all					glucose lowering therapy, not glucose given
+823481	EVEN:1556:image_lines[8]	glucose	reject_all					glucose concentration, not a drug
+823799	EVEN:1558:image_lines[14]	glucose	reject_all					fasting glucose lab analyte, not a drug
+823800	EVEN:1558:image_lines[14]	glucose	reject_all					post-load glucose lab analyte, not a drug
+825204	EVEN:1563:protocol_lines[20]	glucose	reject_all					glucose intolerance condition, not a drug
+825371	EVEN:1563:protocol_lines[128]	glucose	reject_all					glucose physiology, not a drug
+829697	EVEN:1578:protocol_lines[46]	glucose	reject_all					fragment of G6PD enzyme name
+830836	EVEN:1586:image_lines[11]	glucose	reject_all					serum glucose lab test, not a drug
+830862	EVEN:1586:image_lines[14]	glucose	reject_all					serum glucose lab test, not a drug
+832073	EVEN:1590:protocol_lines[49]	glucose	accept	204	RXNORM	4850	glucose	oral glucose for hypoglycemia
+832089	EVEN:1590:protocol_lines[85]	glucose	accept	204	RXNORM	4850	glucose	oral glucose for hypoglycemia
+832146	EVEN:1590:protocol_lines[187]	glucose	accept	204	RXNORM	4850	glucose	oral glucose for hypoglycemia
+823730	EVEN:1558:protocol_lines[17]	iron	reject_all					plasma iron lab analyte, not a drug
+824338	EVEN:1560:protocol_lines[70]	Iron	reject_all					iron studies lab test, not a drug
+829297	EVEN:1578:image_lines[2]	iron	reject_all					iron deficiency and iron studies, not a drug
+829300	EVEN:1578:image_lines[4]	iron	accept	405	RXNORM	90176	iron	iron repletion therapy
+829491	EVEN:1578:image_lines[24]	Iron	reject_all					iron chelation physiology, not a drug
+829505	EVEN:1578:image_lines[27]	Iron	reject_all					iron-refractory anemia name, not a drug
+829578	EVEN:1578:protocol_lines[5]	iron	reject_all					iron study lab test, not a drug
+829610	EVEN:1578:protocol_lines[8]	iron	reject_all					iron deficiency state, not a drug
+829614	EVEN:1578:protocol_lines[10]	iron	accept	405	RXNORM	90176	iron	elemental iron dose
+829615	EVEN:1578:protocol_lines[10]	Iron	accept	405	RXNORM	90176	iron	elemental iron dose
+829620	EVEN:1578:protocol_lines[12]	Iron	accept	405	RXNORM	90176	iron	iron toxicity risk of iron supplement
+829622	EVEN:1578:protocol_lines[13]	Iron	accept	405	RXNORM	90176	iron	elemental iron supplement
+829629	EVEN:1578:protocol_lines[15]	Iron	accept	405	RXNORM	90176	iron	elemental iron supplement
+829637	EVEN:1578:protocol_lines[17]	iron	accept	405	RXNORM	90176	iron	oral iron administration advice
+829646	EVEN:1578:protocol_lines[19]	iron	accept	405	RXNORM	90176	iron	iron therapy
+829653	EVEN:1578:protocol_lines[27]	Iron	accept	405	RXNORM	90176	iron	intravenous iron
+829703	EVEN:1578:protocol_lines[46]	lactate	reject_all					fragment of lactate dehydrogenase enzyme name
+829765	EVEN:1579:protocol_lines[16]	lactate	reject_all					blood lactate lab test, not a drug
+824362	EVEN:1561:image_lines[7]	Liquid	reject_all					stool consistency descriptor, not a substance
+824741	EVEN:1562:protocol_lines[163]	Lithium	accept	2026	RXNORM	6448	lithium	lithium as diarrhea-causing drug
+831628	EVEN:1589:image_lines[101]	Lithium	accept	2026	RXNORM	6448	lithium	lithium preventive treatment
+824746	EVEN:1562:protocol_lines[166]	Magnesium	accept	3154	RXNORM	6574	magnesium	magnesium-containing antacids
+824764	EVEN:1562:protocol_lines[176]	Magnesium	accept	3154	RXNORM	6574	magnesium	magnesium supplement causing diarrhea
+830703	EVEN:1585:protocol_lines[40]	Magnesium	reject_all					struvite crystal component, not a drug
+830705	EVEN:1585:protocol_lines[40]	Magnesium	reject_all					struvite crystal component, not a drug
+830709	EVEN:1585:protocol_lines[40]	magnesium	reject_all					struvite crystal component, not a drug
+830628	EVEN:1585:protocol_lines[38]	oxalate	reject_all					calcium oxalate crystals, not a drug
+830630	EVEN:1585:protocol_lines[38]	oxalate	reject_all					calcium oxalate crystals, not a drug
+830721	EVEN:1585:protocol_lines[41]	oxalate	reject_all					serum oxalate lab analyte, not a drug
+830750	EVEN:1585:protocol_lines[50]	oxalate	reject_all					urine oxalate lab analyte, not a drug
+830755	EVEN:1585:protocol_lines[67]	oxalate	reject_all					dietary oxalate, not a drug ingredient
+830756	EVEN:1585:protocol_lines[67]	oxalate	reject_all					dietary oxalate, not a drug ingredient
+830757	EVEN:1585:protocol_lines[67]	oxalate	reject_all					urinary oxalate, not a drug ingredient
+830759	EVEN:1585:protocol_lines[68]	oxalate	reject_all					dietary oxalate, not a drug ingredient
+830761	EVEN:1585:protocol_lines[68]	oxalate	reject_all					urinary oxalate, not a drug ingredient
+830764	EVEN:1585:protocol_lines[68]	oxalate	reject_all					calcium oxalate complex, not a drug ingredient
+830768	EVEN:1585:protocol_lines[68]	oxalate	reject_all					urine oxalate, not a drug ingredient
+830772	EVEN:1585:protocol_lines[69]	oxalate	reject_all					urinary oxalate, not a drug ingredient
+830777	EVEN:1585:protocol_lines[70]	oxalate	reject_all					oxalate excretion, not a drug ingredient
+827819	EVEN:1574:protocol_lines[27]	oxygen	accept	864	RXNORM	7806	oxygen	high-flow oxygen therapy
+831621	EVEN:1589:image_lines[100]	Oxygen	accept	864	RXNORM	7806	oxygen	oxygen for cluster headache
+830098	EVEN:1580:protocol_lines[19]	parathyroid hormone	reject_all					serum PTH lab analyte, not a drug
+830117	EVEN:1581:protocol_lines[39]	parathyroid hormone	reject_all					fragment of PTH-related protein analog description
+830727	EVEN:1585:protocol_lines[44]	parathyroid hormone	reject_all					intact PTH lab measurement, not a drug
+830062	EVEN:1580:protocol_lines[4]	phosphorus	reject_all					physiological phosphorus absorption, not a drug
+830097	EVEN:1580:protocol_lines[19]	phosphorus	reject_all					serum phosphorus lab analyte, not a drug
+830838	EVEN:1586:image_lines[11]	phosphorus	reject_all					serum phosphorus lab test, not a drug
+830864	EVEN:1586:image_lines[14]	phosphorus	reject_all					serum phosphorus lab test, not a drug
+822612	EVEN:1552:protocol_lines[57]	potassium	reject_all					serum potassium lab analyte, not a drug
+822621	EVEN:1552:protocol_lines[57]	potassium	reject_all					serum potassium lab analyte, not a drug
+822636	EVEN:1552:protocol_lines[57]	potassium	reject_all					serum potassium lab analyte, not a drug
+822690	EVEN:1552:protocol_lines[38]	potassium	reject_all					hypokalaemia context, not a drug
+822719	EVEN:1552:protocol_lines[42]	Potassium	reject_all					serum potassium lab analyte, not a drug
+822758	EVEN:1552:protocol_lines[60]	potassium	reject_all					blood potassium level, not a drug
+822760	EVEN:1552:protocol_lines[60]	potassium	reject_all					blood potassium level, not a drug
+823367	EVEN:1555:protocol_lines[42]	potassium	reject_all					salt component; potassium citrate is the ingredient
+825874	EVEN:1564:image_lines[112]	potassium	reject_all					potassium wasting physiology, not a drug
+826002	EVEN:1564:protocol_lines[16]	potassium	reject_all					potassium level monitoring, not a drug
+826004	EVEN:1564:protocol_lines[17]	potassium	reject_all					potassium level monitoring, not a drug
+827274	EVEN:1573:image_lines[34]	potassium	reject_all					potassium channel physiology, not a drug
+827280	EVEN:1573:image_lines[35]	potassium	reject_all					low potassium state, not a drug
+830716	EVEN:1585:protocol_lines[41]	potassium	reject_all					serum potassium lab analyte, not a drug
+832273	EVEN:1591:red_flag_medicines[2]	potassium	reject_all					potassium lab check, not a drug
+825109	EVEN:1563:protocol_lines[84]	progesterone	accept	3396	RXNORM	8727	progesterone	intermittent progesterone therapy
+825175	EVEN:1563:protocol_lines[4]	progesterone	reject_all					endogenous progesterone secretion, not a drug
+825253	EVEN:1563:protocol_lines[88]	progesterone	reject_all					serum progesterone lab test, not a drug
+825266	EVEN:1563:protocol_lines[92]	progesterone	reject_all					serum progesterone lab test, not a drug
+823370	EVEN:1555:protocol_lines[47]	sodium	reject_all					sodium urate crystals, not a drug
+824779	EVEN:1562:protocol_lines[213]	Sodium	reject_all					fragment of sodium metabisulfite additive
+827152	EVEN:1573:image_lines[15]	Sodium	reject_all					salt fragment; cromoglicate is the ingredient
+830752	EVEN:1585:protocol_lines[50]	sodium	reject_all					urine sodium lab analyte, not a drug
+829657	EVEN:1578:protocol_lines[28]	Solution	reject_all					dosage form, not a substance
+830527	EVEN:1584:protocol_lines[9]	solution	reject_all					dosage form fragment of povidone-iodine solution
+824477	EVEN:1561:protocol_lines[51]	starch	accept	25531	RXNORM	10046	starch	dietary resistant starch to reduce
+824478	EVEN:1561:protocol_lines[51]	starch	accept	25531	RXNORM	10046	starch	dietary resistant starch to reduce
+822507	EVEN:1551:protocol_lines[47]	sucrose	accept	37149	RXNORM	10159	sucrose	sucrose as oral carbohydrate for hypoglycemia
+824932	EVEN:1562:protocol_lines[198]	Sucrose	reject_all					fragment of sucrase-isomaltase deficiency name
+830775	EVEN:1585:protocol_lines[70]	sucrose	accept	37149	RXNORM	10159	sucrose	dietary sucrose intake
+825019	EVEN:1563:protocol_lines[35]	Testosterone	reject_all					serum testosterone lab test, not a drug
+825020	EVEN:1563:protocol_lines[35]	Testosterone	reject_all					serum testosterone lab test, not a drug
+825021	EVEN:1563:protocol_lines[37]	Testosterone	reject_all					serum testosterone lab test, not a drug
+825056	EVEN:1563:protocol_lines[51]	testosterone	accept	7497	RXNORM	10379	testosterone	exogenous testosterone
+824149	EVEN:1560:protocol_lines[27]	urea	reject_all					urea breath test, not a drug
+825353	EVEN:1563:protocol_lines[124]	urea	accept	34703	RXNORM	11002	urea	topical urea cream
+830754	EVEN:1585:protocol_lines[50]	urea	reject_all					urine urea lab analyte, not a drug
+822261	EVEN:1551:image_lines[2]	Vitamin B12	reject_all					vitamin B12 lab test, not a drug
+824330	EVEN:1560:protocol_lines[67]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+829375	EVEN:1578:protocol_lines[69]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+829454	EVEN:1578:image_lines[6]	Vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+829464	EVEN:1578:image_lines[7]	Vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+829598	EVEN:1578:protocol_lines[5]	Vitamin B12	reject_all					anaemia workup context, not vitamin B12 given
+829632	EVEN:1578:protocol_lines[15]	Vitamin B12	accept	33063	RXNORM	11248	vitamin B12	vitamin B12 in iron combination
+829767	EVEN:1579:protocol_lines[68]	Vitamin B12	reject_all					vitamin B12 in test list, not a drug
+829964	EVEN:1579:protocol_lines[34]	Vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830013	EVEN:1579:protocol_lines[70]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830253	EVEN:1582:protocol_lines[1]	vitamin B12	reject_all					vitamin B12 deficient mother, not a drug
+830255	EVEN:1582:protocol_lines[17]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830259	EVEN:1582:protocol_lines[17]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830263	EVEN:1582:protocol_lines[20]	Vitamin B12	reject_all					serum vitamin B12 lab range, not a drug
+830264	EVEN:1582:protocol_lines[20]	vitamin B12	reject_all					serum vitamin B12 lab range, not a drug
+830266	EVEN:1582:protocol_lines[24]	vitamin B12	reject_all					serum vitamin B12 lab assay, not a drug
+830273	EVEN:1582:protocol_lines[40]	Vitamin B12	accept	33063	RXNORM	11248	vitamin B12	vitamin B12 supplement adverse effects
+830276	EVEN:1582:protocol_lines[40]	vitamin B12	accept	33063	RXNORM	11248	vitamin B12	vitamin B12 supplement adverse effects
+830278	EVEN:1582:protocol_lines[42]	vitamin B12	reject_all					serum vitamin B12 level, not a drug
+830279	EVEN:1582:protocol_lines[42]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830282	EVEN:1582:protocol_lines[44]	vitamin B12	reject_all					serum vitamin B12 level, not a drug
+830283	EVEN:1582:protocol_lines[44]	vitamin B12	reject_all					serum vitamin B12 level, not a drug
+830285	EVEN:1582:protocol_lines[44]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830329	EVEN:1582:protocol_lines[27]	vitamin B12	reject_all					vitamin B12 deficiency state, not a drug
+830335	EVEN:1582:protocol_lines[33]	vitamin B12	accept	33063	RXNORM	11248	vitamin B12	intramuscular vitamin B12 therapy
+830337	EVEN:1582:protocol_lines[33]	vitamin B12	reject_all					serum vitamin B12 level, not a drug
+830338	EVEN:1582:protocol_lines[34]	vitamin B12	accept	33063	RXNORM	11248	vitamin B12	intramuscular vitamin B12 therapy
+830340	EVEN:1582:protocol_lines[34]	vitamin B12	accept	33063	RXNORM	11248	vitamin B12	intramuscular vitamin B12 therapy
+830341	EVEN:1582:protocol_lines[34]	vitamin B12	reject_all					serum vitamin B12 level, not a drug
+830345	EVEN:1582:protocol_lines[34]	vitamin B12	accept	33063	RXNORM	11248	vitamin B12	parenteral vitamin B12 therapy
+830354	EVEN:1582:protocol_lines[38]	vitamin B12	reject_all					vitamin B12 level monitoring, not a drug
+830130	EVEN:1581:protocol_lines[42]	vitamin D3	accept	4663	RXNORM	1244014	vitamin D3	cholecalciferol supplementation
+824454	EVEN:1561:protocol_lines[36]	water	reject_all					water as vehicle for husk, not a drug
+824473	EVEN:1561:protocol_lines[48]	water	accept	29526	RXNORM	11295	water	water intake for hydration
+825569	EVEN:1564:image_lines[138]	water	reject_all					tepid water sponging, not a drug
+825947	EVEN:1564:image_lines[151]	water	reject_all					water as diluent, not a drug
+826342	EVEN:1566:protocol_lines[80]	water	reject_all					lukewarm water sponging, not a drug
+827654	EVEN:1573:protocol_lines[133]	water	reject_all					water as diluent, not a drug
+827655	EVEN:1573:protocol_lines[134]	water	reject_all					water as diluent, not a drug
+830148	EVEN:1581:protocol_lines[58]	water	reject_all					canned in water, food packing
+830275	EVEN:1582:protocol_lines[40]	water	reject_all					water-soluble property, not a drug
+830370	EVEN:1584:image_lines[18]	water	reject_all					water for wound washing, not a drug
+830394	EVEN:1584:image_lines[1]	Water	reject_all					water for washing, not a drug
+830441	EVEN:1584:image_lines[10]	water	reject_all					water for wound washing, not a drug
+830477	EVEN:1584:image_lines[24]	water	reject_all					water for wound washing, not a drug
+830519	EVEN:1584:protocol_lines[8]	water	reject_all					water for wound washing, not a drug
+831657	EVEN:1589:image_lines[146]	water	reject_all					water taken with tablet, not a drug
+822395	EVEN:1551:protocol_lines[28]	Zinc	reject_all					fragment of zinc transporter-8 antibody name
+826922	EVEN:1571:image_lines[3]	Zinc	accept	3149	RXNORM	11416	zinc	zinc for acute rhinosinusitis self-care
+829625	EVEN:1578:protocol_lines[14]	Zinc	accept	3149	RXNORM	11416	zinc	zinc in iron combination; negated but concept correct
+829630	EVEN:1578:protocol_lines[15]	Zinc	accept	3149	RXNORM	11416	zinc	zinc in iron combination

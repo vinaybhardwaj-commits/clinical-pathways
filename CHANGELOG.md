@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.1 (17 Dec 2026)
+
+Added
+- Drug re-bind of the Even lines against full RxNorm 12_26 (binding run 10, `even/protocols/bind_even_rxnorm.py`, report `RXNORM_REBIND_17DEC.md`; Sonnet 5.5 builder lane). Even drug bindings: accepted 1,142 -> 2,066, needs_review 1,036 -> 279. 156 new mentions, 208 new concepts, 230 new relations (ATC classes). Second run: 0 changes.
+- Review of every remaining needs_review binding on Even lines (binding run 11, `even/protocols/apply_code_review.py`, decisions in `code_review_17dec.tsv`; Fable 5.1 reviewer lane, 30-row orchestrator spot check). 1,140 decisions: 739 accepted, 397 rejected, 4 left needs_review (PCS/MCS rows: the PROM instrument is never named). Second run: 0 changes.
+
+Changed
+- Even lines now: 11,178 accepted, 4 needs_review, 422 rejected bindings.
+- kg.mentions 465,379 -> 465,535; kg.concepts 43,199; kg.concept_relations 95,500; kg.mention_concepts 376,004 -> 376,193 (253,214 accepted, 107,651 needs_review, 15,328 rejected).
+
+Not covered
+- Cilnidipine, teneligliptin and glibenclamide appear in no Even protocol line. Aceclofenac appears only in the governance doc's prescription-checker shadow report, which is not loaded as criteria.
+
 ## 0.7.0 (17 Dec 2026)
 
 Added

@@ -106,3 +106,7 @@ All times are IST (UTC+5:30).
 - Prose binding: 115,495 needs_review bindings and the 100-row prose review sample await clinician review. Tier 1 programmatic noise was rejected in v0.6.0.
 - 106,828 needs_review primaries remain (37,450 in triaged keep_review pairs, the rest in 34,429 untriaged long-tail pairs). Tier 2 generic terms (bare treatment, therapy, assessment) not yet handled.
 - 780 intermediate ATC groups have code-only names.
+
+## 17 Dec 2026, 21:45-22:45 IST: v0.7.1
+- Binding run 10: Even drug re-bind against RxNorm 12_26 (lane even-drug-rebind, claude-sonnet-5-5, Max). Commit 0868120.
+- Binding run 11: Even code review applied (lane even-code-review, claude-fable-5-1, Max; decisions file reviewed by the orchestrator on a 30-row sample). Both scripts idempotent.
