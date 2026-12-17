@@ -1,0 +1,16 @@
+{
+ "shards_done": 58,
+ "items_done": 28198,
+ "items_total": 28192,
+ "extracted": 28192,
+ "gated": 6012,
+ "mentions": 72130,
+ "picked": 55012,
+ "tokens_in": 33027508,
+ "tokens_out": 8356480,
+ "calls": 10031,
+ "errors": 34,
+ "usd_spent": 74.81,
+ "usd_projected": 74.79,
+ "updated": "2026-12-17 10:25:19 IST"
+}

@@ -3,10 +3,11 @@
  "RXNORM": 27403,
  "LOINC": 112405,
  "ICD10CM": 98403,
+ "aliases": 13,
  "terms": 1120256,
  "relations": 518106,
  "abbreviations": 2486,
- "built_at": "2026-12-17 09:35 IST",
+ "built_at": "2026-12-17 09:48 IST",
  "size_mb": 420.4,
  "seconds": 51
 }

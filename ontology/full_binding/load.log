@@ -1,0 +1,614 @@
+mentions 87642 bindings 65137 concepts 9655 gated units 6012
+concepts loaded
+synonyms 20405 relations 3395
+mentions loaded
+mention_concepts loaded
+{
+ "run_id": 1,
+ "counts": {
+  "concepts": 9655,
+  "concept_synonyms": 20405,
+  "concept_relations": 3395,
+  "mentions": 87642,
+  "mention_concepts": 65137,
+  "binding_runs": 1,
+  "binding_review_queue": 0,
+  "units": 72038,
+  "unit_links": 41000
+ },
+ "orphans": {
+  "mentions_without_unit": 0,
+  "mc_without_mention": 0,
+  "mc_without_concept": 0,
+  "concepts_unused": 0
+ },
+ "status": {
+  "needs_review": 29400,
+  "accepted": 35737
+ },
+ "status_by_method": [
+  {
+   "match_method": "exact",
+   "status": "accepted",
+   "n": "35685"
+  },
+  {
+   "match_method": "fts",
+   "status": "needs_review",
+   "n": "12944"
+  },
+  {
+   "match_method": "sub_exact",
+   "status": "needs_review",
+   "n": "8463"
+  },
+  {
+   "match_method": "fts_or",
+   "status": "needs_review",
+   "n": "7970"
+  },
+  {
+   "match_method": "abbr_exact",
+   "status": "accepted",
+   "n": "39"
+  },
+  {
+   "match_method": "alias_approx",
+   "status": "needs_review",
+   "n": "23"
+  },
+  {
+   "match_method": "alias_exact",
+   "status": "accepted",
+   "n": "13"
+  }
+ ],
+ "status_by_system": [
+  {
+   "system": "ICD10CM",
+   "status": "accepted",
+   "n": "139"
+  },
+  {
+   "system": "ICD10CM",
+   "status": "needs_review",
+   "n": "153"
+  },
+  {
+   "system": "LOINC",
+   "status": "accepted",
+   "n": "963"
+  },
+  {
+   "system": "LOINC",
+   "status": "needs_review",
+   "n": "1265"
+  },
+  {
+   "system": "RXNORM",
+   "status": "accepted",
+   "n": "5289"
+  },
+  {
+   "system": "RXNORM",
+   "status": "needs_review",
+   "n": "645"
+  },
+  {
+   "system": "SNOMED",
+   "status": "accepted",
+   "n": "29346"
+  },
+  {
+   "system": "SNOMED",
+   "status": "needs_review",
+   "n": "27337"
+  }
+ ],
+ "mentions_by_origin": [
+  {
+   "origin": "details",
+   "mentions": "33506",
+   "bound": "26351",
+   "accepted": "16253"
+  },
+  {
+   "origin": "label",
+   "mentions": "31374",
+   "bound": "23200",
+   "accepted": "11770"
+  },
+  {
+   "origin": "procedure",
+   "mentions": "16601",
+   "bound": "10750",
+   "accepted": "4946"
+  },
+  {
+   "origin": "scenario",
+   "mentions": "4939",
+   "bound": "3873",
+   "accepted": "2131"
+  },
+  {
+   "origin": "text",
+   "mentions": "1222",
+   "bound": "963",
+   "accepted": "637"
+  }
+ ],
+ "coverage": [
+  {
+   "source_code": "ACR",
+   "unit_type": "acr_procedure_rating",
+   "units": "16546",
+   "with_mentions": "16546",
+   "with_binding": "10717",
+   "with_accepted": "4925"
+  },
+  {
+   "source_code": "ACR",
+   "unit_type": "acr_scenario",
+   "units": "1382",
+   "with_mentions": "1382",
+   "with_binding": "1348",
+   "with_accepted": "1097"
+  },
+  {
+   "source_code": "ESC",
+   "unit_type": "flow_node",
+   "units": "2558",
+   "with_mentions": "1900",
+   "with_binding": "1622",
+   "with_accepted": "1068"
+  },
+  {
+   "source_code": "EVEN",
+   "unit_type": "even_criterion",
+   "units": "304",
+   "with_mentions": "267",
+   "with_binding": "245",
+   "with_accepted": "203"
+  },
+  {
+   "source_code": "ICMR",
+   "unit_type": "flow_node",
+   "units": "8101",
+   "with_mentions": "6636",
+   "with_binding": "6246",
+   "with_accepted": "5186"
+  },
+  {
+   "source_code": "NCCN",
+   "unit_type": "flow_node",
+   "units": "11250",
+   "with_mentions": "8495",
+   "with_binding": "7440",
+   "with_accepted": "4792"
+  },
+  {
+   "source_code": "NICE",
+   "unit_type": "flow_node",
+   "units": "20",
+   "with_mentions": "11",
+   "with_binding": "11",
+   "with_accepted": "8"
+  },
+  {
+   "source_code": "SIGN",
+   "unit_type": "flow_node",
+   "units": "671",
+   "with_mentions": "494",
+   "with_binding": "429",
+   "with_accepted": "308"
+  },
+  {
+   "source_code": "WHO",
+   "unit_type": "flow_node",
+   "units": "2835",
+   "with_mentions": "1881",
+   "with_binding": "1506",
+   "with_accepted": "783"
+  }
+ ],
+ "overlap_accepted": [
+  {
+   "system": "ICD10CM",
+   "concepts": "54",
+   "src2": "6",
+   "src3": "1",
+   "src4": "0",
+   "maxsrc": "3"
+  },
+  {
+   "system": "LOINC",
+   "concepts": "172",
+   "src2": "40",
+   "src3": "16",
+   "src4": "6",
+   "maxsrc": "7"
+  },
+  {
+   "system": "RXNORM",
+   "concepts": "672",
+   "src2": "154",
+   "src3": "31",
+   "src4": "3",
+   "maxsrc": "4"
+  },
+  {
+   "system": "SNOMED",
+   "concepts": "4199",
+   "src2": "1025",
+   "src3": "344",
+   "src4": "132",
+   "maxsrc": "7"
+  },
+  {
+   "system": null,
+   "concepts": "5097",
+   "src2": "1225",
+   "src3": "392",
+   "src4": "141",
+   "maxsrc": "7"
+  }
+ ],
+ "overlap_all": [
+  {
+   "system": "ICD10CM",
+   "concepts": "108",
+   "src2": "15",
+   "src3": "3",
+   "src4": "0",
+   "maxsrc": "3"
+  },
+  {
+   "system": "LOINC",
+   "concepts": "592",
+   "src2": "98",
+   "src3": "27",
+   "src4": "8",
+   "maxsrc": "7"
+  },
+  {
+   "system": "RXNORM",
+   "concepts": "742",
+   "src2": "169",
+   "src3": "36",
+   "src4": "3",
+   "maxsrc": "4"
+  },
+  {
+   "system": "SNOMED",
+   "concepts": "8213",
+   "src2": "1844",
+   "src3": "600",
+   "src4": "233",
+   "maxsrc": "7"
+  },
+  {
+   "system": null,
+   "concepts": "9655",
+   "src2": "2126",
+   "src3": "666",
+   "src4": "244",
+   "maxsrc": "7"
+  }
+ ],
+ "top_shared": [
+  {
+   "system": "SNOMED",
+   "code": "386661006",
+   "preferred_term": "Fever",
+   "nsrc": "7",
+   "units": "266",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "267036007",
+   "preferred_term": "Dyspnea (finding)",
+   "nsrc": "7",
+   "units": "114",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "422400008",
+   "preferred_term": "Vomiting",
+   "nsrc": "7",
+   "units": "101",
+   "sources": "ACR,EVEN,ICMR,NCCN,NICE,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "73211009",
+   "preferred_term": "Diabetes mellitus",
+   "nsrc": "7",
+   "units": "93",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "45007003",
+   "preferred_term": "Low blood pressure",
+   "nsrc": "7",
+   "units": "73",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "3424008",
+   "preferred_term": "Tachycardia",
+   "nsrc": "7",
+   "units": "64",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "267038008",
+   "preferred_term": "Edema (finding)",
+   "nsrc": "7",
+   "units": "47",
+   "sources": "ACR,ESC,ICMR,NCCN,NICE,SIGN,WHO"
+  },
+  {
+   "system": "LOINC",
+   "code": "38483-4",
+   "preferred_term": "Creatinine [Mass/volume] in Blood",
+   "nsrc": "7",
+   "units": "25",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,NICE,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "387713003",
+   "preferred_term": "Surgical procedure",
+   "nsrc": "6",
+   "units": "261",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "22253000",
+   "preferred_term": "Pain",
+   "nsrc": "6",
+   "units": "135",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "86406008",
+   "preferred_term": "Human immunodeficiency virus infection",
+   "nsrc": "6",
+   "units": "114",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "40733004",
+   "preferred_term": "Infectious disease",
+   "nsrc": "6",
+   "units": "81",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "77386006",
+   "preferred_term": "Pregnancy",
+   "nsrc": "6",
+   "units": "79",
+   "sources": "ACR,ESC,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "29857009",
+   "preferred_term": "Chest pain",
+   "nsrc": "6",
+   "units": "66",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "62315008",
+   "preferred_term": "Diarrhea (finding)",
+   "nsrc": "6",
+   "units": "58",
+   "sources": "EVEN,ICMR,NCCN,NICE,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "262285001",
+   "preferred_term": "Weight decreased",
+   "nsrc": "6",
+   "units": "49",
+   "sources": "ACR,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "14669001",
+   "preferred_term": "Acute kidney injury",
+   "nsrc": "6",
+   "units": "43",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "59282003",
+   "preferred_term": "Pulmonary embolism",
+   "nsrc": "6",
+   "units": "36",
+   "sources": "ACR,ESC,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "LOINC",
+   "code": "46691-2",
+   "preferred_term": "Symptoms [RFC]",
+   "nsrc": "6",
+   "units": "25",
+   "sources": "ACR,ESC,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "34095006",
+   "preferred_term": "Dehydration",
+   "nsrc": "6",
+   "units": "25",
+   "sources": "ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "414916001",
+   "preferred_term": "Obesity",
+   "nsrc": "6",
+   "units": "18",
+   "sources": "ESC,EVEN,ICMR,NCCN,SIGN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "363679005",
+   "preferred_term": "Imaging",
+   "nsrc": "5",
+   "units": "224",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN"
+  },
+  {
+   "system": "SNOMED",
+   "code": "86273004",
+   "preferred_term": "Biopsy",
+   "nsrc": "5",
+   "units": "222",
+   "sources": "ESC,EVEN,ICMR,NCCN,WHO"
+  },
+  {
+   "system": "SNOMED",
+   "code": "77477000",
+   "preferred_term": "Computed tomography",
+   "nsrc": "5",
+   "units": "177",
+   "sources": "ACR,ESC,EVEN,ICMR,NCCN"
+  },
+  {
+   "system": "SNOMED",
+   "code": "16310003",
+   "preferred_term": "Ultrasonography",
+   "nsrc": "5",
+   "units": "163",
+   "sources": "ACR,EVEN,ICMR,NCCN,WHO"
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "ICMR-NCCN",
+   "shared": "532"
+  },
+  {
+   "pair": "ACR-ICMR",
+   "shared": "294"
+  },
+  {
+   "pair": "ICMR-WHO",
+   "shared": "264"
+  },
+  {
+   "pair": "ESC-ICMR",
+   "shared": "249"
+  },
+  {
+   "pair": "ACR-NCCN",
+   "shared": "185"
+  },
+  {
+   "pair": "EVEN-ICMR",
+   "shared": "157"
+  },
+  {
+   "pair": "NCCN-WHO",
+   "shared": "136"
+  },
+  {
+   "pair": "ICMR-SIGN",
+   "shared": "130"
+  },
+  {
+   "pair": "ESC-NCCN",
+   "shared": "128"
+  },
+  {
+   "pair": "NCCN-SIGN",
+   "shared": "83"
+  },
+  {
+   "pair": "ACR-ESC",
+   "shared": "80"
+  },
+  {
+   "pair": "ACR-EVEN",
+   "shared": "74"
+  },
+  {
+   "pair": "EVEN-NCCN",
+   "shared": "73"
+  },
+  {
+   "pair": "ESC-SIGN",
+   "shared": "72"
+  },
+  {
+   "pair": "ACR-WHO",
+   "shared": "60"
+  },
+  {
+   "pair": "ESC-WHO",
+   "shared": "52"
+  },
+  {
+   "pair": "EVEN-WHO",
+   "shared": "47"
+  },
+  {
+   "pair": "SIGN-WHO",
+   "shared": "41"
+  },
+  {
+   "pair": "ACR-SIGN",
+   "shared": "39"
+  },
+  {
+   "pair": "ESC-EVEN",
+   "shared": "37"
+  },
+  {
+   "pair": "EVEN-SIGN",
+   "shared": "27"
+  },
+  {
+   "pair": "ICMR-NICE",
+   "shared": "15"
+  },
+  {
+   "pair": "NCCN-NICE",
+   "shared": "8"
+  },
+  {
+   "pair": "NICE-WHO",
+   "shared": "7"
+  },
+  {
+   "pair": "EVEN-NICE",
+   "shared": "5"
+  },
+  {
+   "pair": "ESC-NICE",
+   "shared": "4"
+  },
+  {
+   "pair": "NICE-SIGN",
+   "shared": "3"
+  },
+  {
+   "pair": "ACR-NICE",
+   "shared": "3"
+  }
+ ]
+}

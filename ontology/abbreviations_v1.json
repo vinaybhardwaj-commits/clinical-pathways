@@ -1,6 +1,6 @@
 {
  "version": "abbr-v1",
- "n": 2486,
+ "n": 2487,
  "entries": {
   "2-cda": {
    "abbr": "2-CdA",
@@ -6721,8 +6721,8 @@
   },
   "ceus": {
    "abbr": "CEUS",
-   "expansion": "contrast-enhanced US",
-   "origin": "corpus",
+   "expansion": "contrast enhanced ultrasonography",
+   "origin": "curated",
    "n_occurrences": 3,
    "n_total": 6,
    "n_sources": 1,
@@ -6731,12 +6731,16 @@
    },
    "alternates": [
     {
+     "expansion": "contrast-enhanced US",
+     "n": 3
+    },
+    {
      "expansion": "contrast-enhanced ultrasound",
      "n": 3
     }
    ],
-   "ambiguous": true,
-   "context_source": "NCCN"
+   "ambiguous": false,
+   "context_source": null
   },
   "cf": {
    "abbr": "CF",
@@ -35409,6 +35413,18 @@
    "alternates": [],
    "ambiguous": false,
    "context_source": "ICMR"
+  },
+  "reirradiation": {
+   "abbr": "REIRRADIATION",
+   "expansion": "reirradiation",
+   "origin": "curated",
+   "n_occurrences": null,
+   "n_total": null,
+   "n_sources": null,
+   "source_counts": null,
+   "alternates": [],
+   "ambiguous": false,
+   "context_source": null
   },
   "rems": {
    "abbr": "REMS",

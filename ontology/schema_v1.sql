@@ -176,7 +176,11 @@ CREATE TABLE IF NOT EXISTS kg.mentions (
   extractor       text,
   confidence      numeric
 );
-CREATE UNIQUE INDEX IF NOT EXISTS mentions_uniq ON kg.mentions (run_id, unit_id, origin, mention_text, coalesce(span_start, -1));
+-- v1.1.1 (Phase 2B): a stable mention_key replaces the text-based unique index, because split mentions
+-- ('CT/MRI' -> CT, MRI) share one mention text.
+ALTER TABLE kg.mentions ADD COLUMN IF NOT EXISTS mention_key text;
+DROP INDEX IF EXISTS kg.mentions_uniq;
+CREATE UNIQUE INDEX IF NOT EXISTS mentions_key_uniq ON kg.mentions (mention_key);
 CREATE INDEX IF NOT EXISTS mentions_unit ON kg.mentions (unit_id);
 
 CREATE TABLE IF NOT EXISTS kg.mention_concepts (
@@ -213,6 +217,17 @@ CREATE TABLE IF NOT EXISTS kg.binding_reviews (
   corrected_concept_id bigint REFERENCES kg.concepts(concept_id),
   reviewer        text,
   notes           text,
+  created_at      timestamptz DEFAULT now()
+);
+
+-- Clinician review queue (v1.1.1). Verdicts go to kg.binding_reviews.
+CREATE TABLE IF NOT EXISTS kg.binding_review_queue (
+  sample_id       text PRIMARY KEY,          -- e.g. rs300-001
+  sample_name     text NOT NULL,             -- e.g. review_sample_300
+  mention_id      bigint NOT NULL REFERENCES kg.mentions(mention_id) ON DELETE CASCADE,
+  concept_id      bigint NOT NULL REFERENCES kg.concepts(concept_id),
+  stratum         text,
+  queue_status    text NOT NULL DEFAULT 'pending' CHECK (queue_status IN ('pending','reviewed','skipped')),
   created_at      timestamptz DEFAULT now()
 );
 

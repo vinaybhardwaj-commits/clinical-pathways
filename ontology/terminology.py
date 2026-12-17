@@ -48,6 +48,14 @@ class Index:
                 out.append(tok)
         return ''.join(out) if changed else None
 
+    def alias(self, text):
+        n = norm(text)
+        if not n:
+            return []
+        r = self.con.execute("""select c.cid, c.system, c.code, c.pt, c.tag, c.tty, c.active, a.alias as term, a.exactness as kind
+            from aliases a join concepts c on c.cid = a.cid where a.norm = ? or a.compact = ?""", (n, compact(text))).fetchall()
+        return [dict(self._fmt(x, 'alias_exact' if x['kind'] == 'equivalent' else 'alias_approx'), kind='preferred') for x in r]
+
     def exact(self, text):
         n = norm(text)
         if not n:
@@ -82,8 +90,11 @@ class Index:
                 if key in seen or not c['active']:
                     continue
                 seen.add(key); c = dict(c); c['how'] = how; out.append(c)
-        push(self.exact(text), 'exact')
         exp = self.expand_abbr(text) or self.expand_tokens(text)
+        for t in [text] + ([exp] if exp else []):
+            for c in self.alias(t):
+                push([c], c['how'])
+        push(self.exact(text), 'exact')
         if exp:
             push(self.exact(exp), 'abbr_exact')
         base = exp or text
@@ -101,7 +112,7 @@ class Index:
         sys_pref = TYPE_SYSTEMS.get(mtype or '', [])
         tag_pref = TAG_PREF.get(mtype or '', set())
         def score(c):
-            s = {'exact': 0, 'abbr_exact': 1, 'sub_exact': 3, 'fts': 4, 'fts_or': 6}[c['how']]
+            s = {'alias_exact': -1, 'exact': 0, 'abbr_exact': 1, 'alias_approx': 2, 'sub_exact': 3, 'fts': 4, 'fts_or': 6}[c['how']]
             if c['how'] in ('fts', 'fts_or', 'sub_exact'):
                 s += 0.3 * abs(len(norm(c['matched']).split()) - qn)
             s += 0 if not sys_pref else (sys_pref.index(c['system']) * 0.5 if c['system'] in sys_pref else 2)

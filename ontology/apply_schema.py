@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from db import q, rows
 import pglast
 
-VERSION = 'kg-schema-v1.1'
+VERSION = 'kg-schema-v1.1.1'
 PRECEDENCE = [('EVEN', 1), ('ICMR', 2), ('NICE', 3), ('SIGN', 4), ('WHO', 5), ('ESC', 6), ('NCCN', 7), ('ACR', 8)]
 SOURCE_IDS = {'ICMR': 1, 'NCCN': 2, 'ACR': 4, 'SIGN': 5, 'ESC': 6, 'NICE': 7, 'WHO': 8, 'EVEN': 22}
 REGION = {'EVEN': 'India (Even Healthcare)', 'ICMR': 'India', 'NICE': 'UK', 'SIGN': 'UK (Scotland)',
@@ -29,7 +29,7 @@ def main():
           [src[code], code, prec, REGION[code]])
     q("""insert into kg.schema_migrations (version, file_sha256, notes) values ($1, $2, $3)
          on conflict (version) do update set file_sha256 = excluded.file_sha256, applied_at = now()""",
-      [VERSION, sha, 'Phase 2A: idempotent kg schema, abbreviation_overrides, ingest_runs'])
+      [VERSION, sha, 'Phase 2B: kg.mentions.mention_key, kg.binding_review_queue'])
     for r in rows('select source_code, precedence, source_id from kg.source_precedence order by precedence'):
         print(r)
 

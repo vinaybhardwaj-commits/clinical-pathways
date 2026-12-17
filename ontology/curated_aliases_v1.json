@@ -1,0 +1,97 @@
+{
+ "version": "alias-v1",
+ "note": "Curated term-to-concept aliases for guideline terms with no exact term in the index. exactness=equivalent gives status accepted; approximate gives needs_review.",
+ "aliases": [
+  {
+   "alias": "severe pancreatitis",
+   "system": "SNOMED",
+   "code": "197456007",
+   "exactness": "approximate",
+   "note": "Severe (acute) pancreatitis has no SNOMED CT International concept; Acute pancreatitis is the closest parent."
+  },
+  {
+   "alias": "severe acute pancreatitis",
+   "system": "SNOMED",
+   "code": "197456007",
+   "exactness": "approximate",
+   "note": "As above."
+  },
+  {
+   "alias": "chronic coronary syndrome",
+   "system": "SNOMED",
+   "code": "413838009",
+   "exactness": "equivalent",
+   "note": "ESC 2019 term for chronic ischaemic heart disease."
+  },
+  {
+   "alias": "chronic coronary syndromes",
+   "system": "SNOMED",
+   "code": "413838009",
+   "exactness": "equivalent",
+   "note": "Plural form."
+  },
+  {
+   "alias": "chronic coronary syndrome",
+   "system": "ICD10CM",
+   "code": "I25",
+   "exactness": "equivalent",
+   "note": "ICD-10-CM category for chronic ischaemic heart disease."
+  },
+  {
+   "alias": "ceus",
+   "system": "SNOMED",
+   "code": "443631006",
+   "exactness": "equivalent",
+   "note": "Contrast-enhanced ultrasonography."
+  },
+  {
+   "alias": "contrast enhanced ultrasonography",
+   "system": "SNOMED",
+   "code": "443631006",
+   "exactness": "equivalent",
+   "note": ""
+  },
+  {
+   "alias": "contrast enhanced ultrasound",
+   "system": "SNOMED",
+   "code": "443631006",
+   "exactness": "equivalent",
+   "note": ""
+  },
+  {
+   "alias": "ct colonography",
+   "system": "SNOMED",
+   "code": "418714002",
+   "exactness": "equivalent",
+   "note": "Virtual CT colonoscopy."
+  },
+  {
+   "alias": "computed tomography colonography",
+   "system": "SNOMED",
+   "code": "418714002",
+   "exactness": "equivalent",
+   "note": ""
+  },
+  {
+   "alias": "stereotactic biopsy",
+   "system": "SNOMED",
+   "code": "171491002",
+   "exactness": "approximate",
+   "note": "No site-free concept; Stereotactic biopsy of brain fits the CNS guideline context."
+  },
+  {
+   "alias": "reirradiation",
+   "system": "SNOMED",
+   "code": "1287742003",
+   "exactness": "approximate",
+   "note": "No re-irradiation concept; Radiotherapy is the parent."
+  },
+  {
+   "alias": "re irradiation",
+   "system": "SNOMED",
+   "code": "1287742003",
+   "exactness": "approximate",
+   "note": "As above."
+  }
+ ]
+}

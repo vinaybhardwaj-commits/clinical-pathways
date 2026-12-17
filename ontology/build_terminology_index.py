@@ -21,6 +21,7 @@ create table terms (cid integer not null, term text not null, norm text not null
 create table relations (src integer not null, dst integer not null, rel text not null);
 create table abbreviations (abbr_norm text primary key, abbr text, expansion text, origin text, n integer, ambiguous integer, alternates text);
 create table meta (k text primary key, v text);
+create table aliases (norm text not null, compact text not null, cid integer not null, exactness text not null, alias text, note text);
 """
 
 def main():
@@ -109,7 +110,15 @@ def main():
     for k, v in ab.items():
         cur.execute('insert into abbreviations values (?,?,?,?,?,?,?)', (k, v['abbr'], v['expansion'], v['origin'], v['n_occurrences'],
                     int(v['ambiguous']), json.dumps(v['alternates'])))
+    al = json.load(open(os.path.join(HERE, 'curated_aliases_v1.json')))['aliases']
+    for a in al:
+        c = ids.get((a['system'], a['code']))
+        if c is None:
+            raise SystemExit('alias concept missing: %s %s' % (a['system'], a['code']))
+        cur.execute('insert into aliases values (?,?,?,?,?,?)', (norm(a['alias']), compact(a['alias']), c, a['exactness'], a['alias'], a['note']))
+    stats['aliases'] = len(al)
     cur.executescript("""
+      create index aliases_norm on aliases(norm); create index aliases_compact on aliases(compact);
       create index terms_norm on terms(norm); create index terms_compact on terms(compact); create index terms_cid on terms(cid);
       create index rel_src on relations(src, rel); create index rel_dst on relations(dst, rel);
       create virtual table terms_fts using fts5(norm, content='terms', content_rowid='rowid', tokenize='unicode61');

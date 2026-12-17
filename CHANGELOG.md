@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 (17 Dec 2026)
+
+Added
+- Phase 2B full concept binding (`ontology/full_binding.py`): 28,192 work items, USD 74.81 on Bedrock Claude Haiku 4.5. Resumable shards, spend ledger and a USD 130 stop.
+- Neon load (`ontology/load_bindings.py`): kg.concepts 9,655; kg.concept_synonyms 20,405; kg.concept_relations 3,395; kg.mentions 87,642; kg.mention_concepts 65,137 (35,737 accepted, 29,400 needs_review); kg.binding_runs 1; kg.binding_review_queue 300.
+- Curated aliases (`ontology/curated_aliases_v1.json`, alias-v1) for chronic coronary syndrome, CEUS, CT colonography, severe pancreatitis, stereotactic biopsy and reirradiation. They are in terminology.db and kg.abbreviation_overrides.
+- `kg.binding_review_queue` and `ontology/review_sample_300.csv` (stratified clinician review sample).
+- `ontology/PHASE2B_BINDING_REPORT.md`, `ontology/kg_binding_verify.json`, `ontology/full_binding/ledger.json`.
+
+Changed
+- kg schema v1.1.1: `kg.mentions.mention_key` (unique) replaces the text-based unique index, because split mentions share one text.
+- `terminology.py`: curated aliases come first (alias_exact, alias_approx).
+- `build_abbreviations.py`: CEUS added; curated aliases go to kg.abbreviation_overrides.
+- README: Phase 2B counts, overlap and layout.
+
+Not changed
+- `kg.units` and `kg.unit_links` (72,038 and 41,000 rows) and all raw tables.
+
 ## 0.2.0 (17 Dec 2026)
 
 Added

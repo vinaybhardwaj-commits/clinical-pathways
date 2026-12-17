@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.2.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.3.0, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -46,7 +46,8 @@ The `kg` schema is the single canonical layer over the raw tables. Applications 
 | `kg.mentions` | Clinical mentions in a unit, with role, assertion (present, negated, conditional, ...) and origin (label, details, ...). |
 | `kg.mention_concepts` | Many-to-many links from a mention to concepts, with match method, score and review status. |
 | `kg.source_precedence` | Source order when sources disagree: Even 1, ICMR 2, NICE 3, SIGN 4, WHO 5, ESC 6, NCCN 7, ACR 8. |
-| `kg.abbreviation_overrides` | Corpus-derived and curated abbreviations (2,486 entries in abbr-v1). |
+| `kg.abbreviation_overrides` | Corpus-derived and curated abbreviations (abbr-v1) and curated term-to-concept aliases (alias-v1). |
+| `kg.binding_review_queue` | Clinician review queue; verdicts go to `kg.binding_reviews`. |
 | `kg.ingest_runs`, `kg.binding_runs`, `kg.schema_migrations` | Provenance of each load, binding run and schema change. |
 
 Views: `kg.v_unit_concepts`, `kg.v_concept_pathways`, `kg.v_concept_next_steps`, `kg.v_units_by_precedence`.
@@ -62,15 +63,19 @@ Stable unit ids:
 | even_criterion | `EVEN:<pathway_id>:<json key>[<index>]` |
 | pathway | `ACR:<pathway_id>:pathway`, `EVEN:<pathway_id>:pathway` |
 
-Counts on 17 Dec 2026:
+Counts on 17 Dec 2026, after Phase 2B:
 
 | kg table | Rows |
 | --- | ---: |
 | kg.units | 72,038 (30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 312 pathway; 304 even_criterion) |
 | kg.unit_links | 41,000 (22,768 flow; 16,546 scenario_recommends; 1,686 contains); 0 orphans |
 | kg.source_precedence | 8 |
-| kg.abbreviation_overrides | 2,486 |
-| kg.concepts, kg.mentions, kg.mention_concepts | 0 (the full binding run has not started) |
+| kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
+| kg.concepts | 9,655 (SNOMED CT 8,213; RxNorm 742; LOINC 592; ICD-10-CM 108), with 20,405 synonyms and 3,395 relations |
+| kg.mentions | 87,642 (label 31,374; details 33,506; ACR scenario 4,939; ACR procedure 16,601; Even text 1,222) |
+| kg.mention_concepts | 65,137 (35,737 accepted; 29,400 needs_review); 0 orphans |
+| kg.binding_runs | 1 (Phase 2B, USD 74.81) |
+| kg.binding_review_queue | 300 (clinician review sample) |
 
 Rebuild the kg layer. All three scripts are idempotent.
 
@@ -87,6 +92,16 @@ python3 ontology/build_abbreviations.py # rebuilds abbreviations_v1.json and kg.
 - `ontology/terminology.py` gives exact, abbreviation-expanded and full-text candidates.
 - Pilot results are in `ontology/PHASE1_REPORT.md` and `ontology/PHASE2A_REPILOT.md`. On the 100-node pilot, fully correct clinical nodes rose from 29.6% to 46.9%. Correct-or-partial nodes rose from 42.0% to 76.5%.
 
+
+### Phase 2B: full concept binding (17 Dec 2026)
+
+- `ontology/full_binding.py` bound 28,192 work items with Bedrock Claude Haiku 4.5: 25,435 clinical flow nodes, 1,382 ACR scenarios, 1,071 distinct ACR procedures (written to 16,546 rating units) and 304 Even criteria. Spend: USD 74.81.
+- Status rule: `accepted` only for exact, abbreviation-exact and equivalent curated-alias matches (35,737). Fuzzy matches are `needs_review` (29,400).
+- Gate: 6,012 flow nodes that the model marked administrative or generic structural got no binding.
+- `kg.mentions.origin` tells label mentions from details mentions.
+- Cross-source overlap (accepted): 1,225 concepts link 2 or more sources, 392 link 3 or more, 141 link 4 or more.
+- `ontology/load_bindings.py` loads the shards into Neon (idempotent). `ontology/review_sample_300.csv` is the clinician review sample.
+- Report: `ontology/PHASE2B_BINDING_REPORT.md`.
 
 ## Where the live database is
 
@@ -169,7 +184,9 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `ontology/build_abbreviations.py`, `ontology/abbreviations_v1.json` | Abbreviation dictionary builder and its output |
 | `ontology/harvest_*.py`, `ontology/build_terminology_index.py`, `ontology/terminology.py`, `ontology/termnorm.py` | Terminology harvest, local index build and lookup |
 | `ontology/*pilot*`, `ontology/gold_mentions.py`, `ontology/manual_*` | 100-node pilot: sample, scripts, outputs, gold and manual judgements |
-| `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md` | Phase reports |
+| `ontology/full_binding.py`, `ontology/load_bindings.py`, `ontology/curated_aliases_v1.json` | Phase 2B binding run, Neon loader, curated aliases |
+| `ontology/full_binding/ledger.json`, `ontology/kg_binding_verify.json`, `ontology/review_sample_300.csv` | Phase 2B spend ledger, verification output, review sample (shard files stay on the box) |
+| `ontology/PHASE1_REPORT.md`, `ontology/PHASE2A_REPILOT.md`, `ontology/PHASE2B_BINDING_REPORT.md` | Phase reports |
 | `VERSION`, `CHANGELOG.md`, `BUILD_LOG.md` | Version, change history and dated build log |
 
 No secrets are in this repo. Never add connection strings, tokens or rclone keys.

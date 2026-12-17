@@ -30,8 +30,22 @@ All times are IST (UTC+5:30).
 - 09:35: `ontology/terminology.db` built (401 MB, 1,120,256 terms). It is not in Git.
 - 09:36: re-pilot E2 on the same 100 nodes (Bedrock Claude Haiku 4.5, about USD 0.34). Result: 46.9% fully correct, 76.5% correct or partial, 72.4% strict and 92.9% lenient mention precision (exact path: 94% strict).
 - Report: `ontology/PHASE2A_REPILOT.md`.
-- The full 30,726-node binding run did not start. It waits for approval.
+- The full binding run waited for approval. Vinay approved it before Phase 2B.
+
+## 17 Dec 2026, 09:46 to 10:32: Phase 2B full concept binding
+
+- 09:47 to 09:49: curated aliases (alias-v1, 13 rows) added to terminology.db and kg.abbreviation_overrides. Index rebuilt (420 MB).
+- 09:49: export of 28,192 work items (25,435 clinical flow nodes, 1,382 ACR scenarios, 1,071 ACR procedures, 304 Even criteria).
+- 09:50 to 09:51: test shard 0 (500 items, USD 1.80).
+- 09:51: schema v1.1.1 applied (`kg.mentions.mention_key`, `kg.binding_review_queue`).
+- 09:52 to 10:25: two workers ran shards 1 to 56. 10:25: repair shard 9000 extracted the 6 failed items.
+- Totals: 33,027,508 input tokens, 8,356,480 output tokens, 10,031 calls, USD 74.81. The projected spend stayed below USD 110.
+- 10:26 to 10:30: `ontology/load_bindings.py` loaded Neon. A second load gave the same counts. Orphans: 0.
+- Result: 9,655 concepts, 87,642 mentions, 65,137 bindings (35,737 accepted, 29,400 needs_review). 1,225 accepted concepts link 2 or more sources.
+- 10:30: review sample of 300 bindings written to `ontology/review_sample_300.csv` and `kg.binding_review_queue`.
+- Report: `ontology/PHASE2B_BINDING_REPORT.md`.
 
 ## Open items
+
 
 - `db/export/` holds the 16 Dec export of `sources` and `pathways` only. The flowchart tables and `kg` are not in the export yet.

@@ -19,7 +19,7 @@ CURATED_EXTRA = {'hs-ctn': 'high sensitivity cardiac troponin', 'ctn': 'cardiac 
                  'lft': 'liver function test', 'rft': 'renal function test', 'kft': 'kidney function test', 'ncct': 'non-contrast computed tomography',
                  'cect': 'contrast enhanced computed tomography', 'hpe': 'histopathological examination', 'ivf': 'intravenous fluid',
                  'ors': 'oral rehydration salts', 'sbrt': 'stereotactic body radiation therapy', 'ebrt': 'external beam radiation therapy',
-                 'rt': 'radiation therapy', 'chemort': 'chemoradiation', 'crt': 'chemoradiation'}
+                 'rt': 'radiation therapy', 'ceus': 'contrast enhanced ultrasonography', 'reirradiation': 'reirradiation', 'chemort': 'chemoradiation', 'crt': 'chemoradiation'}
 CODE = {1: 'ICMR', 2: 'NCCN', 4: 'ACR', 5: 'SIGN', 6: 'ESC', 7: 'NICE', 8: 'WHO', 22: 'EVEN'}
 CACHE = os.path.join(HERE, 'terminology_src', 'corpus_fulltext.jsonl')
 PAGE_CODE = re.compile(r'^[A-Z]{1,8}-?[0-9]+[A-Z]?(-[0-9A-Z]+)?$|^[A-Z]{2,}-[A-Z0-9]+$')
@@ -186,6 +186,19 @@ def to_db(d):
              on conflict (abbr_norm, expansion) do update set n_occurrences = excluded.n_occurrences, alternates = excluded.alternates,
                   source_counts = excluded.source_counts, ambiguous = excluded.ambiguous, origin = excluded.origin""",
           [json.dumps(recs[i:i + 2000]), DICT_VERSION])
+    al = json.load(open(os.path.join(HERE, 'curated_aliases_v1.json')))
+    import sqlite3
+    con = sqlite3.connect(os.path.join(HERE, 'terminology.db'))
+    arecs = []
+    for a in al['aliases']:
+        pt = con.execute('select pt from concepts where system=? and code=?', (a['system'], a['code'])).fetchone()
+        arecs.append({'abbr': a['alias'], 'abbr_norm': a['alias'].lower(), 'expansion': '%s %s %s' % (a['system'], a['code'], pt[0] if pt else ''),
+                      'origin': 'curated_alias', 'ctx': a['exactness'], 'note': a['note']})
+    q('delete from kg.abbreviation_overrides where dict_version = $1', [al['version']])
+    q("""insert into kg.abbreviation_overrides (abbr, abbr_norm, expansion, origin, ambiguous, context_source, alternates, dict_version)
+         select abbr, abbr_norm, expansion, origin, false, ctx, jsonb_build_object('exactness', ctx, 'note', note), $2
+         from jsonb_to_recordset($1::jsonb) r(abbr text, abbr_norm text, expansion text, origin text, ctx text, note text)
+         on conflict (abbr_norm, expansion) do nothing""", [json.dumps(arecs), al['version']])
     return rows('select origin, count(*) n, sum(ambiguous::int) amb from kg.abbreviation_overrides group by 1')
 
 if __name__ == '__main__':
