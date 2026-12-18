@@ -1,0 +1,29 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/haematocrit",
+  "version": "0.4.0",
+  "name": "Haematocrit",
+  "title": "Haematocrit",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC INFERRED (not in kg.concepts).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "4544-3",
+            "display": "Hematocrit [Volume Fraction] of Blood by Automated count"
+          },
+          {
+            "code": "20570-8",
+            "display": "Hematocrit [Volume Fraction] of Blood"
+          }
+        ]
+      }
+    ]
+  }
+}

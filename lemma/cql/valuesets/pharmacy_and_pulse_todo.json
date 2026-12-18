@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "items": [
     {
       "slug": "schedule-h1-x",
@@ -61,7 +61,7 @@
       "slug": "avoid-under-18",
       "rules": "1b",
       "owner": "even-ddi / pharmacy",
-      "why": "L3; even-ddi owns it.",
+      "why": "L3; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/avoid-under-18.json holds the A28/A20 additions only until even-ddi merges them.",
       "url": "https://even.in/fhir/ValueSet/avoid-under-18"
     },
     {
@@ -75,7 +75,7 @@
       "slug": "unsafe-pregnancy",
       "rules": "1b",
       "owner": "even-ddi / pharmacy",
-      "why": "L5; even-ddi owns it.",
+      "why": "L5; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/unsafe-pregnancy.json holds the A28/A20 additions only until even-ddi merges them.",
       "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy"
     },
     {
@@ -259,6 +259,41 @@
       "owner": "Pulse",
       "why": "Encounter type / reason codes for acute, ENT, dermatology and wound-check visits.",
       "url": "https://even.in/fhir/ValueSet/acute-visit"
+    },
+    {
+      "slug": "inpatient-admission",
+      "rules": "A1 A3 A4 A8",
+      "owner": "Pulse",
+      "why": "Admission order or referral code (IPD admission ServiceRequest).",
+      "url": "https://even.in/fhir/ValueSet/inpatient-admission"
+    },
+    {
+      "slug": "sinusitis-bacterial-features",
+      "rules": "1j (A7)",
+      "owner": "Pulse / clinical lead",
+      "why": "Observation code for a recorded bacterial feature of sinusitis (over 10 days, double worsening, severe one-sided pain); read as a 1j exemption.",
+      "url": "https://even.in/fhir/ValueSet/sinusitis-bacterial-features"
+    },
+    {
+      "slug": "spine-imaging-or-specialist",
+      "rules": "A9 A12",
+      "owner": "Pulse",
+      "why": "MRI lumbar or cervical spine order codes, and spine, neurosurgery or orthopaedic referral codes.",
+      "url": "https://even.in/fhir/ValueSet/spine-imaging-or-specialist"
+    },
+    {
+      "slug": "head-imaging-or-neurology",
+      "rules": "A21",
+      "owner": "Pulse",
+      "why": "CT head, MRI head, neurology and emergency referral codes.",
+      "url": "https://even.in/fhir/ValueSet/head-imaging-or-neurology"
+    },
+    {
+      "slug": "obstetrics-referral",
+      "rules": "A30",
+      "owner": "Pulse",
+      "why": "Obstetric referral code.",
+      "url": "https://even.in/fhir/ValueSet/obstetrics-referral"
     }
   ]
 }

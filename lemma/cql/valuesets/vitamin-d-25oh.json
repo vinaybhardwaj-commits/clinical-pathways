@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/vitamin-d-25oh",
+  "version": "0.4.0",
+  "name": "VitaminD25oh",
+  "title": "25-Hydroxyvitamin D",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC 62292-8 from kg.concepts; 14635-7 and 1989-3 INFERRED. Unit ng/mL; the adapter must convert nmol/L (divide by 2.496).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "62292-8",
+            "display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "14635-7",
+            "display": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma (older code)"
+          },
+          {
+            "code": "1989-3",
+            "display": "25-Hydroxyvitamin D3 [Mass/volume] in Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  }
+}

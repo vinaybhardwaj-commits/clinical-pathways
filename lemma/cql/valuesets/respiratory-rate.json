@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/respiratory-rate",
+  "version": "0.4.0",
+  "name": "RespiratoryRate",
+  "title": "Respiratory Rate",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC 9279-1 from kg.concepts. Pulse does not hold a respiratory rate today (CANDIDATES.md); the arm that uses it stays dormant until the adapter sends it.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "9279-1",
+            "display": "Respiratory rate"
+          }
+        ]
+      }
+    ]
+  }
+}

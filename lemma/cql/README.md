@@ -1,6 +1,6 @@
-# Lemma rulebook in CQL (v0.3.2)
+# Lemma rulebook in CQL (v0.4.0)
 
-`LemmaRules-v0.3.2.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1) plus the knowledge-graph-backed rules C1-C5 and C7-C16, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
+`LemmaRules-v0.4.0.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
 ## Keep the plain-language rulebook in step (standing rule, 18 Dec 2026)
 
@@ -9,10 +9,10 @@ Every change to `lemma/cql` ships with the matching edit to the Claude Docs page
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
-  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.3.2.cql > LemmaRules-v0.3.2.elm.json`.
-  Result on 18 Dec 2026: 0 errors, 2 warnings (identifier hiding), 260 definitions.
-- Test: `cd test-harness && npm install && node run_tests.js` (74 synthetic FHIR R4 patients, cql-execution 3.x): 74/74 pass. `node probes_refute_v031.js` re-runs the 18 refuter probes.
-- Value sets: `valuesets/*.json` (69 FHIR R4 ValueSets; `pharmacy_and_pulse_todo.json` lists the 36 Pulse and pharmacy still owe). Built by `export_valuesets.py` from the clinical_pathways terminology.
+  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.0.cql > LemmaRules-v0.4.0.elm.json`.
+  Result on 18 Dec 2026 (v0.4.0): 0 errors, 3 warnings (identifier hiding), 380 definitions.
+- Test: `cd test-harness && npm install && node run_tests.js` (191 synthetic FHIR R4 patients, cql-execution 3.x): 191/191 pass (74 from v0.3.2 plus 117 for v0.4.0). `node probes_refute_v031.js` re-runs the 18 refuter probes.
+- Value sets: `valuesets/*.json` (106 FHIR R4 ValueSets; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
 
 ## v0.3.1 changes (18 Dec 2026)
 
@@ -30,3 +30,14 @@ Review findings F1-F7 and refuter defects D1-D13 fixed:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14.
 - Q2: after MI, the beta-blocker check applies only with reduced heart function (HFrEF).
 - Q3: an improving HbA1c no longer suppresses the SGLT2 nudge (C9).
+
+## v0.4.0 changes (18 Dec 2026): first acute-care batch
+
+New rules (tiers and subsumption in `RANKER_AND_SUPPRESSION_SPEC.md`): RA1 dengue warning signs, RA2 NSAID or aspirin above 150 mg in dengue, RA3 dengue admission-range findings, RA4 febrile infant, RA8 CRB65, RA9 spine red flags (A9 merged with A12), RA16 animal bite, RA17 dyspepsia alarm signs, RA21 headache red flags, RA24 urine culture, RA25 nitrofurantoin, RA30 pregnancy danger signs, RA31a and RA31b vitamin D, RA6 oral steroid for cough, RA34 levothyroxine start, RA37 isotretinoin or acitretin. A7 (acute sinusitis) and A18 (acute diarrhoea) are new arms of 1j. Lemma fallback lists for 1b: `unsafe-pregnancy.json` (A28 drugs) and `avoid-under-18.json` (loperamide); even-ddi owns the production lists.
+
+Changes to existing rules and sets:
+- C15: the age red flag moved from over 50 to over 55 (V ruling 7).
+- `viral-urti`: 66 bacterial SNOMED members removed (list below), so 1j no longer fires on a bacterial diagnosis.
+- 1j: `R1j Fires` is now the OR of three arms (viral, sinusitis, diarrhoea); the viral arm is unchanged.
+
+Removed from `viral-urti` (SNOMED code, term): the list is in the commit message and in `valuesets/viral-urti.json` history; the families are streptococcal, staphylococcal, pneumococcal, Haemophilus and Gram-negative infections, suppurative pharyngitis, tonsillitis and laryngitis, Vincent's, fusobacterial, diphtheria, tuberculosis, syphilis, gonorrhoea, chlamydial, mycoplasmal and meningococcal pharyngitis, actinomycosis, rhinoscleroma, yaws, and "bacterial" upper respiratory infection, tonsillitis, sinusitis and epiglottitis. Fungal, parasitic and furuncle members were left in (outside the brief).

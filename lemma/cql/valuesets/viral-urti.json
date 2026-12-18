@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/viral-urti",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "ViralUrti",
   "title": "Viral URTI",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for J00, J06, J20; SNOMED CT root(s) 54150009, 82272006 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 23.",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for J00, J06, J20; SNOMED CT root(s) 54150009, 82272006 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 23. v0.4.0: bacterial SNOMED members removed (66), so 1j no longer fires on a bacterial diagnosis; list in the v0.4.0 notes in README.md.",
   "compose": {
     "include": [
       {
@@ -84,28 +84,12 @@
             "display": "Recurrent infection of upper and lower respiratory tract"
           },
           {
-            "code": "1010246006",
-            "display": "Recurrent infection of upper respiratory tract caused by bacteria"
-          },
-          {
             "code": "1010271009",
             "display": "Recurrent sinopulmonary infection"
           },
           {
-            "code": "10345003",
-            "display": "Primary syphilis of tonsils"
-          },
-          {
-            "code": "10351008",
-            "display": "Suppurative tonsillitis"
-          },
-          {
             "code": "104041000119108",
             "display": "Fungal sinusitis"
-          },
-          {
-            "code": "10629231000119109",
-            "display": "Recurrent acute streptococcal tonsillitis"
           },
           {
             "code": "10685111000119102",
@@ -114,18 +98,6 @@
           {
             "code": "10809006",
             "display": "Parainfluenza virus laryngotracheitis"
-          },
-          {
-            "code": "1090211000119102",
-            "display": "Pharyngeal diphtheria"
-          },
-          {
-            "code": "111816002",
-            "display": "Pneumococcal tonsillitis"
-          },
-          {
-            "code": "11461005",
-            "display": "Staphylococcal tonsillitis"
           },
           {
             "code": "1163523005",
@@ -140,10 +112,6 @@
             "display": "Candidiasis of oropharynx"
           },
           {
-            "code": "1296672005",
-            "display": "Acute streptococcal pharyngitis"
-          },
-          {
             "code": "142941000119109",
             "display": "Upper respiratory tract infection caused by Influenza A virus subtype H1N1"
           },
@@ -152,28 +120,12 @@
             "display": "Viral pharyngitis"
           },
           {
-            "code": "15682004",
-            "display": "Anterior nasal diphtheria"
-          },
-          {
-            "code": "186199002",
-            "display": "Tuberculosis of larynx, trachea and bronchus, confirmed bacteriologically and histologically"
-          },
-          {
-            "code": "186357007",
-            "display": "Streptococcal sore throat with scarlatina"
-          },
-          {
             "code": "186659004",
             "display": "Herpangina"
           },
           {
             "code": "186675001",
             "display": "Viral pharyngoconjunctivitis"
-          },
-          {
-            "code": "186963008",
-            "display": "Vincent's angina"
           },
           {
             "code": "187084006",
@@ -188,48 +140,12 @@
             "display": "Nasopharyngeal myiasis"
           },
           {
-            "code": "195658003",
-            "display": "Acute bacterial pharyngitis"
-          },
-          {
-            "code": "195659006",
-            "display": "Acute pneumococcal pharyngitis"
-          },
-          {
-            "code": "195660001",
-            "display": "Acute staphylococcal pharyngitis"
-          },
-          {
             "code": "195662009",
             "display": "Acute viral pharyngitis"
           },
           {
-            "code": "195671000",
-            "display": "Acute bacterial tonsillitis"
-          },
-          {
-            "code": "195672007",
-            "display": "Acute pneumococcal tonsillitis"
-          },
-          {
-            "code": "195673002",
-            "display": "Acute staphylococcal tonsillitis"
-          },
-          {
             "code": "195676005",
             "display": "Acute viral tonsillitis"
-          },
-          {
-            "code": "195684009",
-            "display": "Acute laryngitis caused by Haemophilus influenzae"
-          },
-          {
-            "code": "195685005",
-            "display": "Acute pneumococcal laryngitis"
-          },
-          {
-            "code": "195686006",
-            "display": "Acute suppurative laryngitis"
           },
           {
             "code": "195708003",
@@ -248,14 +164,6 @@
             "display": "Influenza with pharyngitis"
           },
           {
-            "code": "21060003",
-            "display": "Acute bacterial epiglottitis"
-          },
-          {
-            "code": "232367004",
-            "display": "Nasal syphilis"
-          },
-          {
             "code": "232399005",
             "display": "Acute herpes simplex pharyngitis"
           },
@@ -268,14 +176,6 @@
             "display": "Glandular fever pharyngitis"
           },
           {
-            "code": "232402006",
-            "display": "Meningococcal pharyngitis"
-          },
-          {
-            "code": "232403001",
-            "display": "Chlamydial pharyngitis"
-          },
-          {
             "code": "232404007",
             "display": "Acute pharyngeal candidiasis"
           },
@@ -284,20 +184,12 @@
             "display": "Chronic pharyngeal candidiasis"
           },
           {
-            "code": "232417005",
-            "display": "Vincent's tonsillitis"
-          },
-          {
             "code": "232418000",
             "display": "Acute infection of tonsillar remnant"
           },
           {
             "code": "232434002",
             "display": "Chronic fungal laryngitis"
-          },
-          {
-            "code": "240444009",
-            "display": "Fusobacterial necrotizing tonsillitis"
           },
           {
             "code": "240547000",
@@ -312,24 +204,8 @@
             "display": "Classical histoplasmosis nasal ulceration"
           },
           {
-            "code": "24078009",
-            "display": "Gangosa of yaws"
-          },
-          {
-            "code": "25831001",
-            "display": "Tuberculosis of nasal septum"
-          },
-          {
             "code": "26941000119100",
             "display": "Infection of larynx"
-          },
-          {
-            "code": "275376007",
-            "display": "Congenital syphilitic chronic coryza"
-          },
-          {
-            "code": "276700005",
-            "display": "Congenital syphilitic rhinitis"
           },
           {
             "code": "281794004",
@@ -338,10 +214,6 @@
           {
             "code": "301824001",
             "display": "Acute viral laryngotracheitis"
-          },
-          {
-            "code": "312118003",
-            "display": "Bacterial upper respiratory infection"
           },
           {
             "code": "312422001",
@@ -364,14 +236,6 @@
             "display": "Upper respiratory tract infection caused by Influenza A virus"
           },
           {
-            "code": "32904004",
-            "display": "Pneumococcal laryngitis"
-          },
-          {
-            "code": "3419005",
-            "display": "Faucial diphtheria"
-          },
-          {
             "code": "35377009",
             "display": "Parainfluenza virus laryngotracheobronchitis"
           },
@@ -380,32 +244,12 @@
             "display": "Enteroviral lymphonodular pharyngitis"
           },
           {
-            "code": "41048006",
-            "display": "Haemophilus influenzae laryngitis"
-          },
-          {
             "code": "414304001",
             "display": "Furuncle of nasal cavity"
           },
           {
-            "code": "415724006",
-            "display": "Tonsillitis caused by Gram negative bacteria"
-          },
-          {
-            "code": "41582007",
-            "display": "Streptococcal tonsillitis"
-          },
-          {
             "code": "420706008",
             "display": "Nasopharyngeal fascioliasis"
-          },
-          {
-            "code": "4225003",
-            "display": "Tuberculosis of nose"
-          },
-          {
-            "code": "424327005",
-            "display": "Tonsillar actinomycosis"
           },
           {
             "code": "429427008",
@@ -418,10 +262,6 @@
           {
             "code": "43692000",
             "display": "Influenzal acute upper respiratory infection"
-          },
-          {
-            "code": "43878008",
-            "display": "Streptococcal sore throat"
           },
           {
             "code": "441551009",
@@ -440,28 +280,8 @@
             "display": "Acute infective adenoiditis"
           },
           {
-            "code": "446594000",
-            "display": "Infection of pharynx caused by Chlamydia trachomatis"
-          },
-          {
-            "code": "446753005",
-            "display": "Tuberculosis of oropharynx"
-          },
-          {
-            "code": "50215002",
-            "display": "Laryngeal diphtheria"
-          },
-          {
             "code": "51209006",
             "display": "Viral tonsillitis"
-          },
-          {
-            "code": "51960003",
-            "display": "Secondary syphilis of pharynx"
-          },
-          {
-            "code": "52721006",
-            "display": "Tuberculosis of nasal sinus"
           },
           {
             "code": "54150009",
@@ -472,40 +292,12 @@
             "display": "Acute upper respiratory infection"
           },
           {
-            "code": "55419007",
-            "display": "Tuberculosis of glottis"
-          },
-          {
-            "code": "56498009",
-            "display": "Tuberculosis of nasopharynx"
-          },
-          {
-            "code": "58031004",
-            "display": "Suppurative pharyngitis"
-          },
-          {
-            "code": "58576005",
-            "display": "Haemophilus influenzae epiglottitis"
-          },
-          {
             "code": "59221008",
             "display": "Parainfluenza virus rhinopharyngitis"
           },
           {
             "code": "602893011000119101",
             "display": "Acute nasopharyngitis caused by respiratory syncytial virus"
-          },
-          {
-            "code": "70341005",
-            "display": "Tuberculous laryngitis"
-          },
-          {
-            "code": "703468005",
-            "display": "Bacterial tonsillitis"
-          },
-          {
-            "code": "703470001",
-            "display": "Bacterial sinusitis"
           },
           {
             "code": "70385007",
@@ -544,24 +336,12 @@
             "display": "Pharyngotonsillitis caused by Human herpes simplex virus"
           },
           {
-            "code": "721741006",
-            "display": "Sinusitis caused by Streptococcus pneumoniae"
-          },
-          {
-            "code": "721755003",
-            "display": "Sinusitis caused by Haemophilus influenzae"
-          },
-          {
             "code": "72204002",
             "display": "Respiratory syncytial virus laryngotracheobronchitis"
           },
           {
             "code": "72369006",
             "display": "Nasopharyngeal linguatulosis"
-          },
-          {
-            "code": "72409005",
-            "display": "Rhinoscleroma"
           },
           {
             "code": "725916003",
@@ -576,26 +356,6 @@
             "display": "Chronic aspergillosis of paranasal sinus"
           },
           {
-            "code": "73414003",
-            "display": "Haemophilus influenzae laryngotracheobronchitis"
-          },
-          {
-            "code": "74372003",
-            "display": "Gonorrhea of pharynx"
-          },
-          {
-            "code": "75498004",
-            "display": "Acute bacterial sinusitis"
-          },
-          {
-            "code": "75589004",
-            "display": "Nasopharyngeal diphtheria"
-          },
-          {
-            "code": "76651006",
-            "display": "Pneumococcal pharyngitis"
-          },
-          {
             "code": "78430008",
             "display": "Adenoviral pharyngitis"
           },
@@ -608,14 +368,6 @@
             "display": "Parainfluenza virus pharyngitis"
           },
           {
-            "code": "81339006",
-            "display": "Secondary syphilis of tonsil"
-          },
-          {
-            "code": "82228008",
-            "display": "Staphylococcal pharyngitis"
-          },
-          {
             "code": "82272006",
             "display": "Common cold"
           },
@@ -624,16 +376,8 @@
             "display": "Carbuncle of nasal septum"
           },
           {
-            "code": "82690000",
-            "display": "Suppurative laryngitis"
-          },
-          {
             "code": "8442000",
             "display": "Purulent rhinitis"
-          },
-          {
-            "code": "85083002",
-            "display": "Streptococcal laryngitis"
           },
           {
             "code": "85832003",
@@ -644,16 +388,8 @@
             "display": "Acute upper respiratory infection caused by respiratory syncytial virus"
           },
           {
-            "code": "92971000087109",
-            "display": "Pharyngitis caused by Streptococcus pyogenes"
-          },
-          {
             "code": "9312005",
             "display": "Necrotic rhinitis"
-          },
-          {
-            "code": "95885008",
-            "display": "Mycoplasmal pharyngitis"
           }
         ]
       }

@@ -1,0 +1,69 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/animal-bite",
+  "version": "0.4.0",
+  "name": "AnimalBite",
+  "title": "Animal Bite Or Rabies Exposure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM W54, W55, T14.1, Z20.3 (A16). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "W54",
+            "display": "Bitten or struck by dog"
+          },
+          {
+            "code": "W54.0",
+            "display": "Bitten by dog"
+          },
+          {
+            "code": "W54.0XXA",
+            "display": "Bitten by dog, initial encounter"
+          },
+          {
+            "code": "W54.0XXD",
+            "display": "Bitten by dog, subsequent encounter"
+          },
+          {
+            "code": "W54.1",
+            "display": "Struck by dog"
+          },
+          {
+            "code": "W55",
+            "display": "Contact with other mammals"
+          },
+          {
+            "code": "W55.0",
+            "display": "Contact with cat"
+          },
+          {
+            "code": "W55.01XA",
+            "display": "Bitten by cat, initial encounter"
+          },
+          {
+            "code": "W55.81XA",
+            "display": "Bitten by other mammal, initial encounter"
+          },
+          {
+            "code": "W55.89XA",
+            "display": "Other contact with other mammals, initial encounter"
+          },
+          {
+            "code": "T14.1",
+            "display": "Open wound of unspecified body region"
+          },
+          {
+            "code": "Z20.3",
+            "display": "Contact with and (suspected) exposure to rabies"
+          }
+        ]
+      }
+    ]
+  }
+}

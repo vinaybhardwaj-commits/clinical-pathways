@@ -1,0 +1,41 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/sterilisation-hysterectomy",
+  "version": "0.4.0",
+  "name": "SterilisationHysterectomy",
+  "title": "Sterilisation Or Hysterectomy",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM Z90.71x, Z98.51, Z30.2 (A37 suppression). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "Z90.710",
+            "display": "Acquired absence of both cervix and uterus"
+          },
+          {
+            "code": "Z90.711",
+            "display": "Acquired absence of uterus with remaining cervical stump"
+          },
+          {
+            "code": "Z90.712",
+            "display": "Acquired absence of cervix with remaining uterus"
+          },
+          {
+            "code": "Z98.51",
+            "display": "Tubal ligation status"
+          },
+          {
+            "code": "Z30.2",
+            "display": "Encounter for sterilization"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.3.0.elm.json
- * Loads all 68 exported FHIR R4 ValueSets from ../valuesets/ plus test stubs
+ * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.0.elm.json
+ * Loads all exported FHIR R4 ValueSets (68 from v0.3.0, 37 new and 2 fallback lists in v0.4.0) from ../valuesets/ plus test stubs
  * for pharmacy/Pulse-owned ValueSets in pharmacy_and_pulse_todo.json.
  */
 const fs = require("fs");
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.3.2.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.0.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });
@@ -861,5 +861,487 @@ test("Noise Band BP: 2 readings at 143/84 fire 5b (ranker checks Within Noise Ba
   makeBP("p-noise-in", 143, 84),
   makeBP("p-noise-in", 142, 82),
 ], { "R5b Fires": true });
+
+// ============================================================================
+// v0.4.0 ACUTE-CARE BATCH (18 Dec 2026): A1 A2 A3 A4 A6 A7 A8 A9 A16 A17 A18 A21 A24 A25 A30 A31 A34 A37,
+// 1b fallback lists, C15 at age 55, viral-urti clean-up
+// ============================================================================
+function birthDaysAgo(n) {
+  const d = new Date("2026-12-18T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+function draft(pid, coding, opts) {
+  return makeMedReq(pid, coding, Object.assign({ status: "draft", authoredOn: TODAY_IN_CONSULT }, opts || {}));
+}
+function weekly(med) {
+  med.dosageInstruction[0].timing = { repeat: { frequency: 1, period: 1, periodUnit: "wk" } };
+  return med;
+}
+function dxToday(pid, coding) {
+  return makeCondition(pid, coding, { recordedDate: TODAY_IN_CONSULT });
+}
+function makeLMP(pid, daysAgo) {
+  return {
+    resourceType: "Observation",
+    id: nextId("lmp"),
+    status: "final",
+    code: { coding: [{ system: "http://loinc.org", code: "8665-2", display: "Last menstrual period start date" }] },
+    subject: { reference: "Patient/" + pid },
+    issued: isoDaysAgo(1),
+    valueDateTime: isoDaysAgo(daysAgo),
+  };
+}
+const today = (extra) => Object.assign({ issued: TODAY_IN_CONSULT }, extra || {});
+
+const DENGUE_DX = vsCode("dengue");
+const DENGUE_NS1 = vsCode("dengue-test", /NS1 Ag \[Presence\]/);
+const PLATELETS = vsCode("platelets", /26515|Platelets \[#\/volume\] in Blood$/);
+const HCT = vsCode("haematocrit", /Hematocrit/);
+const AST = vsCode("ast-alt", /^Aspartate aminotransferase \[Enzymatic/);
+const ALT = vsCode("ast-alt", /^Alanine aminotransferase \[Enzymatic/);
+const TEMP = vsCode("body-temperature");
+const SPO2 = vsCode("spo2", /Pulse oximetry$/);
+const TSH_CODE = vsCode("tsh", /Thyrotropin \[Units\/volume\] in Serum or Plasma$/);
+const VITD_LAB = vsCode("vitamin-d-25oh", /^25-Hydroxyvitamin D3\+25-Hydroxyvitamin D2 \[Mass\/volume\] in Serum or Plasma$/);
+const PREG_TEST = vsCode("pregnancy-test", /Urine/);
+const URINE_CULTURE = vsCode("urine-culture");
+const FEVER_DX = vsCode("fever-dx", /Fever, unspecified/);
+const SINUSITIS_DX = vsCode("acute-sinusitis", /^Acute sinusitis unspecified$|unspecified$/);
+const DIARRHOEA_DX = vsCode("diarrhoea-acute", /Infectious gastroenteritis/);
+const SPINE_DX = vsCode("spine-pain", /^Low back pain$/);
+const BITE_DX = vsCode("animal-bite", /^Bitten by dog$/);
+const PNEUMONIA_DX = vsCode("pneumonia", /Pneumonia, unspecified organism$/);
+const UTI_DX = vsCode("uti", /Urinary tract infection, site not specified/);
+const HEADACHE_DX = vsCode("headache-dx", /^Headache, unspecified$/);
+const MIGRAINE_DX = vsCode("migraine", /Migraine, unspecified$/);
+const COUGH_DX = vsCode("acute-cough-bronchitis", /^Cough, unspecified$/);
+const ASTHMA_DX = vsCode("chronic-lung-disease", /^Asthma/);
+const HYPOTHYROID_DX = vsCode("hypothyroidism", /Hypothyroidism, unspecified/);
+const HYSTERECTOMY_DX = vsCode("sterilisation-hysterectomy", /both cervix and uterus/);
+const PREGNANT_DX = vsCode("pregnancy", /Encounter for supervision|pregnan/i);
+const IBUPROFEN = vsCode("nsaid-systemic", /^ibuprofen$/);
+const ASPIRIN = vsCode("aspirin");
+const AMOXICILLIN = vsCode("antibiotic-systemic", /^amoxicillin$/);
+const NITROFURANTOIN = vsCode("nitrofurantoin");
+const ISOTRETINOIN = vsCode("retinoid-oral", /isotretinoin/);
+const LEVOTHYROXINE = vsCode("levothyroxine");
+const VITAMIN_D = vsCode("vitamin-d", /^vitamin D3$/);
+const PREDNISOLONE = vsCode("corticosteroid-oral", /prednisolone/);
+const RABIES_RIG = vsCode("rabies-prophylaxis");
+const PRIMAQUINE = vsCode("unsafe-pregnancy", /primaquine/);
+const LOPERAMIDE = vsCode("avoid-under-18", /loperamide/);
+const ADMISSION = vsCode("inpatient-admission");
+const ER_REF = vsCode("emergency-referral");
+const SPINE_ORDER = vsCode("spine-imaging-or-specialist");
+const HEAD_ORDER = vsCode("head-imaging-or-neurology");
+const OBS_REF = vsCode("obstetrics-referral");
+const GI_REF = vsCode("gastroenterology");
+const SINUS_FEATURES = vsCode("sinusitis-bacterial-features");
+const VIRAL_J069 = vsCode("viral-urti", /Acute upper respiratory infection, unspecified/);
+
+// ---------- A1 ----------
+test("RA1 positive: dengue diagnosis today", [
+  makePatient("p-a1-pos"), dxToday("p-a1-pos", DENGUE_DX),
+], { "RA1 Fires": true, "RA1 Suppressed": false, "RA1 Eligible": true, "RA1 Covered By Record": false });
+test("RA1 positive on a positive NS1 within 14 days, no dengue diagnosis today", [
+  makePatient("p-a1-ns1"), makeObs("p-a1-ns1", DENGUE_NS1, 1, { interpretation: "POS", issued: isoDaysAgo(3) }),
+], { "Dengue Positive Test 14d": true, "RA1 Fires": true });
+test("RA1 negative: dengue diagnosis recorded 30 days ago, no test", [
+  makePatient("p-a1-neg"), makeCondition("p-a1-neg", DENGUE_DX, { recordedDate: isoDaysAgo(30) }),
+], { "RA1 Fires": false });
+test("RA1 negative: NS1 negative result is not a trigger", [
+  makePatient("p-a1-negtest"), makeObs("p-a1-negtest", DENGUE_NS1, 0, { interpretation: "NEG", issued: isoDaysAgo(3) }),
+], { "RA1 Fires": false });
+test("RA1 suppressed: palliative flag", [
+  makePatient("p-a1-sup"), dxToday("p-a1-sup", DENGUE_DX), makeCondition("p-a1-sup", PALLIATIVE_DX),
+], { "RA1 Fires": true, "RA1 Suppressed": true, "RA1 Eligible": false });
+test("RA1 covered: admission ordered today", [
+  makePatient("p-a1-cov"), dxToday("p-a1-cov", DENGUE_DX), makeServiceReq("p-a1-cov", ADMISSION),
+], { "RA1 Eligible": true, "RA1 Covered By Record": true });
+
+// ---------- A2 (V ruling 5) ----------
+test("RA2 positive: dengue + ibuprofen in the draft, age 30", [
+  makePatient("p-a2-pos", { birthDate: "1996-01-01" }), dxToday("p-a2-pos", DENGUE_DX), draft("p-a2-pos", IBUPROFEN, { doseValue: 400 }),
+], { "RA2 Fires": true, "RA2 Suppressed": false, "RA2 Eligible": true, "R1c Fires": false });
+test("RA2 positive: dengue + aspirin 325 mg", [
+  makePatient("p-a2-asa"), dxToday("p-a2-asa", DENGUE_DX), draft("p-a2-asa", ASPIRIN, { doseValue: 325 }),
+], { "RA2 Fires": true });
+test("RA2 negative (V ruling 5): dengue + aspirin 75 mg does not count", [
+  makePatient("p-a2-low"), dxToday("p-a2-low", DENGUE_DX), draft("p-a2-low", ASPIRIN, { doseValue: 75 }),
+], { "RA2 Fires": false });
+test("RA2 negative: NSAID without dengue", [
+  makePatient("p-a2-nodx", { birthDate: "1996-01-01" }), draft("p-a2-nodx", IBUPROFEN, { doseValue: 400 }),
+], { "RA2 Fires": false });
+test("RA2 resolved: dengue, NSAID not in the draft (covered by the drug leaving)", [
+  makePatient("p-a2-cov"), dxToday("p-a2-cov", DENGUE_DX),
+], { "RA2 Fires": false, "RA2 Covered By Record": false });
+
+// ---------- A3 (V rulings 3 and 4) ----------
+test("RA3 positive: dengue + platelets 40,000 today", [
+  makePatient("p-a3-plt", { birthDate: "1996-01-01" }), dxToday("p-a3-plt", DENGUE_DX), makeObs("p-a3-plt", PLATELETS, 40000, { unit: "/uL", issued: isoDaysAgo(0.5) }),
+], { "RA3 Low Platelets": true, "RA3 Fires": true, "RA3 Eligible": true, "RA3 Covered By Record": false });
+test("RA3 positive: platelets 45 (thousands per microlitre)", [
+  makePatient("p-a3-plt45", { birthDate: "1996-01-01" }), dxToday("p-a3-plt45", DENGUE_DX), makeObs("p-a3-plt45", PLATELETS, 45, { unit: "10*3/uL", issued: isoDaysAgo(0.5) }),
+], { "RA3 Low Platelets": true, "RA3 Fires": true });
+test("RA3 boundary (V ruling 4): platelets exactly 50,000 do not fire, and a fall alone does not", [
+  makePatient("p-a3-plt50", { birthDate: "1996-01-01" }), dxToday("p-a3-plt50", DENGUE_DX),
+  makeObs("p-a3-plt50", PLATELETS, 120000, { unit: "/uL", issued: isoDaysAgo(1.5) }), makeObs("p-a3-plt50", PLATELETS, 50000, { unit: "/uL", issued: isoDaysAgo(0.5) }),
+], { "RA3 Low Platelets": false, "RA3 Fires": false });
+test("RA3 positive (V ruling 3): AST 600", [
+  makePatient("p-a3-ast", { birthDate: "1996-01-01" }), dxToday("p-a3-ast", DENGUE_DX), makeObs("p-a3-ast", AST, 600, { unit: "U/L", issued: isoDaysAgo(0.5) }),
+], { "RA3 High Liver Enzymes": true, "RA3 Fires": true });
+test("RA3 positive (V ruling 3): ALT 700", [
+  makePatient("p-a3-alt", { birthDate: "1996-01-01" }), dxToday("p-a3-alt", DENGUE_DX), makeObs("p-a3-alt", ALT, 700, { unit: "U/L", issued: isoDaysAgo(0.5) }),
+], { "RA3 High Liver Enzymes": true, "RA3 Fires": true });
+test("RA3 boundary (V ruling 3): AST exactly 500 does not fire", [
+  makePatient("p-a3-ast500", { birthDate: "1996-01-01" }), dxToday("p-a3-ast500", DENGUE_DX), makeObs("p-a3-ast500", AST, 500, { unit: "U/L", issued: isoDaysAgo(0.5) }),
+], { "RA3 High Liver Enzymes": false, "RA3 Fires": false });
+test("RA3 positive: haematocrit 43 in a woman (cut-off 41)", [
+  makePatient("p-a3-hctf", { gender: "female", birthDate: "1996-01-01" }), dxToday("p-a3-hctf", DENGUE_DX), makeObs("p-a3-hctf", HCT, 43, { unit: "%", issued: isoDaysAgo(0.5) }),
+], { "RA3 High Haematocrit": true, "RA3 Fires": true });
+test("RA3 negative: haematocrit 43 in a man (cut-off 45)", [
+  makePatient("p-a3-hctm", { gender: "male", birthDate: "1996-01-01" }), dxToday("p-a3-hctm", DENGUE_DX), makeObs("p-a3-hctm", HCT, 43, { unit: "%", issued: isoDaysAgo(0.5) }),
+], { "RA3 High Haematocrit": false, "RA3 Fires": false });
+test("RA3 positive: special category, age 65 with hypertension", [
+  makePatient("p-a3-spc", { birthDate: "1961-01-01" }), dxToday("p-a3-spc", DENGUE_DX), makeCondition("p-a3-spc", HTN_DX),
+], { "RA3 Special Category": true, "RA3 Fires": true });
+test("RA3 negative: dengue with normal labs, healthy 30-year-old", [
+  makePatient("p-a3-neg", { birthDate: "1996-01-01" }), dxToday("p-a3-neg", DENGUE_DX), makeObs("p-a3-neg", PLATELETS, 150000, { unit: "/uL", issued: isoDaysAgo(0.5) }),
+], { "RA3 Fires": false });
+test("RA3 negative: platelets 30,000 from 5 days ago are outside the 48 hour window", [
+  makePatient("p-a3-old", { birthDate: "1996-01-01" }), dxToday("p-a3-old", DENGUE_DX), makeObs("p-a3-old", PLATELETS, 30000, { unit: "/uL", issued: isoDaysAgo(5) }),
+], { "RA3 Fires": false });
+test("RA3 suppressed: palliative flag", [
+  makePatient("p-a3-sup", { birthDate: "1996-01-01" }), dxToday("p-a3-sup", DENGUE_DX), makeCondition("p-a3-sup", PALLIATIVE_DX),
+  makeObs("p-a3-sup", PLATELETS, 40000, { unit: "/uL", issued: isoDaysAgo(0.5) }),
+], { "RA3 Fires": true, "RA3 Suppressed": true, "RA3 Eligible": false });
+test("RA3 covered: emergency referral today", [
+  makePatient("p-a3-cov", { birthDate: "1996-01-01" }), dxToday("p-a3-cov", DENGUE_DX), makeObs("p-a3-cov", PLATELETS, 40000, { unit: "/uL", issued: isoDaysAgo(0.5) }),
+  makeServiceReq("p-a3-cov", ER_REF),
+], { "RA3 Eligible": true, "RA3 Covered By Record": true });
+
+// ---------- A4 (V ruling 6) ----------
+test("RA4 positive: 10-day-old with a fever diagnosis today (admission band)", [
+  makePatient("p-a4-neo", { birthDate: birthDaysAgo(10) }), dxToday("p-a4-neo", FEVER_DX),
+], { "Age In Days": 10, "RA4 Neonate": true, "RA4 Young Infant": false, "RA4 Fires": true, "RA4 Eligible": true, "RA4 Covered By Record": false });
+test("RA4 boundary: 28 days is the admission band", [
+  makePatient("p-a4-28", { birthDate: birthDaysAgo(28) }), dxToday("p-a4-28", FEVER_DX),
+], { "RA4 Neonate": true, "RA4 Young Infant": false, "RA4 Fires": true });
+test("RA4 boundary: 29 days is the same-day assessment band", [
+  makePatient("p-a4-29", { birthDate: birthDaysAgo(29) }), dxToday("p-a4-29", FEVER_DX),
+], { "RA4 Neonate": false, "RA4 Young Infant": true, "RA4 Fires": true });
+test("RA4 positive: 60-day-old with a temperature of 38.5 C and no diagnosis", [
+  makePatient("p-a4-60", { birthDate: birthDaysAgo(60) }), makeObs("p-a4-60", TEMP, 38.5, today({ unit: "Cel" })),
+], { "RA4 Young Infant": true, "Fever Recorded Today": true, "RA4 Fires": true });
+test("RA4 negative: 91 days is out of range", [
+  makePatient("p-a4-91", { birthDate: birthDaysAgo(91) }), dxToday("p-a4-91", FEVER_DX),
+], { "RA4 Fires": false });
+test("RA4 negative: 20-day-old with no fever", [
+  makePatient("p-a4-nofever", { birthDate: birthDaysAgo(20) }), makeObs("p-a4-nofever", TEMP, 36.9, today({ unit: "Cel" })),
+], { "RA4 Fires": false });
+test("RA4 covered: emergency referral today", [
+  makePatient("p-a4-cov", { birthDate: birthDaysAgo(45) }), dxToday("p-a4-cov", FEVER_DX), makeServiceReq("p-a4-cov", ER_REF),
+], { "RA4 Eligible": true, "RA4 Covered By Record": true });
+
+// ---------- A7 and A18: 1j extensions ----------
+test("1j regression: viral URTI diagnosis + antibiotic still fires", [
+  makePatient("p-1j-reg"), dxToday("p-1j-reg", VIRAL_J069), draft("p-1j-reg", AMOXICILLIN),
+], { "R1j Fires": true });
+test("1j A7 positive: acute sinusitis + antibiotic", [
+  makePatient("p-1j-sin"), dxToday("p-1j-sin", SINUSITIS_DX), draft("p-1j-sin", AMOXICILLIN),
+], { "R1j Sinusitis Arm": true, "R1j Fires": true });
+test("1j A7 exempt: a bacterial feature is recorded", [
+  makePatient("p-1j-sin-ex"), dxToday("p-1j-sin-ex", SINUSITIS_DX), draft("p-1j-sin-ex", AMOXICILLIN),
+  makeObs("p-1j-sin-ex", SINUS_FEATURES, 1, today()),
+], { "R1j Sinusitis Exempt": true, "R1j Sinusitis Arm": false, "R1j Fires": false });
+test("1j A7 covered: antibiotic not in the draft", [
+  makePatient("p-1j-sin-cov"), dxToday("p-1j-sin-cov", SINUSITIS_DX),
+], { "R1j Fires": false });
+test("1j A18 positive: acute diarrhoea + antibiotic, no fever recorded", [
+  makePatient("p-1j-dia"), dxToday("p-1j-dia", DIARRHOEA_DX), draft("p-1j-dia", AMOXICILLIN),
+], { "R1j Diarrhoea Arm": true, "R1j Fires": true });
+test("1j A18 exempt: temperature 38.6 C recorded today", [
+  makePatient("p-1j-dia-ex"), dxToday("p-1j-dia-ex", DIARRHOEA_DX), draft("p-1j-dia-ex", AMOXICILLIN), makeObs("p-1j-dia-ex", TEMP, 38.6, today({ unit: "Cel" })),
+], { "R1j Diarrhoea Exempt": true, "R1j Fires": false });
+test("1j A18 exempt: temperature 101.5 F recorded today is read as Fahrenheit", [
+  makePatient("p-1j-dia-f"), dxToday("p-1j-dia-f", DIARRHOEA_DX), draft("p-1j-dia-f", AMOXICILLIN), makeObs("p-1j-dia-f", TEMP, 101.5, today({ unit: "[degF]" })),
+], { "R1j Diarrhoea Exempt": true, "R1j Fires": false });
+test("1j viral-urti clean-up: suppurative tonsillitis (SNOMED 10351008) no longer counts as viral", [
+  makePatient("p-1j-bact1"), dxToday("p-1j-bact1", { system: "http://snomed.info/sct", code: "10351008", display: "Suppurative tonsillitis" }), draft("p-1j-bact1", AMOXICILLIN),
+], { "R1j Viral Diagnosis Today": false, "R1j Fires": false });
+test("1j viral-urti clean-up: acute bacterial pharyngitis (195658003) no longer counts as viral", [
+  makePatient("p-1j-bact2"), dxToday("p-1j-bact2", { system: "http://snomed.info/sct", code: "195658003", display: "Acute bacterial pharyngitis" }), draft("p-1j-bact2", AMOXICILLIN),
+], { "R1j Viral Diagnosis Today": false, "R1j Fires": false });
+test("1j viral-urti clean-up: pneumococcal tonsillitis (111816002) no longer counts as viral", [
+  makePatient("p-1j-bact3"), dxToday("p-1j-bact3", { system: "http://snomed.info/sct", code: "111816002", display: "Pneumococcal tonsillitis" }), draft("p-1j-bact3", AMOXICILLIN),
+], { "R1j Viral Diagnosis Today": false, "R1j Fires": false });
+test("1j viral-urti clean-up: viral pharyngitis (SNOMED 1532007) still counts", [
+  makePatient("p-1j-viral"), dxToday("p-1j-viral", { system: "http://snomed.info/sct", code: "1532007", display: "Viral pharyngitis" }), draft("p-1j-viral", AMOXICILLIN),
+], { "R1j Viral Diagnosis Today": true, "R1j Fires": true });
+
+// ---------- A9 (with A12) ----------
+test("RA9 positive: low back pain diagnosis today, age 45", [
+  makePatient("p-a9-pos", { birthDate: "1981-01-01" }), dxToday("p-a9-pos", SPINE_DX),
+], { "RA9 Fires": true, "RA9 Suppressed": false, "RA9 Eligible": true, "RA9 Covered By Record": false });
+test("RA9 negative: age 15 is below 16", [
+  makePatient("p-a9-young", { birthDate: "2011-06-01" }), dxToday("p-a9-young", SPINE_DX),
+], { "RA9 Fires": false });
+test("RA9 negative: back pain recorded last month, not today", [
+  makePatient("p-a9-old", { birthDate: "1981-01-01" }), makeCondition("p-a9-old", SPINE_DX, { recordedDate: isoDaysAgo(30) }),
+], { "RA9 Fires": false });
+test("RA9 suppressed: palliative flag", [
+  makePatient("p-a9-sup", { birthDate: "1981-01-01" }), dxToday("p-a9-sup", SPINE_DX), makeCondition("p-a9-sup", PALLIATIVE_DX),
+], { "RA9 Fires": true, "RA9 Suppressed": true, "RA9 Eligible": false });
+test("RA9 covered: spine MRI or specialist ordered today", [
+  makePatient("p-a9-cov", { birthDate: "1981-01-01" }), dxToday("p-a9-cov", SPINE_DX), makeServiceReq("p-a9-cov", SPINE_ORDER),
+], { "RA9 Eligible": true, "RA9 Covered By Record": true });
+
+// ---------- A16 ----------
+test("RA16 positive: dog bite diagnosis today", [
+  makePatient("p-a16-pos"), dxToday("p-a16-pos", BITE_DX),
+], { "RA16 Fires": true, "RA16 Suppressed": false, "RA16 Eligible": true, "RA16 Covered By Record": false });
+test("RA16 negative: no bite diagnosis", [
+  makePatient("p-a16-neg"),
+], { "RA16 Fires": false });
+test("RA16 covered: rabies immune globulin in the draft", [
+  makePatient("p-a16-cov"), dxToday("p-a16-cov", BITE_DX), draft("p-a16-cov", RABIES_RIG),
+], { "RA16 Eligible": true, "RA16 Covered By Record": true });
+test("RA16 covered: emergency referral today", [
+  makePatient("p-a16-er"), dxToday("p-a16-er", BITE_DX), makeServiceReq("p-a16-er", ER_REF),
+], { "RA16 Covered By Record": true });
+
+// ---------- A25 ----------
+test("RA25 positive (a): nitrofurantoin in the draft with eGFR 24", [
+  makePatient("p-a25-egfr"), makeObs("p-a25-egfr", EGFR_LOINC, 24, { unit: "mL/min/{1.73_m2}", issued: isoDaysAgo(20) }), draft("p-a25-egfr", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Renal": true, "RA25 Fires": true, "RA25 Suppressed": false, "RA25 Eligible": true });
+test("RA25 positive (b): pregnancy diagnosis, no period date", [
+  makePatient("p-a25-preg", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a25-preg", PREGNANT_DX), draft("p-a25-preg", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Pregnancy": true, "RA25 Fires": true });
+test("RA25 positive (b): period 70 days ago", [
+  makePatient("p-a25-lmp", { gender: "female", birthDate: "1996-01-01" }), makeLMP("p-a25-lmp", 70), draft("p-a25-lmp", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Pregnancy": true, "RA25 Fires": true });
+test("RA25 negative (b): pregnancy diagnosis with a period date 200 days ago (past the first trimester)", [
+  makePatient("p-a25-late", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a25-late", PREGNANT_DX), makeLMP("p-a25-late", 200), draft("p-a25-late", NITROFURANTOIN, { doseValue: 100 }),
+], { "LMP Days": 200, "RA25 Pregnancy": false, "RA25 Fires": false });
+test("RA25 positive (c): temperature 38.2 C today", [
+  makePatient("p-a25-fever"), makeObs("p-a25-fever", TEMP, 38.2, today({ unit: "Cel" })), draft("p-a25-fever", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Fever Or Pyelonephritis": true, "RA25 Fires": true });
+test("RA25 negative: temperature 37.5 C, eGFR 80", [
+  makePatient("p-a25-neg"), makeObs("p-a25-neg", TEMP, 37.5, today({ unit: "Cel" })),
+  makeObs("p-a25-neg", EGFR_LOINC, 80, { unit: "mL/min/{1.73_m2}", issued: isoDaysAgo(20) }), draft("p-a25-neg", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Fires": false });
+test("RA25 resolved: eGFR 24 but nitrofurantoin not in the draft", [
+  makePatient("p-a25-cov"), makeObs("p-a25-cov", EGFR_LOINC, 24, { unit: "mL/min/{1.73_m2}", issued: isoDaysAgo(20) }),
+], { "RA25 Fires": false, "RA25 Covered By Record": false });
+
+// ---------- A34 ----------
+test("RA34 positive: levothyroxine new in the draft, TSH 6.2 last month", [
+  makePatient("p-a34-pos"), makeObs("p-a34-pos", TSH_CODE, 6.2, { unit: "m[IU]/L", issued: isoDaysAgo(30) }), draft("p-a34-pos", LEVOTHYROXINE, { doseValue: 50 }),
+], { "RA34 New Start": true, "RA34 Fires": true, "RA34 Suppressed": false, "RA34 Eligible": true });
+test("RA34 negative: single TSH 15 (open question Q5, not built)", [
+  makePatient("p-a34-q5"), makeObs("p-a34-q5", TSH_CODE, 15, { unit: "m[IU]/L", issued: isoDaysAgo(30) }), draft("p-a34-q5", LEVOTHYROXINE, { doseValue: 50 }),
+], { "RA34 Fires": false });
+test("RA34 negative: two TSH values above 10, 60 days apart, latest 8", [
+  makePatient("p-a34-conf"), makeObs("p-a34-conf", TSH_CODE, 15, { unit: "m[IU]/L", issued: isoDaysAgo(120) }),
+  makeObs("p-a34-conf", TSH_CODE, 12, { unit: "m[IU]/L", issued: isoDaysAgo(60) }), makeObs("p-a34-conf", TSH_CODE, 8, { unit: "m[IU]/L", issued: isoDaysAgo(5) }),
+  draft("p-a34-conf", LEVOTHYROXINE, { doseValue: 50 }),
+], { "Confirmed Raised TSH": true, "RA34 Fires": false });
+test("RA34 negative: levothyroxine refill (prescribed 200 days ago)", [
+  makePatient("p-a34-refill"), makeObs("p-a34-refill", TSH_CODE, 6.2, { unit: "m[IU]/L", issued: isoDaysAgo(30) }),
+  makeMedReq("p-a34-refill", LEVOTHYROXINE, { status: "completed", authoredOn: isoDaysAgo(200), doseValue: 50 }), draft("p-a34-refill", LEVOTHYROXINE, { doseValue: 50 }),
+], { "RA34 New Start": false, "RA34 Fires": false });
+test("RA34 negative: hypothyroidism already diagnosed before today", [
+  makePatient("p-a34-dx"), makeObs("p-a34-dx", TSH_CODE, 6.2, { unit: "m[IU]/L", issued: isoDaysAgo(30) }),
+  makeCondition("p-a34-dx", HYPOTHYROID_DX, { recordedDate: isoDaysAgo(90) }), draft("p-a34-dx", LEVOTHYROXINE, { doseValue: 50 }),
+], { "RA34 Fires": false });
+test("RA34 suppressed: possible pregnancy", [
+  makePatient("p-a34-preg", { gender: "female", birthDate: "1996-01-01" }), makeObs("p-a34-preg", TSH_CODE, 6.2, { unit: "m[IU]/L", issued: isoDaysAgo(30) }),
+  makeCondition("p-a34-preg", PREGNANT_DX), draft("p-a34-preg", LEVOTHYROXINE, { doseValue: 50 }),
+], { "RA34 Fires": true, "RA34 Suppressed": true, "RA34 Eligible": false });
+test("RA34 resolved: no levothyroxine in the draft", [
+  makePatient("p-a34-cov"), makeObs("p-a34-cov", TSH_CODE, 6.2, { unit: "m[IU]/L", issued: isoDaysAgo(30) }),
+], { "RA34 Fires": false, "RA34 Covered By Record": false });
+
+// ---------- A37 (V ruling 11) ----------
+test("RA37 positive: woman aged 25, isotretinoin in the draft, no pregnancy test", [
+  makePatient("p-a37-pos", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-pos", ISOTRETINOIN, { doseValue: 20 }),
+], { "RA37 Fires": true, "RA37 Suppressed": false, "RA37 Eligible": true, "RA37 Covered By Record": false });
+test("RA37 negative: pregnancy test result 3 days ago", [
+  makePatient("p-a37-test", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-test", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("p-a37-test", PREG_TEST, 0, { issued: isoDaysAgo(3) }),
+], { "Pregnancy Test Result 7d": true, "RA37 Fires": false });
+test("RA37 fires: pregnancy test result 9 days ago is too old", [
+  makePatient("p-a37-old", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-old", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("p-a37-old", PREG_TEST, 0, { issued: isoDaysAgo(9) }),
+], { "RA37 Fires": true });
+test("RA37 negative: man", [
+  makePatient("p-a37-man", { gender: "male", birthDate: "2001-01-01" }), draft("p-a37-man", ISOTRETINOIN, { doseValue: 20 }),
+], { "RA37 Fires": false });
+test("RA37 negative: woman aged 55", [
+  makePatient("p-a37-55", { gender: "female", birthDate: "1971-01-01" }), draft("p-a37-55", ISOTRETINOIN, { doseValue: 20 }),
+], { "RA37 Fires": false });
+test("RA37 suppressed: hysterectomy on record", [
+  makePatient("p-a37-hyst", { gender: "female", birthDate: "1991-01-01" }), makeCondition("p-a37-hyst", HYSTERECTOMY_DX), draft("p-a37-hyst", ISOTRETINOIN, { doseValue: 20 }),
+], { "RA37 Fires": true, "RA37 Suppressed": true, "RA37 Eligible": false });
+test("RA37 covered: pregnancy test ordered today", [
+  makePatient("p-a37-cov", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-cov", ISOTRETINOIN, { doseValue: 20 }), makeServiceReq("p-a37-cov", PREG_TEST),
+], { "RA37 Eligible": true, "RA37 Covered By Record": true });
+
+// ---------- 1b fallback lists (A28, A20) ----------
+test("1b fallback (A28): primaquine in the draft with a possible pregnancy", [
+  makePatient("p-1b-preg", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-1b-preg", PREGNANT_DX), draft("p-1b-preg", PRIMAQUINE, { doseValue: 15 }),
+], { "R1b Pregnancy": true, "R1b Fires": true });
+test("1b fallback (A20): loperamide in the draft for a 10-year-old", [
+  makePatient("p-1b-child", { birthDate: "2016-06-01" }), draft("p-1b-child", LOPERAMIDE, { doseValue: 2 }),
+], { "R1b Child": true, "R1b Fires": true });
+test("1b fallback (A20): loperamide for a 30-year-old does not fire", [
+  makePatient("p-1b-adult", { birthDate: "1996-01-01" }), draft("p-1b-adult", LOPERAMIDE, { doseValue: 2 }),
+], { "R1b Child": false });
+
+// ---------- C15 age cut-off 55 (V ruling 7) ----------
+test("RC15 age 56: dyspepsia today fires on the age red flag", [
+  makePatient("p-c15-56", { birthDate: "1970-06-01" }), dxToday("p-c15-56", DYSPEPSIA_DX),
+], { "Age": 56, "RC15 Fires": true });
+test("RC15 age 55: dyspepsia today no longer fires on age alone (was > 50)", [
+  makePatient("p-c15-55", { birthDate: "1971-06-01" }), dxToday("p-c15-55", DYSPEPSIA_DX),
+], { "Age": 55, "RC15 Fires": false });
+test("RC15 age 52: dyspepsia today no longer fires on age alone", [
+  makePatient("p-c15-52", { birthDate: "1974-06-01" }), dxToday("p-c15-52", DYSPEPSIA_DX),
+], { "Age": 52, "RC15 Fires": false });
+
+// ---------- A8 (V ruling 9) ----------
+test("RA8 positive: pneumonia diagnosis, age 70 (the age point)", [
+  makePatient("p-a8-age", { birthDate: "1956-01-01" }), dxToday("p-a8-age", PNEUMONIA_DX),
+], { "RA8 CRB65 Points": 1, "RA8 Fires": true, "RA8 Suppressed": false, "RA8 Eligible": true, "RA8 Covered By Record": false });
+test("RA8 positive: age 40 with BP 85/55", [
+  makePatient("p-a8-bp", { birthDate: "1986-01-01" }), dxToday("p-a8-bp", PNEUMONIA_DX), makeBP("p-a8-bp", 85, 55),
+], { "Low BP Today": true, "RA8 Fires": true });
+test("RA8 positive: age 40 with oxygen saturation 89%", [
+  makePatient("p-a8-spo2", { birthDate: "1986-01-01" }), dxToday("p-a8-spo2", PNEUMONIA_DX), makeObs("p-a8-spo2", SPO2, 89, today({ unit: "%" })),
+], { "Low SpO2 Today": true, "RA8 Fires": true });
+test("RA8 negative: age 40, BP 120/80, saturation 97%", [
+  makePatient("p-a8-neg", { birthDate: "1986-01-01" }), dxToday("p-a8-neg", PNEUMONIA_DX), makeBP("p-a8-neg", 120, 80), makeObs("p-a8-neg", SPO2, 97, today({ unit: "%" })),
+], { "RA8 CRB65 Points": 0, "RA8 Fires": false });
+test("RA8 negative: age 64 is not the age point", [
+  makePatient("p-a8-64", { birthDate: "1962-06-01" }), dxToday("p-a8-64", PNEUMONIA_DX),
+], { "RA8 CRB65 Points": 0, "RA8 Fires": false });
+test("RA8 suppressed: palliative flag", [
+  makePatient("p-a8-sup", { birthDate: "1956-01-01" }), dxToday("p-a8-sup", PNEUMONIA_DX), makeCondition("p-a8-sup", PALLIATIVE_DX),
+], { "RA8 Fires": true, "RA8 Suppressed": true, "RA8 Eligible": false });
+test("RA8 covered: admission ordered today", [
+  makePatient("p-a8-cov", { birthDate: "1956-01-01" }), dxToday("p-a8-cov", PNEUMONIA_DX), makeServiceReq("p-a8-cov", ADMISSION),
+], { "RA8 Eligible": true, "RA8 Covered By Record": true });
+
+// ---------- A17 (V ruling 7) ----------
+test("RA17 positive: first dyspepsia diagnosis today, age 40", [
+  makePatient("p-a17-pos", { birthDate: "1986-01-01" }), dxToday("p-a17-pos", DYSPEPSIA_DX),
+], { "RA17 Fires": true, "RC15 Fires": false, "RA17 Suppressed": false, "RA17 Eligible": true, "RA17 Covered By Record": false });
+test("RA17 negative: dyspepsia diagnosed 100 days ago as well", [
+  makePatient("p-a17-rep", { birthDate: "1986-01-01" }), dxToday("p-a17-rep", DYSPEPSIA_DX), makeCondition("p-a17-rep", DYSPEPSIA_DX, { recordedDate: isoDaysAgo(100) }),
+], { "Dyspepsia Dx Earlier 12m": true, "RA17 Fires": false });
+test("RA17 suppressed: age 60 means C15 fires and owns the case", [
+  makePatient("p-a17-c15", { birthDate: "1966-01-01" }), dxToday("p-a17-c15", DYSPEPSIA_DX),
+], { "RC15 Fires": true, "RA17 Fires": true, "RA17 Suppressed": true, "RA17 Eligible": false });
+test("RA17 suppressed: gastroenterology visit in the last 12 months", [
+  makePatient("p-a17-gi", { birthDate: "1986-01-01" }), dxToday("p-a17-gi", DYSPEPSIA_DX), makeEncounter("p-a17-gi", GI_REF, 100),
+], { "RA17 Suppressed": true });
+test("RA17 covered: endoscopy ordered today", [
+  makePatient("p-a17-cov", { birthDate: "1986-01-01" }), dxToday("p-a17-cov", DYSPEPSIA_DX), makeServiceReq("p-a17-cov", ENDO_REF),
+], { "RA17 Eligible": true, "RA17 Covered By Record": true });
+
+// ---------- A21 ----------
+test("RA21 positive: headache diagnosis today", [
+  makePatient("p-a21-pos"), dxToday("p-a21-pos", HEADACHE_DX),
+], { "RA21 Fires": true, "RA21 Suppressed": false, "RA21 Eligible": true, "RA21 Covered By Record": false });
+test("RA21 suppressed: migraine diagnosed 90 days ago", [
+  makePatient("p-a21-mig"), dxToday("p-a21-mig", HEADACHE_DX), makeCondition("p-a21-mig", MIGRAINE_DX, { recordedDate: isoDaysAgo(90) }),
+], { "RA21 Fires": true, "Migraine Dx Earlier 12m": true, "RA21 Suppressed": true, "RA21 Eligible": false });
+test("RA21 covered: head imaging or neurology ordered today", [
+  makePatient("p-a21-cov"), dxToday("p-a21-cov", HEADACHE_DX), makeServiceReq("p-a21-cov", HEAD_ORDER),
+], { "RA21 Eligible": true, "RA21 Covered By Record": true });
+
+// ---------- A24 (V ruling 8) ----------
+test("RA24 positive: UTI + antibiotic in a man", [
+  makePatient("p-a24-man", { gender: "male", birthDate: "1986-01-01" }), dxToday("p-a24-man", UTI_DX), draft("p-a24-man", AMOXICILLIN),
+], { "RA24 Fires": true, "RA24 Suppressed": false, "RA24 Eligible": true, "RA24 Covered By Record": false });
+test("RA24 negative (V ruling 8): uncomplicated cystitis in a non-pregnant woman aged 30", [
+  makePatient("p-a24-f", { gender: "female", birthDate: "1996-01-01" }), dxToday("p-a24-f", UTI_DX), draft("p-a24-f", AMOXICILLIN),
+], { "RA24 Complicated": false, "RA24 Recurrent": false, "RA24 Fires": false });
+test("RA24 positive: UTI in a woman with diabetes (complicated)", [
+  makePatient("p-a24-dm", { gender: "female", birthDate: "1986-01-01" }), dxToday("p-a24-dm", UTI_DX), draft("p-a24-dm", AMOXICILLIN), makeCondition("p-a24-dm", T2DM_DX),
+], { "RA24 Complicated": true, "RA24 Fires": true });
+test("RA24 positive: UTI in pregnancy", [
+  makePatient("p-a24-preg", { gender: "female", birthDate: "1996-01-01" }), dxToday("p-a24-preg", UTI_DX), draft("p-a24-preg", AMOXICILLIN), makeCondition("p-a24-preg", PREGNANT_DX),
+], { "RA24 Fires": true });
+test("RA24 positive: recurrence (UTI diagnosed 60 days ago)", [
+  makePatient("p-a24-rec", { gender: "female", birthDate: "1996-01-01" }), dxToday("p-a24-rec", UTI_DX), draft("p-a24-rec", AMOXICILLIN),
+  makeCondition("p-a24-rec", UTI_DX, { recordedDate: isoDaysAgo(60) }),
+], { "RA24 Recurrent": true, "RA24 Fires": true });
+test("RA24 negative: a urine culture resulted 3 days ago", [
+  makePatient("p-a24-cult", { gender: "male", birthDate: "1986-01-01" }), dxToday("p-a24-cult", UTI_DX), draft("p-a24-cult", AMOXICILLIN),
+  makeObs("p-a24-cult", URINE_CULTURE, 1, { issued: isoDaysAgo(3) }),
+], { "RA24 Culture Resulted 7d": true, "RA24 Fires": false });
+test("RA24 covered: urine culture ordered today", [
+  makePatient("p-a24-cov", { gender: "male", birthDate: "1986-01-01" }), dxToday("p-a24-cov", UTI_DX), draft("p-a24-cov", AMOXICILLIN), makeServiceReq("p-a24-cov", URINE_CULTURE),
+], { "RA24 Eligible": true, "RA24 Covered By Record": true });
+test("RA24 suppressed: palliative flag", [
+  makePatient("p-a24-sup", { gender: "male", birthDate: "1986-01-01" }), dxToday("p-a24-sup", UTI_DX), draft("p-a24-sup", AMOXICILLIN), makeCondition("p-a24-sup", PALLIATIVE_DX),
+], { "RA24 Fires": true, "RA24 Suppressed": true, "RA24 Eligible": false });
+
+// ---------- A31 (V ruling 10) ----------
+test("RA31a positive: 60,000 IU weekly in the draft, 25-OH D 45 ng/mL two months ago", [
+  makePatient("p-a31a-pos"), makeObs("p-a31a-pos", VITD_LAB, 45, { unit: "ng/mL", issued: isoDaysAgo(60) }), weekly(draft("p-a31a-pos", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "Weekly 60K Vitamin D In Draft": true, "RA31a Fires": true, "RA31a Eligible": true, "RA31b Fires": false });
+test("RA31a negative: level 25 ng/mL", [
+  makePatient("p-a31a-low"), makeObs("p-a31a-low", VITD_LAB, 25, { unit: "ng/mL", issued: isoDaysAgo(60) }), weekly(draft("p-a31a-low", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": false });
+test("RA31a negative: level 45 is older than 6 months", [
+  makePatient("p-a31a-old"), makeObs("p-a31a-old", VITD_LAB, 45, { unit: "ng/mL", issued: isoDaysAgo(250) }), weekly(draft("p-a31a-old", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": false });
+test("RA31a negative: 60,000 IU with no frequency parsed does not fire", [
+  makePatient("p-a31a-nofreq"), makeObs("p-a31a-nofreq", VITD_LAB, 45, { unit: "ng/mL", issued: isoDaysAgo(60) }), draft("p-a31a-nofreq", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" }),
+], { "RA31a Fires": false });
+test("RA31a negative: no level on record (no 'no level' arm)", [
+  makePatient("p-a31a-nolevel"), weekly(draft("p-a31a-nolevel", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": false });
+test("RA31b positive: any vitamin D in the draft with level 120 ng/mL", [
+  makePatient("p-a31b-pos"), makeObs("p-a31b-pos", VITD_LAB, 120, { unit: "ng/mL", issued: isoDaysAgo(60) }), draft("p-a31b-pos", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": true, "RA31b Suppressed": false, "RA31b Eligible": true });
+test("RA31b negative: level 90 ng/mL", [
+  makePatient("p-a31b-neg"), makeObs("p-a31b-neg", VITD_LAB, 90, { unit: "ng/mL", issued: isoDaysAgo(60) }), draft("p-a31b-neg", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": false });
+test("RA31b resolved: level 120 but no vitamin D in the draft", [
+  makePatient("p-a31b-cov"), makeObs("p-a31b-cov", VITD_LAB, 120, { unit: "ng/mL", issued: isoDaysAgo(60) }),
+], { "RA31b Fires": false, "RA31b Covered By Record": false });
+
+// ---------- A6 steroid arm (V ruling 13) ----------
+test("RA6 positive: acute cough diagnosis + prednisolone in the draft", [
+  makePatient("p-a6-pos"), dxToday("p-a6-pos", COUGH_DX), draft("p-a6-pos", PREDNISOLONE, { doseValue: 30 }),
+], { "RA6 Fires": true, "RA6 Suppressed": false, "RA6 Eligible": true });
+test("RA6 suppressed: asthma on record", [
+  makePatient("p-a6-asthma"), dxToday("p-a6-asthma", COUGH_DX), draft("p-a6-asthma", PREDNISOLONE, { doseValue: 30 }), makeCondition("p-a6-asthma", ASTHMA_DX),
+], { "RA6 Fires": true, "RA6 Suppressed": true, "RA6 Eligible": false });
+test("RA6 negative: pneumonia diagnosed today as well", [
+  makePatient("p-a6-pn"), dxToday("p-a6-pn", COUGH_DX), dxToday("p-a6-pn", PNEUMONIA_DX), draft("p-a6-pn", PREDNISOLONE, { doseValue: 30 }),
+], { "RA6 Fires": false });
+test("RA6 resolved: steroid not in the draft", [
+  makePatient("p-a6-cov"), dxToday("p-a6-cov", COUGH_DX),
+], { "RA6 Fires": false, "RA6 Covered By Record": false });
+
+// ---------- A30 (V ruling 12) ----------
+test("RA30 positive: pregnant woman at a GP consult", [
+  makePatient("p-a30-pos", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a30-pos", PREGNANT_DX),
+], { "RA30 Fires": true, "RA30 Suppressed": false, "RA30 Eligible": true, "RA30 Covered By Record": false });
+test("RA30 negative (V ruling 12): obstetrics consult", [
+  makePatient("p-a30-obs", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a30-obs", PREGNANT_DX),
+], { "RA30 Fires": false }, { ConsultSpecialty: "OBG" });
+test("RA30 negative: not pregnant", [
+  makePatient("p-a30-neg", { gender: "female", birthDate: "1996-01-01" }),
+], { "RA30 Fires": false });
+test("RA30 covered: obstetric referral today", [
+  makePatient("p-a30-cov", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a30-cov", PREGNANT_DX), makeServiceReq("p-a30-cov", OBS_REF),
+], { "RA30 Eligible": true, "RA30 Covered By Record": true });
+
 
 runAll().catch((e) => { console.error(e); process.exit(1); });

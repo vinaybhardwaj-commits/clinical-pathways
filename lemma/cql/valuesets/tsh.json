@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/tsh",
+  "version": "0.4.0",
+  "name": "Tsh",
+  "title": "TSH",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC 110665-7 from kg.concepts; 3016-3 and 11580-8 INFERRED. Units mIU/L.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "3016-3",
+            "display": "Thyrotropin [Units/volume] in Serum or Plasma"
+          },
+          {
+            "code": "11580-8",
+            "display": "Thyrotropin [Units/volume] in Serum or Plasma by Detection limit <= 0.005 mIU/L"
+          },
+          {
+            "code": "110665-7",
+            "display": "Thyrotropin [Measurement] in Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  }
+}

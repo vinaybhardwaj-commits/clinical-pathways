@@ -1,0 +1,73 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy",
+  "version": "0.4.0",
+  "name": "UnsafePregnancy",
+  "title": "Unsafe In Pregnancy (Lemma fallback)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 medicine value set. LEMMA FALLBACK, additions only (A28): primaquine (EVEN:1565:protocol_lines[25]), weight-loss drugs (EVEN:1556:protocol_lines[24]), oral retinoids (EVEN:1563:protocol_lines[127]), tetracyclines (NICE:1050:recommendation:prose-v3-c002-u4). even-ddi owns the production list L5 and should merge these in; this file stands in until it does. RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "37925",
+            "display": "orlistat"
+          },
+          {
+            "code": "8687",
+            "display": "primaquine"
+          },
+          {
+            "code": "1991302",
+            "display": "semaglutide"
+          },
+          {
+            "code": "475968",
+            "display": "liraglutide"
+          },
+          {
+            "code": "1551291",
+            "display": "dulaglutide"
+          },
+          {
+            "code": "60548",
+            "display": "exenatide"
+          },
+          {
+            "code": "2601723",
+            "display": "tirzepatide"
+          },
+          {
+            "code": "16818",
+            "display": "acitretin"
+          },
+          {
+            "code": "6064",
+            "display": "isotretinoin"
+          },
+          {
+            "code": "3640",
+            "display": "doxycycline"
+          },
+          {
+            "code": "6980",
+            "display": "minocycline"
+          },
+          {
+            "code": "10395",
+            "display": "tetracycline"
+          },
+          {
+            "code": "6513",
+            "display": "lymecycline"
+          }
+        ]
+      }
+    ]
+  }
+}

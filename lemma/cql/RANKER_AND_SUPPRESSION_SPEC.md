@@ -1,30 +1,31 @@
-# Lemma v0.3.2: ranker and suppression specification
+# Lemma v0.4.0: ranker and suppression specification
 
-18 Dec 2026. Status: draft for engineering and clinical review. v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
+18 Dec 2026. Status: draft for engineering and clinical review. v0.4.0 adds the first acute-care batch and V's rulings 1-13 (tier table, section 3 red-flag cap, section 4 subsumptions, section 5 acute-visit exemption, section 11). v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
 
 ## 1. Split of responsibility
 
 | Layer | Decides | Output |
 | --- | --- | --- |
-| CQL (`LemmaRules-v0.3.0.cql`) | Does the rule fire? Does the record cover it? Do deterministic record guards suppress it? | `Fires`, `Covered By Record`, and for C-rules `Suppressed` and `Eligible` |
+| CQL (`LemmaRules-v0.4.0.cql`) | Does the rule fire? Does the record cover it? Do deterministic record guards suppress it? | `Fires`, `Covered By Record`, and for C-rules `Suppressed` and `Eligible` |
 | Spoken check (Jev) | Did the doctor act or give a reason aloud? | crossed off at 0.9 or more on one check, or 0.7 or more on two checks in a row (unchanged from v0.2.0) |
 | Ranker (display layer) | Which open nudges to show, in what order, and how many | ordered list for the screen |
 | State store | Snooze, override, 30-day repeat, telemetry | per patient and rule state |
 
-An open nudge is one where `Fires` is true (for C-rules: `Eligible` is true), `Covered By Record` is false, the spoken check has not crossed it off, and no active snooze applies.
+An open nudge is one where `Fires` is true (for C-rules and the acute rules RA1-RA37: `Eligible` is true), `Covered By Record` is false, the spoken check has not crossed it off, and no active snooze applies.
 
 ## 2. Priority tiers
 
 | Tier | Meaning | Rules |
 | --- | --- | --- |
-| T0 | Hard safety stop: contraindicated drug, dangerous combination, teratogen, unsafe renal use | 1a, 1b, 1g, C1, C3, C4 |
-| T1 | Near-term harm: crisis values, critical labs, high-risk drugs, missed red flags, missing safety labs, antibiotic for viral illness | 1c, 1d, 1e, 1f, 1i, 1j, 5a, 5d, 5e, 5f, 5g, 5h, C2, C5, C7, C15 |
-| T2 | Outcome-changing chronic care gap | 3c, 3d, 3h, 5b, C8, C9, C10, C11, C12, C13, C14, C16 |
-| T3 | Screening, monitoring and hygiene | 2a, 2b, 3a, 3b, 3e, 3f, 3g, 5c, 6a, 6b |
+| T0 | Hard safety stop: contraindicated drug, dangerous combination, teratogen, unsafe renal use | 1a, 1b, 1g, C1, C3, C4, A25, A37 |
+| T1 | Near-term harm: crisis values, critical labs, high-risk drugs, missed red flags, missing safety labs, antibiotic for viral illness | 1c, 1d, 1e, 1f, 1i, 1j (now also sinusitis A7 and diarrhoea A18), 5a, 5d, 5e, 5f, 5g, 5h, C2, C5, C7, C15, A1, A2, A3, A4, A8, A9 (with A12), A16, A17, A21, A30, A31b |
+| T2 | Outcome-changing chronic care gap | 3c, 3d, 3h, 5b, C8, C9, C10, C11, C12, C13, C14, C16, A24, A34 |
+| T3 | Screening, monitoring and hygiene | 2a, 2b, 3a, 3b, 3e, 3f, 3g, 5c, 6a, 6b, A6 (steroid arm), A31a |
 
 Notes:
 - 1j is T1 (V ruling 18 Dec 2026): it is governance zero-tolerance item Z4.
 - M1 is a pipeline feed and has no tier.
+- Acute-care rules (v0.4.0): A2 is T1 (V ruling 5); A4 is T1 because T0 is for drugs (V ruling 6); A25 and A37 are T0 (unsafe drug, teratogen); A31 splits into A31a (loading dose when the level is above 30 ng/mL, T3) and A31b (any vitamin D with a level above 100 ng/mL, T1); A6 is the steroid arm only, T3 (V ruling 13). Rule ids in CQL: `RA1`, `RA2`, ... `RA37`; A7 and A18 are arms of `R1j`; A12 is merged into A9.
 - Within a tier, sort by: Even-cited rule before other sources; then larger distance beyond the threshold; then oldest unresolved date.
 
 ## 3. Display budget per consult
@@ -38,6 +39,7 @@ Notes:
 | T3 | at most 1 per consult, and only if no T2 is shown |
 | Time | 60-second limit unchanged |
 | Repeat | 30-day repeat rule unchanged; T0 exempt, as Priority 1 is in v0.2.0 |
+| Red-flag-not-asked nudges | At most one per consult, highest risk first (V ruling 2). The class is A1, A9, A17, A21, A30. Proposed risk order, for V to confirm: A1 (dengue warning signs), A9 (cauda equina), A21 (headache), A30 (pregnancy danger signs), A17 (dyspepsia alarm signs). The others in the class stay in the queue for the next consult. A4, A8 and A16 are not in this class: they advise an action and are scored as ordinary T1 |
 
 Example: 1 T0 + 1 T1 + 1 T2 fills the screen. A T3 never displaces a T0, T1 or T2.
 
@@ -68,6 +70,12 @@ If the rule in the left column is open, suppress the rules in the right column f
 | Anticoagulation | C3 | C8 | ranker |
 | Hypoglycaemia | 5d | 3c, 3h, C9 | ranker: do not nudge intensification while 5d is open |
 | Surgery | 2a | 2b stays; 2b is counselling | none |
+| Dengue | A3 | A1 | v0.4.0: Even's warning-sign list is its hospitalisation list, so one question. A3 open suppresses A1 |
+| Dyspepsia | C15 | A17 | v0.4.0: also coded in `RA17 Suppressed` (`RC15 Fires`); C15 covered still leaves A17 suppressed |
+| Severe anaemia | 5e | A33 | v0.4.0: A33 (iron deficiency anaemia, GI source) is not built; the subsumption is recorded for when it is |
+| Drugs in dengue | A2 | 1c | v0.4.0: A2 subsumes 1c on the same drug |
+| Pregnancy | 1b | A37 | v0.4.0: on a known pregnancy 1b is kept and A37 is suppressed (isotretinoin and acitretin are in the 1b fallback list) |
+| Nitrofurantoin | A25 | 1b CKD | v0.4.0: when both fire on nitrofurantoin, show A25 only (even-ddi's list is not visible to Lemma, so confirm when it is) |
 
 ## 5. Visit-intent and specialist gating (ranker)
 
@@ -75,13 +83,15 @@ Apply only to T2 and T3. Never gate T0. Gate T1 only for 1d, C5 and C15, and onl
 
 | Context | Detect by | Effect |
 | --- | --- | --- |
-| Acute visit (fever, injury, infection) | `acute-visit` encounter or diagnosis codes (Pulse to supply) | suppress T2 and T3 for this visit |
+| Acute visit (fever, injury, infection) | `acute-visit` encounter or diagnosis codes (Pulse to supply) | suppress T2 and T3 for this visit, except the exempt rules below |
 | ENT, dermatology, wound check, post-op review | `ConsultSpecialty` or encounter service type | suppress T2 and T3 for this visit |
 | Teleconsult | `ConsultType` | BP rules off (v0.2.0 G6); T2 allowed |
 | Seen by cardiology in last 12 months (V ruling 18 Dec 2026; also coded in the CQL `Suppressed` of C8, C11, C12, C14) | `Seen By Cardiology 12m` | suppress C8, C11, C14, C12 |
 | Seen by nephrology in last 12 months | `Seen By Nephrology 12m` | suppress 5f, C16 |
 | Under endocrinology or internal medicine | `Under Endocrinology`, `Under Internal Medicine` | suppress 3c, 3d, 3h, C9 |
 | Under gastroenterology | referral or encounter | suppress C15 |
+
+**Acute-visit exemption (V ruling 1, v0.4.0).** A rule whose trigger is today's acute diagnosis is exempt from the "acute visit suppresses T2 and T3" gate, and from the ENT and dermatology gate. Exempt: A1, A3, A4, A6, A8, A9, A16, A17, A21, A24, and the 1j arms for sinusitis and diarrhoea. A rule triggered by a drug in the draft, a lab or a pregnancy (A2, A25, A31a, A31b, A34, A37, A30) is not tied to the acute diagnosis and keeps the existing gate where it is T2 or T3 (A34, A31a); the T0 and T1 ones are never gated. The ranker needs one flag per rule, `triggerIsTodaysDx`.
 
 Gating uses "Seen By <specialty> 12m" (an encounter of that service type in the last 12 months, today's consult included). A referral written today is coverage (`Covered By Record`), not suppression, so the ranker must not turn it back into suppression (v0.3.1, refute D11).
 
@@ -96,6 +106,7 @@ Gating uses "Seen By <specialty> 12m" (an encounter of that service type in the 
 | Improving trajectory | `LDL Improving` (drop of 30% or more within 365 days). `HbA1c Improving` (drop of 1.0% or more within 180 days) is defined but no longer suppresses C9 (V ruling 18 Dec 2026: SGLT2 is for kidney and heart protection) | C13 |
 | Noise band | `Within Noise Band BP` (5 mmHg systolic, 3 mmHg diastolic) | ranker applies to 5b |
 | Age | C13 suppressed at age 80 or more | C13 |
+| Acute rules (v0.4.0) | `Futility Or Relaxed Goals` suppresses A1, A3, A8, A9, A17, A21, A24, A34, A6. A21 is also suppressed by a migraine diagnosis at an earlier visit in 12 months. A17 is suppressed by `RC15 Fires` and by a gastroenterology visit in 12 months. A34 is suppressed by possible or planned pregnancy and by thyroid cancer or ablation. A37 is suppressed by sterilisation or hysterectomy. A6 is suppressed by asthma or COPD. A2, A4, A16, A25 and A31 have no suppression | RA rules |
 
 All thresholds marked shadow-tunable are parameters with proposed defaults. They are not guideline values. The age 80 cut-off for C13 is a proposal for clinical sign-off.
 
@@ -144,10 +155,12 @@ Quarantine means the rule runs in shadow only. Re-enable only after a clinical r
 ## 9. Open points
 
 - Pulse must supply the todo value sets in `valuesets/pharmacy_and_pulse_todo.json`.
-- v0.3.2 compiles with the CQL-to-ELM translator 4.7.0 (cqframework/cql-translation-service) with 0 errors and 2 warnings (identifier hiding), passes 74/74 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js).
+- v0.3.2 compiled with 0 errors and 2 warnings (identifier hiding), passed 74/74 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js). v0.4.0 compiles with 0 errors and 3 warnings (identifier hiding) and passes 191/191 tests (the 74 above plus 117 for the acute batch); the v0.4.0 build has not been refuted yet.
+- v0.4.0 acute rules use ICD-10-CM and LOINC codes that were written from the code sets, not read from Pulse (INFERRED); no SNOMED members were added to the new diagnosis sets. Order, referral and admission codes are Pulse-owned stubs (`pharmacy_and_pulse_todo.json`).
 - v0.2.0 uses `"Sex"` in 3g but does not define it. v0.3.0 defines `"Sex"` as `Patient.gender`.
 - C8 estimates CHA2DS2-VASc from coded factors when no score is recorded. v0.3.1 scores prior stroke or TIA as 2 (value set stroke-tia) and other vascular disease as 1.
-- C15 uses current age > 50, because age at onset is not recorded.
+- C15 uses current age > 55 (V ruling 7, v0.4.0; was 50), because age at onset is not recorded.
+- Open from REFUTE.md, not ruled: Q5 (a single TSH above 10 does not fire A34), Q10 (nitrofurantoin near term: A25 treats a pregnancy diagnosis with no period date as first trimester), Q11 (vitamin D 12-30 ng/mL band: not built), Q18 (menopause proxy for A33: A33 not built).
 
 ## 10. Medicine semantics and FHIR adapter contract (v0.3.1)
 
@@ -177,3 +190,19 @@ CQL consequences:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14 (coded in each rule's `Suppressed`; a referral today is still coverage).
 - Q2: after MI, C14 checks a beta blocker only when heart function is reduced (HFrEF).
 - Q3: an improving HbA1c does not suppress C9.
+
+## 12. Clinical rulings applied in v0.4.0 (V, 18 Dec 2026)
+
+1. Rules triggered by today's acute diagnosis are exempt from the acute-visit gate (section 5).
+2. "Red flag not asked" nudges: at most one per consult, highest risk first (section 3).
+3. Dengue liver threshold: AST or ALT above 500 (A3).
+4. Dengue platelets: below 50,000 only, no "progressive fall" arm (A3).
+5. Dengue NSAID (A2): aspirin at 150 mg or less does not count; T1.
+6. Febrile infant (A4): 28 days or less -> admission advised; 29-90 days -> same-day in-person assessment advised.
+7. Dyspepsia age cut-off 55, in A17 and in C15 (C15 was above 50).
+8. Urine culture (A24): complicated UTI, men, pregnancy or recurrence only.
+9. CRB65 (A8): age 65 or more counts as one point.
+10. Vitamin D (A31): the weekly 60,000 IU nudge fires when the latest 25(OH)D within 6 months is above 30 ng/mL; any vitamin D with a latest level above 100 is T1.
+11. Isotretinoin and acitretin (A37): a pregnancy test within 7 days is required; a spoken contraception discussion does not cover it.
+12. Pregnancy danger signs (A30): GP consults only.
+13. Oral steroid for acute cough (A6 steroid arm): built, T3.

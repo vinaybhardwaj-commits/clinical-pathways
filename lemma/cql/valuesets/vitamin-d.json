@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/vitamin-d",
+  "version": "0.4.0",
+  "name": "VitaminD",
+  "title": "Vitamin D",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 medicine value set. Ergocalciferol, vitamin D, vitamin D3 (cholecalciferol) (A31). RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "4018",
+            "display": "ergocalciferol"
+          },
+          {
+            "code": "11253",
+            "display": "vitamin D"
+          },
+          {
+            "code": "1244014",
+            "display": "vitamin D3"
+          }
+        ]
+      }
+    ]
+  }
+}

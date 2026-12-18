@@ -1,4 +1,4 @@
-library LemmaRules version '0.3.2'   // 18 Dec 2026: v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
+library LemmaRules version '0.4.0'   // 18 Dec 2026: v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
 
 using FHIR version '4.0.1'
 
@@ -166,6 +166,60 @@ parameter "HbA1c Improve Drop" System.Quantity default 1.0 '%'
 parameter "LDL Improve Drop" System.Quantity default 30 '%'
 parameter "BP Noise Band SBP" Integer default 5             // mmHg above target
 parameter "BP Noise Band DBP" Integer default 3             // mmHg above target
+
+
+// ================= v0.4.0 additions (18 Dec 2026): acute-care batch =================
+// Observation interpretation codes used by the dengue test
+code "Positive": 'POS' from "ObsInterpretation"
+code "Detected": 'DET' from "ObsInterpretation"
+
+// Diagnoses (ICD-10-CM; INFERRED for Pulse, see valuesets/ descriptions)
+valueset "Dengue": 'https://even.in/fhir/ValueSet/dengue'                              // A90, A91
+valueset "Fever Dx": 'https://even.in/fhir/ValueSet/fever-dx'                           // R50.x
+valueset "Acute Sinusitis": 'https://even.in/fhir/ValueSet/acute-sinusitis'            // J01.x (A7)
+valueset "Acute Diarrhoea": 'https://even.in/fhir/ValueSet/diarrhoea-acute'            // A09, K52.9, R19.7 (A18)
+valueset "Spine Pain": 'https://even.in/fhir/ValueSet/spine-pain'                      // M54.x, M50.x, M51.x (A9, A12)
+valueset "Animal Bite Or Rabies Exposure": 'https://even.in/fhir/ValueSet/animal-bite' // W54, W55, T14.1, Z20.3 (A16)
+valueset "Pneumonia Or LRTI": 'https://even.in/fhir/ValueSet/pneumonia'               // J12-J18, J22 (A8)
+valueset "UTI": 'https://even.in/fhir/ValueSet/uti'                                    // N39.0, N30.x, N10-N12 (A24)
+valueset "Pyelonephritis": 'https://even.in/fhir/ValueSet/pyelonephritis'              // N10, N12
+valueset "Urinary Stone": 'https://even.in/fhir/ValueSet/urinary-stone'                // N20-N23
+valueset "Headache": 'https://even.in/fhir/ValueSet/headache-dx'                       // R51, G44, G43 (A21)
+valueset "Migraine": 'https://even.in/fhir/ValueSet/migraine'                          // G43
+valueset "Acute Cough Or Bronchitis": 'https://even.in/fhir/ValueSet/acute-cough-bronchitis' // R05, J20, J40 (A6)
+valueset "Asthma Or COPD": 'https://even.in/fhir/ValueSet/chronic-lung-disease'        // J41-J45, J47
+valueset "Hypothyroidism": 'https://even.in/fhir/ValueSet/hypothyroidism'              // E02, E03, E89.0 (A34)
+valueset "Thyroid Cancer Or Ablation": 'https://even.in/fhir/ValueSet/thyroid-cancer-ablation'
+valueset "Sterilisation Or Hysterectomy": 'https://even.in/fhir/ValueSet/sterilisation-hysterectomy'
+valueset "Active Bleeding": 'https://even.in/fhir/ValueSet/bleeding-dx'                // dengue bleeding (A3)
+
+// Labs and vitals (LOINC)
+valueset "Dengue Test": 'https://even.in/fhir/ValueSet/dengue-test'
+valueset "Platelets": 'https://even.in/fhir/ValueSet/platelets'
+valueset "Haematocrit": 'https://even.in/fhir/ValueSet/haematocrit'
+valueset "AST Or ALT": 'https://even.in/fhir/ValueSet/ast-alt'
+valueset "Body Temperature": 'https://even.in/fhir/ValueSet/body-temperature'          // 8310-5
+valueset "Respiratory Rate": 'https://even.in/fhir/ValueSet/respiratory-rate'          // 9279-1
+valueset "Oxygen Saturation": 'https://even.in/fhir/ValueSet/spo2'
+valueset "TSH": 'https://even.in/fhir/ValueSet/tsh'
+valueset "Vitamin D 25-OH": 'https://even.in/fhir/ValueSet/vitamin-d-25oh'
+valueset "Pregnancy Test": 'https://even.in/fhir/ValueSet/pregnancy-test'              // result and order codes
+valueset "Urine Culture": 'https://even.in/fhir/ValueSet/urine-culture'                // result and order codes
+
+// Medicines (RxNorm ingredients)
+valueset "Nitrofurantoin": 'https://even.in/fhir/ValueSet/nitrofurantoin'
+valueset "Oral Retinoids": 'https://even.in/fhir/ValueSet/retinoid-oral'               // isotretinoin, acitretin
+valueset "Levothyroxine": 'https://even.in/fhir/ValueSet/levothyroxine'
+valueset "Vitamin D": 'https://even.in/fhir/ValueSet/vitamin-d'
+valueset "Oral Corticosteroids": 'https://even.in/fhir/ValueSet/corticosteroid-oral'
+valueset "Rabies Prophylaxis": 'https://even.in/fhir/ValueSet/rabies-prophylaxis'
+
+// Orders and referrals Pulse must supply (valuesets/pharmacy_and_pulse_todo.json)
+valueset "Inpatient Admission": 'https://even.in/fhir/ValueSet/inpatient-admission'
+valueset "Sinusitis Bacterial Features": 'https://even.in/fhir/ValueSet/sinusitis-bacterial-features'
+valueset "Spine Imaging Or Specialist": 'https://even.in/fhir/ValueSet/spine-imaging-or-specialist'
+valueset "Head Imaging Or Neurology": 'https://even.in/fhir/ValueSet/head-imaging-or-neurology'
+valueset "Obstetrics Referral": 'https://even.in/fhir/ValueSet/obstetrics-referral'
 
 context Patient
 
@@ -752,11 +806,30 @@ define "R1j Sore Throat Exempt":
   exists ([Observation: "Centor Score"] O where O.issued during "ConsultPeriod" and "Num"(O) >= 3)
   or exists ([Observation: "FeverPAIN Score"] O where O.issued during "ConsultPeriod" and "Num"(O) >= 2)
 
+// v0.4.0 extension A7 (acute sinusitis, J01.x). Sources: EVEN:1571:protocol_lines[1]-[6] (a bacterial cause is likely "if several of the
+// following are present"; antibiotics are allowed for bacterial sinusitis); NICE:1172:recommendation:prose-v3-c000-u1 and u2.
+// Exempt when a bacterial feature is recorded (Pulse supplies the code, as for the sore-throat scores). A feature said aloud and not
+// recorded reaches the rule through the spoken check.
+// Spoken question: Did the doctor say the symptoms have lasted more than 10 days, got worse after improving, or include severe one-sided face or tooth pain? (Yes covers the nudge; any one item counts.)
+define "R1j Sinusitis Diagnosis Today": exists "Diagnosed Today"([Condition: "Acute Sinusitis"])
+define "R1j Sinusitis Exempt":
+  exists ([Observation: "Sinusitis Bacterial Features"] O where O.issued during "ConsultPeriod")
+
+// v0.4.0 extension A18 (acute diarrhoea: A09, K52.9, R19.7). Sources: EVEN:1562:protocol_lines[6] (no routine tests in mild, afebrile,
+// non-bloody diarrhoea), [14] (empirical antibiotics only with fever or blood), [24] (antibiotics reserved for specific scenarios).
+// Exempt when a temperature of 38.0 C or more is recorded today. Blood or mucus in the stool and six or more stools a day are spoken only.
+// Spoken question: Did the patient report fever, blood or mucus in the stool, or six or more stools a day? (Yes covers the nudge; any one item counts.)
+define "R1j Diarrhoea Diagnosis Today": exists "Diagnosed Today"([Condition: "Acute Diarrhoea"])
+define "R1j Diarrhoea Exempt": "Fever Recorded Today"
+
+define "R1j Viral Arm":      "R1j Viral Diagnosis Today" and not "R1j Sore Throat Exempt"
+define "R1j Sinusitis Arm":  "R1j Sinusitis Diagnosis Today" and not "R1j Sinusitis Exempt"
+define "R1j Diarrhoea Arm":  "R1j Diarrhoea Diagnosis Today" and not "R1j Diarrhoea Exempt"
+
 define "R1j Fires":
   exists "R1j Antibiotic Not SOS"
-  and "R1j Viral Diagnosis Today"
   and not exists "Diagnosed Today"([Condition: "Bacterial Focus"])
-  and not "R1j Sore Throat Exempt"
+  and ("R1j Viral Arm" or "R1j Sinusitis Arm" or "R1j Diarrhoea Arm")
 
 // Covered: antibiotic removed, made SOS with conditions, or a bacterial diagnosis added.
 
@@ -1309,16 +1382,17 @@ define "RC14 Covered By Record":
 // Spoken question: Did the doctor start or plan the missing post-MI medicine, or refer to cardiology?
 
 // ---------- C15 Dyspepsia with a red flag and no endoscopy referral (T1) ----------
-// Source: EVEN:1560:protocol_lines[26] (red flags: unintentional weight loss, stool occult blood +, age > 50 at onset;
+// Source: EVEN:1560:protocol_lines[26] (red flags: unintentional weight loss, stool occult blood +, age at onset;
 //         refer to specialist for upper GI endoscopy).
-// Age > 50 at onset cannot be read from the record, so the rule uses current age > 50.
+// V ruling 18 Dec 2026 (v0.4.0, ruling 7): the dyspepsia age cut-off is 55 (EVEN:1560:protocol_lines[12] "Age> 55/60"); it was 50.
+// Age at onset cannot be read from the record, so the rule uses current age > 55.
 define "RC15 Red Flag":
   exists ([Condition: "Weight Loss"] C where C.recordedDate after ("Consult Start" - 6 months))
   or exists ([Observation: "FOBT Or FIT"] O
        where O.issued after ("Consult Start" - 6 months)
          and exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Abnormal"
                                             or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"))
-  or ("Age" > 50 and exists "Diagnosed Today"([Condition: "Dyspepsia"]))
+  or ("Age" > 55 and exists "Diagnosed Today"([Condition: "Dyspepsia"]))
 
 define "RC15 Fires":
   exists "Diagnosed Today"([Condition: "Dyspepsia"]) and "RC15 Red Flag"
@@ -1350,3 +1424,461 @@ define "RC16 Eligible": "RC16 Fires" and not "RC16 Suppressed"
 define "RC16 Covered By Record":
   "RC16 Eligible" and "Ordered Today"([ServiceRequest: "Nephrology"])
 // Spoken question: Did the doctor refer the patient to nephrology or plan the kidney workup?
+
+
+// ======================================================================
+// v0.4.0: acute-care rules (18 Dec 2026)
+// Each rule: Fires on the record only -> Suppressed -> Eligible = Fires and not Suppressed; Covered By Record.
+// Jev is used only for coverage, never to start a rule. The spoken question sits in a comment under each rule,
+// in single-meaning wording ("any one item counts"). Source units are kg unit uids (EVEN:..., NICE:..., ACR:...).
+// V's rulings of 18 Dec 2026 (1-13) are cited where they apply. Ranker side of the rulings: RANKER_AND_SUPPRESSION_SPEC.md.
+// Not built (the brief's second list, in order, was all built; nothing is left out): see the notes in each section.
+// ======================================================================
+
+// ---------- Shared facts for the acute rules ----------
+define "Age In Days": days between FHIRHelpers.ToDate(Patient.birthDate) and date from "Consult Start"
+
+// Body temperature in Celsius. A value above 45 is read as Fahrenheit (the unit may be missing or inconsistent in Pulse).
+define function "Celsius"(O Observation):
+  if "Num"(O) > 45 then ("Num"(O) - 32.0) / 1.8 else "Num"(O)
+
+define "Today Temps C":
+  ("Valid"([Observation: "Body Temperature"])) O
+    where O.issued during "Today"
+    return all "Celsius"(O)
+
+define "Max Temp Today C": Max("Today Temps C")
+
+// 38.0 C or more recorded today (in-person consults only: vitals are off in teleconsults, G6)
+define "Fever Recorded Today": Coalesce("Max Temp Today C" >= 38.0, false)
+
+define "Admission Or Emergency Ordered Today":
+  "Ordered Today"([ServiceRequest: "Inpatient Admission"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"])
+
+// Platelets are read per cu.mm. A value under 1000 is read as thousands per microlitre.
+define function "Platelets Per Cumm"(O Observation):
+  if "Num"(O) < 1000 then "Num"(O) * 1000 else "Num"(O)
+
+// Haematocrit is read as a percentage. A value of 1 or less is read as a fraction.
+define function "Hct Percent"(O Observation):
+  if "Num"(O) <= 1 then "Num"(O) * 100 else "Num"(O)
+
+define "Seen By Gastroenterology 12m":
+  exists ([Encounter] E where exists (E.serviceType T where FHIRHelpers.ToConcept(T) in "Gastroenterology")
+                         and E.period starts after ("Consult Start" - 12 months))
+
+// Dengue today: a dengue diagnosis today, or a positive dengue test in the last 14 days.
+// A positive result is read from Observation.interpretation (the lab sends POS, A, AA, H or DET).
+define "Dengue Positive Test 14d":
+  exists ([Observation: "Dengue Test"] O
+    where O.status in {'final', 'amended', 'corrected'}
+      and O.issued after ("Consult Start" - 14 days)
+      and exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Positive"
+                                        or FHIRHelpers.ToConcept(I) ~ "Detected"
+                                        or FHIRHelpers.ToConcept(I) ~ "Abnormal"
+                                        or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"
+                                        or FHIRHelpers.ToConcept(I) ~ "High"))
+
+define "Dengue Today":
+  exists "Diagnosed Today"([Condition: "Dengue"]) or "Dengue Positive Test 14d"
+
+// ---------- A1 Dengue warning signs not asked (T1) ----------
+// Sources: EVEN:1567:protocol_lines[9] (severe abdominal pain, persistent vomiting, cannot keep fluids), [10] (lethargy, restlessness,
+//          syncope), [15] (active bleeding at any platelet count); WHO:1212:recommendation:prose-v3-c005-u1, u3, u5.
+// Red-flag-not-asked nudge: V ruling 2 caps these at one per consult, highest risk first (ranker). A3 open suppresses A1 (ranker).
+// Even lists these items in its hospitalisation list ([6]); A1 and A3 are one clinical question seen from two sides.
+define "RA1 Fires": "Dengue Today"
+
+define "RA1 Suppressed": "Futility Or Relaxed Goals"
+
+define "RA1 Eligible": "RA1 Fires" and not "RA1 Suppressed"
+
+// Covered by record: an admission or an emergency referral today.
+define "RA1 Covered By Record":
+  "RA1 Eligible" and "Admission Or Emergency Ordered Today"
+// Spoken question: Did the doctor ask about any dengue warning sign, such as abdominal pain, vomiting, bleeding or drowsiness? (Yes covers the nudge; any one item counts.)
+
+// ---------- A2 NSAID or aspirin in a dengue patient (T1, V ruling 5) ----------
+// Sources: EVEN:1567:protocol_lines[46] ("Paracetamol , avoid NSAIDs"); WHO:1212:recommendation:prose-v3-c001-u5 (avoid NSAIDs).
+// 1c does not cover this (it needs age 60 or more, or CKD). V ruling 5: low-dose aspirin (150 mg or less, for the heart) does not count,
+// so only a systemic NSAID, or aspirin above 150 mg, fires. An aspirin line with no parsed dose does not fire (fail closed).
+// Ranker: A2 subsumes 1c on the same drug.
+define "RA2 Fires":
+  "Dengue Today"
+  and (exists "Draft"([MedicationRequest: "Systemic NSAIDs"]) or "High Dose Aspirin In Draft")
+
+define "RA2 Suppressed": false   // no outcome-neutral exception: an NSAID in dengue is avoided whatever the age
+
+define "RA2 Eligible": "RA2 Fires" and not "RA2 Suppressed"
+
+// Covered: the NSAID or high-dose aspirin leaves the draft, so Fires turns false (as for RC2).
+define "RA2 Covered By Record": false
+// Spoken question: Did the doctor stop the NSAID or switch to paracetamol? (Fires is record-only; no spoken start.)
+
+// ---------- A3 Dengue with admission-range findings (T1; V rulings 3 and 4) ----------
+// Sources: EVEN:1567:protocol_lines[14] (platelets < 50,000/cu.mm), [17] (haematocrit above 45% in men, 41% in women, and in children),
+//          [67] and EVEN:1533:admission_criteria (SGOT/SGPT > 500), [28]-[30] (special category patients), EVEN:1567:protocol_lines[15] (active bleeding).
+// V ruling 3: AST or ALT > 500. V ruling 4: platelets < 50,000 only, no "progressive fall" arm.
+// Labs are read from the last 48 hours. The 10% haematocrit fall from baseline is not built (no reliable baseline in Pulse).
+// "Platelets rising on two consecutive values" (candidate suppression) is not built.
+// Special category (REFUTE.md A3 fix): age over 60 with diabetes, hypertension, CKD or heart disease, or an anticoagulant on record.
+define "Latest Platelets 48h": "Latest Within"([Observation: "Platelets"], 2 days)
+define "Latest Haematocrit 48h": "Latest Within"([Observation: "Haematocrit"], 2 days)
+
+define "RA3 Low Platelets": Coalesce("Platelets Per Cumm"("Latest Platelets 48h") < 50000, false)
+
+define "RA3 High Haematocrit":
+  Coalesce("Hct Percent"("Latest Haematocrit 48h") > (if "Is Female" or "Age" < 12 then 41 else 45), false)
+
+define "RA3 High Liver Enzymes":
+  exists (("Since"([Observation: "AST Or ALT"], 2 days)) O where "Num"(O) > 500)
+
+define "RA3 Active Bleeding": exists "Diagnosed Today"([Condition: "Active Bleeding"])
+
+define "RA3 Special Category":
+  ("Age" > 60 and ("Has Known Diabetes" or "Has Known Hypertension" or "Has CKD" or "Has Known CVD"))
+  or "On Anticoagulant"
+
+define "RA3 Fires":
+  "Dengue Today"
+  and ("RA3 Low Platelets" or "RA3 High Haematocrit" or "RA3 High Liver Enzymes"
+       or "RA3 Active Bleeding" or "RA3 Special Category")
+
+define "RA3 Suppressed": "Futility Or Relaxed Goals"
+
+define "RA3 Eligible": "RA3 Fires" and not "RA3 Suppressed"
+
+define "RA3 Covered By Record":
+  "RA3 Eligible" and "Admission Or Emergency Ordered Today"
+// Spoken question: Did the doctor advise admission or same-day hospital review? (Yes covers the nudge.)
+
+// ---------- A4 Febrile infant under 91 days (T1; V ruling 6) ----------
+// Sources: EVEN:1566:protocol_lines[42] ("Every child in this group should be hospitalised", 0-1 month), [49] (1-3 months: evaluate for sepsis,
+//          risk-stratify), [59]-[68] (Pittsburgh low-risk criteria); NICE:1002:recommendation:prose-v3-c000-u18 (under 3 months with 38 C or more is high risk).
+// V ruling 6: age 28 days or less -> admission advised; 29-90 days -> same-day in-person assessment advised. T1 (T0 is for drugs).
+// Fires: age 90 days or less, and a fever diagnosis today (R50.x) or a temperature of 38.0 C or more recorded today.
+define "RA4 Neonate": "Age In Days" <= 28
+define "RA4 Young Infant": "Age In Days" between 29 and 90
+
+define "RA4 Fever Today":
+  exists "Diagnosed Today"([Condition: "Fever Dx"])
+  or exists "Diagnosed Today"([Condition: "Undifferentiated Fever"])
+  or "Fever Recorded Today"
+
+define "RA4 Fires": ("RA4 Neonate" or "RA4 Young Infant") and "RA4 Fever Today"
+
+define "RA4 Suppressed": false   // no outcome-neutral exception for a febrile infant
+
+define "RA4 Eligible": "RA4 Fires" and not "RA4 Suppressed"
+
+define "RA4 Covered By Record":
+  "RA4 Eligible" and "Admission Or Emergency Ordered Today"
+// Spoken question, age 28 days or less: Did the doctor advise hospital admission? (Yes covers the nudge.)
+// Spoken question, age 29 to 90 days: Did the doctor advise a same-day in-person assessment with blood and urine tests? (Yes covers the nudge.)
+
+// ---------- A8 Pneumonia: CRB65 or low oxygen, no hospital advice (T1; V ruling 9) ----------
+// Sources: EVEN:1572:protocol_lines[13] (oxygen saturation < 92%), [17] (confusion), [19] (low BP: diastolic 60 or less, or systolic < 90),
+//          [20] (age 65 or more scores 1), [25] (CRB65 1-2: hospital).
+// V ruling 9: age 65 or more counts as one point. Confusion is spoken only and is not counted here. A respiratory rate of 30 or more counts
+// when Pulse sends it (it does not today). Works in person for BP and oxygen; at a teleconsult only the age point is available.
+define "Low BP Today":
+  exists ("Today BP" O where "Systolic"(O) < 90 or "Diastolic"(O) <= 60)
+
+define "High Resp Rate Today":
+  exists (("Valid"([Observation: "Respiratory Rate"])) O where O.issued during "Today" and "Num"(O) >= 30)
+
+define "Low SpO2 Today":
+  exists (("Valid"([Observation: "Oxygen Saturation"])) O where O.issued during "Today" and "Num"(O) < 92)
+
+define "RA8 CRB65 Points":
+  (if "Age" >= 65 then 1 else 0)
+  + (if "Low BP Today" then 1 else 0)
+  + (if "High Resp Rate Today" then 1 else 0)
+
+define "RA8 Fires":
+  exists "Diagnosed Today"([Condition: "Pneumonia Or LRTI"])
+  and ("RA8 CRB65 Points" >= 1 or "Low SpO2 Today")
+
+define "RA8 Suppressed": "Futility Or Relaxed Goals"
+
+define "RA8 Eligible": "RA8 Fires" and not "RA8 Suppressed"
+
+define "RA8 Covered By Record":
+  "RA8 Eligible" and "Admission Or Emergency Ordered Today"
+// Spoken question: Did the doctor advise same-day hospital assessment? (Yes covers the nudge.)
+// Second spoken question, breathlessness at rest (EVEN:1572:protocol_lines[11], [12]): Did the doctor ask about breathlessness at rest? (Yes covers the nudge.)
+
+// ---------- A9 Spine red flags not asked (T1; A9 merged with A12) ----------
+// Sources: EVEN:1577:protocol_lines[8], [10] (radiculopathy with urinary retention, saddle anaesthesia, bilateral signs: urgent MRI);
+//          EVEN:1576:protocol_lines[26]-[30] (myelopathy: leg weakness, gait, bladder or bowel, upper motor neuron signs); ACR:429:v4:proc:2 (MRI lumbar spine, rating 9).
+// Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker).
+define "RA9 Fires":
+  "Age" >= 16 and exists "Diagnosed Today"([Condition: "Spine Pain"])
+
+define "RA9 Suppressed": "Futility Or Relaxed Goals"
+
+define "RA9 Eligible": "RA9 Fires" and not "RA9 Suppressed"
+
+define "RA9 Covered By Record":
+  "RA9 Eligible" and "Ordered Today"([ServiceRequest: "Spine Imaging Or Specialist"])
+// Spoken question: Did the doctor ask about bladder or bowel trouble, numbness in the saddle area, or leg weakness? (Yes covers the nudge; any one item counts.)
+
+// ---------- A16 Animal bite: rabies not addressed (T1) ----------
+// Sources: EVEN:1584:protocol_lines[8] (wash 15 minutes), [11] (tetanus), [16] (do not suture a bite at once), [18] (rabies prophylaxis).
+// Rabies is the single spoken item; tetanus and washing are secondary (REFUTE.md A16). The draft holds a vaccine only if Pulse prescribes it:
+// the vaccine codes are for pharmacy to add to "Rabies Prophylaxis".
+define "RA16 Fires": exists "Diagnosed Today"([Condition: "Animal Bite Or Rabies Exposure"])
+
+define "RA16 Suppressed": false   // fatal if missed: no outcome-neutral exception
+
+define "RA16 Eligible": "RA16 Fires" and not "RA16 Suppressed"
+
+define "RA16 Covered By Record":
+  "RA16 Eligible"
+  and (exists "Draft"([MedicationRequest: "Rabies Prophylaxis"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"]))
+// Spoken question: Did the doctor discuss the rabies vaccine? (Yes covers the nudge.)
+
+// ---------- A17 Dyspepsia alarm signs not asked (T1; V ruling 7) ----------
+// Sources: EVEN:1560:protocol_lines[12]-[16] (age over 55/60, weight loss, persistent vomiting, family history, melaena), [26].
+// First dyspepsia diagnosis in 12 months only. C15 owns the cases with a red flag in the record (C15 uses age over 55 since V ruling 7),
+// so A17 is suppressed whenever C15 fires; it is the spoken screen for the rest.
+// Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker). C15 open suppresses A17 (ranker).
+define "Dyspepsia Dx Earlier 12m":
+  exists ([Condition: "Dyspepsia"] C
+    where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
+
+define "RA17 Fires":
+  exists "Diagnosed Today"([Condition: "Dyspepsia"]) and not "Dyspepsia Dx Earlier 12m"
+
+define "RA17 Suppressed":
+  "RC15 Fires" or "Seen By Gastroenterology 12m" or "Futility Or Relaxed Goals"
+
+define "RA17 Eligible": "RA17 Fires" and not "RA17 Suppressed"
+
+define "RA17 Covered By Record":
+  "RA17 Eligible"
+  and ("Ordered Today"([ServiceRequest: "Upper GI Endoscopy"]) or "Ordered Today"([ServiceRequest: "Gastroenterology"]))
+// Spoken question: Did the doctor ask about any alarm sign such as weight loss, vomiting, black stools or a family history of stomach cancer? (Yes covers the nudge; any one item counts.)
+
+// ---------- A21 Headache red flags not asked (T1) ----------
+// Sources: EVEN:1589:protocol_lines[2], [6], [7] (serious causes: meningitis, SAH, subdural, glaucoma, tumour, temporal arteritis);
+//          ACR:422:v1 (CT head, rating 9, sudden severe headache); ACR:422:v7 (red flags).
+// Suppressed when a migraine diagnosis was recorded at an earlier visit in 12 months.
+// Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker).
+define "Migraine Dx Earlier 12m":
+  exists ([Condition: "Migraine"] C
+    where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
+
+define "RA21 Fires": exists "Diagnosed Today"([Condition: "Headache"])
+
+define "RA21 Suppressed": "Migraine Dx Earlier 12m" or "Futility Or Relaxed Goals"
+
+define "RA21 Eligible": "RA21 Fires" and not "RA21 Suppressed"
+
+define "RA21 Covered By Record":
+  "RA21 Eligible"
+  and ("Ordered Today"([ServiceRequest: "Head Imaging Or Neurology"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"]))
+// Spoken question: Did the doctor ask whether the headache started suddenly and severely, or about fever, neck stiffness, weakness or vision change? (Yes covers the nudge; any one item counts.)
+
+// ---------- A24 Antibiotic for a UTI that needs a culture (T2; V ruling 8) ----------
+// Source: EVEN:1573:protocol_lines[125] ("Urine R/M and C&S indicated in India as drug resistnace is high"), inside the UTI block [88]-[154];
+//         ICMR:112:1:node:m3 (when not to culture, heading only).
+// V ruling 8: only a complicated UTI, a man, pregnancy, or a recurrence. Uncomplicated cystitis in a non-pregnant woman does not fire.
+// Complicated (EVEN:1537:admission_criteria): pyelonephritis, age over 65, diabetes, CKD, or a urinary stone.
+// Recurrent: a UTI diagnosis at an earlier visit in the last 6 months, or two in the last 12 months.
+define "RA24 UTI Dx Earlier 6m":
+  Count([Condition: "UTI"] C
+    where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 6 months))
+
+define "RA24 UTI Dx Earlier 12m":
+  Count([Condition: "UTI"] C
+    where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
+
+define "RA24 Recurrent": "RA24 UTI Dx Earlier 6m" >= 1 or "RA24 UTI Dx Earlier 12m" >= 2
+
+define "RA24 Complicated":
+  exists "Diagnosed Today"([Condition: "Pyelonephritis"])
+  or "Age" > 65
+  or "Has Known Diabetes"
+  or "Has CKD"
+  or exists "Active"([Condition: "Urinary Stone"])
+
+define "RA24 Culture Resulted 7d":
+  exists ([Observation: "Urine Culture"] O
+    where O.status in {'final', 'amended', 'corrected'} and O.issued after ("Consult Start" - 7 days))
+
+define "RA24 Fires":
+  exists "Diagnosed Today"([Condition: "UTI"])
+  and exists "R1j Antibiotic Not SOS"
+  and ("Sex" = 'male' or "Possible Pregnancy" or "RA24 Complicated" or "RA24 Recurrent")
+  and not "RA24 Culture Resulted 7d"
+
+define "RA24 Suppressed": "Futility Or Relaxed Goals"
+
+define "RA24 Eligible": "RA24 Fires" and not "RA24 Suppressed"
+
+define "RA24 Covered By Record":
+  "RA24 Eligible" and "Ordered Today"([ServiceRequest: "Urine Culture"])
+// Spoken question: Did the doctor order or plan a urine culture? (Yes covers the nudge.)
+
+// ---------- A25 Nitrofurantoin where it should not be used (T0) ----------
+// Sources: EVEN:1573:protocol_lines[132] (avoid if early pyelonephritis is suspected or creatinine clearance is < 30 mL/minute), [91] (fever above 99.9 F),
+//          [139] (pregnant, 1st trimester: prefer amoxicillin or cephalexin; avoid nitrofurantoin).
+// Arms: (a) eGFR < 30 in the last 12 months (eGFR stands in for creatinine clearance; weight is often missing);
+//       (b) possible pregnancy with the last menstrual period 91 days or less ago, or no period date recorded (first trimester not excluded);
+//       (c) a temperature above 37.7 C (99.9 F) recorded today, or a pyelonephritis diagnosis today.
+// Whether nitrofurantoin is already on even-ddi's "Unsafe In CKD" list (1b fires at eGFR < 60) is not known here.
+define "LMP Days": Min(([Observation: "Last Menstrual Period"] L where (L.value as FHIR.dateTime) is not null) L
+                       return all days between FHIRHelpers.ToDateTime(L.value as FHIR.dateTime) and "Consult Start")
+
+define "RA25 Renal": Coalesce("Num"("Latest eGFR 12m") < 30, false)
+
+define "RA25 Pregnancy":
+  "Possible Pregnancy" and ("LMP Days" is null or "LMP Days" <= 91)
+
+define "RA25 Fever Or Pyelonephritis":
+  Coalesce("Max Temp Today C" > 37.7, false) or exists "Diagnosed Today"([Condition: "Pyelonephritis"])
+
+define "RA25 Fires":
+  exists "Draft"([MedicationRequest: "Nitrofurantoin"])
+  and ("RA25 Renal" or "RA25 Pregnancy" or "RA25 Fever Or Pyelonephritis")
+
+define "RA25 Suppressed": false   // T0: no outcome-neutral exception
+
+define "RA25 Eligible": "RA25 Fires" and not "RA25 Suppressed"
+
+// Covered: nitrofurantoin leaves the draft, so Fires turns false (as for RC2).
+define "RA25 Covered By Record": false
+// Spoken question: Did the doctor stop or change the nitrofurantoin, or state why it is suitable? (Yes covers the nudge.)
+// For arm (c) the spoken question is: Did the doctor ask about fever or flank pain? (Yes covers the nudge; any one item counts.)
+
+// ---------- A31 Vitamin D (V ruling 10) ----------
+// Sources: EVEN:1580:protocol_lines[25]-[26] (60,000 IU weekly for six to eight weeks when 25(OH)D < 12), [31], [33]-[34] (20-30 ng/mL: 600-800 IU daily or monthly 60K), [14] (toxicity risk at > 100 ng/mL).
+// A31a (T3): a 60,000 IU or higher weekly dose in the draft and the latest 25(OH)D within 6 months above 30 ng/mL. No "no level" arm.
+//   The weekly frequency is read from timing.repeat period unit 'wk'; a line with no parsed frequency does not fire.
+// A31b (T1): any vitamin D in the draft and the latest 25(OH)D within 12 months above 100 ng/mL (V ruling 10 says "latest level"; the 12-month window is mine).
+define function "Period Unit"(M MedicationRequest):
+  FHIRHelpers.ToString(First(M.dosageInstruction).timing.repeat.periodUnit)
+
+define "Weekly 60K Vitamin D In Draft":
+  exists (("Draft"([MedicationRequest: "Vitamin D"])) M
+    where "Dose"(M).value >= 60000 and "Period Unit"(M) = 'wk')
+
+define "Latest 25-OH D 6m": "Latest Within"([Observation: "Vitamin D 25-OH"], 6 months)
+define "Latest 25-OH D 12m": "Latest Within"([Observation: "Vitamin D 25-OH"], 12 months)
+
+define "RA31a Fires":
+  "Weekly 60K Vitamin D In Draft" and Coalesce("Num"("Latest 25-OH D 6m") > 30, false)
+
+define "RA31a Suppressed": false
+
+define "RA31a Eligible": "RA31a Fires" and not "RA31a Suppressed"
+
+// Covered: the dose is cut to the maintenance range or the drug leaves the draft, so Fires turns false.
+define "RA31a Covered By Record": false
+// Spoken question: Did the doctor change the vitamin D dose, or state why the loading dose is needed? (Yes covers the nudge.)
+
+define "RA31b Fires":
+  exists "Draft"([MedicationRequest: "Vitamin D"]) and Coalesce("Num"("Latest 25-OH D 12m") > 100, false)
+
+define "RA31b Suppressed": false   // toxicity risk: no outcome-neutral exception
+
+define "RA31b Eligible": "RA31b Fires" and not "RA31b Suppressed"
+
+define "RA31b Covered By Record": false   // the vitamin D leaves the draft, so Fires turns false
+// Spoken question: Did the doctor stop the vitamin D or state why it is still needed? (Yes covers the nudge.)
+
+// ---------- A6 (steroid arm only) Oral steroid for acute cough or bronchitis (T3; V ruling 13) ----------
+// Source: NICE:972:recommendation:prose-v3-c000-u11 ("Do not offer oral or inhaled corticosteroid"); Even is silent.
+// The antibiotic arm is not built: 1j already covers J20.x, and R05 (cough) is for the viral-urti owner to add (REFUTE.md A6).
+// The corticosteroid ingredient codes carry no route, so an injection of the same drug also matches.
+define "RA6 Fires":
+  exists "Diagnosed Today"([Condition: "Acute Cough Or Bronchitis"])
+  and exists "Draft"([MedicationRequest: "Oral Corticosteroids"])
+  and not exists "Diagnosed Today"([Condition: "Pneumonia Or LRTI"])
+
+define "RA6 Suppressed":
+  exists "Active"([Condition: "Asthma Or COPD"]) or "Futility Or Relaxed Goals"
+
+define "RA6 Eligible": "RA6 Fires" and not "RA6 Suppressed"
+
+// Covered: the steroid leaves the draft, so Fires turns false.
+define "RA6 Covered By Record": false
+// Spoken question: Did the doctor stop the steroid or state why it is needed? (Yes covers the nudge.)
+
+// ---------- A30 Pregnancy danger signs not asked (T1; V ruling 12) ----------
+// Sources: ICMR:123:recommendation:prose-v3-c000-u16, u17 (bleeding per vaginum: refer); NICE:992:recommendation:prose-v3-c000-u1, u3 (severe headache, severe pain below the ribs).
+// V ruling 12: GP consults only, not obstetrics. Uses "Possible Pregnancy" (pregnancy diagnosis, or a period 36-90 days ago in a woman of 15-49).
+// Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker).
+define "RA30 Fires": "Is GP Consult" and "Possible Pregnancy"
+
+define "RA30 Suppressed": false
+
+define "RA30 Eligible": "RA30 Fires" and not "RA30 Suppressed"
+
+define "RA30 Covered By Record":
+  "RA30 Eligible"
+  and ("Ordered Today"([ServiceRequest: "Obstetrics Referral"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"]))
+// Spoken question: Did the doctor ask about any danger sign such as bleeding, severe headache, or reduced baby movement? (Yes covers the nudge; any one item counts.)
+
+// ---------- A34 Levothyroxine started without a confirmed raised TSH (T2) ----------
+// Sources: EVEN:1557:protocol_lines[3] ("TREATMENT NOT TO BE STARTED UNLESS TSH >10 (confirm TSH>10 with repeat before starting treatment)");
+//          NICE:1006:recommendation:prose-v3-c001-u23 (consider levothyroxine for TSH 10 or more on 2 occasions).
+// Fires: a new levothyroxine line in the draft (none in the last 365 days), no hypothyroidism diagnosis before today (the doctor adds E03 today),
+// a TSH in the last 12 months that is 10 mIU/L or less, and no two raised TSH values (above 10) at least 6 weeks apart.
+// A single TSH above 10 with no repeat does not fire (open question Q5 in REFUTE.md; the narrower reading is built). No TSH on record does not fire.
+// Free T4 and anti-TPO are not read.
+define "RA34 New Start":
+  exists "Started"([MedicationRequest: "Levothyroxine"])
+  and not exists ([MedicationRequest: "Levothyroxine"] M
+        where M.status in {'active', 'completed', 'stopped'}
+          and M.authoredOn after ("Consult Start" - 365 days))
+
+define "Latest TSH 12m": "Latest Within"([Observation: "TSH"], 12 months)
+
+define "Raised TSH Values": ("Valid"([Observation: "TSH"])) O where "Num"(O) > 10
+
+define "Confirmed Raised TSH":
+  exists ("Raised TSH Values" A with "Raised TSH Values" B
+            such that days between FHIRHelpers.ToDateTime(A.issued) and FHIRHelpers.ToDateTime(B.issued) >= 42)
+
+define "RA34 Fires":
+  "RA34 New Start"
+  and not exists ([Condition: "Hypothyroidism"] C where C.recordedDate before start of "Today")
+  and Coalesce("Num"("Latest TSH 12m") <= 10, false)
+  and not "Confirmed Raised TSH"
+
+define "RA34 Suppressed":
+  "Possible Pregnancy"
+  or "Planned Pregnancy Stated"
+  or exists [Condition: "Thyroid Cancer Or Ablation"]
+  or "Futility Or Relaxed Goals"
+
+define "RA34 Eligible": "RA34 Fires" and not "RA34 Suppressed"
+
+// Covered: the levothyroxine leaves the draft, so Fires turns false (as for RC2).
+define "RA34 Covered By Record": false
+// Spoken question: Did the doctor plan a repeat TSH before starting levothyroxine, or state why it is needed now? (Yes covers the nudge.)
+
+// ---------- A37 Oral isotretinoin or acitretin without a pregnancy test (T0; V ruling 11) ----------
+// Sources: EVEN:1563:protocol_lines[127] ("Should be used with contraceptive, and to avoid pregnancy for 6 months after stopping the drug");
+//          NICE:1050:recommendation:prose-v3-c002-u5 (advise effective contraception).
+// V ruling 11: a pregnancy test result within 7 days is required; a spoken contraception discussion alone does not cover the rule.
+// Female, 12 to 50. Ranker: 1b wins over A37 on a known pregnancy (the drugs are also in the 1b fallback list).
+define "Pregnancy Test Result 7d":
+  exists ([Observation: "Pregnancy Test"] O
+    where O.status in {'final', 'amended', 'corrected'} and O.issued after ("Consult Start" - 7 days))
+
+define "RA37 Fires":
+  exists "Draft"([MedicationRequest: "Oral Retinoids"])
+  and "Is Female" and "Age" between 12 and 50
+  and not "Pregnancy Test Result 7d"
+
+define "RA37 Suppressed": exists [Condition: "Sterilisation Or Hysterectomy"]
+
+define "RA37 Eligible": "RA37 Fires" and not "RA37 Suppressed"
+
+// Covered: a pregnancy test is ordered today. A contraception discussion does not cover it.
+define "RA37 Covered By Record":
+  "RA37 Eligible" and "Ordered Today"([ServiceRequest: "Pregnancy Test"])
+// Spoken question: none. Jev does not cover this rule.

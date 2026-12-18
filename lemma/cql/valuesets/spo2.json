@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/spo2",
+  "version": "0.4.0",
+  "name": "Spo2",
+  "title": "Oxygen Saturation",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC from kg.concepts.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "59408-5",
+            "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+          },
+          {
+            "code": "59410-1",
+            "display": "Oxygen saturation in Arterial blood by Pulse oximetry --on room air"
+          },
+          {
+            "code": "2708-6",
+            "display": "Oxygen saturation in Arterial blood"
+          }
+        ]
+      }
+    ]
+  }
+}

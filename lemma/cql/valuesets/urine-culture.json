@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/urine-culture",
+  "version": "0.4.0",
+  "name": "UrineCulture",
+  "title": "Urine Culture",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC 630-4 INFERRED. Also used for ServiceRequest codes.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "630-4",
+            "display": "Bacteria identified in Urine by Culture"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "generated": "2026-12-18",
   "kg_units": 274678,
   "valuesets": [
@@ -470,13 +470,13 @@
       "url": "https://even.in/fhir/ValueSet/viral-urti",
       "title": "Viral URTI",
       "category": "diagnosis",
-      "code_count": 159,
+      "code_count": 93,
       "by_system": {
         "ICD10CM": 15,
-        "SNOMED": 144
+        "SNOMED": 78
       },
       "source": "KG+terminology.db",
-      "used_by": "1j",
+      "used_by": "1j; v0.4.0: bacterial SNOMED members removed",
       "file": "valuesets/viral-urti.json"
     },
     {
@@ -906,6 +906,487 @@
       "source": "KG+terminology.db",
       "used_by": "C16",
       "file": "valuesets/urine-acr-quant.json"
+    },
+    {
+      "slug": "dengue",
+      "url": "https://even.in/fhir/ValueSet/dengue",
+      "title": "Dengue",
+      "category": "diagnosis",
+      "code_count": 2,
+      "by_system": {
+        "ICD10CM": 2
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA1 RA2 RA3",
+      "file": "valuesets/dengue.json"
+    },
+    {
+      "slug": "fever-dx",
+      "url": "https://even.in/fhir/ValueSet/fever-dx",
+      "title": "Fever (R50)",
+      "category": "diagnosis",
+      "code_count": 8,
+      "by_system": {
+        "ICD10CM": 8
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA4",
+      "file": "valuesets/fever-dx.json"
+    },
+    {
+      "slug": "acute-sinusitis",
+      "url": "https://even.in/fhir/ValueSet/acute-sinusitis",
+      "title": "Acute Sinusitis",
+      "category": "diagnosis",
+      "code_count": 22,
+      "by_system": {
+        "ICD10CM": 22
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "1j (A7)",
+      "file": "valuesets/acute-sinusitis.json"
+    },
+    {
+      "slug": "diarrhoea-acute",
+      "url": "https://even.in/fhir/ValueSet/diarrhoea-acute",
+      "title": "Acute Diarrhoea",
+      "category": "diagnosis",
+      "code_count": 3,
+      "by_system": {
+        "ICD10CM": 3
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "1j (A18)",
+      "file": "valuesets/diarrhoea-acute.json"
+    },
+    {
+      "slug": "spine-pain",
+      "url": "https://even.in/fhir/ValueSet/spine-pain",
+      "title": "Spine Pain",
+      "category": "diagnosis",
+      "code_count": 42,
+      "by_system": {
+        "ICD10CM": 42
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA9",
+      "file": "valuesets/spine-pain.json"
+    },
+    {
+      "slug": "animal-bite",
+      "url": "https://even.in/fhir/ValueSet/animal-bite",
+      "title": "Animal Bite Or Rabies Exposure",
+      "category": "diagnosis",
+      "code_count": 12,
+      "by_system": {
+        "ICD10CM": 12
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA16",
+      "file": "valuesets/animal-bite.json"
+    },
+    {
+      "slug": "pneumonia",
+      "url": "https://even.in/fhir/ValueSet/pneumonia",
+      "title": "Pneumonia Or Lower Respiratory Infection",
+      "category": "diagnosis",
+      "code_count": 13,
+      "by_system": {
+        "ICD10CM": 13
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA8 RA6",
+      "file": "valuesets/pneumonia.json"
+    },
+    {
+      "slug": "uti",
+      "url": "https://even.in/fhir/ValueSet/uti",
+      "title": "Urinary Tract Infection",
+      "category": "diagnosis",
+      "code_count": 12,
+      "by_system": {
+        "ICD10CM": 12
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA24",
+      "file": "valuesets/uti.json"
+    },
+    {
+      "slug": "pyelonephritis",
+      "url": "https://even.in/fhir/ValueSet/pyelonephritis",
+      "title": "Pyelonephritis",
+      "category": "diagnosis",
+      "code_count": 2,
+      "by_system": {
+        "ICD10CM": 2
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA24 RA25",
+      "file": "valuesets/pyelonephritis.json"
+    },
+    {
+      "slug": "urinary-stone",
+      "url": "https://even.in/fhir/ValueSet/urinary-stone",
+      "title": "Urinary Stone",
+      "category": "diagnosis",
+      "code_count": 9,
+      "by_system": {
+        "ICD10CM": 9
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA24",
+      "file": "valuesets/urinary-stone.json"
+    },
+    {
+      "slug": "headache-dx",
+      "url": "https://even.in/fhir/ValueSet/headache-dx",
+      "title": "Headache",
+      "category": "diagnosis",
+      "code_count": 22,
+      "by_system": {
+        "ICD10CM": 22
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA21",
+      "file": "valuesets/headache-dx.json"
+    },
+    {
+      "slug": "migraine",
+      "url": "https://even.in/fhir/ValueSet/migraine",
+      "title": "Migraine",
+      "category": "diagnosis",
+      "code_count": 12,
+      "by_system": {
+        "ICD10CM": 12
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA21",
+      "file": "valuesets/migraine.json"
+    },
+    {
+      "slug": "acute-cough-bronchitis",
+      "url": "https://even.in/fhir/ValueSet/acute-cough-bronchitis",
+      "title": "Acute Cough Or Bronchitis",
+      "category": "diagnosis",
+      "code_count": 6,
+      "by_system": {
+        "ICD10CM": 6
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA6",
+      "file": "valuesets/acute-cough-bronchitis.json"
+    },
+    {
+      "slug": "chronic-lung-disease",
+      "url": "https://even.in/fhir/ValueSet/chronic-lung-disease",
+      "title": "Asthma Or COPD",
+      "category": "diagnosis",
+      "code_count": 15,
+      "by_system": {
+        "ICD10CM": 15
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA6",
+      "file": "valuesets/chronic-lung-disease.json"
+    },
+    {
+      "slug": "hypothyroidism",
+      "url": "https://even.in/fhir/ValueSet/hypothyroidism",
+      "title": "Hypothyroidism",
+      "category": "diagnosis",
+      "code_count": 11,
+      "by_system": {
+        "ICD10CM": 11
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA34",
+      "file": "valuesets/hypothyroidism.json"
+    },
+    {
+      "slug": "thyroid-cancer-ablation",
+      "url": "https://even.in/fhir/ValueSet/thyroid-cancer-ablation",
+      "title": "Thyroid Cancer Or Ablation",
+      "category": "diagnosis",
+      "code_count": 4,
+      "by_system": {
+        "ICD10CM": 4
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA34",
+      "file": "valuesets/thyroid-cancer-ablation.json"
+    },
+    {
+      "slug": "sterilisation-hysterectomy",
+      "url": "https://even.in/fhir/ValueSet/sterilisation-hysterectomy",
+      "title": "Sterilisation Or Hysterectomy",
+      "category": "diagnosis",
+      "code_count": 5,
+      "by_system": {
+        "ICD10CM": 5
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA37",
+      "file": "valuesets/sterilisation-hysterectomy.json"
+    },
+    {
+      "slug": "bleeding-dx",
+      "url": "https://even.in/fhir/ValueSet/bleeding-dx",
+      "title": "Active Bleeding",
+      "category": "diagnosis",
+      "code_count": 12,
+      "by_system": {
+        "ICD10CM": 12
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA3",
+      "file": "valuesets/bleeding-dx.json"
+    },
+    {
+      "slug": "dengue-test",
+      "url": "https://even.in/fhir/ValueSet/dengue-test",
+      "title": "Dengue Test",
+      "category": "lab",
+      "code_count": 4,
+      "by_system": {
+        "LOINC": 4
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA1 RA2 RA3",
+      "file": "valuesets/dengue-test.json"
+    },
+    {
+      "slug": "platelets",
+      "url": "https://even.in/fhir/ValueSet/platelets",
+      "title": "Platelets",
+      "category": "lab",
+      "code_count": 2,
+      "by_system": {
+        "LOINC": 2
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA3",
+      "file": "valuesets/platelets.json"
+    },
+    {
+      "slug": "haematocrit",
+      "url": "https://even.in/fhir/ValueSet/haematocrit",
+      "title": "Haematocrit",
+      "category": "lab",
+      "code_count": 2,
+      "by_system": {
+        "LOINC": 2
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA3",
+      "file": "valuesets/haematocrit.json"
+    },
+    {
+      "slug": "ast-alt",
+      "url": "https://even.in/fhir/ValueSet/ast-alt",
+      "title": "AST Or ALT",
+      "category": "lab",
+      "code_count": 4,
+      "by_system": {
+        "LOINC": 4
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA3",
+      "file": "valuesets/ast-alt.json"
+    },
+    {
+      "slug": "body-temperature",
+      "url": "https://even.in/fhir/ValueSet/body-temperature",
+      "title": "Body Temperature",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA4 RA25 1j",
+      "file": "valuesets/body-temperature.json"
+    },
+    {
+      "slug": "respiratory-rate",
+      "url": "https://even.in/fhir/ValueSet/respiratory-rate",
+      "title": "Respiratory Rate",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA8",
+      "file": "valuesets/respiratory-rate.json"
+    },
+    {
+      "slug": "spo2",
+      "url": "https://even.in/fhir/ValueSet/spo2",
+      "title": "Oxygen Saturation",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA8",
+      "file": "valuesets/spo2.json"
+    },
+    {
+      "slug": "tsh",
+      "url": "https://even.in/fhir/ValueSet/tsh",
+      "title": "TSH",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA34",
+      "file": "valuesets/tsh.json"
+    },
+    {
+      "slug": "vitamin-d-25oh",
+      "url": "https://even.in/fhir/ValueSet/vitamin-d-25oh",
+      "title": "25-Hydroxyvitamin D",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA31",
+      "file": "valuesets/vitamin-d-25oh.json"
+    },
+    {
+      "slug": "pregnancy-test",
+      "url": "https://even.in/fhir/ValueSet/pregnancy-test",
+      "title": "Pregnancy Test",
+      "category": "lab",
+      "code_count": 5,
+      "by_system": {
+        "LOINC": 5
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA37",
+      "file": "valuesets/pregnancy-test.json"
+    },
+    {
+      "slug": "urine-culture",
+      "url": "https://even.in/fhir/ValueSet/urine-culture",
+      "title": "Urine Culture",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA24",
+      "file": "valuesets/urine-culture.json"
+    },
+    {
+      "slug": "nitrofurantoin",
+      "url": "https://even.in/fhir/ValueSet/nitrofurantoin",
+      "title": "Nitrofurantoin",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA25",
+      "file": "valuesets/nitrofurantoin.json"
+    },
+    {
+      "slug": "retinoid-oral",
+      "url": "https://even.in/fhir/ValueSet/retinoid-oral",
+      "title": "Oral Retinoids",
+      "category": "medicine",
+      "code_count": 2,
+      "by_system": {
+        "RXNORM": 2
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA37",
+      "file": "valuesets/retinoid-oral.json"
+    },
+    {
+      "slug": "levothyroxine",
+      "url": "https://even.in/fhir/ValueSet/levothyroxine",
+      "title": "Levothyroxine",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA34",
+      "file": "valuesets/levothyroxine.json"
+    },
+    {
+      "slug": "vitamin-d",
+      "url": "https://even.in/fhir/ValueSet/vitamin-d",
+      "title": "Vitamin D",
+      "category": "medicine",
+      "code_count": 3,
+      "by_system": {
+        "RXNORM": 3
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA31",
+      "file": "valuesets/vitamin-d.json"
+    },
+    {
+      "slug": "corticosteroid-oral",
+      "url": "https://even.in/fhir/ValueSet/corticosteroid-oral",
+      "title": "Oral Corticosteroids",
+      "category": "medicine",
+      "code_count": 5,
+      "by_system": {
+        "RXNORM": 5
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA6",
+      "file": "valuesets/corticosteroid-oral.json"
+    },
+    {
+      "slug": "rabies-prophylaxis",
+      "url": "https://even.in/fhir/ValueSet/rabies-prophylaxis",
+      "title": "Rabies Prophylaxis",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "RA16",
+      "file": "valuesets/rabies-prophylaxis.json"
+    },
+    {
+      "slug": "unsafe-pregnancy",
+      "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy",
+      "title": "Unsafe In Pregnancy (Lemma fallback)",
+      "category": "medicine",
+      "code_count": 13,
+      "by_system": {
+        "RXNORM": 13
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "1b (fallback, A28)",
+      "file": "valuesets/unsafe-pregnancy.json"
+    },
+    {
+      "slug": "avoid-under-18",
+      "url": "https://even.in/fhir/ValueSet/avoid-under-18",
+      "title": "Avoid Under 18 (Lemma fallback)",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.0 build_valuesets_v040.py",
+      "used_by": "1b (fallback, A20)",
+      "file": "valuesets/avoid-under-18.json"
     }
   ],
   "india_snomed_additions": "valuesets/india_snomed_additions.json",

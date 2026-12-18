@@ -1,0 +1,37 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/dengue-test",
+  "version": "0.4.0",
+  "name": "DengueTest",
+  "title": "Dengue Test",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 lab value set. LOINC from kg.concepts. IgM-specific LOINC codes are not in the graph: the lab or Pulse must add them. A positive result is read from Observation.interpretation (POS, A, AA, H, DET).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "75377-2",
+            "display": "Dengue virus NS1 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay"
+          },
+          {
+            "code": "101206-1",
+            "display": "Dengue virus NS1 Ag [Units/volume] in Serum or Plasma by Immunoassay"
+          },
+          {
+            "code": "111338-0",
+            "display": "Dengue virus Ab [Measurement] in Serum"
+          },
+          {
+            "code": "104595-4",
+            "display": "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  }
+}

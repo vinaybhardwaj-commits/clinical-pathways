@@ -1,0 +1,41 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/corticosteroid-oral",
+  "version": "0.4.0",
+  "name": "CorticosteroidOral",
+  "title": "Oral Corticosteroids",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 medicine value set. Systemic corticosteroids (A6). RxNorm ingredient codes do not carry the route, so an injection of the same drug also matches; hydrocortisone and betamethasone are left out because topical use is common. RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "3264",
+            "display": "dexamethasone"
+          },
+          {
+            "code": "22396",
+            "display": "deflazacort"
+          },
+          {
+            "code": "6902",
+            "display": "methylprednisolone"
+          },
+          {
+            "code": "8638",
+            "display": "prednisolone"
+          },
+          {
+            "code": "8640",
+            "display": "prednisone"
+          }
+        ]
+      }
+    ]
+  }
+}
