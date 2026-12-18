@@ -1,0 +1,45 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/sglt2",
+  "version": "0.3.0",
+  "name": "Sglt2",
+  "title": "SGLT2 Inhibitors",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC A10BK; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "2627044",
+            "display": "bexagliflozin"
+          },
+          {
+            "code": "1373458",
+            "display": "canagliflozin"
+          },
+          {
+            "code": "1488564",
+            "display": "dapagliflozin"
+          },
+          {
+            "code": "1545653",
+            "display": "empagliflozin"
+          },
+          {
+            "code": "1992672",
+            "display": "ertugliflozin"
+          },
+          {
+            "code": "2638675",
+            "display": "sotagliflozin"
+          }
+        ]
+      }
+    ]
+  }
+}

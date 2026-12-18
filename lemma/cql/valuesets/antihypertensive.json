@@ -1,0 +1,589 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/antihypertensive",
+  "version": "0.3.0",
+  "name": "Antihypertensive",
+  "title": "Antihypertensives",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C02, C03, C07, C08, C09; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "149",
+            "display": "acebutolol"
+          },
+          {
+            "code": "325646",
+            "display": "aliskiren"
+          },
+          {
+            "code": "597",
+            "display": "alprenolol"
+          },
+          {
+            "code": "358274",
+            "display": "ambrisentan"
+          },
+          {
+            "code": "644",
+            "display": "amiloride"
+          },
+          {
+            "code": "17767",
+            "display": "amlodipine"
+          },
+          {
+            "code": "2679059",
+            "display": "aprocitentan"
+          },
+          {
+            "code": "1202",
+            "display": "atenolol"
+          },
+          {
+            "code": "1091642",
+            "display": "azilsartan medoxomil"
+          },
+          {
+            "code": "2743398",
+            "display": "baxdrostat"
+          },
+          {
+            "code": "18867",
+            "display": "benazepril"
+          },
+          {
+            "code": "1369",
+            "display": "bendroflumethiazide"
+          },
+          {
+            "code": "1436",
+            "display": "bepridil"
+          },
+          {
+            "code": "1520",
+            "display": "betaxolol"
+          },
+          {
+            "code": "1523",
+            "display": "bethanidine"
+          },
+          {
+            "code": "19484",
+            "display": "bisoprolol"
+          },
+          {
+            "code": "19605",
+            "display": "bopindolol"
+          },
+          {
+            "code": "75207",
+            "display": "bosentan"
+          },
+          {
+            "code": "1808",
+            "display": "bumetanide"
+          },
+          {
+            "code": "1817",
+            "display": "bupranolol"
+          },
+          {
+            "code": "214354",
+            "display": "candesartan"
+          },
+          {
+            "code": "1981",
+            "display": "canrenoate potassium"
+          },
+          {
+            "code": "1982",
+            "display": "canrenone"
+          },
+          {
+            "code": "1998",
+            "display": "captopril"
+          },
+          {
+            "code": "2116",
+            "display": "carteolol"
+          },
+          {
+            "code": "20352",
+            "display": "carvedilol"
+          },
+          {
+            "code": "20498",
+            "display": "celiprolol"
+          },
+          {
+            "code": "2396",
+            "display": "chlorothiazide"
+          },
+          {
+            "code": "2409",
+            "display": "chlorthalidone"
+          },
+          {
+            "code": "21914",
+            "display": "cicletanine"
+          },
+          {
+            "code": "21102",
+            "display": "cilazapril"
+          },
+          {
+            "code": "233603",
+            "display": "clevidipine"
+          },
+          {
+            "code": "2599",
+            "display": "clonidine"
+          },
+          {
+            "code": "2603",
+            "display": "clopamide"
+          },
+          {
+            "code": "302285",
+            "display": "conivaptan"
+          },
+          {
+            "code": "3000",
+            "display": "cyclopenthiazide"
+          },
+          {
+            "code": "22033",
+            "display": "cyclothiazide"
+          },
+          {
+            "code": "3118",
+            "display": "debrisoquin"
+          },
+          {
+            "code": "62174",
+            "display": "deserpidine"
+          },
+          {
+            "code": "3327",
+            "display": "diazoxide"
+          },
+          {
+            "code": "3409",
+            "display": "dihydralazine"
+          },
+          {
+            "code": "3443",
+            "display": "diltiazem"
+          },
+          {
+            "code": "49276",
+            "display": "doxazosin"
+          },
+          {
+            "code": "3827",
+            "display": "enalapril"
+          },
+          {
+            "code": "298869",
+            "display": "eplerenone"
+          },
+          {
+            "code": "83515",
+            "display": "eprosartan"
+          },
+          {
+            "code": "49737",
+            "display": "esmolol"
+          },
+          {
+            "code": "4109",
+            "display": "ethacrynic acid"
+          },
+          {
+            "code": "2730302",
+            "display": "etripamil"
+          },
+          {
+            "code": "4316",
+            "display": "felodipine"
+          },
+          {
+            "code": "4327",
+            "display": "fendiline"
+          },
+          {
+            "code": "2562811",
+            "display": "finerenone"
+          },
+          {
+            "code": "50166",
+            "display": "fosinopril"
+          },
+          {
+            "code": "4603",
+            "display": "furosemide"
+          },
+          {
+            "code": "4648",
+            "display": "gallopamil"
+          },
+          {
+            "code": "5036",
+            "display": "guanethidine"
+          },
+          {
+            "code": "40114",
+            "display": "guanfacine"
+          },
+          {
+            "code": "5470",
+            "display": "hydralazine"
+          },
+          {
+            "code": "5487",
+            "display": "hydrochlorothiazide"
+          },
+          {
+            "code": "5495",
+            "display": "hydroflumethiazide"
+          },
+          {
+            "code": "60245",
+            "display": "imidapril"
+          },
+          {
+            "code": "5764",
+            "display": "indapamide"
+          },
+          {
+            "code": "5784",
+            "display": "indoramin"
+          },
+          {
+            "code": "83818",
+            "display": "irbesartan"
+          },
+          {
+            "code": "33910",
+            "display": "isradipine"
+          },
+          {
+            "code": "6131",
+            "display": "ketanserin"
+          },
+          {
+            "code": "6185",
+            "display": "labetalol"
+          },
+          {
+            "code": "28382",
+            "display": "lacidipine"
+          },
+          {
+            "code": "2712070",
+            "display": "landiolol"
+          },
+          {
+            "code": "135056",
+            "display": "lercanidipine"
+          },
+          {
+            "code": "2376944",
+            "display": "levamlodipine"
+          },
+          {
+            "code": "6390",
+            "display": "lidoflazine"
+          },
+          {
+            "code": "29046",
+            "display": "lisinopril"
+          },
+          {
+            "code": "52175",
+            "display": "losartan"
+          },
+          {
+            "code": "1442132",
+            "display": "macitentan"
+          },
+          {
+            "code": "29275",
+            "display": "manidipine"
+          },
+          {
+            "code": "6673",
+            "display": "mecamylamine"
+          },
+          {
+            "code": "6696",
+            "display": "mefruside"
+          },
+          {
+            "code": "29518",
+            "display": "mepindolol"
+          },
+          {
+            "code": "39879",
+            "display": "mepirodipine"
+          },
+          {
+            "code": "6774",
+            "display": "mersalyl"
+          },
+          {
+            "code": "235829",
+            "display": "methoserpidine"
+          },
+          {
+            "code": "6860",
+            "display": "methyclothiazide"
+          },
+          {
+            "code": "6876",
+            "display": "methyldopa"
+          },
+          {
+            "code": "6916",
+            "display": "metolazone"
+          },
+          {
+            "code": "6918",
+            "display": "metoprolol"
+          },
+          {
+            "code": "266604",
+            "display": "metyrosine"
+          },
+          {
+            "code": "83213",
+            "display": "mibefradil"
+          },
+          {
+            "code": "6984",
+            "display": "minoxidil"
+          },
+          {
+            "code": "30131",
+            "display": "moexipril"
+          },
+          {
+            "code": "30257",
+            "display": "moxonidine"
+          },
+          {
+            "code": "7226",
+            "display": "nadolol"
+          },
+          {
+            "code": "31555",
+            "display": "nebivolol"
+          },
+          {
+            "code": "7396",
+            "display": "nicardipine"
+          },
+          {
+            "code": "7417",
+            "display": "nifedipine"
+          },
+          {
+            "code": "53692",
+            "display": "nilvadipine"
+          },
+          {
+            "code": "7426",
+            "display": "nimodipine"
+          },
+          {
+            "code": "7435",
+            "display": "nisoldipine"
+          },
+          {
+            "code": "7441",
+            "display": "nitrendipine"
+          },
+          {
+            "code": "7476",
+            "display": "nitroprusside"
+          },
+          {
+            "code": "118463",
+            "display": "olmesartan medoxomil"
+          },
+          {
+            "code": "7801",
+            "display": "oxprenolol"
+          },
+          {
+            "code": "7930",
+            "display": "pargyline"
+          },
+          {
+            "code": "7973",
+            "display": "penbutolol"
+          },
+          {
+            "code": "8050",
+            "display": "perhexiline"
+          },
+          {
+            "code": "54552",
+            "display": "perindopril"
+          },
+          {
+            "code": "33717",
+            "display": "pinacidil"
+          },
+          {
+            "code": "8332",
+            "display": "pindolol"
+          },
+          {
+            "code": "33770",
+            "display": "piretanide"
+          },
+          {
+            "code": "8565",
+            "display": "polythiazide"
+          },
+          {
+            "code": "8620",
+            "display": "practolol"
+          },
+          {
+            "code": "8629",
+            "display": "prazosin"
+          },
+          {
+            "code": "8787",
+            "display": "propranolol"
+          },
+          {
+            "code": "35208",
+            "display": "quinapril"
+          },
+          {
+            "code": "59743",
+            "display": "quinethazone"
+          },
+          {
+            "code": "35296",
+            "display": "ramipril"
+          },
+          {
+            "code": "9152",
+            "display": "Rauwolfia alkaloids"
+          },
+          {
+            "code": "9259",
+            "display": "rescinnamine"
+          },
+          {
+            "code": "9260",
+            "display": "reserpine"
+          },
+          {
+            "code": "55679",
+            "display": "rilmenidine"
+          },
+          {
+            "code": "1439816",
+            "display": "riociguat"
+          },
+          {
+            "code": "9947",
+            "display": "sotalol"
+          },
+          {
+            "code": "2678930",
+            "display": "sotatercept"
+          },
+          {
+            "code": "2630535",
+            "display": "sparsentan"
+          },
+          {
+            "code": "36908",
+            "display": "spirapril"
+          },
+          {
+            "code": "9997",
+            "display": "spironolactone"
+          },
+          {
+            "code": "37546",
+            "display": "talinolol"
+          },
+          {
+            "code": "73494",
+            "display": "telmisartan"
+          },
+          {
+            "code": "37840",
+            "display": "tertatolol"
+          },
+          {
+            "code": "10437",
+            "display": "theobromine"
+          },
+          {
+            "code": "10600",
+            "display": "timolol"
+          },
+          {
+            "code": "358257",
+            "display": "tolvaptan"
+          },
+          {
+            "code": "38413",
+            "display": "torsemide"
+          },
+          {
+            "code": "38454",
+            "display": "trandolapril"
+          },
+          {
+            "code": "10763",
+            "display": "triamterene"
+          },
+          {
+            "code": "10772",
+            "display": "trichlormethiazide"
+          },
+          {
+            "code": "10828",
+            "display": "trimethaphan"
+          },
+          {
+            "code": "39230",
+            "display": "urapidil"
+          },
+          {
+            "code": "69749",
+            "display": "valsartan"
+          },
+          {
+            "code": "11170",
+            "display": "verapamil"
+          },
+          {
+            "code": "11371",
+            "display": "xipamide"
+          },
+          {
+            "code": "39990",
+            "display": "zofenopril"
+          }
+        ]
+      }
+    ]
+  }
+}

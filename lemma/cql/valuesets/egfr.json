@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/egfr",
+  "version": "0.3.0",
+  "name": "Egfr",
+  "title": "eGFR",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 lab value set. LOINC 2.83 from terminology.db. Codes cited by a KG guideline: 33914-3.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "33914-3",
+            "display": "Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M"
+          },
+          {
+            "code": "62238-1",
+            "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI)/1.73 sq M"
+          },
+          {
+            "code": "98979-8",
+            "display": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by Creatinine-based formula (CKD-EPI 2021)/1.73 sq M"
+          }
+        ]
+      }
+    ]
+  }
+}

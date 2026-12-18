@@ -1,0 +1,106 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/hfref",
+  "version": "0.3.0",
+  "name": "Hfref",
+  "title": "HFrEF / systolic heart failure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for I50.2; SNOMED CT root(s) 703272007, 417996009 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 3.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "I50.2",
+            "display": "Systolic (congestive) heart failure"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "120851000119104",
+            "display": "Systolic heart failure stage D"
+          },
+          {
+            "code": "120861000119102",
+            "display": "Systolic heart failure stage C"
+          },
+          {
+            "code": "120871000119108",
+            "display": "Systolic heart failure stage B"
+          },
+          {
+            "code": "153931000119109",
+            "display": "Acute combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "153941000119100",
+            "display": "Chronic combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "153951000119103",
+            "display": "Acute on chronic combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "15629641000119107",
+            "display": "Systolic heart failure stage B due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "15629741000119102",
+            "display": "Systolic heart failure stage C due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "16253001",
+            "display": "Dilated peripartum cardiomyopathy"
+          },
+          {
+            "code": "417996009",
+            "display": "Systolic heart failure"
+          },
+          {
+            "code": "441481004",
+            "display": "Chronic systolic heart failure"
+          },
+          {
+            "code": "443253003",
+            "display": "Acute on chronic systolic heart failure"
+          },
+          {
+            "code": "443254009",
+            "display": "Acute systolic heart failure"
+          },
+          {
+            "code": "62377009",
+            "display": "Postpartum cardiomyopathy"
+          },
+          {
+            "code": "703272007",
+            "display": "Heart failure with reduced ejection fraction"
+          },
+          {
+            "code": "703273002",
+            "display": "Heart failure with reduced ejection fraction due to coronary artery disease"
+          },
+          {
+            "code": "703274008",
+            "display": "Heart failure with reduced ejection fraction due to myocarditis"
+          },
+          {
+            "code": "703275009",
+            "display": "Heart failure with reduced ejection fraction due to cardiomyopathy"
+          },
+          {
+            "code": "703276005",
+            "display": "Heart failure with reduced ejection fraction due to heart valve disease"
+          }
+        ]
+      }
+    ]
+  }
+}

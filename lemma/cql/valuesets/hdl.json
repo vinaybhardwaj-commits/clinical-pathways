@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/hdl",
+  "version": "0.3.0",
+  "name": "Hdl",
+  "title": "HDL",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 lab value set. LOINC 2.83 from terminology.db. Codes cited by a KG guideline: none.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2085-9",
+            "display": "Cholesterol in HDL [Mass/volume] in Serum or Plasma"
+          }
+        ]
+      }
+    ]
+  }
+}

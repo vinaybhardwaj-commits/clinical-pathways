@@ -1,0 +1,264 @@
+{
+  "version": "0.3.0",
+  "items": [
+    {
+      "slug": "schedule-h1-x",
+      "rules": "1i",
+      "owner": "pharmacy",
+      "why": "Indian Schedule H1/X list; not an ATC class. Also feeds MaxDays() and IndicationOK().",
+      "url": "https://even.in/fhir/ValueSet/schedule-h1-x"
+    },
+    {
+      "slug": "qt-drugs",
+      "rules": "1a",
+      "owner": "even-ddi",
+      "why": "Owned by even-ddi.",
+      "url": "https://even.in/fhir/ValueSet/qt-drugs"
+    },
+    {
+      "slug": "qt-risk",
+      "rules": "1a",
+      "owner": "clinical lead",
+      "why": "L9 conditions; members not in the KG.",
+      "url": "https://even.in/fhir/ValueSet/qt-risk"
+    },
+    {
+      "slug": "unsafe-ckd",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L1; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-ckd"
+    },
+    {
+      "slug": "unsafe-liver",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L2; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-liver"
+    },
+    {
+      "slug": "unsafe-under-8",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L3; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-under-8"
+    },
+    {
+      "slug": "unsafe-under-12",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L3; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-under-12"
+    },
+    {
+      "slug": "unsafe-under-16",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L3; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-under-16"
+    },
+    {
+      "slug": "avoid-under-18",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L3; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/avoid-under-18"
+    },
+    {
+      "slug": "unsafe-breastfeeding",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L4; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-breastfeeding"
+    },
+    {
+      "slug": "unsafe-pregnancy",
+      "rules": "1b",
+      "owner": "even-ddi / pharmacy",
+      "why": "L5; even-ddi owns it.",
+      "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy"
+    },
+    {
+      "slug": "penicillin-allergy",
+      "rules": "1b",
+      "owner": "pharmacy",
+      "why": "AllergyIntolerance coding depends on the Pulse allergy list.",
+      "url": "https://even.in/fhir/ValueSet/penicillin-allergy"
+    },
+    {
+      "slug": "centor-score",
+      "rules": "1j",
+      "owner": "Pulse",
+      "why": "Score observation code depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/centor-score"
+    },
+    {
+      "slug": "feverpain-score",
+      "rules": "1j",
+      "owner": "Pulse",
+      "why": "Score observation code depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/feverpain-score"
+    },
+    {
+      "slug": "bacterial-focus",
+      "rules": "1j",
+      "owner": "clinical lead",
+      "why": "Diagnosis list not defined in the KG.",
+      "url": "https://even.in/fhir/ValueSet/bacterial-focus"
+    },
+    {
+      "slug": "fh-diabetes",
+      "rules": "3g",
+      "owner": "Pulse",
+      "why": "Family history coding depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/fh-diabetes"
+    },
+    {
+      "slug": "fh-early-cvd",
+      "rules": "3g",
+      "owner": "Pulse",
+      "why": "Family history coding depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/fh-early-cvd"
+    },
+    {
+      "slug": "physically-inactive",
+      "rules": "3g",
+      "owner": "Pulse",
+      "why": "Lifestyle field coding depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/physically-inactive"
+    },
+    {
+      "slug": "no-change-reason",
+      "rules": "3c",
+      "owner": "Pulse / clinical lead",
+      "why": "Needs a coded reason field in Pulse.",
+      "url": "https://even.in/fhir/ValueSet/no-change-reason"
+    },
+    {
+      "slug": "nephrology",
+      "rules": "5f",
+      "owner": "Pulse",
+      "why": "Encounter service type / referral code.",
+      "url": "https://even.in/fhir/ValueSet/nephrology"
+    },
+    {
+      "slug": "internal-medicine",
+      "rules": "3d",
+      "owner": "Pulse",
+      "why": "Encounter service type / referral code.",
+      "url": "https://even.in/fhir/ValueSet/internal-medicine"
+    },
+    {
+      "slug": "emergency-referral",
+      "rules": "5a",
+      "owner": "Pulse",
+      "why": "Referral code.",
+      "url": "https://even.in/fhir/ValueSet/emergency-referral"
+    },
+    {
+      "slug": "anaemia-workup",
+      "rules": "5e",
+      "owner": "clinical lead",
+      "why": "Order codes for the anaemia workup.",
+      "url": "https://even.in/fhir/ValueSet/anaemia-workup"
+    },
+    {
+      "slug": "surgery",
+      "rules": "2a 2b",
+      "owner": "Pulse",
+      "why": "Procedure codes from the Pulse surgery flow.",
+      "url": "https://even.in/fhir/ValueSet/surgery"
+    },
+    {
+      "slug": "diabetes-class",
+      "rules": "3h",
+      "owner": "engineering",
+      "why": "One code per class, produced by the adapter from ATC A10 subclasses.",
+      "url": "https://even.in/fhir/ValueSet/diabetes-class"
+    },
+    {
+      "slug": "preventive-screening",
+      "rules": "6a",
+      "owner": "clinical lead",
+      "why": "L14 pending; Even preventive protocol not loaded.",
+      "url": "https://even.in/fhir/ValueSet/preventive-screening"
+    },
+    {
+      "slug": "preventive-vaccine",
+      "rules": "6b",
+      "owner": "clinical lead",
+      "why": "L15 pending; Even preventive protocol not loaded.",
+      "url": "https://even.in/fhir/ValueSet/preventive-vaccine"
+    },
+    {
+      "slug": "rule-owned-labs",
+      "rules": "5h",
+      "owner": "engineering",
+      "why": "Union of glucose, haemoglobin, eGFR, triglycerides, LDL, total cholesterol; build from those exports.",
+      "url": "https://even.in/fhir/ValueSet/rule-owned-labs"
+    },
+    {
+      "slug": "cardiology",
+      "rules": "C8 C11 C14 gating",
+      "owner": "Pulse",
+      "why": "Encounter service type / referral code.",
+      "url": "https://even.in/fhir/ValueSet/cardiology"
+    },
+    {
+      "slug": "endocrinology",
+      "rules": "C9 C12 C13 gating",
+      "owner": "Pulse",
+      "why": "Encounter service type / referral code.",
+      "url": "https://even.in/fhir/ValueSet/endocrinology"
+    },
+    {
+      "slug": "gastroenterology",
+      "rules": "C15",
+      "owner": "Pulse",
+      "why": "Referral code.",
+      "url": "https://even.in/fhir/ValueSet/gastroenterology"
+    },
+    {
+      "slug": "upper-gi-endoscopy",
+      "rules": "C15",
+      "owner": "Pulse",
+      "why": "Procedure / referral code.",
+      "url": "https://even.in/fhir/ValueSet/upper-gi-endoscopy"
+    },
+    {
+      "slug": "kidney-ultrasound",
+      "rules": "C16",
+      "owner": "Pulse",
+      "why": "Order code.",
+      "url": "https://even.in/fhir/ValueSet/kidney-ultrasound"
+    },
+    {
+      "slug": "cha2ds2-vasc",
+      "rules": "C8",
+      "owner": "Pulse",
+      "why": "Score observation code; if absent, C8 falls back to age and coded risk factors.",
+      "url": "https://even.in/fhir/ValueSet/cha2ds2-vasc"
+    },
+    {
+      "slug": "lvef",
+      "rules": "C11",
+      "owner": "Pulse",
+      "why": "Echo ejection-fraction observation code.",
+      "url": "https://even.in/fhir/ValueSet/lvef"
+    },
+    {
+      "slug": "acei-cough",
+      "rules": "suppression",
+      "owner": "clinical lead",
+      "why": "ACE inhibitor cough is recorded as free text or an intolerance; coding depends on Pulse.",
+      "url": "https://even.in/fhir/ValueSet/acei-cough"
+    },
+    {
+      "slug": "acute-visit",
+      "rules": "ranker gating",
+      "owner": "Pulse",
+      "why": "Encounter type / reason codes for acute, ENT, dermatology and wound-check visits.",
+      "url": "https://even.in/fhir/ValueSet/acute-visit"
+    }
+  ]
+}

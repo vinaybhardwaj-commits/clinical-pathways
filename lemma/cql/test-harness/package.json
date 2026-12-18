@@ -1,0 +1,13 @@
+{
+  "name": "lemma-v030-test-harness",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Synthetic FHIR R4 unit test harness for LemmaRules v0.3.0 ELM using cql-execution",
+  "scripts": {
+    "test": "node run_tests.js"
+  },
+  "dependencies": {
+    "cql-execution": "^3.1.0",
+    "cql-exec-fhir": "^2.1.0"
+  }
+}

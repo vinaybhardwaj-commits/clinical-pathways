@@ -1,0 +1,562 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/ckd",
+  "version": "0.3.0",
+  "name": "Ckd",
+  "title": "CKD",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for N18; SNOMED CT root(s) 709044004 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 13.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "N18",
+            "display": "Chronic kidney disease (CKD)"
+          },
+          {
+            "code": "N18.1",
+            "display": "Chronic kidney disease, stage 1"
+          },
+          {
+            "code": "N18.2",
+            "display": "Chronic kidney disease, stage 2 (mild)"
+          },
+          {
+            "code": "N18.3",
+            "display": "Chronic kidney disease, stage 3 (moderate)"
+          },
+          {
+            "code": "N18.30",
+            "display": "Chronic kidney disease, stage 3 unspecified"
+          },
+          {
+            "code": "N18.31",
+            "display": "Chronic kidney disease, stage 3a"
+          },
+          {
+            "code": "N18.32",
+            "display": "Chronic kidney disease, stage 3b"
+          },
+          {
+            "code": "N18.4",
+            "display": "Chronic kidney disease, stage 4 (severe)"
+          },
+          {
+            "code": "N18.5",
+            "display": "Chronic kidney disease, stage 5"
+          },
+          {
+            "code": "N18.6",
+            "display": "End stage renal disease"
+          },
+          {
+            "code": "N18.9",
+            "display": "Chronic kidney disease, unspecified"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "104931000119100",
+            "display": "Chronic kidney disease due to hypertension"
+          },
+          {
+            "code": "10757401000119104",
+            "display": "Pre-existing hypertensive heart and chronic kidney disease in mother complicating childbirth"
+          },
+          {
+            "code": "10757481000119107",
+            "display": "Pre-existing hypertensive heart and chronic kidney disease in mother complicating pregnancy"
+          },
+          {
+            "code": "111411000119103",
+            "display": "End stage renal disease due to hypertension"
+          },
+          {
+            "code": "117681000119102",
+            "display": "Chronic kidney disease stage 1 due to hypertension"
+          },
+          {
+            "code": "118781000119108",
+            "display": "Pre-existing hypertensive chronic kidney disease in mother complicating pregnancy"
+          },
+          {
+            "code": "1208934006",
+            "display": "Sagliker syndrome"
+          },
+          {
+            "code": "1217070004",
+            "display": "Renal osteodystrophy due to hyperparathyroidism"
+          },
+          {
+            "code": "127991000119101",
+            "display": "Hypertension concurrent and due to end stage renal disease on dialysis due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "128001000119105",
+            "display": "Hypertension concurrent and due to end stage renal disease on dialysis due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "129151000119102",
+            "display": "Chronic kidney disease stage 4 due to hypertension"
+          },
+          {
+            "code": "129161000119100",
+            "display": "Chronic kidney disease stage 5 due to hypertension"
+          },
+          {
+            "code": "129171000119106",
+            "display": "Chronic kidney disease stage 3 due to hypertension"
+          },
+          {
+            "code": "129181000119109",
+            "display": "Chronic kidney disease stage 2 due to hypertension"
+          },
+          {
+            "code": "1295482007",
+            "display": "Osteoporosis due to chronic kidney disease"
+          },
+          {
+            "code": "1332436006",
+            "display": "Hypertension in chronic kidney disease stage 3B due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332441003",
+            "display": "Hypertension in chronic kidney disease stage 3A due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332442005",
+            "display": "Hypertension in chronic kidney disease stage 3 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332464001",
+            "display": "Hypertension in chronic kidney disease stage 2 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332465000",
+            "display": "Hypertension in chronic kidney disease stage 3B due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "1332466004",
+            "display": "Hypertension in chronic kidney disease stage 3A due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "1332467008",
+            "display": "Hypertension in chronic kidney disease stage 5 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332468003",
+            "display": "Hypertension in chronic kidney disease stage 4 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332469006",
+            "display": "Chronic kidney disease stage 3B due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "1332470007",
+            "display": "Chronic kidney disease stage 3A due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "1332471006",
+            "display": "Chronic kidney disease stage 3B due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1332472004",
+            "display": "Chronic kidney disease stage 3A due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "1367961003",
+            "display": "Chronic lithium nephrotoxicity"
+          },
+          {
+            "code": "1373674009",
+            "display": "Chronic cardiorenal syndrome"
+          },
+          {
+            "code": "1373675005",
+            "display": "Chronic renocardiac syndrome"
+          },
+          {
+            "code": "13889008",
+            "display": "Methyl CCNU nephropathy"
+          },
+          {
+            "code": "140101000119109",
+            "display": "Hypertension in chronic kidney disease stage 5 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "140111000119107",
+            "display": "Hypertension in chronic kidney disease stage 4 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "140121000119100",
+            "display": "Hypertension in chronic kidney disease stage 3 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "140131000119102",
+            "display": "Hypertension in chronic kidney disease stage 2 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "153851000119106",
+            "display": "Malignant hypertensive chronic kidney disease stage 5"
+          },
+          {
+            "code": "153891000119101",
+            "display": "End stage renal disease on dialysis due to hypertension"
+          },
+          {
+            "code": "16726004",
+            "display": "Renal osteodystrophy"
+          },
+          {
+            "code": "1801000119106",
+            "display": "Anemia, pre-end stage renal disease on erythropoietin protocol"
+          },
+          {
+            "code": "236433006",
+            "display": "Acute-on-chronic renal failure"
+          },
+          {
+            "code": "236434000",
+            "display": "End stage renal failure without renal replacement therapy"
+          },
+          {
+            "code": "236435004",
+            "display": "End stage renal failure on dialysis"
+          },
+          {
+            "code": "236436003",
+            "display": "End stage renal failure with renal transplant"
+          },
+          {
+            "code": "236452000",
+            "display": "Chronic drug-induced tubulointerstitial nephritis"
+          },
+          {
+            "code": "236519008",
+            "display": "Chronic drug-induced renal disease"
+          },
+          {
+            "code": "236521003",
+            "display": "Penicillamine nephropathy"
+          },
+          {
+            "code": "236522005",
+            "display": "Chronic cyclosporin A nephrotoxicity"
+          },
+          {
+            "code": "236552002",
+            "display": "Adynamic bone disease"
+          },
+          {
+            "code": "284961000119106",
+            "display": "Chronic kidney disease due to benign hypertension"
+          },
+          {
+            "code": "284971000119100",
+            "display": "Chronic kidney disease stage 1 due to benign hypertension"
+          },
+          {
+            "code": "284981000119102",
+            "display": "Chronic kidney disease stage 2 due to benign hypertension"
+          },
+          {
+            "code": "284991000119104",
+            "display": "Chronic kidney disease stage 3 due to benign hypertension"
+          },
+          {
+            "code": "285001000119105",
+            "display": "Chronic kidney disease stage 4 due to benign hypertension"
+          },
+          {
+            "code": "285011000119108",
+            "display": "Chronic kidney disease stage 5 due to benign hypertension"
+          },
+          {
+            "code": "285831000119108",
+            "display": "Malignant hypertensive chronic kidney disease"
+          },
+          {
+            "code": "285841000119104",
+            "display": "Malignant hypertensive end stage renal disease"
+          },
+          {
+            "code": "285851000119102",
+            "display": "Malignant hypertensive chronic kidney disease stage 1"
+          },
+          {
+            "code": "285861000119100",
+            "display": "Malignant hypertensive chronic kidney disease stage 2"
+          },
+          {
+            "code": "285871000119106",
+            "display": "Malignant hypertensive chronic kidney disease stage 3"
+          },
+          {
+            "code": "285881000119109",
+            "display": "Malignant hypertensive chronic kidney disease stage 4"
+          },
+          {
+            "code": "286371000119107",
+            "display": "Malignant hypertensive end stage renal disease on dialysis"
+          },
+          {
+            "code": "368421000119108",
+            "display": "Chronic kidney disease stage 1 due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "368431000119106",
+            "display": "Chronic kidney disease stage 2 due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "368441000119102",
+            "display": "Chronic kidney disease stage 3 due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "368451000119100",
+            "display": "Chronic kidney disease stage 4 due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "368461000119103",
+            "display": "Chronic kidney disease stage 5 due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "368471000119109",
+            "display": "End stage renal disease on dialysis due to drug induced diabetes mellitus"
+          },
+          {
+            "code": "425369003",
+            "display": "Chronic progressive renal failure"
+          },
+          {
+            "code": "431855005",
+            "display": "Chronic kidney disease stage 1"
+          },
+          {
+            "code": "431856006",
+            "display": "Chronic kidney disease stage 2"
+          },
+          {
+            "code": "431857002",
+            "display": "Chronic kidney disease stage 4"
+          },
+          {
+            "code": "433144002",
+            "display": "Chronic kidney disease stage 3"
+          },
+          {
+            "code": "433146000",
+            "display": "Chronic kidney disease stage 5"
+          },
+          {
+            "code": "46177005",
+            "display": "End-stage renal disease"
+          },
+          {
+            "code": "49708008",
+            "display": "Anemia of chronic renal failure"
+          },
+          {
+            "code": "57557005",
+            "display": "Chronic milk alkali syndrome"
+          },
+          {
+            "code": "59400006",
+            "display": "Analgesic nephropathy"
+          },
+          {
+            "code": "691421000119108",
+            "display": "Anemia co-occurrent and due to chronic kidney disease stage 3"
+          },
+          {
+            "code": "700378005",
+            "display": "Chronic kidney disease stage 3A"
+          },
+          {
+            "code": "700379002",
+            "display": "Chronic kidney disease stage 3B"
+          },
+          {
+            "code": "704667004",
+            "display": "Hypertension concurrent and due to end stage renal disease on dialysis"
+          },
+          {
+            "code": "707324008",
+            "display": "Anemia in end stage renal disease"
+          },
+          {
+            "code": "708975004",
+            "display": "Mixed renal osteodystrophy"
+          },
+          {
+            "code": "709044004",
+            "display": "Chronic kidney disease"
+          },
+          {
+            "code": "711000119100",
+            "display": "Chronic kidney disease stage 5 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "712487000",
+            "display": "End stage renal disease due to benign hypertension"
+          },
+          {
+            "code": "713313000",
+            "display": "Chronic kidney disease mineral and bone disorder"
+          },
+          {
+            "code": "714152005",
+            "display": "Chronic kidney disease stage 5 on dialysis"
+          },
+          {
+            "code": "714153000",
+            "display": "Chronic kidney disease stage 5 with transplant"
+          },
+          {
+            "code": "71421000119105",
+            "display": "Hypertension in chronic kidney disease due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "71701000119105",
+            "display": "Hypertension in chronic kidney disease due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "721000119107",
+            "display": "Chronic kidney disease stage 4 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "722098007",
+            "display": "Chronic kidney disease following donor nephrectomy"
+          },
+          {
+            "code": "722120008",
+            "display": "Drug-induced membranous nephropathy"
+          },
+          {
+            "code": "722139003",
+            "display": "Focal segmental glomerulosclerosis caused by lithium"
+          },
+          {
+            "code": "722149000",
+            "display": "Chronic kidney disease due to and following excision of neoplasm of kidney"
+          },
+          {
+            "code": "722150000",
+            "display": "Chronic kidney disease due to systemic infection"
+          },
+          {
+            "code": "722467000",
+            "display": "Chronic kidney disease due to traumatic loss of kidney"
+          },
+          {
+            "code": "723190009",
+            "display": "Chronic renal insufficiency"
+          },
+          {
+            "code": "731000119105",
+            "display": "Chronic kidney disease stage 3 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "741000119101",
+            "display": "Chronic kidney disease stage 2 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "751000119104",
+            "display": "Chronic kidney disease stage 1 due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "771000119108",
+            "display": "Chronic kidney disease due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "776416004",
+            "display": "Hyperuricemia, pulmonary hypertension, renal failure, alkalosis syndrome"
+          },
+          {
+            "code": "8501000119104",
+            "display": "Hypertensive heart and chronic kidney disease"
+          },
+          {
+            "code": "897310009",
+            "display": "Renal osteodystrophy with high bone turnover"
+          },
+          {
+            "code": "897311008",
+            "display": "Renal osteodystrophy with normal bone turnover"
+          },
+          {
+            "code": "897312001",
+            "display": "Renal osteodystrophy with low bone turnover"
+          },
+          {
+            "code": "90688005",
+            "display": "Chronic renal failure"
+          },
+          {
+            "code": "90721000119101",
+            "display": "Chronic kidney disease stage 1 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90731000119103",
+            "display": "Chronic kidney disease stage 2 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90741000119107",
+            "display": "Chronic kidney disease stage 3 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90751000119109",
+            "display": "Chronic kidney disease stage 4 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90761000119106",
+            "display": "Chronic kidney disease stage 5 due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90771000119100",
+            "display": "End stage renal disease on dialysis due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "90791000119104",
+            "display": "End stage renal disease on dialysis due to type 2 diabetes mellitus"
+          },
+          {
+            "code": "96441000119101",
+            "display": "Chronic kidney disease due to type 1 diabetes mellitus"
+          },
+          {
+            "code": "96701000119107",
+            "display": "Hypertensive heart AND chronic kidney disease on dialysis"
+          },
+          {
+            "code": "96711000119105",
+            "display": "Hypertensive heart AND chronic kidney disease stage 5"
+          },
+          {
+            "code": "96721000119103",
+            "display": "Hypertensive heart AND chronic kidney disease stage 4"
+          },
+          {
+            "code": "96731000119100",
+            "display": "Hypertensive heart AND chronic kidney disease stage 3"
+          },
+          {
+            "code": "96741000119109",
+            "display": "Hypertensive heart AND chronic kidney disease stage 2"
+          },
+          {
+            "code": "96751000119106",
+            "display": "Hypertensive heart AND chronic kidney disease stage 1"
+          }
+        ]
+      }
+    ]
+  }
+}

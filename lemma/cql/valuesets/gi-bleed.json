@@ -1,0 +1,954 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/gi-bleed",
+  "version": "0.3.0",
+  "name": "GiBleed",
+  "title": "Gastrointestinal bleeding",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for K92.0, K92.1, K92.2; SNOMED CT root(s) 74474003 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 12.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "K92.0",
+            "display": "Hematemesis"
+          },
+          {
+            "code": "K92.1",
+            "display": "Melena"
+          },
+          {
+            "code": "K92.2",
+            "display": "Gastrointestinal hemorrhage, unspecified"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1082631000119106",
+            "display": "Gastric hemorrhage due to allergic gastritis"
+          },
+          {
+            "code": "1082701000119105",
+            "display": "Duodenal hemorrhage due to angiodysplasia of duodenum"
+          },
+          {
+            "code": "1082711000119108",
+            "display": "Gastric hemorrhage due to angiodysplasia of stomach"
+          },
+          {
+            "code": "1085121000119107",
+            "display": "Gastric hemorrhage due to chronic superficial gastritis"
+          },
+          {
+            "code": "1085171000119108",
+            "display": "Rectal hemorrhage due to chronic ulcerative pancolitis"
+          },
+          {
+            "code": "1085221000119103",
+            "display": "Rectal hemorrhage due to chronic ulcerative proctitis"
+          },
+          {
+            "code": "1085271000119102",
+            "display": "Rectal hemorrhage due to chronic ulcerative rectosigmoiditis"
+          },
+          {
+            "code": "1085431000119101",
+            "display": "Rectal hemorrhage due to inflammatory polyps of colon"
+          },
+          {
+            "code": "1085791000119105",
+            "display": "Rectal hemorrhage due to Crohn's disease of large intestine"
+          },
+          {
+            "code": "1085841000119108",
+            "display": "Rectal hemorrhage due to Crohn's disease of small and large intestines"
+          },
+          {
+            "code": "1085891000119100",
+            "display": "Rectal hemorrhage due to Crohn's disease of small intestine"
+          },
+          {
+            "code": "1085941000119104",
+            "display": "Rectal hemorrhage due to Crohn's disease"
+          },
+          {
+            "code": "1086031000119101",
+            "display": "Duodenal hemorrhage due to Dieulafoy lesion of duodenum"
+          },
+          {
+            "code": "1086041000119105",
+            "display": "Gastric hemorrhage due to Dieulafoy lesion of stomach"
+          },
+          {
+            "code": "1086461000119101",
+            "display": "Hemorrhage of small intestine due to diverticulitis"
+          },
+          {
+            "code": "1086481000119105",
+            "display": "Perforation of small intestine co-occurrent with hemorrhage due to diverticulitis"
+          },
+          {
+            "code": "1086551000119102",
+            "display": "Hemorrhage of cecum due to diverticulosis"
+          },
+          {
+            "code": "1086561000119100",
+            "display": "Hemorrhage with diverticulosis of duodenum"
+          },
+          {
+            "code": "1086571000119106",
+            "display": "Hemorrhage with diverticulosis of ileum"
+          },
+          {
+            "code": "1086581000119109",
+            "display": "Hemorrhage of jejunum with diverticulosis"
+          },
+          {
+            "code": "1086591000119107",
+            "display": "Diverticulosis of sigmoid colon with hemorrhage"
+          },
+          {
+            "code": "1086601000119100",
+            "display": "Intestinal hemorrhage with diverticulosis"
+          },
+          {
+            "code": "1086951000119108",
+            "display": "Gastric hemorrhage due to vascular ectasia of gastric antrum"
+          },
+          {
+            "code": "1087081000119102",
+            "display": "Gastric hemorrhage caused by Helicobacter pylori"
+          },
+          {
+            "code": "1087161000119105",
+            "display": "Gastric hemorrhage due to hypertrophic gastritis"
+          },
+          {
+            "code": "1087811000119103",
+            "display": "Gastric hemorrhage due to irritant gastritis"
+          },
+          {
+            "code": "1090361000119108",
+            "display": "Gastric hemorrhage due to pyloric gastritis"
+          },
+          {
+            "code": "1092881000119105",
+            "display": "Rectal hemorrhage due to ulcerative colitis"
+          },
+          {
+            "code": "1092941000119109",
+            "display": "Gastric hemorrhage due to viral gastritis"
+          },
+          {
+            "code": "111353003",
+            "display": "Acute peptic ulcer with hemorrhage and perforation"
+          },
+          {
+            "code": "1148555003",
+            "display": "Erosion of duodenum with hemorrhage"
+          },
+          {
+            "code": "1156385007",
+            "display": "Wischnewski spots"
+          },
+          {
+            "code": "1163589006",
+            "display": "Prepyloric ulcer with hemorrhage"
+          },
+          {
+            "code": "1173099009",
+            "display": "Hemorrhage of colon due to angiodysplasia of colon"
+          },
+          {
+            "code": "1197661009",
+            "display": "Esophageal varices with bleeding due to schistosomiasis"
+          },
+          {
+            "code": "1197694007",
+            "display": "Bleeding esophageal varices due to toxic liver disease"
+          },
+          {
+            "code": "1197695008",
+            "display": "Bleeding esophageal varices due to viral hepatitis"
+          },
+          {
+            "code": "1197696009",
+            "display": "Bleeding esophageal varices due to hepatic fibrosis"
+          },
+          {
+            "code": "1197697000",
+            "display": "Bleeding esophageal varices due to primary biliary cholangitis"
+          },
+          {
+            "code": "1197698005",
+            "display": "Bleeding esophageal varices due to alcoholic liver disease"
+          },
+          {
+            "code": "1197700001",
+            "display": "Bleeding esophageal varices due to autoimmune hepatitis"
+          },
+          {
+            "code": "1197741006",
+            "display": "Hemorrhage of large intestine due to diverticulitis"
+          },
+          {
+            "code": "1197743009",
+            "display": "Hemorrhage of lower esophagus due to erosive gastro-esophageal reflux disease"
+          },
+          {
+            "code": "1204464003",
+            "display": "Gastrointestinal hemorrhage with sepsis"
+          },
+          {
+            "code": "12063002",
+            "display": "Rectal hemorrhage"
+          },
+          {
+            "code": "12274003",
+            "display": "Acute peptic ulcer with hemorrhage"
+          },
+          {
+            "code": "123411000119106",
+            "display": "Gastric hemorrhage due to eosinophilic gastritis"
+          },
+          {
+            "code": "12355008",
+            "display": "Duodenal ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "12847006",
+            "display": "Acute duodenal ulcer with hemorrhage"
+          },
+          {
+            "code": "1303924001",
+            "display": "Rectal hemorrhage caused by drug"
+          },
+          {
+            "code": "1303925000",
+            "display": "Rectal hemorrhage caused by apixaban"
+          },
+          {
+            "code": "1370994002",
+            "display": "Upper gastrointestinal hemorrhage due to cirrhosis of liver"
+          },
+          {
+            "code": "150721000119102",
+            "display": "Gastric hemorrhage due to atrophic gastritis"
+          },
+          {
+            "code": "15115006",
+            "display": "Duodenal ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "15238002",
+            "display": "Esophageal bleeding"
+          },
+          {
+            "code": "15720001",
+            "display": "Hemorrhagic enteropathy of terminal ileum"
+          },
+          {
+            "code": "15902003",
+            "display": "Gastric ulcer with hemorrhage"
+          },
+          {
+            "code": "15970005",
+            "display": "Intramural esophageal hematoma"
+          },
+          {
+            "code": "15970021000119103",
+            "display": "Bleeding internal hemorrhoid grade III"
+          },
+          {
+            "code": "15970261000119101",
+            "display": "Bleeding internal hemorrhoid grade I"
+          },
+          {
+            "code": "15970301000119109",
+            "display": "Bleeding internal hemorrhoid grade II"
+          },
+          {
+            "code": "15970341000119106",
+            "display": "Bleeding internal hemorrhoid grade IV"
+          },
+          {
+            "code": "16055151000119105",
+            "display": "Neonatal gastrointestinal hemorrhage"
+          },
+          {
+            "code": "16694003",
+            "display": "Gastric ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "17067009",
+            "display": "Acute gastric ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "17593008",
+            "display": "Gastric ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "17709002",
+            "display": "Bleeding esophageal varices"
+          },
+          {
+            "code": "18367003",
+            "display": "Duodenal ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "190191000119107",
+            "display": "Hemorrhage of colon due to diverticulosis"
+          },
+          {
+            "code": "197092000",
+            "display": "Hemorrhage of large intestine with diverticular disease of large intestine"
+          },
+          {
+            "code": "206406008",
+            "display": "Perinatal hematemesis"
+          },
+          {
+            "code": "206408009",
+            "display": "Perinatal rectal hemorrhage"
+          },
+          {
+            "code": "206423004",
+            "display": "Neonatal hematemesis"
+          },
+          {
+            "code": "206425006",
+            "display": "Neonatal rectal hemorrhage"
+          },
+          {
+            "code": "2066005",
+            "display": "Gastric ulcer with hemorrhage AND perforation but without obstruction"
+          },
+          {
+            "code": "218541000119109",
+            "display": "Gastric hemorrhage due to idiopathic erosive gastritis"
+          },
+          {
+            "code": "22157005",
+            "display": "Acute peptic ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "235224000",
+            "display": "Hemorrhagic enteritis of intestine"
+          },
+          {
+            "code": "235851008",
+            "display": "Hemorrhagic infarction of intestine"
+          },
+          {
+            "code": "236016008",
+            "display": "Acute hemorrhagic enterocolitis"
+          },
+          {
+            "code": "236092009",
+            "display": "Gastrointestinal anastomotic hemorrhage"
+          },
+          {
+            "code": "236093004",
+            "display": "Esophageal anastomotic hemorrhage"
+          },
+          {
+            "code": "236094005",
+            "display": "Gastric anastomotic hemorrhage"
+          },
+          {
+            "code": "236095006",
+            "display": "Duodenal anastomotic hemorrhage"
+          },
+          {
+            "code": "236096007",
+            "display": "Small intestine anastomotic hemorrhage"
+          },
+          {
+            "code": "236097003",
+            "display": "Large intestine anastomotic hemorrhage"
+          },
+          {
+            "code": "2367005",
+            "display": "Acute hemorrhagic gastritis"
+          },
+          {
+            "code": "23812009",
+            "display": "Duodenal ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "24001002",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "24807004",
+            "display": "Bleeding gastric varices"
+          },
+          {
+            "code": "25349007",
+            "display": "Chronic upper gastrointestinal hemorrhage"
+          },
+          {
+            "code": "26221006",
+            "display": "Peptic ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "262790002",
+            "display": "Esophageal hematoma"
+          },
+          {
+            "code": "262838003",
+            "display": "Stomach hematoma"
+          },
+          {
+            "code": "262843005",
+            "display": "Duodenal hematoma"
+          },
+          {
+            "code": "262852001",
+            "display": "Small intestinal hematoma"
+          },
+          {
+            "code": "262858002",
+            "display": "Appendix hematoma"
+          },
+          {
+            "code": "262865005",
+            "display": "Cecal hematoma"
+          },
+          {
+            "code": "262870003",
+            "display": "Colonic hematoma"
+          },
+          {
+            "code": "262876009",
+            "display": "Rectal hematoma"
+          },
+          {
+            "code": "26421009",
+            "display": "Bleeding external hemorrhoids"
+          },
+          {
+            "code": "266464001",
+            "display": "Hemorrhage of rectum and anus"
+          },
+          {
+            "code": "267051003",
+            "display": "Vomiting blood - fresh"
+          },
+          {
+            "code": "27281001",
+            "display": "Duodenal ulcer with hemorrhage"
+          },
+          {
+            "code": "276465001",
+            "display": "Anal margin hematoma"
+          },
+          {
+            "code": "27719009",
+            "display": "Acute gastrointestinal hemorrhage"
+          },
+          {
+            "code": "282054009",
+            "display": "Hematoma of jejunum"
+          },
+          {
+            "code": "282065004",
+            "display": "Hematoma of ileum"
+          },
+          {
+            "code": "282074002",
+            "display": "Hematoma of anus"
+          },
+          {
+            "code": "28945005",
+            "display": "Acute peptic ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "29731000119103",
+            "display": "Intestinal hemorrhage due to angiodysplasia of intestine"
+          },
+          {
+            "code": "307233002",
+            "display": "Erosion of stomach with hemorrhage"
+          },
+          {
+            "code": "307296008",
+            "display": "Recurrent gastrointestinal bleeding"
+          },
+          {
+            "code": "307297004",
+            "display": "Massive gastrointestinal bleed"
+          },
+          {
+            "code": "308882008",
+            "display": "Bleeding stress ulcer of stomach"
+          },
+          {
+            "code": "308904008",
+            "display": "Hematemesis of unknown cause"
+          },
+          {
+            "code": "31841001",
+            "display": "Hemorrhagic necrosis of intestine"
+          },
+          {
+            "code": "34021006",
+            "display": "Chronic duodenal ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "35265002",
+            "display": "Mallory-Weiss syndrome"
+          },
+          {
+            "code": "35560008",
+            "display": "Duodenal ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "36975000",
+            "display": "Chronic duodenal ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "37372002",
+            "display": "Upper gastrointestinal bleeding"
+          },
+          {
+            "code": "38938002",
+            "display": "Acute upper gastrointestinal hemorrhage"
+          },
+          {
+            "code": "40241000119109",
+            "display": "Gastric hemorrhage due to alcoholic gastritis"
+          },
+          {
+            "code": "40271000119102",
+            "display": "Hemorrhage of small intestine with diverticulosis"
+          },
+          {
+            "code": "40835002",
+            "display": "Coffee ground vomiting"
+          },
+          {
+            "code": "409506009",
+            "display": "Hemorrhagic gastroenteritis"
+          },
+          {
+            "code": "413212000",
+            "display": "Hemorrhagic duodenopathy"
+          },
+          {
+            "code": "413218001",
+            "display": "Hemorrhagic gastropathy"
+          },
+          {
+            "code": "414390000",
+            "display": "Hemorrhagic mucosa of duodenum"
+          },
+          {
+            "code": "414391001",
+            "display": "Hemorrhagic mucosa of stomach"
+          },
+          {
+            "code": "41986000",
+            "display": "Acute duodenal ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "42698006",
+            "display": "Gastrojejunal ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "430349003",
+            "display": "Upper gastrointestinal hemorrhage associated with hypercoagulability state"
+          },
+          {
+            "code": "43406003",
+            "display": "Acute peptic ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "439442003",
+            "display": "Esophageal bleeding due to ulcerative esophagitis"
+          },
+          {
+            "code": "445162006",
+            "display": "Bleeding Meckel's diverticulitis"
+          },
+          {
+            "code": "445163001",
+            "display": "Bleeding Meckel's diverticulum"
+          },
+          {
+            "code": "45640006",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage and perforation"
+          },
+          {
+            "code": "46523000",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage and with perforation but without obstruction"
+          },
+          {
+            "code": "46708007",
+            "display": "Acute gastric ulcer with hemorrhage and obstruction"
+          },
+          {
+            "code": "46751000087108",
+            "display": "Benign neoplasm of large intestine with hemorrhage"
+          },
+          {
+            "code": "46761000087106",
+            "display": "Bleeding ulcer of large intestine"
+          },
+          {
+            "code": "46771000087102",
+            "display": "Bleeding ulcer of mucosa of large intestine"
+          },
+          {
+            "code": "46811000087102",
+            "display": "Malignant neoplasm of large intestine with hemorrhage"
+          },
+          {
+            "code": "47064007",
+            "display": "Acute peptic ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "48081000087102",
+            "display": "Hemorrhagic mucosa of large intestine"
+          },
+          {
+            "code": "48658001",
+            "display": "Peptic ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "48729005",
+            "display": "Perinatal gastrointestinal hemorrhage"
+          },
+          {
+            "code": "48974009",
+            "display": "Acute gastric ulcer with hemorrhage and perforation"
+          },
+          {
+            "code": "49232000",
+            "display": "Chronic peptic ulcer with hemorrhage"
+          },
+          {
+            "code": "50663005",
+            "display": "Gastrojejunal ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "51551000",
+            "display": "Bleeding hemorrhoids"
+          },
+          {
+            "code": "51847008",
+            "display": "Acute duodenal ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "53337006",
+            "display": "Acute gastric ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "53877005",
+            "display": "Gastric ulcer with hemorrhage and obstruction"
+          },
+          {
+            "code": "54798007",
+            "display": "Gastrojejunal ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "55617001",
+            "display": "Peptic ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "55746001",
+            "display": "Chronic peptic ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "56461008",
+            "display": "Chronic peptic ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "57246001",
+            "display": "Chronic gastric ulcer with hemorrhage"
+          },
+          {
+            "code": "57748001",
+            "display": "Bleeding ulcer of esophagus"
+          },
+          {
+            "code": "58711008",
+            "display": "Acute gastrojejunal ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "59356009",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage but without perforation"
+          },
+          {
+            "code": "59515005",
+            "display": "Acute gastrojejunal ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "60698006",
+            "display": "Hemorrhagic esophagitis"
+          },
+          {
+            "code": "6072007",
+            "display": "Bleeding from anus"
+          },
+          {
+            "code": "61300005",
+            "display": "Chronic peptic ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "61401005",
+            "display": "Gastric hemorrhage"
+          },
+          {
+            "code": "62341002",
+            "display": "Chronic duodenal ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "62366003",
+            "display": "Gastric ulcer with hemorrhage and perforation"
+          },
+          {
+            "code": "62838000",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage"
+          },
+          {
+            "code": "63954007",
+            "display": "Acute gastrojejunal ulcer with hemorrhage"
+          },
+          {
+            "code": "64094003",
+            "display": "Gastrojejunal ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "64121000",
+            "display": "Peptic ulcer with hemorrhage"
+          },
+          {
+            "code": "64398008",
+            "display": "Peptic ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "66673003",
+            "display": "Acute gastrojejunal ulcer with hemorrhage and with perforation but without obstruction"
+          },
+          {
+            "code": "66767006",
+            "display": "Acute duodenal ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "68162000",
+            "display": "Chronic lower gastrointestinal hemorrhage"
+          },
+          {
+            "code": "69810009",
+            "display": "Acute hemorrhagic colitis caused by Escherichia coli"
+          },
+          {
+            "code": "698352000",
+            "display": "Chronic antral gastritis with hemorrhage"
+          },
+          {
+            "code": "70375006",
+            "display": "Small intestinal hemorrhage"
+          },
+          {
+            "code": "70418001",
+            "display": "Acute gastric ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "7071000119102",
+            "display": "Gastric hemorrhage due to erosive gastritis"
+          },
+          {
+            "code": "709424004",
+            "display": "Postoperative hemorrhage of anus"
+          },
+          {
+            "code": "711441008",
+            "display": "Hemorrhage of cecum"
+          },
+          {
+            "code": "712509002",
+            "display": "Hemorrhage of jejunum"
+          },
+          {
+            "code": "712510007",
+            "display": "Intestinal hemorrhage"
+          },
+          {
+            "code": "714278008",
+            "display": "Jejunal anastomotic hemorrhage"
+          },
+          {
+            "code": "717868009",
+            "display": "Intramural hemorrhage of stomach"
+          },
+          {
+            "code": "717882009",
+            "display": "Intramural hemorrhage of duodenum"
+          },
+          {
+            "code": "721179009",
+            "display": "Intramural hemorrhage of esophagus"
+          },
+          {
+            "code": "721690003",
+            "display": "Acute hemorrhagic ulcer of rectum"
+          },
+          {
+            "code": "722886001",
+            "display": "Obscure gastrointestinal hemorrhage"
+          },
+          {
+            "code": "72408002",
+            "display": "Acute gastrojejunal ulcer with hemorrhage and obstruction"
+          },
+          {
+            "code": "735727004",
+            "display": "Diverticulum and hemorrhage of small intestine"
+          },
+          {
+            "code": "735729001",
+            "display": "Diverticulum and hemorrhage of large intestine"
+          },
+          {
+            "code": "74341002",
+            "display": "Chronic gastric ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "74474003",
+            "display": "Gastrointestinal hemorrhage"
+          },
+          {
+            "code": "75884004",
+            "display": "Bleeding internal hemorrhoids"
+          },
+          {
+            "code": "76078009",
+            "display": "Chronic gastric ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "76181002",
+            "display": "Chronic gastric ulcer with hemorrhage and with perforation"
+          },
+          {
+            "code": "77661009",
+            "display": "Chronic peptic ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "805616441000119104",
+            "display": "Hemorrhage of ileostomy stoma"
+          },
+          {
+            "code": "81142005",
+            "display": "Chronic duodenal ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "81318004",
+            "display": "Hemorrhagic colitis"
+          },
+          {
+            "code": "81387001",
+            "display": "Acute gastrojejunal ulcer with hemorrhage and perforation"
+          },
+          {
+            "code": "81518000",
+            "display": "Chronic peptic ulcer with hemorrhage but without obstruction"
+          },
+          {
+            "code": "83628005",
+            "display": "Chronic gastrointestinal hemorrhage"
+          },
+          {
+            "code": "84124004",
+            "display": "Gastrojejunal ulcer with hemorrhage"
+          },
+          {
+            "code": "85521005",
+            "display": "Acute lower gastrointestinal hemorrhage"
+          },
+          {
+            "code": "85787009",
+            "display": "Chronic gastric ulcer with hemorrhage, with perforation and with obstruction"
+          },
+          {
+            "code": "85859006",
+            "display": "Chronic gastric ulcer with hemorrhage and with obstruction"
+          },
+          {
+            "code": "86258000",
+            "display": "Chronic duodenal ulcer with hemorrhage, with perforation AND with obstruction"
+          },
+          {
+            "code": "86895006",
+            "display": "Acute duodenal ulcer with hemorrhage AND perforation"
+          },
+          {
+            "code": "8765009",
+            "display": "Hematemesis"
+          },
+          {
+            "code": "87756006",
+            "display": "Acute duodenal ulcer with hemorrhage AND obstruction"
+          },
+          {
+            "code": "87763006",
+            "display": "Lower gastrointestinal hemorrhage"
+          },
+          {
+            "code": "87796008",
+            "display": "Gastrojejunal ulcer with hemorrhage and with perforation but without obstruction"
+          },
+          {
+            "code": "89469000",
+            "display": "Chronic duodenal ulcer with hemorrhage"
+          },
+          {
+            "code": "89748001",
+            "display": "Acute gastric ulcer with hemorrhage"
+          },
+          {
+            "code": "90257004",
+            "display": "Chronic gastrojejunal ulcer with hemorrhage and obstruction"
+          },
+          {
+            "code": "90489006",
+            "display": "Peptic ulcer with hemorrhage AND with perforation but without obstruction"
+          },
+          {
+            "code": "95531001",
+            "display": "Hemorrhagic duodenitis"
+          },
+          {
+            "code": "95533003",
+            "display": "Duodenal hemorrhage"
+          },
+          {
+            "code": "95535005",
+            "display": "Ileal hemorrhage"
+          },
+          {
+            "code": "95540002",
+            "display": "Hemorrhage of colon"
+          },
+          {
+            "code": "97801000119102",
+            "display": "Gastritis with upper gastrointestinal hemorrhage"
+          },
+          {
+            "code": "981008",
+            "display": "Hemorrhagic proctitis"
+          }
+        ]
+      }
+    ]
+  }
+}

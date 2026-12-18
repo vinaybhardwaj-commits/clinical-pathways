@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/domperidone",
+  "version": "0.3.0",
+  "name": "Domperidone",
+  "title": "Domperidone",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC A03FA03; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "3626",
+            "display": "domperidone"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/dialysis-or-eskd",
+  "version": "0.3.0",
+  "name": "DialysisOrEskd",
+  "title": "Dialysis / end-stage kidney disease",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for Z99.2, N18.6. SNOMED members also present in kg.concepts: 0.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "N18.6",
+            "display": "End stage renal disease"
+          },
+          {
+            "code": "Z99.2",
+            "display": "Dependence on renal dialysis"
+          }
+        ]
+      }
+    ]
+  }
+}

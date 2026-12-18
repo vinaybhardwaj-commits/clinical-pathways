@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2 (18 Dec 2026)
+
+Added
+- `lemma/cql/`: Lemma rulebook in CQL v0.3.1 with compiled ELM (translator 4.7.0, 0 errors), 69 FHIR R4 value sets (new: stroke-tia), the ranker and suppression spec, and a cql-execution test harness (70/70 pass) plus the refuter's 18 probes. Fixes review findings F1-F7 and refuter defects D1-D13; see `lemma/cql/README.md`.
+
 ## 0.7.1 (17 Dec 2026)
 
 Added

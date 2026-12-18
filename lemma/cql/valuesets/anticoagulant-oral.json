@@ -1,0 +1,69 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/anticoagulant-oral",
+  "version": "0.3.0",
+  "name": "AnticoagulantOral",
+  "title": "Oral Anticoagulants (VKA + DOAC)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC B01AA, B01AF, B01AE07; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "154",
+            "display": "acenocoumarol"
+          },
+          {
+            "code": "1364430",
+            "display": "apixaban"
+          },
+          {
+            "code": "1927851",
+            "display": "betrixaban"
+          },
+          {
+            "code": "1037042",
+            "display": "dabigatran etexilate"
+          },
+          {
+            "code": "1598",
+            "display": "dicumarol"
+          },
+          {
+            "code": "1599538",
+            "display": "edoxaban"
+          },
+          {
+            "code": "50097",
+            "display": "fluindione"
+          },
+          {
+            "code": "8130",
+            "display": "phenindione"
+          },
+          {
+            "code": "8150",
+            "display": "phenprocoumon"
+          },
+          {
+            "code": "1114195",
+            "display": "rivaroxaban"
+          },
+          {
+            "code": "163426",
+            "display": "tioclomarol"
+          },
+          {
+            "code": "11289",
+            "display": "warfarin"
+          }
+        ]
+      }
+    ]
+  }
+}

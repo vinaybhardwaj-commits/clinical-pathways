@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/pcsk9",
+  "version": "0.3.0",
+  "name": "Pcsk9",
+  "title": "PCSK9 Inhibitors and inclisiran",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C10AX13, C10AX14, C10AX16; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1659152",
+            "display": "alirocumab"
+          },
+          {
+            "code": "1665684",
+            "display": "evolocumab"
+          },
+          {
+            "code": "2588243",
+            "display": "inclisiran"
+          }
+        ]
+      }
+    ]
+  }
+}

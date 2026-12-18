@@ -1,0 +1,53 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/arb",
+  "version": "0.3.0",
+  "name": "Arb",
+  "title": "ARBs",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C09CA; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1091642",
+            "display": "azilsartan medoxomil"
+          },
+          {
+            "code": "214354",
+            "display": "candesartan"
+          },
+          {
+            "code": "83515",
+            "display": "eprosartan"
+          },
+          {
+            "code": "83818",
+            "display": "irbesartan"
+          },
+          {
+            "code": "52175",
+            "display": "losartan"
+          },
+          {
+            "code": "118463",
+            "display": "olmesartan medoxomil"
+          },
+          {
+            "code": "73494",
+            "display": "telmisartan"
+          },
+          {
+            "code": "69749",
+            "display": "valsartan"
+          }
+        ]
+      }
+    ]
+  }
+}

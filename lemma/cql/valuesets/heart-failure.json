@@ -1,0 +1,626 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/heart-failure",
+  "version": "0.3.0",
+  "name": "HeartFailure",
+  "title": "Heart Failure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for I50; SNOMED CT root(s) 84114007 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 28.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "I50",
+            "display": "Heart failure"
+          },
+          {
+            "code": "I50.1",
+            "display": "Left ventricular failure, unspecified"
+          },
+          {
+            "code": "I50.2",
+            "display": "Systolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.20",
+            "display": "Unspecified systolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.21",
+            "display": "Acute systolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.22",
+            "display": "Chronic systolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.23",
+            "display": "Acute on chronic systolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.3",
+            "display": "Diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.30",
+            "display": "Unspecified diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.31",
+            "display": "Acute diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.32",
+            "display": "Chronic diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.33",
+            "display": "Acute on chronic diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.4",
+            "display": "Combined systolic (congestive) and diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.40",
+            "display": "Unspecified combined systolic (congestive) and diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.41",
+            "display": "Acute combined systolic (congestive) and diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.42",
+            "display": "Chronic combined systolic (congestive) and diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.43",
+            "display": "Acute on chronic combined systolic (congestive) and diastolic (congestive) heart failure"
+          },
+          {
+            "code": "I50.8",
+            "display": "Other heart failure"
+          },
+          {
+            "code": "I50.81",
+            "display": "Right heart failure"
+          },
+          {
+            "code": "I50.810",
+            "display": "Right heart failure, unspecified"
+          },
+          {
+            "code": "I50.811",
+            "display": "Acute right heart failure"
+          },
+          {
+            "code": "I50.812",
+            "display": "Chronic right heart failure"
+          },
+          {
+            "code": "I50.813",
+            "display": "Acute on chronic right heart failure"
+          },
+          {
+            "code": "I50.814",
+            "display": "Right heart failure due to left heart failure"
+          },
+          {
+            "code": "I50.82",
+            "display": "Biventricular heart failure"
+          },
+          {
+            "code": "I50.83",
+            "display": "High output heart failure"
+          },
+          {
+            "code": "I50.84",
+            "display": "End stage heart failure"
+          },
+          {
+            "code": "I50.89",
+            "display": "Other heart failure"
+          },
+          {
+            "code": "I50.9",
+            "display": "Heart failure, unspecified"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "10091002",
+            "display": "High output heart failure"
+          },
+          {
+            "code": "101281000119107",
+            "display": "Congestive heart failure due to cardiomyopathy"
+          },
+          {
+            "code": "10335000",
+            "display": "Chronic right-sided heart failure"
+          },
+          {
+            "code": "10633002",
+            "display": "Acute congestive heart failure"
+          },
+          {
+            "code": "111283005",
+            "display": "Chronic left-sided heart failure"
+          },
+          {
+            "code": "113901000052102",
+            "display": "Heart failure following administration of antineoplastic agent"
+          },
+          {
+            "code": "1204200007",
+            "display": "Left ventricular failure with normal ejection fraction due to valvular heart disease"
+          },
+          {
+            "code": "1204203009",
+            "display": "Left ventricular failure with normal ejection fraction due to coronary artery disease"
+          },
+          {
+            "code": "1204204003",
+            "display": "Left ventricular failure with normal ejection fraction due to myocarditis"
+          },
+          {
+            "code": "1204206001",
+            "display": "Left ventricular failure with normal ejection fraction due to cardiomyopathy"
+          },
+          {
+            "code": "1204460007",
+            "display": "Myocardial dysfunction with sepsis"
+          },
+          {
+            "code": "1204462004",
+            "display": "Left ventricular failure with sepsis"
+          },
+          {
+            "code": "1204468000",
+            "display": "Right ventricular failure with sepsis"
+          },
+          {
+            "code": "120851000119104",
+            "display": "Systolic heart failure stage D"
+          },
+          {
+            "code": "120861000119102",
+            "display": "Systolic heart failure stage C"
+          },
+          {
+            "code": "120871000119108",
+            "display": "Systolic heart failure stage B"
+          },
+          {
+            "code": "120881000119106",
+            "display": "Diastolic heart failure stage D"
+          },
+          {
+            "code": "1208843003",
+            "display": "Right ventricular failure due to valvular heart disease"
+          },
+          {
+            "code": "1208846006",
+            "display": "Right ventricular failure due to pulmonary disease"
+          },
+          {
+            "code": "1208848007",
+            "display": "Right ventricular failure due to pulmonary vascular disease"
+          },
+          {
+            "code": "1208850004",
+            "display": "Right ventricular failure due to right ventricular infarction"
+          },
+          {
+            "code": "120891000119109",
+            "display": "Diastolic heart failure stage C"
+          },
+          {
+            "code": "120901000119108",
+            "display": "Diastolic heart failure stage B"
+          },
+          {
+            "code": "1264003007",
+            "display": "Postcardiotomy acute right ventricular failure"
+          },
+          {
+            "code": "1296659009",
+            "display": "Acute exacerbation of chronic heart failure"
+          },
+          {
+            "code": "1375957009",
+            "display": "Heart failure following surgical procedure"
+          },
+          {
+            "code": "1381570009",
+            "display": "Heart failure with improved ejection fraction"
+          },
+          {
+            "code": "13839000",
+            "display": "Bernheim's syndrome"
+          },
+          {
+            "code": "153931000119109",
+            "display": "Acute combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "153941000119100",
+            "display": "Chronic combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "153951000119103",
+            "display": "Acute on chronic combined systolic and diastolic heart failure"
+          },
+          {
+            "code": "15629541000119106",
+            "display": "Congestive heart failure stage C due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "15629591000119103",
+            "display": "Congestive heart failure stage B due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "15629641000119107",
+            "display": "Systolic heart failure stage B due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "15629741000119102",
+            "display": "Systolic heart failure stage C due to ischemic cardiomyopathy"
+          },
+          {
+            "code": "15781000119107",
+            "display": "Hypertensive heart AND chronic kidney disease with congestive heart failure"
+          },
+          {
+            "code": "15964661000119102",
+            "display": "Acute cor pulmonale due to septic pulmonary embolism"
+          },
+          {
+            "code": "15964701000119109",
+            "display": "Saddle embolus of pulmonary artery with acute cor pulmonale"
+          },
+          {
+            "code": "16253001",
+            "display": "Dilated peripartum cardiomyopathy"
+          },
+          {
+            "code": "16838951000119100",
+            "display": "Acute on chronic right-sided congestive heart failure"
+          },
+          {
+            "code": "194767001",
+            "display": "Benign hypertensive heart disease with congestive cardiac failure"
+          },
+          {
+            "code": "194779001",
+            "display": "Hypertensive heart and renal disease with (congestive) heart failure"
+          },
+          {
+            "code": "194781004",
+            "display": "Hypertensive heart and renal disease with both (congestive) heart failure and renal failure"
+          },
+          {
+            "code": "195111005",
+            "display": "Decompensated cardiac failure"
+          },
+          {
+            "code": "195112003",
+            "display": "Compensated cardiac failure"
+          },
+          {
+            "code": "195114002",
+            "display": "Acute left ventricular failure"
+          },
+          {
+            "code": "206586007",
+            "display": "Congenital cardiac failure"
+          },
+          {
+            "code": "23341000119109",
+            "display": "Congestive heart failure with right heart failure"
+          },
+          {
+            "code": "24841007",
+            "display": "Cardiorespiratory failure during AND/OR resulting from a procedure"
+          },
+          {
+            "code": "25544003",
+            "display": "Low output heart failure"
+          },
+          {
+            "code": "276514007",
+            "display": "Neonatal cardiac failure"
+          },
+          {
+            "code": "314206003",
+            "display": "Refractory heart failure"
+          },
+          {
+            "code": "33644002",
+            "display": "Postvalvulotomy syndrome"
+          },
+          {
+            "code": "359617009",
+            "display": "Acute right-sided heart failure"
+          },
+          {
+            "code": "367363000",
+            "display": "Right ventricular failure"
+          },
+          {
+            "code": "410431009",
+            "display": "Cardiorespiratory failure"
+          },
+          {
+            "code": "417996009",
+            "display": "Systolic heart failure"
+          },
+          {
+            "code": "418304008",
+            "display": "Diastolic heart failure"
+          },
+          {
+            "code": "42343007",
+            "display": "Congestive heart failure"
+          },
+          {
+            "code": "424404003",
+            "display": "Decompensated chronic heart failure"
+          },
+          {
+            "code": "426263006",
+            "display": "Congestive heart failure due to left ventricular systolic dysfunction"
+          },
+          {
+            "code": "426611007",
+            "display": "Congestive heart failure due to valvular disease"
+          },
+          {
+            "code": "43736008",
+            "display": "Rheumatic left ventricular failure"
+          },
+          {
+            "code": "44088000",
+            "display": "Low cardiac output syndrome"
+          },
+          {
+            "code": "441481004",
+            "display": "Chronic systolic heart failure"
+          },
+          {
+            "code": "441530006",
+            "display": "Chronic diastolic heart failure"
+          },
+          {
+            "code": "44313006",
+            "display": "Right heart failure secondary to left heart failure"
+          },
+          {
+            "code": "443253003",
+            "display": "Acute on chronic systolic heart failure"
+          },
+          {
+            "code": "443254009",
+            "display": "Acute systolic heart failure"
+          },
+          {
+            "code": "443343001",
+            "display": "Acute diastolic heart failure"
+          },
+          {
+            "code": "443344007",
+            "display": "Acute on chronic diastolic heart failure"
+          },
+          {
+            "code": "446221000",
+            "display": "Heart failure with normal ejection fraction"
+          },
+          {
+            "code": "45650007",
+            "display": "Kyphoscoliotic heart disease"
+          },
+          {
+            "code": "46113002",
+            "display": "Hypertensive heart failure"
+          },
+          {
+            "code": "462172006",
+            "display": "Fetal heart failure"
+          },
+          {
+            "code": "462174007",
+            "display": "Fetal heart failure with myocardial hypertrophy"
+          },
+          {
+            "code": "462175008",
+            "display": "Fetal heart failure with redistribution of cardiac output"
+          },
+          {
+            "code": "471880001",
+            "display": "Heart failure due to end stage congenital heart disease"
+          },
+          {
+            "code": "48447003",
+            "display": "Chronic heart failure"
+          },
+          {
+            "code": "49584005",
+            "display": "Acute cor pulmonale"
+          },
+          {
+            "code": "5053004",
+            "display": "Cardiac insufficiency due to prosthesis"
+          },
+          {
+            "code": "5148006",
+            "display": "Hypertensive heart disease with congestive heart failure"
+          },
+          {
+            "code": "5375005",
+            "display": "Chronic left-sided congestive heart failure"
+          },
+          {
+            "code": "55565007",
+            "display": "Heart failure following obstetric procedure"
+          },
+          {
+            "code": "56675007",
+            "display": "Acute heart failure"
+          },
+          {
+            "code": "60856006",
+            "display": "Cardiac insufficiency following cardiac surgery"
+          },
+          {
+            "code": "609507007",
+            "display": "Induced termination of pregnancy complicated by cardiac failure"
+          },
+          {
+            "code": "62377009",
+            "display": "Postpartum cardiomyopathy"
+          },
+          {
+            "code": "66989003",
+            "display": "Chronic right-sided congestive heart failure"
+          },
+          {
+            "code": "67431000119105",
+            "display": "Congestive heart failure stage D"
+          },
+          {
+            "code": "67441000119101",
+            "display": "Congestive heart failure stage C"
+          },
+          {
+            "code": "698296002",
+            "display": "Acute exacerbation of chronic congestive heart failure"
+          },
+          {
+            "code": "698594003",
+            "display": "Symptomatic congestive heart failure"
+          },
+          {
+            "code": "703272007",
+            "display": "Heart failure with reduced ejection fraction"
+          },
+          {
+            "code": "703273002",
+            "display": "Heart failure with reduced ejection fraction due to coronary artery disease"
+          },
+          {
+            "code": "703274008",
+            "display": "Heart failure with reduced ejection fraction due to myocarditis"
+          },
+          {
+            "code": "703275009",
+            "display": "Heart failure with reduced ejection fraction due to cardiomyopathy"
+          },
+          {
+            "code": "703276005",
+            "display": "Heart failure with reduced ejection fraction due to heart valve disease"
+          },
+          {
+            "code": "704242009",
+            "display": "Fetal heart failure due to extracardiac disease"
+          },
+          {
+            "code": "717840005",
+            "display": "Congestive heart failure stage B"
+          },
+          {
+            "code": "71892000",
+            "display": "Cardiac asthma"
+          },
+          {
+            "code": "722095005",
+            "display": "Acute cardiorenal syndrome"
+          },
+          {
+            "code": "722919003",
+            "display": "Neonatal cardiac failure due to decreased left ventricular output"
+          },
+          {
+            "code": "724550005",
+            "display": "Neonatal cardiac failure due to pulmonary overperfusion"
+          },
+          {
+            "code": "72481000119103",
+            "display": "Congestive heart failure as early postoperative complication"
+          },
+          {
+            "code": "74960003",
+            "display": "Acute left-sided congestive heart failure"
+          },
+          {
+            "code": "78862003",
+            "display": "Ayerza's syndrome"
+          },
+          {
+            "code": "788950000",
+            "display": "Heart failure with mid range ejection fraction"
+          },
+          {
+            "code": "79955004",
+            "display": "Chronic cor pulmonale"
+          },
+          {
+            "code": "80479009",
+            "display": "Acute right-sided congestive heart failure"
+          },
+          {
+            "code": "82523003",
+            "display": "Congestive rheumatic heart failure"
+          },
+          {
+            "code": "83105008",
+            "display": "Malignant hypertensive heart disease with congestive heart failure"
+          },
+          {
+            "code": "83291003",
+            "display": "Cor pulmonale"
+          },
+          {
+            "code": "84114007",
+            "display": "Heart failure"
+          },
+          {
+            "code": "85232009",
+            "display": "Left ventricular failure"
+          },
+          {
+            "code": "871617000",
+            "display": "Low output heart failure due to and following Fontan operation"
+          },
+          {
+            "code": "88805009",
+            "display": "Chronic congestive heart failure"
+          },
+          {
+            "code": "89819002",
+            "display": "Cardiac insufficiency during AND/OR resulting from a procedure"
+          },
+          {
+            "code": "898208007",
+            "display": "Heart failure due to thyrotoxicosis"
+          },
+          {
+            "code": "92506005",
+            "display": "Biventricular congestive heart failure"
+          },
+          {
+            "code": "96311000119109",
+            "display": "Exacerbation of congestive heart failure"
+          }
+        ]
+      }
+    ]
+  }
+}

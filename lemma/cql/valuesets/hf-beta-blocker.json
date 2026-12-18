@@ -1,0 +1,37 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/hf-beta-blocker",
+  "version": "0.3.0",
+  "name": "HfBetaBlocker",
+  "title": "Evidence-based HFrEF Beta Blockers",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. RxNorm ingredients named by EVEN:1552:protocol_lines[61] plus metoprolol; confirm with clinical lead.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "19484",
+            "display": "bisoprolol"
+          },
+          {
+            "code": "20352",
+            "display": "carvedilol"
+          },
+          {
+            "code": "6918",
+            "display": "metoprolol"
+          },
+          {
+            "code": "31555",
+            "display": "nebivolol"
+          }
+        ]
+      }
+    ]
+  }
+}

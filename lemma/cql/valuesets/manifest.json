@@ -1,0 +1,913 @@
+{
+  "version": "0.3.0",
+  "generated": "2026-12-18",
+  "kg_units": 274678,
+  "valuesets": [
+    {
+      "slug": "acei",
+      "url": "https://even.in/fhir/ValueSet/acei",
+      "title": "ACE Inhibitors",
+      "category": "medicine",
+      "code_count": 14,
+      "by_system": {
+        "RXNORM": 14
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 1e 1f; C4 C5 C10 C11 C14",
+      "file": "valuesets/acei.json"
+    },
+    {
+      "slug": "arb",
+      "url": "https://even.in/fhir/ValueSet/arb",
+      "title": "ARBs",
+      "category": "medicine",
+      "code_count": 8,
+      "by_system": {
+        "RXNORM": 8
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 1e 1f; C4 C5 C10 C11 C14",
+      "file": "valuesets/arb.json"
+    },
+    {
+      "slug": "ccb",
+      "url": "https://even.in/fhir/ValueSet/ccb",
+      "title": "Calcium Channel Blockers",
+      "category": "medicine",
+      "code_count": 19,
+      "by_system": {
+        "RXNORM": 19
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1f",
+      "file": "valuesets/ccb.json"
+    },
+    {
+      "slug": "beta-blocker",
+      "url": "https://even.in/fhir/ValueSet/beta-blocker",
+      "title": "Beta Blockers",
+      "category": "medicine",
+      "code_count": 26,
+      "by_system": {
+        "RXNORM": 26
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1f; C11 C14",
+      "file": "valuesets/beta-blocker.json"
+    },
+    {
+      "slug": "thiazide",
+      "url": "https://even.in/fhir/ValueSet/thiazide",
+      "title": "Thiazide Diuretics",
+      "category": "medicine",
+      "code_count": 16,
+      "by_system": {
+        "RXNORM": 16
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 1f",
+      "file": "valuesets/thiazide.json"
+    },
+    {
+      "slug": "loop-diuretic",
+      "url": "https://even.in/fhir/ValueSet/loop-diuretic",
+      "title": "Loop Diuretics",
+      "category": "medicine",
+      "code_count": 4,
+      "by_system": {
+        "RXNORM": 4
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 1f",
+      "file": "valuesets/loop-diuretic.json"
+    },
+    {
+      "slug": "mra",
+      "url": "https://even.in/fhir/ValueSet/mra",
+      "title": "MRAs",
+      "category": "medicine",
+      "code_count": 5,
+      "by_system": {
+        "RXNORM": 5
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d; C7",
+      "file": "valuesets/mra.json"
+    },
+    {
+      "slug": "spironolactone",
+      "url": "https://even.in/fhir/ValueSet/spironolactone",
+      "title": "Spironolactone",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1e",
+      "file": "valuesets/spironolactone.json"
+    },
+    {
+      "slug": "antihypertensive",
+      "url": "https://even.in/fhir/ValueSet/antihypertensive",
+      "title": "Antihypertensives",
+      "category": "medicine",
+      "code_count": 142,
+      "by_system": {
+        "RXNORM": 142
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5a 5b 5c",
+      "file": "valuesets/antihypertensive.json"
+    },
+    {
+      "slug": "nsaid-systemic",
+      "url": "https://even.in/fhir/ValueSet/nsaid-systemic",
+      "title": "Systemic NSAIDs (L8)",
+      "category": "medicine",
+      "code_count": 44,
+      "by_system": {
+        "RXNORM": 44
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1c",
+      "file": "valuesets/nsaid-systemic.json"
+    },
+    {
+      "slug": "aspirin",
+      "url": "https://even.in/fhir/ValueSet/aspirin",
+      "title": "Aspirin",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1c",
+      "file": "valuesets/aspirin.json"
+    },
+    {
+      "slug": "sedative-60",
+      "url": "https://even.in/fhir/ValueSet/sedative-60",
+      "title": "Sedatives Older Adults (L7)",
+      "category": "medicine",
+      "code_count": 55,
+      "by_system": {
+        "RXNORM": 55
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1c",
+      "file": "valuesets/sedative-60.json"
+    },
+    {
+      "slug": "domperidone",
+      "url": "https://even.in/fhir/ValueSet/domperidone",
+      "title": "Domperidone",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1a",
+      "file": "valuesets/domperidone.json"
+    },
+    {
+      "slug": "statin",
+      "url": "https://even.in/fhir/ValueSet/statin",
+      "title": "Statins (L11)",
+      "category": "medicine",
+      "code_count": 7,
+      "by_system": {
+        "RXNORM": 7
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1g; C12 C13",
+      "file": "valuesets/statin.json"
+    },
+    {
+      "slug": "penicillin",
+      "url": "https://even.in/fhir/ValueSet/penicillin",
+      "title": "Penicillins (L6)",
+      "category": "medicine",
+      "code_count": 32,
+      "by_system": {
+        "RXNORM": 32
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1b",
+      "file": "valuesets/penicillin.json"
+    },
+    {
+      "slug": "hypo-risk",
+      "url": "https://even.in/fhir/ValueSet/hypo-risk",
+      "title": "Hypoglycaemia Risk Drugs",
+      "category": "medicine",
+      "code_count": 22,
+      "by_system": {
+        "RXNORM": 22
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5d",
+      "file": "valuesets/hypo-risk.json"
+    },
+    {
+      "slug": "diabetes-medicine",
+      "url": "https://even.in/fhir/ValueSet/diabetes-medicine",
+      "title": "Diabetes Medicines",
+      "category": "medicine",
+      "code_count": 54,
+      "by_system": {
+        "RXNORM": 54
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3c",
+      "file": "valuesets/diabetes-medicine.json"
+    },
+    {
+      "slug": "lipid-lowering",
+      "url": "https://even.in/fhir/ValueSet/lipid-lowering",
+      "title": "Lipid Lowering Drugs",
+      "category": "medicine",
+      "code_count": 35,
+      "by_system": {
+        "RXNORM": 35
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5g 3f",
+      "file": "valuesets/lipid-lowering.json"
+    },
+    {
+      "slug": "antibiotic-systemic",
+      "url": "https://even.in/fhir/ValueSet/antibiotic-systemic",
+      "title": "Systemic Antibiotics",
+      "category": "medicine",
+      "code_count": 179,
+      "by_system": {
+        "RXNORM": 179
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1j",
+      "file": "valuesets/antibiotic-systemic.json"
+    },
+    {
+      "slug": "metformin",
+      "url": "https://even.in/fhir/ValueSet/metformin",
+      "title": "Metformin",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C1 C2",
+      "file": "valuesets/metformin.json"
+    },
+    {
+      "slug": "sglt2",
+      "url": "https://even.in/fhir/ValueSet/sglt2",
+      "title": "SGLT2 Inhibitors",
+      "category": "medicine",
+      "code_count": 6,
+      "by_system": {
+        "RXNORM": 6
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C9",
+      "file": "valuesets/sglt2.json"
+    },
+    {
+      "slug": "anticoagulant-oral",
+      "url": "https://even.in/fhir/ValueSet/anticoagulant-oral",
+      "title": "Oral Anticoagulants (VKA + DOAC)",
+      "category": "medicine",
+      "code_count": 12,
+      "by_system": {
+        "RXNORM": 12
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C3 C8; suppression",
+      "file": "valuesets/anticoagulant-oral.json"
+    },
+    {
+      "slug": "doac",
+      "url": "https://even.in/fhir/ValueSet/doac",
+      "title": "DOACs",
+      "category": "medicine",
+      "code_count": 5,
+      "by_system": {
+        "RXNORM": 5
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C3",
+      "file": "valuesets/doac.json"
+    },
+    {
+      "slug": "arni",
+      "url": "https://even.in/fhir/ValueSet/arni",
+      "title": "ARNI (sacubitril/valsartan)",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C11 suppression",
+      "file": "valuesets/arni.json"
+    },
+    {
+      "slug": "ezetimibe",
+      "url": "https://even.in/fhir/ValueSet/ezetimibe",
+      "title": "Ezetimibe",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression",
+      "file": "valuesets/ezetimibe.json"
+    },
+    {
+      "slug": "pcsk9",
+      "url": "https://even.in/fhir/ValueSet/pcsk9",
+      "title": "PCSK9 Inhibitors and inclisiran",
+      "category": "medicine",
+      "code_count": 3,
+      "by_system": {
+        "RXNORM": 3
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression",
+      "file": "valuesets/pcsk9.json"
+    },
+    {
+      "slug": "antiplatelet",
+      "url": "https://even.in/fhir/ValueSet/antiplatelet",
+      "title": "Antiplatelets (oral)",
+      "category": "medicine",
+      "code_count": 6,
+      "by_system": {
+        "RXNORM": 6
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C14",
+      "file": "valuesets/antiplatelet.json"
+    },
+    {
+      "slug": "hf-beta-blocker",
+      "url": "https://even.in/fhir/ValueSet/hf-beta-blocker",
+      "title": "Evidence-based HFrEF Beta Blockers",
+      "category": "medicine",
+      "code_count": 4,
+      "by_system": {
+        "RXNORM": 4
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C11",
+      "file": "valuesets/hf-beta-blocker.json"
+    },
+    {
+      "slug": "hypertension",
+      "url": "https://even.in/fhir/ValueSet/hypertension",
+      "title": "Hypertension",
+      "category": "diagnosis",
+      "code_count": 148,
+      "by_system": {
+        "ICD10CM": 19,
+        "SNOMED": 129
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5c; C10",
+      "file": "valuesets/hypertension.json"
+    },
+    {
+      "slug": "diabetes",
+      "url": "https://even.in/fhir/ValueSet/diabetes",
+      "title": "Diabetes",
+      "category": "diagnosis",
+      "code_count": 474,
+      "by_system": {
+        "ICD10CM": 350,
+        "SNOMED": 124
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3a 3b 3g",
+      "file": "valuesets/diabetes.json"
+    },
+    {
+      "slug": "type-2-diabetes",
+      "url": "https://even.in/fhir/ValueSet/type-2-diabetes",
+      "title": "Type 2 Diabetes",
+      "category": "diagnosis",
+      "code_count": 132,
+      "by_system": {
+        "ICD10CM": 117,
+        "SNOMED": 15
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3e",
+      "file": "valuesets/type-2-diabetes.json"
+    },
+    {
+      "slug": "ckd",
+      "url": "https://even.in/fhir/ValueSet/ckd",
+      "title": "CKD",
+      "category": "diagnosis",
+      "code_count": 134,
+      "by_system": {
+        "ICD10CM": 11,
+        "SNOMED": 123
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1b 1c 5b; C13",
+      "file": "valuesets/ckd.json"
+    },
+    {
+      "slug": "liver-disease",
+      "url": "https://even.in/fhir/ValueSet/liver-disease",
+      "title": "Liver Disease",
+      "category": "diagnosis",
+      "code_count": 743,
+      "by_system": {
+        "ICD10CM": 84,
+        "SNOMED": 659
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1b",
+      "file": "valuesets/liver-disease.json"
+    },
+    {
+      "slug": "known-cvd",
+      "url": "https://even.in/fhir/ValueSet/known-cvd",
+      "title": "Known CVD (L10)",
+      "category": "diagnosis",
+      "code_count": 792,
+      "by_system": {
+        "ICD10CM": 248,
+        "SNOMED": 544
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5b 3f; C9 C12 C14",
+      "file": "valuesets/known-cvd.json"
+    },
+    {
+      "slug": "pregnancy",
+      "url": "https://even.in/fhir/ValueSet/pregnancy",
+      "title": "Pregnancy",
+      "category": "diagnosis",
+      "code_count": 3188,
+      "by_system": {
+        "ICD10CM": 3080,
+        "SNOMED": 108
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1b 1g",
+      "file": "valuesets/pregnancy.json"
+    },
+    {
+      "slug": "viral-urti",
+      "url": "https://even.in/fhir/ValueSet/viral-urti",
+      "title": "Viral URTI",
+      "category": "diagnosis",
+      "code_count": 159,
+      "by_system": {
+        "ICD10CM": 15,
+        "SNOMED": 144
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1j",
+      "file": "valuesets/viral-urti.json"
+    },
+    {
+      "slug": "fever-unspecified",
+      "url": "https://even.in/fhir/ValueSet/fever-unspecified",
+      "title": "Undifferentiated Fever",
+      "category": "diagnosis",
+      "code_count": 115,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 114
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1j",
+      "file": "valuesets/fever-unspecified.json"
+    },
+    {
+      "slug": "pcos",
+      "url": "https://even.in/fhir/ValueSet/pcos",
+      "title": "PCOS",
+      "category": "diagnosis",
+      "code_count": 1,
+      "by_system": {
+        "ICD10CM": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3g",
+      "file": "valuesets/pcos.json"
+    },
+    {
+      "slug": "anaemia",
+      "url": "https://even.in/fhir/ValueSet/anaemia",
+      "title": "Anaemia",
+      "category": "diagnosis",
+      "code_count": 577,
+      "by_system": {
+        "SNOMED": 577
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5e (reference)",
+      "file": "valuesets/anaemia.json"
+    },
+    {
+      "slug": "atrial-fibrillation",
+      "url": "https://even.in/fhir/ValueSet/atrial-fibrillation",
+      "title": "Atrial Fibrillation",
+      "category": "diagnosis",
+      "code_count": 31,
+      "by_system": {
+        "ICD10CM": 13,
+        "SNOMED": 18
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C8",
+      "file": "valuesets/atrial-fibrillation.json"
+    },
+    {
+      "slug": "heart-failure",
+      "url": "https://even.in/fhir/ValueSet/heart-failure",
+      "title": "Heart Failure",
+      "category": "diagnosis",
+      "code_count": 150,
+      "by_system": {
+        "ICD10CM": 29,
+        "SNOMED": 121
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C9 C11",
+      "file": "valuesets/heart-failure.json"
+    },
+    {
+      "slug": "hfref",
+      "url": "https://even.in/fhir/ValueSet/hfref",
+      "title": "HFrEF / systolic heart failure",
+      "category": "diagnosis",
+      "code_count": 20,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 19
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C11",
+      "file": "valuesets/hfref.json"
+    },
+    {
+      "slug": "prior-mi",
+      "url": "https://even.in/fhir/ValueSet/prior-mi",
+      "title": "Myocardial Infarction (incl. old / history of)",
+      "category": "diagnosis",
+      "code_count": 170,
+      "by_system": {
+        "ICD10CM": 25,
+        "SNOMED": 145
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C14",
+      "file": "valuesets/prior-mi.json"
+    },
+    {
+      "slug": "dyspepsia",
+      "url": "https://even.in/fhir/ValueSet/dyspepsia",
+      "title": "Dyspepsia",
+      "category": "diagnosis",
+      "code_count": 9,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 8
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C15",
+      "file": "valuesets/dyspepsia.json"
+    },
+    {
+      "slug": "palliative-frailty",
+      "url": "https://even.in/fhir/ValueSet/palliative-frailty",
+      "title": "Palliative / hospice / frailty / poor health",
+      "category": "diagnosis",
+      "code_count": 11,
+      "by_system": {
+        "ICD10CM": 2,
+        "SNOMED": 9
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression",
+      "file": "valuesets/palliative-frailty.json"
+    },
+    {
+      "slug": "gi-bleed",
+      "url": "https://even.in/fhir/ValueSet/gi-bleed",
+      "title": "Gastrointestinal bleeding",
+      "category": "diagnosis",
+      "code_count": 232,
+      "by_system": {
+        "ICD10CM": 3,
+        "SNOMED": 229
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression (anticoagulation)",
+      "file": "valuesets/gi-bleed.json"
+    },
+    {
+      "slug": "angioedema",
+      "url": "https://even.in/fhir/ValueSet/angioedema",
+      "title": "Angioedema",
+      "category": "diagnosis",
+      "code_count": 42,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 41
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression (ACEi)",
+      "file": "valuesets/angioedema.json"
+    },
+    {
+      "slug": "hyperkalemia",
+      "url": "https://even.in/fhir/ValueSet/hyperkalemia",
+      "title": "Hyperkalemia",
+      "category": "diagnosis",
+      "code_count": 12,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 11
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression (RAS blocker)",
+      "file": "valuesets/hyperkalemia.json"
+    },
+    {
+      "slug": "weight-loss",
+      "url": "https://even.in/fhir/ValueSet/weight-loss",
+      "title": "Weight loss",
+      "category": "diagnosis",
+      "code_count": 2,
+      "by_system": {
+        "ICD10CM": 1,
+        "SNOMED": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C15",
+      "file": "valuesets/weight-loss.json"
+    },
+    {
+      "slug": "haematuria",
+      "url": "https://even.in/fhir/ValueSet/haematuria",
+      "title": "Haematuria",
+      "category": "diagnosis",
+      "code_count": 27,
+      "by_system": {
+        "ICD10CM": 27
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C16",
+      "file": "valuesets/haematuria.json"
+    },
+    {
+      "slug": "proteinuria",
+      "url": "https://even.in/fhir/ValueSet/proteinuria",
+      "title": "Proteinuria",
+      "category": "diagnosis",
+      "code_count": 19,
+      "by_system": {
+        "ICD10CM": 7,
+        "SNOMED": 12
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C16",
+      "file": "valuesets/proteinuria.json"
+    },
+    {
+      "slug": "dialysis-or-eskd",
+      "url": "https://even.in/fhir/ValueSet/dialysis-or-eskd",
+      "title": "Dialysis / end-stage kidney disease",
+      "category": "diagnosis",
+      "code_count": 2,
+      "by_system": {
+        "ICD10CM": 2
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C1 suppression",
+      "file": "valuesets/dialysis-or-eskd.json"
+    },
+    {
+      "slug": "hba1c",
+      "url": "https://even.in/fhir/ValueSet/hba1c",
+      "title": "HbA1c",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3a 3b 3c 3d 3g 3h",
+      "file": "valuesets/hba1c.json"
+    },
+    {
+      "slug": "egfr",
+      "url": "https://even.in/fhir/ValueSet/egfr",
+      "title": "eGFR",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5f 3e; C1 C2 C3 C9 C13",
+      "file": "valuesets/egfr.json"
+    },
+    {
+      "slug": "uacr",
+      "url": "https://even.in/fhir/ValueSet/uacr",
+      "title": "UACR",
+      "category": "lab",
+      "code_count": 2,
+      "by_system": {
+        "LOINC": 2
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3e; C9 C10",
+      "file": "valuesets/uacr.json"
+    },
+    {
+      "slug": "creatinine",
+      "url": "https://even.in/fhir/ValueSet/creatinine",
+      "title": "Creatinine",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 3e; C3",
+      "file": "valuesets/creatinine.json"
+    },
+    {
+      "slug": "potassium",
+      "url": "https://even.in/fhir/ValueSet/potassium",
+      "title": "Potassium",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "1d 1e; C5 C7",
+      "file": "valuesets/potassium.json"
+    },
+    {
+      "slug": "ldl",
+      "url": "https://even.in/fhir/ValueSet/ldl",
+      "title": "LDL",
+      "category": "lab",
+      "code_count": 2,
+      "by_system": {
+        "LOINC": 2
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5g 3f 3g",
+      "file": "valuesets/ldl.json"
+    },
+    {
+      "slug": "triglycerides",
+      "url": "https://even.in/fhir/ValueSet/triglycerides",
+      "title": "Triglycerides",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5g 3f",
+      "file": "valuesets/triglycerides.json"
+    },
+    {
+      "slug": "total-chol",
+      "url": "https://even.in/fhir/ValueSet/total-chol",
+      "title": "Total Cholesterol",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5g 3g",
+      "file": "valuesets/total-chol.json"
+    },
+    {
+      "slug": "glucose",
+      "url": "https://even.in/fhir/ValueSet/glucose",
+      "title": "Glucose",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5d",
+      "file": "valuesets/glucose.json"
+    },
+    {
+      "slug": "haemoglobin",
+      "url": "https://even.in/fhir/ValueSet/haemoglobin",
+      "title": "Haemoglobin",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5e",
+      "file": "valuesets/haemoglobin.json"
+    },
+    {
+      "slug": "bp-panel",
+      "url": "https://even.in/fhir/ValueSet/bp-panel",
+      "title": "BP Panel",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "5a 5b 5c",
+      "file": "valuesets/bp-panel.json"
+    },
+    {
+      "slug": "bmi",
+      "url": "https://even.in/fhir/ValueSet/bmi",
+      "title": "BMI",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3g",
+      "file": "valuesets/bmi.json"
+    },
+    {
+      "slug": "hdl",
+      "url": "https://even.in/fhir/ValueSet/hdl",
+      "title": "HDL",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "3g",
+      "file": "valuesets/hdl.json"
+    },
+    {
+      "slug": "cpk",
+      "url": "https://even.in/fhir/ValueSet/cpk",
+      "title": "Creatine kinase (CPK)",
+      "category": "lab",
+      "code_count": 1,
+      "by_system": {
+        "LOINC": 1
+      },
+      "source": "KG+terminology.db",
+      "used_by": "suppression (statin)",
+      "file": "valuesets/cpk.json"
+    },
+    {
+      "slug": "fobt-fit",
+      "url": "https://even.in/fhir/ValueSet/fobt-fit",
+      "title": "Faecal occult blood / FIT",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C15",
+      "file": "valuesets/fobt-fit.json"
+    },
+    {
+      "slug": "urine-acr-quant",
+      "url": "https://even.in/fhir/ValueSet/urine-acr-quant",
+      "title": "Urine albumin/creatinine ratio (quantitative, incl. molar)",
+      "category": "lab",
+      "code_count": 3,
+      "by_system": {
+        "LOINC": 3
+      },
+      "source": "KG+terminology.db",
+      "used_by": "C16",
+      "file": "valuesets/urine-acr-quant.json"
+    }
+  ],
+  "india_snomed_additions": "valuesets/india_snomed_additions.json",
+  "todo": "valuesets/pharmacy_and_pulse_todo.json"
+}

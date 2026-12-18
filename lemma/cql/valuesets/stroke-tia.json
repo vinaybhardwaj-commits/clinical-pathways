@@ -1,0 +1,1102 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/stroke-tia",
+  "version": "0.3.1",
+  "name": "StrokeOrTIA",
+  "title": "Stroke or TIA (subset of Known CVD, L10)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.1 diagnosis value set: the ischaemic stroke and TIA members of known-cvd (ICD-10-CM I63.*, G45.* except G45.4 transient global amnesia; SNOMED stroke/TIA/cerebral infarction descendants). Used for the S2 (2-point) item of CHA2DS2-VASc in C8. Refute D9: adds TIA (266257000 and descendants), recurrent TIA, TIA due to AF, amaurosis fugax and cerebral artery syndromes.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "G45",
+            "display": "Transient cerebral ischemic attacks and related syndromes"
+          },
+          {
+            "code": "G45.0",
+            "display": "Vertebro-basilar artery syndrome"
+          },
+          {
+            "code": "G45.1",
+            "display": "Carotid artery syndrome (hemispheric)"
+          },
+          {
+            "code": "G45.2",
+            "display": "Multiple and bilateral precerebral artery syndromes"
+          },
+          {
+            "code": "G45.3",
+            "display": "Amaurosis fugax"
+          },
+          {
+            "code": "G45.8",
+            "display": "Other transient cerebral ischemic attacks and related syndromes"
+          },
+          {
+            "code": "G45.9",
+            "display": "Transient cerebral ischemic attack, unspecified"
+          },
+          {
+            "code": "I63",
+            "display": "Cerebral infarction"
+          },
+          {
+            "code": "I63.0",
+            "display": "Cerebral infarction due to thrombosis of precerebral arteries"
+          },
+          {
+            "code": "I63.00",
+            "display": "Cerebral infarction due to thrombosis of unspecified precerebral artery"
+          },
+          {
+            "code": "I63.01",
+            "display": "Cerebral infarction due to thrombosis of vertebral artery"
+          },
+          {
+            "code": "I63.011",
+            "display": "Cerebral infarction due to thrombosis of right vertebral artery"
+          },
+          {
+            "code": "I63.012",
+            "display": "Cerebral infarction due to thrombosis of left vertebral artery"
+          },
+          {
+            "code": "I63.013",
+            "display": "Cerebral infarction due to thrombosis of bilateral vertebral arteries"
+          },
+          {
+            "code": "I63.019",
+            "display": "Cerebral infarction due to thrombosis of unspecified vertebral artery"
+          },
+          {
+            "code": "I63.02",
+            "display": "Cerebral infarction due to thrombosis of basilar artery"
+          },
+          {
+            "code": "I63.03",
+            "display": "Cerebral infarction due to thrombosis of carotid artery"
+          },
+          {
+            "code": "I63.031",
+            "display": "Cerebral infarction due to thrombosis of right carotid artery"
+          },
+          {
+            "code": "I63.032",
+            "display": "Cerebral infarction due to thrombosis of left carotid artery"
+          },
+          {
+            "code": "I63.033",
+            "display": "Cerebral infarction due to thrombosis of bilateral carotid arteries"
+          },
+          {
+            "code": "I63.039",
+            "display": "Cerebral infarction due to thrombosis of unspecified carotid artery"
+          },
+          {
+            "code": "I63.09",
+            "display": "Cerebral infarction due to thrombosis of other precerebral artery"
+          },
+          {
+            "code": "I63.1",
+            "display": "Cerebral infarction due to embolism of precerebral arteries"
+          },
+          {
+            "code": "I63.10",
+            "display": "Cerebral infarction due to embolism of unspecified precerebral artery"
+          },
+          {
+            "code": "I63.11",
+            "display": "Cerebral infarction due to embolism of vertebral artery"
+          },
+          {
+            "code": "I63.111",
+            "display": "Cerebral infarction due to embolism of right vertebral artery"
+          },
+          {
+            "code": "I63.112",
+            "display": "Cerebral infarction due to embolism of left vertebral artery"
+          },
+          {
+            "code": "I63.113",
+            "display": "Cerebral infarction due to embolism of bilateral vertebral arteries"
+          },
+          {
+            "code": "I63.119",
+            "display": "Cerebral infarction due to embolism of unspecified vertebral artery"
+          },
+          {
+            "code": "I63.12",
+            "display": "Cerebral infarction due to embolism of basilar artery"
+          },
+          {
+            "code": "I63.13",
+            "display": "Cerebral infarction due to embolism of carotid artery"
+          },
+          {
+            "code": "I63.131",
+            "display": "Cerebral infarction due to embolism of right carotid artery"
+          },
+          {
+            "code": "I63.132",
+            "display": "Cerebral infarction due to embolism of left carotid artery"
+          },
+          {
+            "code": "I63.133",
+            "display": "Cerebral infarction due to embolism of bilateral carotid arteries"
+          },
+          {
+            "code": "I63.139",
+            "display": "Cerebral infarction due to embolism of unspecified carotid artery"
+          },
+          {
+            "code": "I63.19",
+            "display": "Cerebral infarction due to embolism of other precerebral artery"
+          },
+          {
+            "code": "I63.2",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of precerebral arteries"
+          },
+          {
+            "code": "I63.20",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified precerebral arteries"
+          },
+          {
+            "code": "I63.21",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of vertebral arteries"
+          },
+          {
+            "code": "I63.211",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right vertebral artery"
+          },
+          {
+            "code": "I63.212",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left vertebral artery"
+          },
+          {
+            "code": "I63.213",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral vertebral arteries"
+          },
+          {
+            "code": "I63.219",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified vertebral artery"
+          },
+          {
+            "code": "I63.22",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of basilar artery"
+          },
+          {
+            "code": "I63.23",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of carotid arteries"
+          },
+          {
+            "code": "I63.231",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right carotid arteries"
+          },
+          {
+            "code": "I63.232",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left carotid arteries"
+          },
+          {
+            "code": "I63.233",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral carotid arteries"
+          },
+          {
+            "code": "I63.239",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified carotid artery"
+          },
+          {
+            "code": "I63.29",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of other precerebral arteries"
+          },
+          {
+            "code": "I63.3",
+            "display": "Cerebral infarction due to thrombosis of cerebral arteries"
+          },
+          {
+            "code": "I63.30",
+            "display": "Cerebral infarction due to thrombosis of unspecified cerebral artery"
+          },
+          {
+            "code": "I63.31",
+            "display": "Cerebral infarction due to thrombosis of middle cerebral artery"
+          },
+          {
+            "code": "I63.311",
+            "display": "Cerebral infarction due to thrombosis of right middle cerebral artery"
+          },
+          {
+            "code": "I63.312",
+            "display": "Cerebral infarction due to thrombosis of left middle cerebral artery"
+          },
+          {
+            "code": "I63.313",
+            "display": "Cerebral infarction due to thrombosis of bilateral middle cerebral arteries"
+          },
+          {
+            "code": "I63.319",
+            "display": "Cerebral infarction due to thrombosis of unspecified middle cerebral artery"
+          },
+          {
+            "code": "I63.32",
+            "display": "Cerebral infarction due to thrombosis of anterior cerebral artery"
+          },
+          {
+            "code": "I63.321",
+            "display": "Cerebral infarction due to thrombosis of right anterior cerebral artery"
+          },
+          {
+            "code": "I63.322",
+            "display": "Cerebral infarction due to thrombosis of left anterior cerebral artery"
+          },
+          {
+            "code": "I63.323",
+            "display": "Cerebral infarction due to thrombosis of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "I63.329",
+            "display": "Cerebral infarction due to thrombosis of unspecified anterior cerebral artery"
+          },
+          {
+            "code": "I63.33",
+            "display": "Cerebral infarction due to thrombosis of posterior cerebral artery"
+          },
+          {
+            "code": "I63.331",
+            "display": "Cerebral infarction due to thrombosis of right posterior cerebral artery"
+          },
+          {
+            "code": "I63.332",
+            "display": "Cerebral infarction due to thrombosis of left posterior cerebral artery"
+          },
+          {
+            "code": "I63.333",
+            "display": "Cerebral infarction due to thrombosis of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "I63.339",
+            "display": "Cerebral infarction due to thrombosis of unspecified posterior cerebral artery"
+          },
+          {
+            "code": "I63.34",
+            "display": "Cerebral infarction due to thrombosis of cerebellar artery"
+          },
+          {
+            "code": "I63.341",
+            "display": "Cerebral infarction due to thrombosis of right cerebellar artery"
+          },
+          {
+            "code": "I63.342",
+            "display": "Cerebral infarction due to thrombosis of left cerebellar artery"
+          },
+          {
+            "code": "I63.343",
+            "display": "Cerebral infarction due to thrombosis of bilateral cerebellar arteries"
+          },
+          {
+            "code": "I63.349",
+            "display": "Cerebral infarction due to thrombosis of unspecified cerebellar artery"
+          },
+          {
+            "code": "I63.39",
+            "display": "Cerebral infarction due to thrombosis of other cerebral artery"
+          },
+          {
+            "code": "I63.4",
+            "display": "Cerebral infarction due to embolism of cerebral arteries"
+          },
+          {
+            "code": "I63.40",
+            "display": "Cerebral infarction due to embolism of unspecified cerebral artery"
+          },
+          {
+            "code": "I63.41",
+            "display": "Cerebral infarction due to embolism of middle cerebral artery"
+          },
+          {
+            "code": "I63.411",
+            "display": "Cerebral infarction due to embolism of right middle cerebral artery"
+          },
+          {
+            "code": "I63.412",
+            "display": "Cerebral infarction due to embolism of left middle cerebral artery"
+          },
+          {
+            "code": "I63.413",
+            "display": "Cerebral infarction due to embolism of bilateral middle cerebral arteries"
+          },
+          {
+            "code": "I63.419",
+            "display": "Cerebral infarction due to embolism of unspecified middle cerebral artery"
+          },
+          {
+            "code": "I63.42",
+            "display": "Cerebral infarction due to embolism of anterior cerebral artery"
+          },
+          {
+            "code": "I63.421",
+            "display": "Cerebral infarction due to embolism of right anterior cerebral artery"
+          },
+          {
+            "code": "I63.422",
+            "display": "Cerebral infarction due to embolism of left anterior cerebral artery"
+          },
+          {
+            "code": "I63.423",
+            "display": "Cerebral infarction due to embolism of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "I63.429",
+            "display": "Cerebral infarction due to embolism of unspecified anterior cerebral artery"
+          },
+          {
+            "code": "I63.43",
+            "display": "Cerebral infarction due to embolism of posterior cerebral artery"
+          },
+          {
+            "code": "I63.431",
+            "display": "Cerebral infarction due to embolism of right posterior cerebral artery"
+          },
+          {
+            "code": "I63.432",
+            "display": "Cerebral infarction due to embolism of left posterior cerebral artery"
+          },
+          {
+            "code": "I63.433",
+            "display": "Cerebral infarction due to embolism of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "I63.439",
+            "display": "Cerebral infarction due to embolism of unspecified posterior cerebral artery"
+          },
+          {
+            "code": "I63.44",
+            "display": "Cerebral infarction due to embolism of cerebellar artery"
+          },
+          {
+            "code": "I63.441",
+            "display": "Cerebral infarction due to embolism of right cerebellar artery"
+          },
+          {
+            "code": "I63.442",
+            "display": "Cerebral infarction due to embolism of left cerebellar artery"
+          },
+          {
+            "code": "I63.443",
+            "display": "Cerebral infarction due to embolism of bilateral cerebellar arteries"
+          },
+          {
+            "code": "I63.449",
+            "display": "Cerebral infarction due to embolism of unspecified cerebellar artery"
+          },
+          {
+            "code": "I63.49",
+            "display": "Cerebral infarction due to embolism of other cerebral artery"
+          },
+          {
+            "code": "I63.5",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of cerebral arteries"
+          },
+          {
+            "code": "I63.50",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified cerebral artery"
+          },
+          {
+            "code": "I63.51",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of middle cerebral artery"
+          },
+          {
+            "code": "I63.511",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right middle cerebral artery"
+          },
+          {
+            "code": "I63.512",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left middle cerebral artery"
+          },
+          {
+            "code": "I63.513",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral middle cerebral arteries"
+          },
+          {
+            "code": "I63.519",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified middle cerebral artery"
+          },
+          {
+            "code": "I63.52",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of anterior cerebral artery"
+          },
+          {
+            "code": "I63.521",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right anterior cerebral artery"
+          },
+          {
+            "code": "I63.522",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left anterior cerebral artery"
+          },
+          {
+            "code": "I63.523",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "I63.529",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified anterior cerebral artery"
+          },
+          {
+            "code": "I63.53",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of posterior cerebral artery"
+          },
+          {
+            "code": "I63.531",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right posterior cerebral artery"
+          },
+          {
+            "code": "I63.532",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left posterior cerebral artery"
+          },
+          {
+            "code": "I63.533",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "I63.539",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified posterior cerebral artery"
+          },
+          {
+            "code": "I63.54",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of cerebellar artery"
+          },
+          {
+            "code": "I63.541",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of right cerebellar artery"
+          },
+          {
+            "code": "I63.542",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of left cerebellar artery"
+          },
+          {
+            "code": "I63.543",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of bilateral cerebellar arteries"
+          },
+          {
+            "code": "I63.549",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of unspecified cerebellar artery"
+          },
+          {
+            "code": "I63.59",
+            "display": "Cerebral infarction due to unspecified occlusion or stenosis of other cerebral artery"
+          },
+          {
+            "code": "I63.6",
+            "display": "Cerebral infarction due to cerebral venous thrombosis, nonpyogenic"
+          },
+          {
+            "code": "I63.8",
+            "display": "Other cerebral infarction"
+          },
+          {
+            "code": "I63.81",
+            "display": "Other cerebral infarction due to occlusion or stenosis of small artery"
+          },
+          {
+            "code": "I63.89",
+            "display": "Other cerebral infarction"
+          },
+          {
+            "code": "I63.9",
+            "display": "Cerebral infarction, unspecified"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "107557061000119108",
+            "display": "Cerebrovascular accident due to embolism of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "111297002",
+            "display": "Nonparalytic stroke"
+          },
+          {
+            "code": "1142056004",
+            "display": "Neonatal ischemic stroke"
+          },
+          {
+            "code": "116288000",
+            "display": "Paralytic stroke"
+          },
+          {
+            "code": "1163482004",
+            "display": "Hemorrhagic cerebral infarction caused by Aspergillus"
+          },
+          {
+            "code": "117776611000119102",
+            "display": "Cerebrovascular accident due to occlusion of left posterior communicating artery"
+          },
+          {
+            "code": "1197363004",
+            "display": "Pediatric arterial ischemic stroke"
+          },
+          {
+            "code": "12067951000119107",
+            "display": "Cerebrovascular accident during operation on heart"
+          },
+          {
+            "code": "1208871009",
+            "display": "Transient ischemic attack co-occurrent with subarachnoid hemorrhage"
+          },
+          {
+            "code": "12204031000119101",
+            "display": "Cerebrovascular accident following heart procedure"
+          },
+          {
+            "code": "1260271009",
+            "display": "Hemorrhagic cerebral infarction due to hypertension"
+          },
+          {
+            "code": "1269237007",
+            "display": "Cerebrovascular accident due to thrombosis of anterior cerebral artery"
+          },
+          {
+            "code": "1269248000",
+            "display": "Cerebrovascular accident due to occlusion of anterior choroidal artery"
+          },
+          {
+            "code": "1344635001",
+            "display": "Iatrogenic ischemic cerebral infarction"
+          },
+          {
+            "code": "140911000119109",
+            "display": "Ischemic stroke with coma"
+          },
+          {
+            "code": "140921000119102",
+            "display": "Ischemic stroke without coma"
+          },
+          {
+            "code": "152148641000119104",
+            "display": "Cerebrovascular accident due to embolism of bilateral carotid arteries"
+          },
+          {
+            "code": "16000351000119109",
+            "display": "Cerebrovascular accident due to occlusion of left posterior cerebral artery"
+          },
+          {
+            "code": "16000391000119104",
+            "display": "Cerebrovascular accident due to occlusion of right posterior cerebral artery"
+          },
+          {
+            "code": "16000431000119109",
+            "display": "Cerebrovascular accident due to occlusion of right middle cerebral artery"
+          },
+          {
+            "code": "16000511000119103",
+            "display": "Cerebrovascular accident due to occlusion of left middle cerebral artery"
+          },
+          {
+            "code": "16002031000119102",
+            "display": "Cerebrovascular accident due to thrombus of right middle cerebral artery"
+          },
+          {
+            "code": "16002111000119106",
+            "display": "Cerebrovascular accident due to thrombus of left middle cerebral artery"
+          },
+          {
+            "code": "16023911000119108",
+            "display": "Cerebrovascular accident due to right carotid artery occlusion"
+          },
+          {
+            "code": "16023951000119109",
+            "display": "Cerebrovascular accident due to occlusion of left anterior choroidal artery"
+          },
+          {
+            "code": "16023991000119104",
+            "display": "Cerebrovascular accident due to occlusion of left pontine artery"
+          },
+          {
+            "code": "16024031000119100",
+            "display": "Cerebrovascular accident due to occlusion of right pontine artery"
+          },
+          {
+            "code": "16024071000119102",
+            "display": "Cerebrovascular accident due to occlusion of right anterior choroidal artery"
+          },
+          {
+            "code": "16024111000119109",
+            "display": "Cerebrovascular accident due to occlusion of left carotid artery"
+          },
+          {
+            "code": "16024151000119105",
+            "display": "Cerebrovascular accident due to occlusion of left cerebellar artery"
+          },
+          {
+            "code": "16024271000119107",
+            "display": "Cerebrovascular accident due to occlusion of right cerebellar artery"
+          },
+          {
+            "code": "16026951000119102",
+            "display": "Cerebrovascular accident due to right carotid artery stenosis"
+          },
+          {
+            "code": "16026991000119107",
+            "display": "Cerebrovascular accident due to left carotid artery stenosis"
+          },
+          {
+            "code": "16371781000119100",
+            "display": "Cerebellar stroke"
+          },
+          {
+            "code": "16644541000119106",
+            "display": "Cerebrovascular accident due to occlusion of bilateral carotid arteries"
+          },
+          {
+            "code": "16644681000119102",
+            "display": "Cerebrovascular accident due to occlusion of bilateral pontine arteries"
+          },
+          {
+            "code": "16644981000119109",
+            "display": "Cerebrovascular accident due to occlusion of bilateral posterior communicating arteries"
+          },
+          {
+            "code": "16661931000119102",
+            "display": "Cerebrovascular accident due to stenosis of bilateral vertebral arteries"
+          },
+          {
+            "code": "16661971000119104",
+            "display": "Cerebrovascular accident due to stenosis of bilateral carotid arteries"
+          },
+          {
+            "code": "168747591000119109",
+            "display": "Cerebrovascular accident due to embolism of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "16891111000119104",
+            "display": "Cryptogenic stroke"
+          },
+          {
+            "code": "182960891000119101",
+            "display": "Cerebrovascular accident due to occlusion of left anterior cerebral artery"
+          },
+          {
+            "code": "188174841000119103",
+            "display": "Cerebrovascular accident due to occlusion of bilateral middle cerebral arteries"
+          },
+          {
+            "code": "195212005",
+            "display": "Brainstem stroke syndrome"
+          },
+          {
+            "code": "195213000",
+            "display": "Cerebellar stroke syndrome"
+          },
+          {
+            "code": "195216008",
+            "display": "Left sided cerebral hemisphere cerebrovascular accident"
+          },
+          {
+            "code": "195217004",
+            "display": "Right sided cerebral hemisphere cerebrovascular accident"
+          },
+          {
+            "code": "195772021000119105",
+            "display": "Cerebrovascular accident due to thrombosis of left anterior cerebral artery"
+          },
+          {
+            "code": "230690007",
+            "display": "Cerebrovascular accident"
+          },
+          {
+            "code": "230691006",
+            "display": "CVA - cerebrovascular accident due to cerebral artery occlusion"
+          },
+          {
+            "code": "230706003",
+            "display": "Hemorrhagic cerebral infarction"
+          },
+          {
+            "code": "230713003",
+            "display": "Stroke of uncertain pathology"
+          },
+          {
+            "code": "230714009",
+            "display": "Anterior circulation stroke of uncertain pathology"
+          },
+          {
+            "code": "230715005",
+            "display": "Posterior circulation stroke of uncertain pathology"
+          },
+          {
+            "code": "230716006",
+            "display": "Carotid territory transient ischemic attack"
+          },
+          {
+            "code": "230717002",
+            "display": "Vertebrobasilar territory transient ischemic attack"
+          },
+          {
+            "code": "239965291000119107",
+            "display": "Cerebrovascular accident due to occlusion of basilar artery"
+          },
+          {
+            "code": "25133001",
+            "display": "Completed stroke"
+          },
+          {
+            "code": "251770561000119107",
+            "display": "Cerebrovascular accident due to embolism of left anterior cerebral artery"
+          },
+          {
+            "code": "275434003",
+            "display": "Stroke in the puerperium"
+          },
+          {
+            "code": "281240008",
+            "display": "Extension of cerebrovascular accident"
+          },
+          {
+            "code": "292661000119105",
+            "display": "Cerebrovascular accident due to stenosis of right vertebral artery"
+          },
+          {
+            "code": "292671000119104",
+            "display": "Cerebrovascular accident due to stenosis of left vertebral artery"
+          },
+          {
+            "code": "292681000119101",
+            "display": "Cerebrovascular accident due to right vertebral artery occlusion"
+          },
+          {
+            "code": "292691000119103",
+            "display": "Cerebrovascular accident due to occlusion of left vertebral artery"
+          },
+          {
+            "code": "297778421000119102",
+            "display": "Cerebrovascular accident due to thrombosis of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "329361000119107",
+            "display": "Cerebrovascular accident due to occlusion of right middle cerebral artery by embolus"
+          },
+          {
+            "code": "329371000119101",
+            "display": "Cerebrovascular accident due to occlusion of left middle cerebral artery by embolus"
+          },
+          {
+            "code": "329421000119107",
+            "display": "Cerebrovascular accident due to occlusion of right posterior cerebral artery by embolus"
+          },
+          {
+            "code": "329431000119105",
+            "display": "Cerebrovascular accident due to occlusion of left posterior cerebral artery by embolus"
+          },
+          {
+            "code": "329451000119104",
+            "display": "Cerebrovascular accident due to occlusion of right cerebellar artery by embolus"
+          },
+          {
+            "code": "329461000119102",
+            "display": "Cerebrovascular accident due to occlusion of left cerebellar artery by embolus"
+          },
+          {
+            "code": "329641000119104",
+            "display": "Cerebrovascular accident due to thrombus of basilar artery"
+          },
+          {
+            "code": "329651000119102",
+            "display": "Cerebrovascular accident due to thrombus of right carotid artery"
+          },
+          {
+            "code": "330791000119108",
+            "display": "Cerebrovascular accident due to thrombus of left carotid artery"
+          },
+          {
+            "code": "346674811000119104",
+            "display": "Cerebrovascular accident due to occlusion of bilateral cerebellar arteries"
+          },
+          {
+            "code": "371040005",
+            "display": "Thrombotic stroke"
+          },
+          {
+            "code": "371041009",
+            "display": "Embolic stroke"
+          },
+          {
+            "code": "371121002",
+            "display": "Neonatal stroke"
+          },
+          {
+            "code": "373606000",
+            "display": "Occlusive stroke"
+          },
+          {
+            "code": "384430101000119103",
+            "display": "Cerebrovascular accident due to embolism of right carotid artery"
+          },
+          {
+            "code": "38595071000119104",
+            "display": "Cerebrovascular accident due to thrombosis of right posterior cerebral artery"
+          },
+          {
+            "code": "39925003",
+            "display": "Juvenile myopathy, encephalopathy, lactic acidosis, stroke"
+          },
+          {
+            "code": "413758000",
+            "display": "Cardioembolic stroke"
+          },
+          {
+            "code": "422504002",
+            "display": "Ischemic stroke"
+          },
+          {
+            "code": "488408691000119104",
+            "display": "Cerebrovascular accident due to thrombosis of bilateral cerebellar arteries"
+          },
+          {
+            "code": "496369931000119104",
+            "display": "Cerebrovascular accident due to thrombosis of right cerebellar artery"
+          },
+          {
+            "code": "511452481000119102",
+            "display": "Cerebrovascular accident due to thrombosis of right vertebral artery"
+          },
+          {
+            "code": "517253051000119105",
+            "display": "Cerebrovascular accident due to embolism of left vertebral artery"
+          },
+          {
+            "code": "5571000124103",
+            "display": "Cerebrovascular accident with intracranial hemorrhage"
+          },
+          {
+            "code": "563789641000119101",
+            "display": "Cerebrovascular accident due to thrombosis of bilateral carotid arteries"
+          },
+          {
+            "code": "578968971000119100",
+            "display": "Cerebrovascular accident due to thrombosis of bilateral vertebral arteries"
+          },
+          {
+            "code": "57981008",
+            "display": "Progressing stroke"
+          },
+          {
+            "code": "58173271000119101",
+            "display": "Cerebrovascular accident due to embolism of bilateral cerebellar arteries"
+          },
+          {
+            "code": "595899961000119100",
+            "display": "Cerebrovascular accident of basal ganglia"
+          },
+          {
+            "code": "652287331000119104",
+            "display": "Cerebrovascular accident of brainstem"
+          },
+          {
+            "code": "655081461000119101",
+            "display": "Cerebrovascular accident due to occlusion of right anterior cerebral artery"
+          },
+          {
+            "code": "710575003",
+            "display": "Transient ischemic attack due to embolism"
+          },
+          {
+            "code": "716051003",
+            "display": "CVA (cerebrovascular accident) during surgery"
+          },
+          {
+            "code": "720261501000119107",
+            "display": "Cerebrovascular accident due to occlusion of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "721711931000119105",
+            "display": "Cerebrovascular accident due to thrombosis of bilateral anterior cerebral arteries"
+          },
+          {
+            "code": "722929005",
+            "display": "Perinatal arterial ischemic stroke of fetus and/or neonate"
+          },
+          {
+            "code": "724424009",
+            "display": "Cerebral ischemic stroke due to small artery occlusion"
+          },
+          {
+            "code": "724425005",
+            "display": "Cerebral ischemic stroke due to intracranial large artery atherosclerosis"
+          },
+          {
+            "code": "724426006",
+            "display": "Cerebral ischemic stroke due to extracranial large artery atherosclerosis"
+          },
+          {
+            "code": "724429004",
+            "display": "Stroke co-occurrent with migraine"
+          },
+          {
+            "code": "724993002",
+            "display": "Cerebral ischemic stroke due to occlusion of extracranial large artery"
+          },
+          {
+            "code": "724994008",
+            "display": "Cerebral ischemic stroke due to stenosis of extracranial large artery"
+          },
+          {
+            "code": "725132001",
+            "display": "Ischemic stroke without residual deficits"
+          },
+          {
+            "code": "732330391000119107",
+            "display": "Cerebrovascular accident due to embolism of bilateral vertebral arteries"
+          },
+          {
+            "code": "759950981000119101",
+            "display": "Cerebrovascular accident due to thrombosis of left vertebral artery"
+          },
+          {
+            "code": "769023031000119104",
+            "display": "Cerebrovascular accident of thalamus"
+          },
+          {
+            "code": "788880006",
+            "display": "Cerebral ischemic stroke due to dissection of artery"
+          },
+          {
+            "code": "788881005",
+            "display": "Cerebral ischemic stroke due to aortic arch embolism"
+          },
+          {
+            "code": "788882003",
+            "display": "Cerebral ischemic stroke due to global hypoperfusion with watershed infarct"
+          },
+          {
+            "code": "788883008",
+            "display": "Cerebral ischemic stroke due to hypercoagulable state"
+          },
+          {
+            "code": "788884002",
+            "display": "Cerebral ischemic stroke due to subarachnoid hemorrhage"
+          },
+          {
+            "code": "806161651000119106",
+            "display": "Cerebrovascular accident due to embolism of right vertebral artery"
+          },
+          {
+            "code": "828066161000119106",
+            "display": "Cerebrovascular accident due to thrombosis of right anterior cerebral artery"
+          },
+          {
+            "code": "849488701000119104",
+            "display": "Cerebrovascular accident due to embolism of right anterior cerebral artery"
+          },
+          {
+            "code": "849579281000119106",
+            "display": "Cerebrovascular accident due to occlusion of right posterior communicating artery"
+          },
+          {
+            "code": "851365731000119106",
+            "display": "Cerebrovascular accident due to thrombosis of left posterior cerebral artery"
+          },
+          {
+            "code": "859422751000119101",
+            "display": "Cerebrovascular accident due to embolism of left carotid artery"
+          },
+          {
+            "code": "86553761000119103",
+            "display": "Cerebrovascular accident due to occlusion of bilateral posterior cerebral arteries"
+          },
+          {
+            "code": "881694631000119107",
+            "display": "Cerebrovascular accident of medulla oblongata"
+          },
+          {
+            "code": "898941951000119108",
+            "display": "Cerebrovascular accident due to occlusion of bilateral vertebral arteries"
+          },
+          {
+            "code": "915141931000119109",
+            "display": "Cerebrovascular accident due to embolism of basilar artery"
+          },
+          {
+            "code": "939885431000119109",
+            "display": "Cerebrovascular accident due to embolism of bilateral middle cerebral arteries"
+          },
+          {
+            "code": "957319791000119104",
+            "display": "Cerebrovascular accident due to thrombosis of left cerebellar artery"
+          },
+          {
+            "code": "9901000119100",
+            "display": "Occlusion of cerebral artery with stroke"
+          },
+          {
+            "code": "99451000119105",
+            "display": "Cerebral infarction due to stenosis of carotid artery"
+          },
+          {
+            "code": "12237911000119109",
+            "display": "Amaurosis fugax of left eye"
+          },
+          {
+            "code": "12237951000119105",
+            "display": "Amaurosis fugax of right eye"
+          },
+          {
+            "code": "1231168008",
+            "display": "Malignant middle cerebral artery syndrome"
+          },
+          {
+            "code": "195200006",
+            "display": "Carotid artery syndrome hemispheric"
+          },
+          {
+            "code": "195209007",
+            "display": "Middle cerebral artery syndrome"
+          },
+          {
+            "code": "195210002",
+            "display": "Anterior cerebral artery syndrome"
+          },
+          {
+            "code": "195211003",
+            "display": "Posterior cerebral artery syndrome"
+          },
+          {
+            "code": "266257000",
+            "display": "Transient cerebral ischemia"
+          },
+          {
+            "code": "426814001",
+            "display": "Transient cerebral ischemia due to atrial fibrillation"
+          },
+          {
+            "code": "444172003",
+            "display": "Recurrent transient cerebral ischemic attack"
+          },
+          {
+            "code": "444657001",
+            "display": "Superior cerebellar artery syndrome"
+          },
+          {
+            "code": "64009001",
+            "display": "Basilar artery syndrome"
+          },
+          {
+            "code": "78569004",
+            "display": "Posterior inferior cerebellar artery syndrome"
+          },
+          {
+            "code": "88032003",
+            "display": "Amaurosis fugax"
+          }
+        ]
+      }
+    ]
+  }
+}

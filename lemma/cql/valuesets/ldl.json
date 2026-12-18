@@ -1,0 +1,29 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/ldl",
+  "version": "0.3.0",
+  "name": "Ldl",
+  "title": "LDL",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 lab value set. LOINC 2.83 from terminology.db. Codes cited by a KG guideline: none.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "13457-7",
+            "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation"
+          },
+          {
+            "code": "18262-6",
+            "display": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay"
+          }
+        ]
+      }
+    ]
+  }
+}

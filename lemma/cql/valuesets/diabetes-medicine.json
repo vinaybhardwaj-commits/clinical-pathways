@@ -1,0 +1,237 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/diabetes-medicine",
+  "version": "0.3.0",
+  "name": "DiabetesMedicine",
+  "title": "Diabetes Medicines",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC A10; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "16681",
+            "display": "acarbose"
+          },
+          {
+            "code": "173",
+            "display": "acetohexamide"
+          },
+          {
+            "code": "1534763",
+            "display": "albiglutide"
+          },
+          {
+            "code": "1368001",
+            "display": "alogliptin"
+          },
+          {
+            "code": "18880",
+            "display": "benfluorex"
+          },
+          {
+            "code": "2627044",
+            "display": "bexagliflozin"
+          },
+          {
+            "code": "1373458",
+            "display": "canagliflozin"
+          },
+          {
+            "code": "2068",
+            "display": "carbutamide"
+          },
+          {
+            "code": "2404",
+            "display": "chlorpropamide"
+          },
+          {
+            "code": "1488564",
+            "display": "dapagliflozin"
+          },
+          {
+            "code": "2642217",
+            "display": "donislecel"
+          },
+          {
+            "code": "1551291",
+            "display": "dulaglutide"
+          },
+          {
+            "code": "1545653",
+            "display": "empagliflozin"
+          },
+          {
+            "code": "1992672",
+            "display": "ertugliflozin"
+          },
+          {
+            "code": "60548",
+            "display": "exenatide"
+          },
+          {
+            "code": "102846",
+            "display": "glibornuride"
+          },
+          {
+            "code": "4816",
+            "display": "gliclazide"
+          },
+          {
+            "code": "25789",
+            "display": "glimepiride"
+          },
+          {
+            "code": "4821",
+            "display": "glipizide"
+          },
+          {
+            "code": "25793",
+            "display": "gliquidone"
+          },
+          {
+            "code": "4815",
+            "display": "glyburide"
+          },
+          {
+            "code": "102848",
+            "display": "glymidine"
+          },
+          {
+            "code": "26344",
+            "display": "guar gum"
+          },
+          {
+            "code": "51428",
+            "display": "insulin aspart, human"
+          },
+          {
+            "code": "1670007",
+            "display": "insulin degludec"
+          },
+          {
+            "code": "139825",
+            "display": "insulin detemir"
+          },
+          {
+            "code": "274783",
+            "display": "insulin glargine"
+          },
+          {
+            "code": "400008",
+            "display": "insulin glulisine, human"
+          },
+          {
+            "code": "2740394",
+            "display": "insulin icodec"
+          },
+          {
+            "code": "86009",
+            "display": "insulin lispro"
+          },
+          {
+            "code": "253182",
+            "display": "insulin, regular, human"
+          },
+          {
+            "code": "221109",
+            "display": "insulin, regular, pork"
+          },
+          {
+            "code": "1100699",
+            "display": "linagliptin"
+          },
+          {
+            "code": "475968",
+            "display": "liraglutide"
+          },
+          {
+            "code": "1440051",
+            "display": "lixisenatide"
+          },
+          {
+            "code": "6809",
+            "display": "metformin"
+          },
+          {
+            "code": "30009",
+            "display": "miglitol"
+          },
+          {
+            "code": "274332",
+            "display": "nateglinide"
+          },
+          {
+            "code": "8129",
+            "display": "phenformin"
+          },
+          {
+            "code": "33738",
+            "display": "pioglitazone"
+          },
+          {
+            "code": "139953",
+            "display": "pramlintide"
+          },
+          {
+            "code": "73044",
+            "display": "repaglinide"
+          },
+          {
+            "code": "84108",
+            "display": "rosiglitazone"
+          },
+          {
+            "code": "857974",
+            "display": "saxagliptin"
+          },
+          {
+            "code": "1991302",
+            "display": "semaglutide"
+          },
+          {
+            "code": "593411",
+            "display": "sitagliptin"
+          },
+          {
+            "code": "2638675",
+            "display": "sotagliflozin"
+          },
+          {
+            "code": "2621880",
+            "display": "teplizumab"
+          },
+          {
+            "code": "2601723",
+            "display": "tirzepatide"
+          },
+          {
+            "code": "10633",
+            "display": "tolazamide"
+          },
+          {
+            "code": "10635",
+            "display": "tolbutamide"
+          },
+          {
+            "code": "38386",
+            "display": "tolrestat"
+          },
+          {
+            "code": "72610",
+            "display": "troglitazone"
+          },
+          {
+            "code": "596554",
+            "display": "vildagliptin"
+          }
+        ]
+      }
+    ]
+  }
+}

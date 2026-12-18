@@ -1,0 +1,97 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/ccb",
+  "version": "0.3.0",
+  "name": "Ccb",
+  "title": "Calcium Channel Blockers",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C08CA, C08DA, C08DB; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "17767",
+            "display": "amlodipine"
+          },
+          {
+            "code": "233603",
+            "display": "clevidipine"
+          },
+          {
+            "code": "3443",
+            "display": "diltiazem"
+          },
+          {
+            "code": "2730302",
+            "display": "etripamil"
+          },
+          {
+            "code": "4316",
+            "display": "felodipine"
+          },
+          {
+            "code": "4648",
+            "display": "gallopamil"
+          },
+          {
+            "code": "33910",
+            "display": "isradipine"
+          },
+          {
+            "code": "28382",
+            "display": "lacidipine"
+          },
+          {
+            "code": "135056",
+            "display": "lercanidipine"
+          },
+          {
+            "code": "2376944",
+            "display": "levamlodipine"
+          },
+          {
+            "code": "29275",
+            "display": "manidipine"
+          },
+          {
+            "code": "39879",
+            "display": "mepirodipine"
+          },
+          {
+            "code": "7396",
+            "display": "nicardipine"
+          },
+          {
+            "code": "7417",
+            "display": "nifedipine"
+          },
+          {
+            "code": "53692",
+            "display": "nilvadipine"
+          },
+          {
+            "code": "7426",
+            "display": "nimodipine"
+          },
+          {
+            "code": "7435",
+            "display": "nisoldipine"
+          },
+          {
+            "code": "7441",
+            "display": "nitrendipine"
+          },
+          {
+            "code": "11170",
+            "display": "verapamil"
+          }
+        ]
+      }
+    ]
+  }
+}

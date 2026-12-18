@@ -1,0 +1,45 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/antiplatelet",
+  "version": "0.3.0",
+  "name": "Antiplatelet",
+  "title": "Antiplatelets (oral)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC B01AC06, B01AC04, B01AC05, B01AC07, B01AC22, B01AC24, B01AC30; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1191",
+            "display": "aspirin"
+          },
+          {
+            "code": "32968",
+            "display": "clopidogrel"
+          },
+          {
+            "code": "3521",
+            "display": "dipyridamole"
+          },
+          {
+            "code": "613391",
+            "display": "prasugrel"
+          },
+          {
+            "code": "1116632",
+            "display": "ticagrelor"
+          },
+          {
+            "code": "10594",
+            "display": "ticlopidine"
+          }
+        ]
+      }
+    ]
+  }
+}

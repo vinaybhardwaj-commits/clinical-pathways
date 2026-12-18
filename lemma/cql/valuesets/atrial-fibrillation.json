@@ -1,0 +1,150 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/atrial-fibrillation",
+  "version": "0.3.0",
+  "name": "AtrialFibrillation",
+  "title": "Atrial Fibrillation",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for I48; SNOMED CT root(s) 49436004 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 9.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "I48",
+            "display": "Atrial fibrillation and flutter"
+          },
+          {
+            "code": "I48.0",
+            "display": "Paroxysmal atrial fibrillation"
+          },
+          {
+            "code": "I48.1",
+            "display": "Persistent atrial fibrillation"
+          },
+          {
+            "code": "I48.11",
+            "display": "Longstanding persistent atrial fibrillation"
+          },
+          {
+            "code": "I48.19",
+            "display": "Other persistent atrial fibrillation"
+          },
+          {
+            "code": "I48.2",
+            "display": "Chronic atrial fibrillation"
+          },
+          {
+            "code": "I48.20",
+            "display": "Chronic atrial fibrillation, unspecified"
+          },
+          {
+            "code": "I48.21",
+            "display": "Permanent atrial fibrillation"
+          },
+          {
+            "code": "I48.3",
+            "display": "Typical atrial flutter"
+          },
+          {
+            "code": "I48.4",
+            "display": "Atypical atrial flutter"
+          },
+          {
+            "code": "I48.9",
+            "display": "Unspecified atrial fibrillation and atrial flutter"
+          },
+          {
+            "code": "I48.91",
+            "display": "Unspecified atrial fibrillation"
+          },
+          {
+            "code": "I48.92",
+            "display": "Unspecified atrial flutter"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1010405004",
+            "display": "Paroxysmal atrial fibrillation with rapid ventricular response"
+          },
+          {
+            "code": "120041000119109",
+            "display": "Atrial fibrillation with rapid ventricular response"
+          },
+          {
+            "code": "233910005",
+            "display": "Lone atrial fibrillation"
+          },
+          {
+            "code": "233911009",
+            "display": "Non-rheumatic atrial fibrillation"
+          },
+          {
+            "code": "280797561000119107",
+            "display": "Permanent atrial fibrillation due to heart valve disorder"
+          },
+          {
+            "code": "282825002",
+            "display": "Paroxysmal atrial fibrillation"
+          },
+          {
+            "code": "300996004",
+            "display": "Controlled atrial fibrillation"
+          },
+          {
+            "code": "313377641000119105",
+            "display": "Atrial fibrillation due to heart valve disorder"
+          },
+          {
+            "code": "314208002",
+            "display": "Rapid atrial fibrillation"
+          },
+          {
+            "code": "426749004",
+            "display": "Chronic atrial fibrillation"
+          },
+          {
+            "code": "440028005",
+            "display": "Permanent atrial fibrillation"
+          },
+          {
+            "code": "440059007",
+            "display": "Persistent atrial fibrillation"
+          },
+          {
+            "code": "467643831000119105",
+            "display": "Paroxysmal atrial fibrillation due to heart valve disorder"
+          },
+          {
+            "code": "489609371000119104",
+            "display": "Persistent atrial fibrillation due to heart valve disorder"
+          },
+          {
+            "code": "49436004",
+            "display": "Atrial fibrillation"
+          },
+          {
+            "code": "706923002",
+            "display": "Longstanding persistent atrial fibrillation"
+          },
+          {
+            "code": "715395008",
+            "display": "Familial atrial fibrillation"
+          },
+          {
+            "code": "762247006",
+            "display": "Preexcited atrial fibrillation"
+          }
+        ]
+      }
+    ]
+  }
+}

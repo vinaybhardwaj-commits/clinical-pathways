@@ -1,0 +1,161 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/lipid-lowering",
+  "version": "0.3.0",
+  "name": "LipidLowering",
+  "title": "Lipid Lowering Drugs",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C10; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref. Dropped: cerivastatin (withdrawn).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "16817",
+            "display": "acipimox"
+          },
+          {
+            "code": "1659152",
+            "display": "alirocumab"
+          },
+          {
+            "code": "83367",
+            "display": "atorvastatin"
+          },
+          {
+            "code": "2282403",
+            "display": "bempedoic acid"
+          },
+          {
+            "code": "1525",
+            "display": "bezafibrate"
+          },
+          {
+            "code": "2447",
+            "display": "cholestyramine resin"
+          },
+          {
+            "code": "1433887",
+            "display": "choline fenofibrate"
+          },
+          {
+            "code": "21149",
+            "display": "ciprofibrate"
+          },
+          {
+            "code": "2594",
+            "display": "clofibrate"
+          },
+          {
+            "code": "141626",
+            "display": "colesevelam"
+          },
+          {
+            "code": "2685",
+            "display": "colestipol"
+          },
+          {
+            "code": "3292",
+            "display": "dextrothyroxine"
+          },
+          {
+            "code": "24609",
+            "display": "etofibrate"
+          },
+          {
+            "code": "2478335",
+            "display": "evinacumab"
+          },
+          {
+            "code": "1665684",
+            "display": "evolocumab"
+          },
+          {
+            "code": "341248",
+            "display": "ezetimibe"
+          },
+          {
+            "code": "8703",
+            "display": "fenofibrate"
+          },
+          {
+            "code": "41127",
+            "display": "fluvastatin"
+          },
+          {
+            "code": "4719",
+            "display": "gemfibrozil"
+          },
+          {
+            "code": "2588243",
+            "display": "inclisiran"
+          },
+          {
+            "code": "2729426",
+            "display": "lerodalcibep"
+          },
+          {
+            "code": "1364479",
+            "display": "lomitapide"
+          },
+          {
+            "code": "6472",
+            "display": "lovastatin"
+          },
+          {
+            "code": "1367839",
+            "display": "mipomersen"
+          },
+          {
+            "code": "7393",
+            "display": "niacin"
+          },
+          {
+            "code": "104486",
+            "display": "nicofuranose"
+          },
+          {
+            "code": "7414",
+            "display": "nicotinyl alcohol"
+          },
+          {
+            "code": "861634",
+            "display": "pitavastatin"
+          },
+          {
+            "code": "69440",
+            "display": "policosanol"
+          },
+          {
+            "code": "42463",
+            "display": "pravastatin"
+          },
+          {
+            "code": "8699",
+            "display": "probucol"
+          },
+          {
+            "code": "301542",
+            "display": "rosuvastatin"
+          },
+          {
+            "code": "36567",
+            "display": "simvastatin"
+          },
+          {
+            "code": "38248",
+            "display": "tiadenol"
+          },
+          {
+            "code": "2637345",
+            "display": "volanesorsen"
+          }
+        ]
+      }
+    ]
+  }
+}

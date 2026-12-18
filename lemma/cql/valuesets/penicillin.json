@@ -1,0 +1,149 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/penicillin",
+  "version": "0.3.0",
+  "name": "Penicillin",
+  "title": "Penicillins (L6)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC J01C; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "626",
+            "display": "amdinocillin"
+          },
+          {
+            "code": "627",
+            "display": "amdinocillin pivoxil"
+          },
+          {
+            "code": "723",
+            "display": "amoxicillin"
+          },
+          {
+            "code": "733",
+            "display": "ampicillin"
+          },
+          {
+            "code": "18609",
+            "display": "azidocillin"
+          },
+          {
+            "code": "1266",
+            "display": "azlocillin"
+          },
+          {
+            "code": "18687",
+            "display": "bacampicillin"
+          },
+          {
+            "code": "2015",
+            "display": "carbenicillin"
+          },
+          {
+            "code": "2625",
+            "display": "cloxacillin"
+          },
+          {
+            "code": "3356",
+            "display": "dicloxacillin"
+          },
+          {
+            "code": "4448",
+            "display": "floxacillin"
+          },
+          {
+            "code": "26797",
+            "display": "hetacillin"
+          },
+          {
+            "code": "29629",
+            "display": "methampicillin"
+          },
+          {
+            "code": "2181306",
+            "display": "methicillin"
+          },
+          {
+            "code": "6927",
+            "display": "mezlocillin"
+          },
+          {
+            "code": "7233",
+            "display": "nafcillin"
+          },
+          {
+            "code": "7773",
+            "display": "oxacillin"
+          },
+          {
+            "code": "7980",
+            "display": "penicillin G"
+          },
+          {
+            "code": "7982",
+            "display": "penicillin G benzathine"
+          },
+          {
+            "code": "7983",
+            "display": "penicillin G procaine"
+          },
+          {
+            "code": "7984",
+            "display": "penicillin V"
+          },
+          {
+            "code": "18926",
+            "display": "penicillin V benzathine"
+          },
+          {
+            "code": "33277",
+            "display": "phenethicillin"
+          },
+          {
+            "code": "8339",
+            "display": "piperacillin"
+          },
+          {
+            "code": "8372",
+            "display": "pivampicillin"
+          },
+          {
+            "code": "34649",
+            "display": "propicillin"
+          },
+          {
+            "code": "10167",
+            "display": "sulbactam"
+          },
+          {
+            "code": "10168",
+            "display": "sulbenicillin"
+          },
+          {
+            "code": "10322",
+            "display": "talampicillin"
+          },
+          {
+            "code": "37617",
+            "display": "tazobactam"
+          },
+          {
+            "code": "37775",
+            "display": "temocillin"
+          },
+          {
+            "code": "10591",
+            "display": "ticarcillin"
+          }
+        ]
+      }
+    ]
+  }
+}

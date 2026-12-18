@@ -1,0 +1,49 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/statin",
+  "version": "0.3.0",
+  "name": "Statin",
+  "title": "Statins (L11)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C10AA; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref. Dropped: cerivastatin (withdrawn).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "83367",
+            "display": "atorvastatin"
+          },
+          {
+            "code": "41127",
+            "display": "fluvastatin"
+          },
+          {
+            "code": "6472",
+            "display": "lovastatin"
+          },
+          {
+            "code": "861634",
+            "display": "pitavastatin"
+          },
+          {
+            "code": "42463",
+            "display": "pravastatin"
+          },
+          {
+            "code": "301542",
+            "display": "rosuvastatin"
+          },
+          {
+            "code": "36567",
+            "display": "simvastatin"
+          }
+        ]
+      }
+    ]
+  }
+}

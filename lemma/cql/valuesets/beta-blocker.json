@@ -1,0 +1,125 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/beta-blocker",
+  "version": "0.3.0",
+  "name": "BetaBlocker",
+  "title": "Beta Blockers",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C07AA, C07AB, C07AG; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "149",
+            "display": "acebutolol"
+          },
+          {
+            "code": "597",
+            "display": "alprenolol"
+          },
+          {
+            "code": "1202",
+            "display": "atenolol"
+          },
+          {
+            "code": "1520",
+            "display": "betaxolol"
+          },
+          {
+            "code": "19484",
+            "display": "bisoprolol"
+          },
+          {
+            "code": "19605",
+            "display": "bopindolol"
+          },
+          {
+            "code": "1817",
+            "display": "bupranolol"
+          },
+          {
+            "code": "2116",
+            "display": "carteolol"
+          },
+          {
+            "code": "20352",
+            "display": "carvedilol"
+          },
+          {
+            "code": "20498",
+            "display": "celiprolol"
+          },
+          {
+            "code": "49737",
+            "display": "esmolol"
+          },
+          {
+            "code": "6185",
+            "display": "labetalol"
+          },
+          {
+            "code": "2712070",
+            "display": "landiolol"
+          },
+          {
+            "code": "29518",
+            "display": "mepindolol"
+          },
+          {
+            "code": "6918",
+            "display": "metoprolol"
+          },
+          {
+            "code": "7226",
+            "display": "nadolol"
+          },
+          {
+            "code": "31555",
+            "display": "nebivolol"
+          },
+          {
+            "code": "7801",
+            "display": "oxprenolol"
+          },
+          {
+            "code": "7973",
+            "display": "penbutolol"
+          },
+          {
+            "code": "8332",
+            "display": "pindolol"
+          },
+          {
+            "code": "8620",
+            "display": "practolol"
+          },
+          {
+            "code": "8787",
+            "display": "propranolol"
+          },
+          {
+            "code": "9947",
+            "display": "sotalol"
+          },
+          {
+            "code": "37546",
+            "display": "talinolol"
+          },
+          {
+            "code": "37840",
+            "display": "tertatolol"
+          },
+          {
+            "code": "10600",
+            "display": "timolol"
+          }
+        ]
+      }
+    ]
+  }
+}

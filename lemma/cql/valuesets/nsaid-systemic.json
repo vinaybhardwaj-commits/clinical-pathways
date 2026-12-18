@@ -1,0 +1,197 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/nsaid-systemic",
+  "version": "0.3.0",
+  "name": "NsaidSystemic",
+  "title": "Systemic NSAIDs (L8)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC M01A excluding M01AX; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "16689",
+            "display": "aceclofenac"
+          },
+          {
+            "code": "16695",
+            "display": "acemetacin"
+          },
+          {
+            "code": "17387",
+            "display": "alminoprofen"
+          },
+          {
+            "code": "1796",
+            "display": "bufexamac"
+          },
+          {
+            "code": "19847",
+            "display": "bumadizone"
+          },
+          {
+            "code": "140587",
+            "display": "celecoxib"
+          },
+          {
+            "code": "183877",
+            "display": "clofezone"
+          },
+          {
+            "code": "237162",
+            "display": "dexketoprofen"
+          },
+          {
+            "code": "3355",
+            "display": "diclofenac"
+          },
+          {
+            "code": "23687",
+            "display": "droxicam"
+          },
+          {
+            "code": "24605",
+            "display": "etodolac"
+          },
+          {
+            "code": "307296",
+            "display": "etoricoxib"
+          },
+          {
+            "code": "24830",
+            "display": "fenbufen"
+          },
+          {
+            "code": "4331",
+            "display": "fenoprofen"
+          },
+          {
+            "code": "4453",
+            "display": "flufenamic acid"
+          },
+          {
+            "code": "4502",
+            "display": "flurbiprofen"
+          },
+          {
+            "code": "5640",
+            "display": "ibuprofen"
+          },
+          {
+            "code": "5781",
+            "display": "indomethacin"
+          },
+          {
+            "code": "28198",
+            "display": "kebuzone"
+          },
+          {
+            "code": "6142",
+            "display": "ketoprofen"
+          },
+          {
+            "code": "35827",
+            "display": "ketorolac"
+          },
+          {
+            "code": "28876",
+            "display": "lonazolac"
+          },
+          {
+            "code": "20890",
+            "display": "lornoxicam"
+          },
+          {
+            "code": "28908",
+            "display": "loxoprofen"
+          },
+          {
+            "code": "6678",
+            "display": "meclofenamic acid"
+          },
+          {
+            "code": "6693",
+            "display": "mefenamic acid"
+          },
+          {
+            "code": "41493",
+            "display": "meloxicam"
+          },
+          {
+            "code": "30202",
+            "display": "mofebutazone"
+          },
+          {
+            "code": "7258",
+            "display": "naproxen"
+          },
+          {
+            "code": "32613",
+            "display": "oxaprozin"
+          },
+          {
+            "code": "7816",
+            "display": "oxyphenbutazone"
+          },
+          {
+            "code": "279950",
+            "display": "parecoxib"
+          },
+          {
+            "code": "8160",
+            "display": "phenylbutazone"
+          },
+          {
+            "code": "8356",
+            "display": "piroxicam"
+          },
+          {
+            "code": "34769",
+            "display": "proglumetacin"
+          },
+          {
+            "code": "232158",
+            "display": "rofecoxib"
+          },
+          {
+            "code": "10237",
+            "display": "sulindac"
+          },
+          {
+            "code": "10255",
+            "display": "suprofen"
+          },
+          {
+            "code": "37790",
+            "display": "tenoxicam"
+          },
+          {
+            "code": "38253",
+            "display": "tiaprofenic acid"
+          },
+          {
+            "code": "38377",
+            "display": "tolfenamic acid"
+          },
+          {
+            "code": "10636",
+            "display": "tolmetin"
+          },
+          {
+            "code": "278567",
+            "display": "valdecoxib"
+          },
+          {
+            "code": "39994",
+            "display": "zomepirac"
+          }
+        ]
+      }
+    ]
+  }
+}

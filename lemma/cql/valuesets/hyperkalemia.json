@@ -1,0 +1,74 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/hyperkalemia",
+  "version": "0.3.0",
+  "name": "Hyperkalemia",
+  "title": "Hyperkalemia",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for E87.5; SNOMED CT root(s) 14140009 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 1.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "E87.5",
+            "display": "Hyperkalemia"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "14140009",
+            "display": "Hyperkalemia"
+          },
+          {
+            "code": "206491006",
+            "display": "Transitory neonatal hyperkalemia"
+          },
+          {
+            "code": "237846001",
+            "display": "Hyperkalemic alkalosis"
+          },
+          {
+            "code": "237847005",
+            "display": "Hyperkalemic acidosis"
+          },
+          {
+            "code": "237848000",
+            "display": "Hyperkalemia with normal acid-base balance"
+          },
+          {
+            "code": "237849008",
+            "display": "Drug-induced hyperkalemia"
+          },
+          {
+            "code": "40777006",
+            "display": "Chronic hyperkalemia"
+          },
+          {
+            "code": "427195008",
+            "display": "Hyperkalemia caused by angiotensin-converting enzyme inhibitor"
+          },
+          {
+            "code": "5354002",
+            "display": "Hyperkalemia, transcellular shifts"
+          },
+          {
+            "code": "54781007",
+            "display": "Hyperkalemia, diminished renal excretion"
+          },
+          {
+            "code": "5579000",
+            "display": "Acute hyperkalemia"
+          }
+        ]
+      }
+    ]
+  }
+}

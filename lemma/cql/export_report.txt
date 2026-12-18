@@ -1,0 +1,70 @@
+  note: LOINC 33914-3 status DISCOURAGED (Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M)
+medicine  acei                        14 {'RXNORM': 14}
+medicine  arb                          8 {'RXNORM': 8}
+medicine  ccb                         19 {'RXNORM': 19}
+medicine  beta-blocker                26 {'RXNORM': 26}
+medicine  thiazide                    16 {'RXNORM': 16}
+medicine  loop-diuretic                4 {'RXNORM': 4}
+medicine  mra                          5 {'RXNORM': 5}
+medicine  spironolactone               1 {'RXNORM': 1}
+medicine  antihypertensive           142 {'RXNORM': 142}
+medicine  nsaid-systemic              44 {'RXNORM': 44}
+medicine  aspirin                      1 {'RXNORM': 1}
+medicine  sedative-60                 55 {'RXNORM': 55}
+medicine  domperidone                  1 {'RXNORM': 1}
+medicine  statin                       7 {'RXNORM': 7}
+medicine  penicillin                  32 {'RXNORM': 32}
+medicine  hypo-risk                   22 {'RXNORM': 22}
+medicine  diabetes-medicine           54 {'RXNORM': 54}
+medicine  lipid-lowering              35 {'RXNORM': 35}
+medicine  antibiotic-systemic        179 {'RXNORM': 179}
+medicine  metformin                    1 {'RXNORM': 1}
+medicine  sglt2                        6 {'RXNORM': 6}
+medicine  anticoagulant-oral          12 {'RXNORM': 12}
+medicine  doac                         5 {'RXNORM': 5}
+medicine  arni                         1 {'RXNORM': 1}
+medicine  ezetimibe                    1 {'RXNORM': 1}
+medicine  pcsk9                        3 {'RXNORM': 3}
+medicine  antiplatelet                 6 {'RXNORM': 6}
+medicine  hf-beta-blocker              4 {'RXNORM': 4}
+diagnosis hypertension               148 {'ICD10CM': 19, 'SNOMED': 129}
+diagnosis diabetes                   474 {'ICD10CM': 350, 'SNOMED': 124}
+diagnosis type-2-diabetes            132 {'ICD10CM': 117, 'SNOMED': 15}
+diagnosis ckd                        134 {'ICD10CM': 11, 'SNOMED': 123}
+diagnosis liver-disease              743 {'ICD10CM': 84, 'SNOMED': 659}
+diagnosis known-cvd                  792 {'ICD10CM': 248, 'SNOMED': 544}
+diagnosis pregnancy                 3188 {'ICD10CM': 3080, 'SNOMED': 108}
+diagnosis viral-urti                 159 {'ICD10CM': 15, 'SNOMED': 144}
+diagnosis fever-unspecified          115 {'ICD10CM': 1, 'SNOMED': 114}
+diagnosis pcos                         1 {'ICD10CM': 1}
+diagnosis anaemia                    577 {'SNOMED': 577}
+diagnosis atrial-fibrillation         31 {'ICD10CM': 13, 'SNOMED': 18}
+diagnosis heart-failure              150 {'ICD10CM': 29, 'SNOMED': 121}
+diagnosis hfref                       20 {'ICD10CM': 1, 'SNOMED': 19}
+diagnosis prior-mi                   170 {'ICD10CM': 25, 'SNOMED': 145}
+diagnosis dyspepsia                    9 {'ICD10CM': 1, 'SNOMED': 8}
+diagnosis palliative-frailty          11 {'ICD10CM': 2, 'SNOMED': 9}
+diagnosis gi-bleed                   232 {'ICD10CM': 3, 'SNOMED': 229}
+diagnosis angioedema                  42 {'ICD10CM': 1, 'SNOMED': 41}
+diagnosis hyperkalemia                12 {'ICD10CM': 1, 'SNOMED': 11}
+diagnosis weight-loss                  2 {'ICD10CM': 1, 'SNOMED': 1}
+diagnosis haematuria                  27 {'ICD10CM': 27}
+diagnosis proteinuria                 19 {'ICD10CM': 7, 'SNOMED': 12}
+diagnosis dialysis-or-eskd             2 {'ICD10CM': 2}
+lab       hba1c                        1 {'LOINC': 1}
+lab       egfr                         3 {'LOINC': 3}
+lab       uacr                         2 {'LOINC': 2}
+lab       creatinine                   1 {'LOINC': 1}
+lab       potassium                    1 {'LOINC': 1}
+lab       ldl                          2 {'LOINC': 2}
+lab       triglycerides                1 {'LOINC': 1}
+lab       total-chol                   1 {'LOINC': 1}
+lab       glucose                      3 {'LOINC': 3}
+lab       haemoglobin                  1 {'LOINC': 1}
+lab       bp-panel                     1 {'LOINC': 1}
+lab       bmi                          1 {'LOINC': 1}
+lab       hdl                          1 {'LOINC': 1}
+lab       cpk                          1 {'LOINC': 1}
+lab       fobt-fit                     3 {'LOINC': 3}
+lab       urine-acr-quant              3 {'LOINC': 3}
+exported 68 value sets; todo 37 ; india additions 5

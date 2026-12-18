@@ -1,0 +1,85 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/thiazide",
+  "version": "0.3.0",
+  "name": "Thiazide",
+  "title": "Thiazide Diuretics",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C03AA, C03BA; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1369",
+            "display": "bendroflumethiazide"
+          },
+          {
+            "code": "2396",
+            "display": "chlorothiazide"
+          },
+          {
+            "code": "2409",
+            "display": "chlorthalidone"
+          },
+          {
+            "code": "2603",
+            "display": "clopamide"
+          },
+          {
+            "code": "3000",
+            "display": "cyclopenthiazide"
+          },
+          {
+            "code": "22033",
+            "display": "cyclothiazide"
+          },
+          {
+            "code": "5487",
+            "display": "hydrochlorothiazide"
+          },
+          {
+            "code": "5495",
+            "display": "hydroflumethiazide"
+          },
+          {
+            "code": "5764",
+            "display": "indapamide"
+          },
+          {
+            "code": "6696",
+            "display": "mefruside"
+          },
+          {
+            "code": "6860",
+            "display": "methyclothiazide"
+          },
+          {
+            "code": "6916",
+            "display": "metolazone"
+          },
+          {
+            "code": "8565",
+            "display": "polythiazide"
+          },
+          {
+            "code": "59743",
+            "display": "quinethazone"
+          },
+          {
+            "code": "10772",
+            "display": "trichlormethiazide"
+          },
+          {
+            "code": "11371",
+            "display": "xipamide"
+          }
+        ]
+      }
+    ]
+  }
+}

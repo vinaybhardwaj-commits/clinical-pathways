@@ -1,0 +1,77 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/acei",
+  "version": "0.3.0",
+  "name": "Acei",
+  "title": "ACE Inhibitors",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C09AA; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "18867",
+            "display": "benazepril"
+          },
+          {
+            "code": "1998",
+            "display": "captopril"
+          },
+          {
+            "code": "21102",
+            "display": "cilazapril"
+          },
+          {
+            "code": "3827",
+            "display": "enalapril"
+          },
+          {
+            "code": "50166",
+            "display": "fosinopril"
+          },
+          {
+            "code": "60245",
+            "display": "imidapril"
+          },
+          {
+            "code": "29046",
+            "display": "lisinopril"
+          },
+          {
+            "code": "30131",
+            "display": "moexipril"
+          },
+          {
+            "code": "54552",
+            "display": "perindopril"
+          },
+          {
+            "code": "35208",
+            "display": "quinapril"
+          },
+          {
+            "code": "35296",
+            "display": "ramipril"
+          },
+          {
+            "code": "36908",
+            "display": "spirapril"
+          },
+          {
+            "code": "38454",
+            "display": "trandolapril"
+          },
+          {
+            "code": "39990",
+            "display": "zofenopril"
+          }
+        ]
+      }
+    ]
+  }
+}

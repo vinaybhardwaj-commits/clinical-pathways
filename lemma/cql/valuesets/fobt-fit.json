@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/fobt-fit",
+  "version": "0.3.0",
+  "name": "FobtFit",
+  "title": "Faecal occult blood / FIT",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 lab value set. LOINC 2.83 from terminology.db. Codes cited by a KG guideline: none.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2335-8",
+            "display": "Hemoglobin [Presence] in Stool from gastrointestinal"
+          },
+          {
+            "code": "29771-3",
+            "display": "Hemoglobin [Presence] in Stool from gastrointestinal lower by Immunoassay"
+          },
+          {
+            "code": "80372-6",
+            "display": "Hemoglobin [Presence] in Stool from gastrointestinal by Rapid immunoassay"
+          }
+        ]
+      }
+    ]
+  }
+}

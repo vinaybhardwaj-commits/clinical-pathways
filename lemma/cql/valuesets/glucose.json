@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/glucose",
+  "version": "0.3.0",
+  "name": "Glucose",
+  "title": "Glucose",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 lab value set. LOINC 2.83 from terminology.db. Codes cited by a KG guideline: 2345-7, 2339-0.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://loinc.org",
+        "concept": [
+          {
+            "code": "2345-7",
+            "display": "Glucose [Mass/volume] in Serum or Plasma"
+          },
+          {
+            "code": "2339-0",
+            "display": "Glucose [Mass/volume] in Blood"
+          },
+          {
+            "code": "41653-7",
+            "display": "Glucose [Mass/volume] in Capillary blood by Glucometer"
+          }
+        ]
+      }
+    ]
+  }
+}

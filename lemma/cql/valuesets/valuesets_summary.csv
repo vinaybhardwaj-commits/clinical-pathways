@@ -1,0 +1,106 @@
+slug,url,category,code_count,by_system,source,used_by
+acei,https://even.in/fhir/ValueSet/acei,medicine,14,RXNORM:14,KG+terminology.db,1d 1e 1f; C4 C5 C10 C11 C14
+arb,https://even.in/fhir/ValueSet/arb,medicine,8,RXNORM:8,KG+terminology.db,1d 1e 1f; C4 C5 C10 C11 C14
+ccb,https://even.in/fhir/ValueSet/ccb,medicine,19,RXNORM:19,KG+terminology.db,1f
+beta-blocker,https://even.in/fhir/ValueSet/beta-blocker,medicine,26,RXNORM:26,KG+terminology.db,1f; C11 C14
+thiazide,https://even.in/fhir/ValueSet/thiazide,medicine,16,RXNORM:16,KG+terminology.db,1d 1f
+loop-diuretic,https://even.in/fhir/ValueSet/loop-diuretic,medicine,4,RXNORM:4,KG+terminology.db,1d 1f
+mra,https://even.in/fhir/ValueSet/mra,medicine,5,RXNORM:5,KG+terminology.db,1d; C7
+spironolactone,https://even.in/fhir/ValueSet/spironolactone,medicine,1,RXNORM:1,KG+terminology.db,1e
+antihypertensive,https://even.in/fhir/ValueSet/antihypertensive,medicine,142,RXNORM:142,KG+terminology.db,5a 5b 5c
+nsaid-systemic,https://even.in/fhir/ValueSet/nsaid-systemic,medicine,44,RXNORM:44,KG+terminology.db,1c
+aspirin,https://even.in/fhir/ValueSet/aspirin,medicine,1,RXNORM:1,KG+terminology.db,1c
+sedative-60,https://even.in/fhir/ValueSet/sedative-60,medicine,55,RXNORM:55,KG+terminology.db,1c
+domperidone,https://even.in/fhir/ValueSet/domperidone,medicine,1,RXNORM:1,KG+terminology.db,1a
+statin,https://even.in/fhir/ValueSet/statin,medicine,7,RXNORM:7,KG+terminology.db,1g; C12 C13
+penicillin,https://even.in/fhir/ValueSet/penicillin,medicine,32,RXNORM:32,KG+terminology.db,1b
+hypo-risk,https://even.in/fhir/ValueSet/hypo-risk,medicine,22,RXNORM:22,KG+terminology.db,5d
+diabetes-medicine,https://even.in/fhir/ValueSet/diabetes-medicine,medicine,54,RXNORM:54,KG+terminology.db,3c
+lipid-lowering,https://even.in/fhir/ValueSet/lipid-lowering,medicine,35,RXNORM:35,KG+terminology.db,5g 3f
+antibiotic-systemic,https://even.in/fhir/ValueSet/antibiotic-systemic,medicine,179,RXNORM:179,KG+terminology.db,1j
+metformin,https://even.in/fhir/ValueSet/metformin,medicine,1,RXNORM:1,KG+terminology.db,C1 C2
+sglt2,https://even.in/fhir/ValueSet/sglt2,medicine,6,RXNORM:6,KG+terminology.db,C9
+anticoagulant-oral,https://even.in/fhir/ValueSet/anticoagulant-oral,medicine,12,RXNORM:12,KG+terminology.db,C3 C8; suppression
+doac,https://even.in/fhir/ValueSet/doac,medicine,5,RXNORM:5,KG+terminology.db,C3
+arni,https://even.in/fhir/ValueSet/arni,medicine,1,RXNORM:1,KG+terminology.db,C11 suppression
+ezetimibe,https://even.in/fhir/ValueSet/ezetimibe,medicine,1,RXNORM:1,KG+terminology.db,suppression
+pcsk9,https://even.in/fhir/ValueSet/pcsk9,medicine,3,RXNORM:3,KG+terminology.db,suppression
+antiplatelet,https://even.in/fhir/ValueSet/antiplatelet,medicine,6,RXNORM:6,KG+terminology.db,C14
+hf-beta-blocker,https://even.in/fhir/ValueSet/hf-beta-blocker,medicine,4,RXNORM:4,KG+terminology.db,C11
+hypertension,https://even.in/fhir/ValueSet/hypertension,diagnosis,148,ICD10CM:19;SNOMED:129,KG+terminology.db,5c; C10
+diabetes,https://even.in/fhir/ValueSet/diabetes,diagnosis,474,ICD10CM:350;SNOMED:124,KG+terminology.db,3a 3b 3g
+type-2-diabetes,https://even.in/fhir/ValueSet/type-2-diabetes,diagnosis,132,ICD10CM:117;SNOMED:15,KG+terminology.db,3e
+ckd,https://even.in/fhir/ValueSet/ckd,diagnosis,134,ICD10CM:11;SNOMED:123,KG+terminology.db,1b 1c 5b; C13
+liver-disease,https://even.in/fhir/ValueSet/liver-disease,diagnosis,743,ICD10CM:84;SNOMED:659,KG+terminology.db,1b
+known-cvd,https://even.in/fhir/ValueSet/known-cvd,diagnosis,792,ICD10CM:248;SNOMED:544,KG+terminology.db,5b 3f; C9 C12 C14
+pregnancy,https://even.in/fhir/ValueSet/pregnancy,diagnosis,3188,ICD10CM:3080;SNOMED:108,KG+terminology.db,1b 1g
+viral-urti,https://even.in/fhir/ValueSet/viral-urti,diagnosis,159,ICD10CM:15;SNOMED:144,KG+terminology.db,1j
+fever-unspecified,https://even.in/fhir/ValueSet/fever-unspecified,diagnosis,115,ICD10CM:1;SNOMED:114,KG+terminology.db,1j
+pcos,https://even.in/fhir/ValueSet/pcos,diagnosis,1,ICD10CM:1,KG+terminology.db,3g
+anaemia,https://even.in/fhir/ValueSet/anaemia,diagnosis,577,SNOMED:577,KG+terminology.db,5e (reference)
+atrial-fibrillation,https://even.in/fhir/ValueSet/atrial-fibrillation,diagnosis,31,ICD10CM:13;SNOMED:18,KG+terminology.db,C8
+heart-failure,https://even.in/fhir/ValueSet/heart-failure,diagnosis,150,ICD10CM:29;SNOMED:121,KG+terminology.db,C9 C11
+hfref,https://even.in/fhir/ValueSet/hfref,diagnosis,20,ICD10CM:1;SNOMED:19,KG+terminology.db,C11
+prior-mi,https://even.in/fhir/ValueSet/prior-mi,diagnosis,170,ICD10CM:25;SNOMED:145,KG+terminology.db,C14
+dyspepsia,https://even.in/fhir/ValueSet/dyspepsia,diagnosis,9,ICD10CM:1;SNOMED:8,KG+terminology.db,C15
+palliative-frailty,https://even.in/fhir/ValueSet/palliative-frailty,diagnosis,11,ICD10CM:2;SNOMED:9,KG+terminology.db,suppression
+gi-bleed,https://even.in/fhir/ValueSet/gi-bleed,diagnosis,232,ICD10CM:3;SNOMED:229,KG+terminology.db,suppression (anticoagulation)
+angioedema,https://even.in/fhir/ValueSet/angioedema,diagnosis,42,ICD10CM:1;SNOMED:41,KG+terminology.db,suppression (ACEi)
+hyperkalemia,https://even.in/fhir/ValueSet/hyperkalemia,diagnosis,12,ICD10CM:1;SNOMED:11,KG+terminology.db,suppression (RAS blocker)
+weight-loss,https://even.in/fhir/ValueSet/weight-loss,diagnosis,2,ICD10CM:1;SNOMED:1,KG+terminology.db,C15
+haematuria,https://even.in/fhir/ValueSet/haematuria,diagnosis,27,ICD10CM:27,KG+terminology.db,C16
+proteinuria,https://even.in/fhir/ValueSet/proteinuria,diagnosis,19,ICD10CM:7;SNOMED:12,KG+terminology.db,C16
+dialysis-or-eskd,https://even.in/fhir/ValueSet/dialysis-or-eskd,diagnosis,2,ICD10CM:2,KG+terminology.db,C1 suppression
+hba1c,https://even.in/fhir/ValueSet/hba1c,lab,1,LOINC:1,KG+terminology.db,3a 3b 3c 3d 3g 3h
+egfr,https://even.in/fhir/ValueSet/egfr,lab,3,LOINC:3,KG+terminology.db,5f 3e; C1 C2 C3 C9 C13
+uacr,https://even.in/fhir/ValueSet/uacr,lab,2,LOINC:2,KG+terminology.db,3e; C9 C10
+creatinine,https://even.in/fhir/ValueSet/creatinine,lab,1,LOINC:1,KG+terminology.db,1d 3e; C3
+potassium,https://even.in/fhir/ValueSet/potassium,lab,1,LOINC:1,KG+terminology.db,1d 1e; C5 C7
+ldl,https://even.in/fhir/ValueSet/ldl,lab,2,LOINC:2,KG+terminology.db,5g 3f 3g
+triglycerides,https://even.in/fhir/ValueSet/triglycerides,lab,1,LOINC:1,KG+terminology.db,5g 3f
+total-chol,https://even.in/fhir/ValueSet/total-chol,lab,1,LOINC:1,KG+terminology.db,5g 3g
+glucose,https://even.in/fhir/ValueSet/glucose,lab,3,LOINC:3,KG+terminology.db,5d
+haemoglobin,https://even.in/fhir/ValueSet/haemoglobin,lab,1,LOINC:1,KG+terminology.db,5e
+bp-panel,https://even.in/fhir/ValueSet/bp-panel,lab,1,LOINC:1,KG+terminology.db,5a 5b 5c
+bmi,https://even.in/fhir/ValueSet/bmi,lab,1,LOINC:1,KG+terminology.db,3g
+hdl,https://even.in/fhir/ValueSet/hdl,lab,1,LOINC:1,KG+terminology.db,3g
+cpk,https://even.in/fhir/ValueSet/cpk,lab,1,LOINC:1,KG+terminology.db,suppression (statin)
+fobt-fit,https://even.in/fhir/ValueSet/fobt-fit,lab,3,LOINC:3,KG+terminology.db,C15
+urine-acr-quant,https://even.in/fhir/ValueSet/urine-acr-quant,lab,3,LOINC:3,KG+terminology.db,C16
+schedule-h1-x,https://even.in/fhir/ValueSet/schedule-h1-x,todo,0,,pharmacy_or_pulse_todo,1i
+qt-drugs,https://even.in/fhir/ValueSet/qt-drugs,todo,0,,pharmacy_or_pulse_todo,1a
+qt-risk,https://even.in/fhir/ValueSet/qt-risk,todo,0,,pharmacy_or_pulse_todo,1a
+unsafe-ckd,https://even.in/fhir/ValueSet/unsafe-ckd,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-liver,https://even.in/fhir/ValueSet/unsafe-liver,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-under-8,https://even.in/fhir/ValueSet/unsafe-under-8,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-under-12,https://even.in/fhir/ValueSet/unsafe-under-12,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-under-16,https://even.in/fhir/ValueSet/unsafe-under-16,todo,0,,pharmacy_or_pulse_todo,1b
+avoid-under-18,https://even.in/fhir/ValueSet/avoid-under-18,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-breastfeeding,https://even.in/fhir/ValueSet/unsafe-breastfeeding,todo,0,,pharmacy_or_pulse_todo,1b
+unsafe-pregnancy,https://even.in/fhir/ValueSet/unsafe-pregnancy,todo,0,,pharmacy_or_pulse_todo,1b
+penicillin-allergy,https://even.in/fhir/ValueSet/penicillin-allergy,todo,0,,pharmacy_or_pulse_todo,1b
+centor-score,https://even.in/fhir/ValueSet/centor-score,todo,0,,pharmacy_or_pulse_todo,1j
+feverpain-score,https://even.in/fhir/ValueSet/feverpain-score,todo,0,,pharmacy_or_pulse_todo,1j
+bacterial-focus,https://even.in/fhir/ValueSet/bacterial-focus,todo,0,,pharmacy_or_pulse_todo,1j
+fh-diabetes,https://even.in/fhir/ValueSet/fh-diabetes,todo,0,,pharmacy_or_pulse_todo,3g
+fh-early-cvd,https://even.in/fhir/ValueSet/fh-early-cvd,todo,0,,pharmacy_or_pulse_todo,3g
+physically-inactive,https://even.in/fhir/ValueSet/physically-inactive,todo,0,,pharmacy_or_pulse_todo,3g
+no-change-reason,https://even.in/fhir/ValueSet/no-change-reason,todo,0,,pharmacy_or_pulse_todo,3c
+nephrology,https://even.in/fhir/ValueSet/nephrology,todo,0,,pharmacy_or_pulse_todo,5f
+internal-medicine,https://even.in/fhir/ValueSet/internal-medicine,todo,0,,pharmacy_or_pulse_todo,3d
+emergency-referral,https://even.in/fhir/ValueSet/emergency-referral,todo,0,,pharmacy_or_pulse_todo,5a
+anaemia-workup,https://even.in/fhir/ValueSet/anaemia-workup,todo,0,,pharmacy_or_pulse_todo,5e
+surgery,https://even.in/fhir/ValueSet/surgery,todo,0,,pharmacy_or_pulse_todo,2a 2b
+diabetes-class,https://even.in/fhir/ValueSet/diabetes-class,todo,0,,pharmacy_or_pulse_todo,3h
+preventive-screening,https://even.in/fhir/ValueSet/preventive-screening,todo,0,,pharmacy_or_pulse_todo,6a
+preventive-vaccine,https://even.in/fhir/ValueSet/preventive-vaccine,todo,0,,pharmacy_or_pulse_todo,6b
+rule-owned-labs,https://even.in/fhir/ValueSet/rule-owned-labs,todo,0,,pharmacy_or_pulse_todo,5h
+cardiology,https://even.in/fhir/ValueSet/cardiology,todo,0,,pharmacy_or_pulse_todo,C8 C11 C14 gating
+endocrinology,https://even.in/fhir/ValueSet/endocrinology,todo,0,,pharmacy_or_pulse_todo,C9 C12 C13 gating
+gastroenterology,https://even.in/fhir/ValueSet/gastroenterology,todo,0,,pharmacy_or_pulse_todo,C15
+upper-gi-endoscopy,https://even.in/fhir/ValueSet/upper-gi-endoscopy,todo,0,,pharmacy_or_pulse_todo,C15
+kidney-ultrasound,https://even.in/fhir/ValueSet/kidney-ultrasound,todo,0,,pharmacy_or_pulse_todo,C16
+cha2ds2-vasc,https://even.in/fhir/ValueSet/cha2ds2-vasc,todo,0,,pharmacy_or_pulse_todo,C8
+lvef,https://even.in/fhir/ValueSet/lvef,todo,0,,pharmacy_or_pulse_todo,C11
+acei-cough,https://even.in/fhir/ValueSet/acei-cough,todo,0,,pharmacy_or_pulse_todo,suppression
+acute-visit,https://even.in/fhir/ValueSet/acute-visit,todo,0,,pharmacy_or_pulse_todo,ranker gating

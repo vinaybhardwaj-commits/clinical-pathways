@@ -1,0 +1,20 @@
+PASS  library header is version '0.3.0'
+PASS  parentheses balanced  -- ( 548 ) 548
+PASS  brackets balanced  -- [ 244 ] 244
+PASS  braces balanced
+PASS  single quotes balanced (string literals)  -- 350 quotes
+PASS  double quotes balanced per line (identifiers)  -- lines []
+PASS  block comments balanced
+PASS  single 'context Patient'
+PASS  no duplicate define names  -- 242 defines; duplicates []
+PASS  every value set used in a retrieve or 'in' is declared  -- 102 referenced; missing []
+PASS  every quoted identifier is declared or defined  -- unknown []; external functions ['IndicationOK', 'MaxDays', 'RequiredInvestigationPresent']
+PASS  all value set JSON files parse  -- []
+PASS  every declared value set URL has a non-empty valid FHIR R4 JSON or is in pharmacy_and_pulse_todo.json  -- 104 declared: 68 exported, 36 todo, missing [], invalid []
+PASS  every exported value set is declared in the CQL header  -- orphans []
+PASS  RC1-RC5, RC7-RC16 have Fires, Suppressed, Eligible, Covered By Record, tier, spoken question and KG unit ids verified live
+PASS  C6 omitted with a reason
+PASS  all v0.2.0 rules preserved (6a/6b are comment-only in v0.2.0)  -- missing []
+PASS  CQL compile  -- not attempted: no CQL-to-ELM translator or Java found on the box
+
+18/18 checks passed

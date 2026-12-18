@@ -1,0 +1,53 @@
+{
+  "description": "India-market ingredients that have no RxNorm 12_26 concept (or were named in the v0.2.0 rulebook as formulary additions). Map Even brand names to these SNOMED substance codes in the brand-to-generic bridge, then add them to the listed value sets.",
+  "system": "http://snomed.info/sct",
+  "items": [
+    {
+      "name": "cilnidipine",
+      "snomed": "1177123004",
+      "display": "Cilnidipine",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "ccb",
+        "antihypertensive"
+      ]
+    },
+    {
+      "name": "benidipine",
+      "snomed": "1303528009",
+      "display": "Benidipine",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "ccb",
+        "antihypertensive"
+      ]
+    },
+    {
+      "name": "teneligliptin",
+      "snomed": "1172794002",
+      "display": "Teneligliptin",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "diabetes-medicine"
+      ]
+    },
+    {
+      "name": "saroglitazar",
+      "snomed": "1163258006",
+      "display": "Saroglitazar",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "lipid-lowering"
+      ]
+    },
+    {
+      "name": "evogliptin",
+      "snomed": "552591000221100",
+      "display": "Evogliptin",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "diabetes-medicine"
+      ]
+    }
+  ]
+}

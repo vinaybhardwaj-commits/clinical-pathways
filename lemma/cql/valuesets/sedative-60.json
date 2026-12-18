@@ -1,0 +1,241 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/sedative-60",
+  "version": "0.3.0",
+  "name": "Sedative60",
+  "title": "Sedatives Older Adults (L7)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC N05BA, N05CD, N05CF, N05BB01, R06AA, R06AB, R06AD; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "596",
+            "display": "alprazolam"
+          },
+          {
+            "code": "1749",
+            "display": "bromazepam"
+          },
+          {
+            "code": "19759",
+            "display": "bromodiphenhydramine"
+          },
+          {
+            "code": "1767",
+            "display": "brompheniramine"
+          },
+          {
+            "code": "19790",
+            "display": "brotizolam"
+          },
+          {
+            "code": "20220",
+            "display": "carbinoxamine"
+          },
+          {
+            "code": "2356",
+            "display": "chlordiazepoxide"
+          },
+          {
+            "code": "2400",
+            "display": "chlorpheniramine"
+          },
+          {
+            "code": "20881",
+            "display": "chlorphenoxamine"
+          },
+          {
+            "code": "2578",
+            "display": "clemastine"
+          },
+          {
+            "code": "21241",
+            "display": "clobazam"
+          },
+          {
+            "code": "2607",
+            "display": "clorazepate dipotassium"
+          },
+          {
+            "code": "2622",
+            "display": "clotiazepam"
+          },
+          {
+            "code": "21311",
+            "display": "cloxazolam"
+          },
+          {
+            "code": "22696",
+            "display": "dexbrompheniramine"
+          },
+          {
+            "code": "22697",
+            "display": "dexchlorpheniramine"
+          },
+          {
+            "code": "3322",
+            "display": "diazepam"
+          },
+          {
+            "code": "3444",
+            "display": "dimenhydrinate"
+          },
+          {
+            "code": "3449",
+            "display": "dimethindene"
+          },
+          {
+            "code": "3498",
+            "display": "diphenhydramine"
+          },
+          {
+            "code": "23386",
+            "display": "diphenylpyraline"
+          },
+          {
+            "code": "3642",
+            "display": "doxylamine"
+          },
+          {
+            "code": "4077",
+            "display": "estazolam"
+          },
+          {
+            "code": "461016",
+            "display": "eszopiclone"
+          },
+          {
+            "code": "24524",
+            "display": "ethyl loflazepate"
+          },
+          {
+            "code": "4460",
+            "display": "flunitrazepam"
+          },
+          {
+            "code": "4501",
+            "display": "flurazepam"
+          },
+          {
+            "code": "26412",
+            "display": "halazepam"
+          },
+          {
+            "code": "5553",
+            "display": "hydroxyzine"
+          },
+          {
+            "code": "28012",
+            "display": "isothipendyl"
+          },
+          {
+            "code": "28181",
+            "display": "ketazolam"
+          },
+          {
+            "code": "6470",
+            "display": "lorazepam"
+          },
+          {
+            "code": "28894",
+            "display": "lormetazepam"
+          },
+          {
+            "code": "6680",
+            "display": "medazepam"
+          },
+          {
+            "code": "29528",
+            "display": "mequitazine"
+          },
+          {
+            "code": "29648",
+            "display": "methdilazine"
+          },
+          {
+            "code": "6960",
+            "display": "midazolam"
+          },
+          {
+            "code": "7440",
+            "display": "nitrazepam"
+          },
+          {
+            "code": "3155",
+            "display": "nordazepam"
+          },
+          {
+            "code": "7781",
+            "display": "oxazepam"
+          },
+          {
+            "code": "8132",
+            "display": "pheniramine"
+          },
+          {
+            "code": "8627",
+            "display": "prazepam"
+          },
+          {
+            "code": "8745",
+            "display": "promethazine"
+          },
+          {
+            "code": "35185",
+            "display": "quazepam"
+          },
+          {
+            "code": "2383941",
+            "display": "remimazolam"
+          },
+          {
+            "code": "10355",
+            "display": "temazepam"
+          },
+          {
+            "code": "10471",
+            "display": "thiethylperazine"
+          },
+          {
+            "code": "38365",
+            "display": "tofisopam"
+          },
+          {
+            "code": "10767",
+            "display": "triazolam"
+          },
+          {
+            "code": "38555",
+            "display": "triazulenone"
+          },
+          {
+            "code": "10825",
+            "display": "trimeprazine"
+          },
+          {
+            "code": "38685",
+            "display": "trimethobenzamide"
+          },
+          {
+            "code": "74667",
+            "display": "zaleplon"
+          },
+          {
+            "code": "39993",
+            "display": "zolpidem"
+          },
+          {
+            "code": "40001",
+            "display": "zopiclone"
+          }
+        ]
+      }
+    ]
+  }
+}

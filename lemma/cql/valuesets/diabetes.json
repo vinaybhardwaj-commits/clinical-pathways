@@ -1,0 +1,1922 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/diabetes",
+  "version": "0.3.0",
+  "name": "Diabetes",
+  "title": "Diabetes",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for E10, E11, E12, E13, E14; SNOMED CT root(s) 73211009 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 14.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/sid/icd-10-cm",
+        "concept": [
+          {
+            "code": "E10",
+            "display": "Type 1 diabetes mellitus"
+          },
+          {
+            "code": "E10.1",
+            "display": "Type 1 diabetes mellitus with ketoacidosis"
+          },
+          {
+            "code": "E10.10",
+            "display": "Type 1 diabetes mellitus with ketoacidosis without coma"
+          },
+          {
+            "code": "E10.11",
+            "display": "Type 1 diabetes mellitus with ketoacidosis with coma"
+          },
+          {
+            "code": "E10.2",
+            "display": "Type 1 diabetes mellitus with kidney complications"
+          },
+          {
+            "code": "E10.21",
+            "display": "Type 1 diabetes mellitus with diabetic nephropathy"
+          },
+          {
+            "code": "E10.22",
+            "display": "Type 1 diabetes mellitus with diabetic chronic kidney disease"
+          },
+          {
+            "code": "E10.29",
+            "display": "Type 1 diabetes mellitus with other diabetic kidney complication"
+          },
+          {
+            "code": "E10.3",
+            "display": "Type 1 diabetes mellitus with ophthalmic complications"
+          },
+          {
+            "code": "E10.31",
+            "display": "Type 1 diabetes mellitus with unspecified diabetic retinopathy"
+          },
+          {
+            "code": "E10.311",
+            "display": "Type 1 diabetes mellitus with unspecified diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E10.319",
+            "display": "Type 1 diabetes mellitus with unspecified diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E10.32",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E10.321",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E10.3211",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E10.3212",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E10.3213",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E10.3219",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.329",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E10.3291",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E10.3292",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E10.3293",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E10.3299",
+            "display": "Type 1 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.33",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E10.331",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E10.3311",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E10.3312",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E10.3313",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E10.3319",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.339",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E10.3391",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E10.3392",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E10.3393",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E10.3399",
+            "display": "Type 1 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.34",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E10.341",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E10.3411",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E10.3412",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E10.3413",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E10.3419",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.349",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E10.3491",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E10.3492",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E10.3493",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E10.3499",
+            "display": "Type 1 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.35",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E10.351",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E10.3511",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E10.3512",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E10.3513",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E10.3519",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.352",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula"
+          },
+          {
+            "code": "E10.3521",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, right eye"
+          },
+          {
+            "code": "E10.3522",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, left eye"
+          },
+          {
+            "code": "E10.3523",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral"
+          },
+          {
+            "code": "E10.3529",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye"
+          },
+          {
+            "code": "E10.353",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula"
+          },
+          {
+            "code": "E10.3531",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, right eye"
+          },
+          {
+            "code": "E10.3532",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye"
+          },
+          {
+            "code": "E10.3533",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral"
+          },
+          {
+            "code": "E10.3539",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye"
+          },
+          {
+            "code": "E10.354",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment"
+          },
+          {
+            "code": "E10.3541",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, right eye"
+          },
+          {
+            "code": "E10.3542",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, left eye"
+          },
+          {
+            "code": "E10.3543",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral"
+          },
+          {
+            "code": "E10.3549",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, unspecified eye"
+          },
+          {
+            "code": "E10.355",
+            "display": "Type 1 diabetes mellitus with stable proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E10.3551",
+            "display": "Type 1 diabetes mellitus with stable proliferative diabetic retinopathy, right eye"
+          },
+          {
+            "code": "E10.3552",
+            "display": "Type 1 diabetes mellitus with stable proliferative diabetic retinopathy, left eye"
+          },
+          {
+            "code": "E10.3553",
+            "display": "Type 1 diabetes mellitus with stable proliferative diabetic retinopathy, bilateral"
+          },
+          {
+            "code": "E10.3559",
+            "display": "Type 1 diabetes mellitus with stable proliferative diabetic retinopathy, unspecified eye"
+          },
+          {
+            "code": "E10.359",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E10.3591",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E10.3592",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E10.3593",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E10.3599",
+            "display": "Type 1 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E10.36",
+            "display": "Type 1 diabetes mellitus with diabetic cataract"
+          },
+          {
+            "code": "E10.37",
+            "display": "Type 1 diabetes mellitus with diabetic macular edema, resolved following treatment"
+          },
+          {
+            "code": "E10.37X1",
+            "display": "Type 1 diabetes mellitus with diabetic macular edema, resolved following treatment, right eye"
+          },
+          {
+            "code": "E10.37X2",
+            "display": "Type 1 diabetes mellitus with diabetic macular edema, resolved following treatment, left eye"
+          },
+          {
+            "code": "E10.37X3",
+            "display": "Type 1 diabetes mellitus with diabetic macular edema, resolved following treatment, bilateral"
+          },
+          {
+            "code": "E10.37X9",
+            "display": "Type 1 diabetes mellitus with diabetic macular edema, resolved following treatment, unspecified eye"
+          },
+          {
+            "code": "E10.39",
+            "display": "Type 1 diabetes mellitus with other diabetic ophthalmic complication"
+          },
+          {
+            "code": "E10.4",
+            "display": "Type 1 diabetes mellitus with neurological complications"
+          },
+          {
+            "code": "E10.40",
+            "display": "Type 1 diabetes mellitus with diabetic neuropathy, unspecified"
+          },
+          {
+            "code": "E10.41",
+            "display": "Type 1 diabetes mellitus with diabetic mononeuropathy"
+          },
+          {
+            "code": "E10.42",
+            "display": "Type 1 diabetes mellitus with diabetic polyneuropathy"
+          },
+          {
+            "code": "E10.43",
+            "display": "Type 1 diabetes mellitus with diabetic autonomic (poly)neuropathy"
+          },
+          {
+            "code": "E10.44",
+            "display": "Type 1 diabetes mellitus with diabetic amyotrophy"
+          },
+          {
+            "code": "E10.49",
+            "display": "Type 1 diabetes mellitus with other diabetic neurological complication"
+          },
+          {
+            "code": "E10.5",
+            "display": "Type 1 diabetes mellitus with circulatory complications"
+          },
+          {
+            "code": "E10.51",
+            "display": "Type 1 diabetes mellitus with diabetic peripheral angiopathy without gangrene"
+          },
+          {
+            "code": "E10.52",
+            "display": "Type 1 diabetes mellitus with diabetic peripheral angiopathy with gangrene"
+          },
+          {
+            "code": "E10.59",
+            "display": "Type 1 diabetes mellitus with other circulatory complications"
+          },
+          {
+            "code": "E10.6",
+            "display": "Type 1 diabetes mellitus with other specified complications"
+          },
+          {
+            "code": "E10.61",
+            "display": "Type 1 diabetes mellitus with diabetic arthropathy"
+          },
+          {
+            "code": "E10.610",
+            "display": "Type 1 diabetes mellitus with diabetic neuropathic arthropathy"
+          },
+          {
+            "code": "E10.618",
+            "display": "Type 1 diabetes mellitus with other diabetic arthropathy"
+          },
+          {
+            "code": "E10.62",
+            "display": "Type 1 diabetes mellitus with skin complications"
+          },
+          {
+            "code": "E10.620",
+            "display": "Type 1 diabetes mellitus with diabetic dermatitis"
+          },
+          {
+            "code": "E10.621",
+            "display": "Type 1 diabetes mellitus with foot ulcer"
+          },
+          {
+            "code": "E10.622",
+            "display": "Type 1 diabetes mellitus with other skin ulcer"
+          },
+          {
+            "code": "E10.628",
+            "display": "Type 1 diabetes mellitus with other skin complications"
+          },
+          {
+            "code": "E10.63",
+            "display": "Type 1 diabetes mellitus with oral complications"
+          },
+          {
+            "code": "E10.630",
+            "display": "Type 1 diabetes mellitus with periodontal disease"
+          },
+          {
+            "code": "E10.638",
+            "display": "Type 1 diabetes mellitus with other oral complications"
+          },
+          {
+            "code": "E10.64",
+            "display": "Type 1 diabetes mellitus with hypoglycemia"
+          },
+          {
+            "code": "E10.641",
+            "display": "Type 1 diabetes mellitus with hypoglycemia with coma"
+          },
+          {
+            "code": "E10.649",
+            "display": "Type 1 diabetes mellitus with hypoglycemia without coma"
+          },
+          {
+            "code": "E10.65",
+            "display": "Type 1 diabetes mellitus with hyperglycemia"
+          },
+          {
+            "code": "E10.69",
+            "display": "Type 1 diabetes mellitus with other specified complication"
+          },
+          {
+            "code": "E10.8",
+            "display": "Type 1 diabetes mellitus with unspecified complications"
+          },
+          {
+            "code": "E10.9",
+            "display": "Type 1 diabetes mellitus without complications"
+          },
+          {
+            "code": "E10.A",
+            "display": "Type 1 diabetes mellitus, presymptomatic"
+          },
+          {
+            "code": "E10.A0",
+            "display": "Type 1 diabetes mellitus, presymptomatic, unspecified"
+          },
+          {
+            "code": "E10.A1",
+            "display": "Type 1 diabetes mellitus, presymptomatic, Stage 1"
+          },
+          {
+            "code": "E10.A2",
+            "display": "Type 1 diabetes mellitus, presymptomatic, Stage 2"
+          },
+          {
+            "code": "E11",
+            "display": "Type 2 diabetes mellitus"
+          },
+          {
+            "code": "E11.0",
+            "display": "Type 2 diabetes mellitus with hyperosmolarity"
+          },
+          {
+            "code": "E11.00",
+            "display": "Type 2 diabetes mellitus with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC)"
+          },
+          {
+            "code": "E11.01",
+            "display": "Type 2 diabetes mellitus with hyperosmolarity with coma"
+          },
+          {
+            "code": "E11.1",
+            "display": "Type 2 diabetes mellitus with ketoacidosis"
+          },
+          {
+            "code": "E11.10",
+            "display": "Type 2 diabetes mellitus with ketoacidosis without coma"
+          },
+          {
+            "code": "E11.11",
+            "display": "Type 2 diabetes mellitus with ketoacidosis with coma"
+          },
+          {
+            "code": "E11.2",
+            "display": "Type 2 diabetes mellitus with kidney complications"
+          },
+          {
+            "code": "E11.21",
+            "display": "Type 2 diabetes mellitus with diabetic nephropathy"
+          },
+          {
+            "code": "E11.22",
+            "display": "Type 2 diabetes mellitus with diabetic chronic kidney disease"
+          },
+          {
+            "code": "E11.29",
+            "display": "Type 2 diabetes mellitus with other diabetic kidney complication"
+          },
+          {
+            "code": "E11.3",
+            "display": "Type 2 diabetes mellitus with ophthalmic complications"
+          },
+          {
+            "code": "E11.31",
+            "display": "Type 2 diabetes mellitus with unspecified diabetic retinopathy"
+          },
+          {
+            "code": "E11.311",
+            "display": "Type 2 diabetes mellitus with unspecified diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E11.319",
+            "display": "Type 2 diabetes mellitus with unspecified diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E11.32",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E11.321",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E11.3211",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E11.3212",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E11.3213",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E11.3219",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.329",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E11.3291",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E11.3292",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E11.3293",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E11.3299",
+            "display": "Type 2 diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.33",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E11.331",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E11.3311",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E11.3312",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E11.3313",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E11.3319",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.339",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E11.3391",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E11.3392",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E11.3393",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E11.3399",
+            "display": "Type 2 diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.34",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E11.341",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E11.3411",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E11.3412",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E11.3413",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E11.3419",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.349",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E11.3491",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E11.3492",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E11.3493",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E11.3499",
+            "display": "Type 2 diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.35",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E11.351",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E11.3511",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E11.3512",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E11.3513",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E11.3519",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.352",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula"
+          },
+          {
+            "code": "E11.3521",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, right eye"
+          },
+          {
+            "code": "E11.3522",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, left eye"
+          },
+          {
+            "code": "E11.3523",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral"
+          },
+          {
+            "code": "E11.3529",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye"
+          },
+          {
+            "code": "E11.353",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula"
+          },
+          {
+            "code": "E11.3531",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, right eye"
+          },
+          {
+            "code": "E11.3532",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye"
+          },
+          {
+            "code": "E11.3533",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral"
+          },
+          {
+            "code": "E11.3539",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye"
+          },
+          {
+            "code": "E11.354",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment"
+          },
+          {
+            "code": "E11.3541",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, right eye"
+          },
+          {
+            "code": "E11.3542",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, left eye"
+          },
+          {
+            "code": "E11.3543",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral"
+          },
+          {
+            "code": "E11.3549",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, unspecified eye"
+          },
+          {
+            "code": "E11.355",
+            "display": "Type 2 diabetes mellitus with stable proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E11.3551",
+            "display": "Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, right eye"
+          },
+          {
+            "code": "E11.3552",
+            "display": "Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, left eye"
+          },
+          {
+            "code": "E11.3553",
+            "display": "Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, bilateral"
+          },
+          {
+            "code": "E11.3559",
+            "display": "Type 2 diabetes mellitus with stable proliferative diabetic retinopathy, unspecified eye"
+          },
+          {
+            "code": "E11.359",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E11.3591",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E11.3592",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E11.3593",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E11.3599",
+            "display": "Type 2 diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E11.36",
+            "display": "Type 2 diabetes mellitus with diabetic cataract"
+          },
+          {
+            "code": "E11.37",
+            "display": "Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment"
+          },
+          {
+            "code": "E11.37X1",
+            "display": "Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, right eye"
+          },
+          {
+            "code": "E11.37X2",
+            "display": "Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, left eye"
+          },
+          {
+            "code": "E11.37X3",
+            "display": "Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, bilateral"
+          },
+          {
+            "code": "E11.37X9",
+            "display": "Type 2 diabetes mellitus with diabetic macular edema, resolved following treatment, unspecified eye"
+          },
+          {
+            "code": "E11.39",
+            "display": "Type 2 diabetes mellitus with other diabetic ophthalmic complication"
+          },
+          {
+            "code": "E11.4",
+            "display": "Type 2 diabetes mellitus with neurological complications"
+          },
+          {
+            "code": "E11.40",
+            "display": "Type 2 diabetes mellitus with diabetic neuropathy, unspecified"
+          },
+          {
+            "code": "E11.41",
+            "display": "Type 2 diabetes mellitus with diabetic mononeuropathy"
+          },
+          {
+            "code": "E11.42",
+            "display": "Type 2 diabetes mellitus with diabetic polyneuropathy"
+          },
+          {
+            "code": "E11.43",
+            "display": "Type 2 diabetes mellitus with diabetic autonomic (poly)neuropathy"
+          },
+          {
+            "code": "E11.44",
+            "display": "Type 2 diabetes mellitus with diabetic amyotrophy"
+          },
+          {
+            "code": "E11.49",
+            "display": "Type 2 diabetes mellitus with other diabetic neurological complication"
+          },
+          {
+            "code": "E11.5",
+            "display": "Type 2 diabetes mellitus with circulatory complications"
+          },
+          {
+            "code": "E11.51",
+            "display": "Type 2 diabetes mellitus with diabetic peripheral angiopathy without gangrene"
+          },
+          {
+            "code": "E11.52",
+            "display": "Type 2 diabetes mellitus with diabetic peripheral angiopathy with gangrene"
+          },
+          {
+            "code": "E11.59",
+            "display": "Type 2 diabetes mellitus with other circulatory complications"
+          },
+          {
+            "code": "E11.6",
+            "display": "Type 2 diabetes mellitus with other specified complications"
+          },
+          {
+            "code": "E11.61",
+            "display": "Type 2 diabetes mellitus with diabetic arthropathy"
+          },
+          {
+            "code": "E11.610",
+            "display": "Type 2 diabetes mellitus with diabetic neuropathic arthropathy"
+          },
+          {
+            "code": "E11.618",
+            "display": "Type 2 diabetes mellitus with other diabetic arthropathy"
+          },
+          {
+            "code": "E11.62",
+            "display": "Type 2 diabetes mellitus with skin complications"
+          },
+          {
+            "code": "E11.620",
+            "display": "Type 2 diabetes mellitus with diabetic dermatitis"
+          },
+          {
+            "code": "E11.621",
+            "display": "Type 2 diabetes mellitus with foot ulcer"
+          },
+          {
+            "code": "E11.622",
+            "display": "Type 2 diabetes mellitus with other skin ulcer"
+          },
+          {
+            "code": "E11.628",
+            "display": "Type 2 diabetes mellitus with other skin complications"
+          },
+          {
+            "code": "E11.63",
+            "display": "Type 2 diabetes mellitus with oral complications"
+          },
+          {
+            "code": "E11.630",
+            "display": "Type 2 diabetes mellitus with periodontal disease"
+          },
+          {
+            "code": "E11.638",
+            "display": "Type 2 diabetes mellitus with other oral complications"
+          },
+          {
+            "code": "E11.64",
+            "display": "Type 2 diabetes mellitus with hypoglycemia"
+          },
+          {
+            "code": "E11.641",
+            "display": "Type 2 diabetes mellitus with hypoglycemia with coma"
+          },
+          {
+            "code": "E11.649",
+            "display": "Type 2 diabetes mellitus with hypoglycemia without coma"
+          },
+          {
+            "code": "E11.65",
+            "display": "Type 2 diabetes mellitus with hyperglycemia"
+          },
+          {
+            "code": "E11.69",
+            "display": "Type 2 diabetes mellitus with other specified complication"
+          },
+          {
+            "code": "E11.8",
+            "display": "Type 2 diabetes mellitus with unspecified complications"
+          },
+          {
+            "code": "E11.9",
+            "display": "Type 2 diabetes mellitus without complications"
+          },
+          {
+            "code": "E11.A",
+            "display": "Type 2 diabetes mellitus without complications in remission"
+          },
+          {
+            "code": "E13",
+            "display": "Other specified diabetes mellitus"
+          },
+          {
+            "code": "E13.0",
+            "display": "Other specified diabetes mellitus with hyperosmolarity"
+          },
+          {
+            "code": "E13.00",
+            "display": "Other specified diabetes mellitus with hyperosmolarity without nonketotic hyperglycemic-hyperosmolar coma (NKHHC)"
+          },
+          {
+            "code": "E13.01",
+            "display": "Other specified diabetes mellitus with hyperosmolarity with coma"
+          },
+          {
+            "code": "E13.1",
+            "display": "Other specified diabetes mellitus with ketoacidosis"
+          },
+          {
+            "code": "E13.10",
+            "display": "Other specified diabetes mellitus with ketoacidosis without coma"
+          },
+          {
+            "code": "E13.11",
+            "display": "Other specified diabetes mellitus with ketoacidosis with coma"
+          },
+          {
+            "code": "E13.2",
+            "display": "Other specified diabetes mellitus with kidney complications"
+          },
+          {
+            "code": "E13.21",
+            "display": "Other specified diabetes mellitus with diabetic nephropathy"
+          },
+          {
+            "code": "E13.22",
+            "display": "Other specified diabetes mellitus with diabetic chronic kidney disease"
+          },
+          {
+            "code": "E13.29",
+            "display": "Other specified diabetes mellitus with other diabetic kidney complication"
+          },
+          {
+            "code": "E13.3",
+            "display": "Other specified diabetes mellitus with ophthalmic complications"
+          },
+          {
+            "code": "E13.31",
+            "display": "Other specified diabetes mellitus with unspecified diabetic retinopathy"
+          },
+          {
+            "code": "E13.311",
+            "display": "Other specified diabetes mellitus with unspecified diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E13.319",
+            "display": "Other specified diabetes mellitus with unspecified diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E13.32",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E13.321",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E13.3211",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E13.3212",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E13.3213",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E13.3219",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.329",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E13.3291",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E13.3292",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E13.3293",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E13.3299",
+            "display": "Other specified diabetes mellitus with mild nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.33",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E13.331",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E13.3311",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E13.3312",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E13.3313",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E13.3319",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.339",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E13.3391",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E13.3392",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E13.3393",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E13.3399",
+            "display": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.34",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy"
+          },
+          {
+            "code": "E13.341",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E13.3411",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E13.3412",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E13.3413",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E13.3419",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.349",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E13.3491",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E13.3492",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E13.3493",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E13.3499",
+            "display": "Other specified diabetes mellitus with severe nonproliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.35",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E13.351",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema"
+          },
+          {
+            "code": "E13.3511",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, right eye"
+          },
+          {
+            "code": "E13.3512",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, left eye"
+          },
+          {
+            "code": "E13.3513",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, bilateral"
+          },
+          {
+            "code": "E13.3519",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.352",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula"
+          },
+          {
+            "code": "E13.3521",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, right eye"
+          },
+          {
+            "code": "E13.3522",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, left eye"
+          },
+          {
+            "code": "E13.3523",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, bilateral"
+          },
+          {
+            "code": "E13.3529",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment involving the macula, unspecified eye"
+          },
+          {
+            "code": "E13.353",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula"
+          },
+          {
+            "code": "E13.3531",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, right eye"
+          },
+          {
+            "code": "E13.3532",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, left eye"
+          },
+          {
+            "code": "E13.3533",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, bilateral"
+          },
+          {
+            "code": "E13.3539",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with traction retinal detachment not involving the macula, unspecified eye"
+          },
+          {
+            "code": "E13.354",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment"
+          },
+          {
+            "code": "E13.3541",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, right eye"
+          },
+          {
+            "code": "E13.3542",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, left eye"
+          },
+          {
+            "code": "E13.3543",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, bilateral"
+          },
+          {
+            "code": "E13.3549",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy with combined traction retinal detachment and rhegmatogenous retinal detachment, unspecified eye"
+          },
+          {
+            "code": "E13.355",
+            "display": "Other specified diabetes mellitus with stable proliferative diabetic retinopathy"
+          },
+          {
+            "code": "E13.3551",
+            "display": "Other specified diabetes mellitus with stable proliferative diabetic retinopathy, right eye"
+          },
+          {
+            "code": "E13.3552",
+            "display": "Other specified diabetes mellitus with stable proliferative diabetic retinopathy, left eye"
+          },
+          {
+            "code": "E13.3553",
+            "display": "Other specified diabetes mellitus with stable proliferative diabetic retinopathy, bilateral"
+          },
+          {
+            "code": "E13.3559",
+            "display": "Other specified diabetes mellitus with stable proliferative diabetic retinopathy, unspecified eye"
+          },
+          {
+            "code": "E13.359",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema"
+          },
+          {
+            "code": "E13.3591",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, right eye"
+          },
+          {
+            "code": "E13.3592",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, left eye"
+          },
+          {
+            "code": "E13.3593",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, bilateral"
+          },
+          {
+            "code": "E13.3599",
+            "display": "Other specified diabetes mellitus with proliferative diabetic retinopathy without macular edema, unspecified eye"
+          },
+          {
+            "code": "E13.36",
+            "display": "Other specified diabetes mellitus with diabetic cataract"
+          },
+          {
+            "code": "E13.37",
+            "display": "Other specified diabetes mellitus with diabetic macular edema, resolved following treatment"
+          },
+          {
+            "code": "E13.37X1",
+            "display": "Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, right eye"
+          },
+          {
+            "code": "E13.37X2",
+            "display": "Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, left eye"
+          },
+          {
+            "code": "E13.37X3",
+            "display": "Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, bilateral"
+          },
+          {
+            "code": "E13.37X9",
+            "display": "Other specified diabetes mellitus with diabetic macular edema, resolved following treatment, unspecified eye"
+          },
+          {
+            "code": "E13.39",
+            "display": "Other specified diabetes mellitus with other diabetic ophthalmic complication"
+          },
+          {
+            "code": "E13.4",
+            "display": "Other specified diabetes mellitus with neurological complications"
+          },
+          {
+            "code": "E13.40",
+            "display": "Other specified diabetes mellitus with diabetic neuropathy, unspecified"
+          },
+          {
+            "code": "E13.41",
+            "display": "Other specified diabetes mellitus with diabetic mononeuropathy"
+          },
+          {
+            "code": "E13.42",
+            "display": "Other specified diabetes mellitus with diabetic polyneuropathy"
+          },
+          {
+            "code": "E13.43",
+            "display": "Other specified diabetes mellitus with diabetic autonomic (poly)neuropathy"
+          },
+          {
+            "code": "E13.44",
+            "display": "Other specified diabetes mellitus with diabetic amyotrophy"
+          },
+          {
+            "code": "E13.49",
+            "display": "Other specified diabetes mellitus with other diabetic neurological complication"
+          },
+          {
+            "code": "E13.5",
+            "display": "Other specified diabetes mellitus with circulatory complications"
+          },
+          {
+            "code": "E13.51",
+            "display": "Other specified diabetes mellitus with diabetic peripheral angiopathy without gangrene"
+          },
+          {
+            "code": "E13.52",
+            "display": "Other specified diabetes mellitus with diabetic peripheral angiopathy with gangrene"
+          },
+          {
+            "code": "E13.59",
+            "display": "Other specified diabetes mellitus with other circulatory complications"
+          },
+          {
+            "code": "E13.6",
+            "display": "Other specified diabetes mellitus with other specified complications"
+          },
+          {
+            "code": "E13.61",
+            "display": "Other specified diabetes mellitus with diabetic arthropathy"
+          },
+          {
+            "code": "E13.610",
+            "display": "Other specified diabetes mellitus with diabetic neuropathic arthropathy"
+          },
+          {
+            "code": "E13.618",
+            "display": "Other specified diabetes mellitus with other diabetic arthropathy"
+          },
+          {
+            "code": "E13.62",
+            "display": "Other specified diabetes mellitus with skin complications"
+          },
+          {
+            "code": "E13.620",
+            "display": "Other specified diabetes mellitus with diabetic dermatitis"
+          },
+          {
+            "code": "E13.621",
+            "display": "Other specified diabetes mellitus with foot ulcer"
+          },
+          {
+            "code": "E13.622",
+            "display": "Other specified diabetes mellitus with other skin ulcer"
+          },
+          {
+            "code": "E13.628",
+            "display": "Other specified diabetes mellitus with other skin complications"
+          },
+          {
+            "code": "E13.63",
+            "display": "Other specified diabetes mellitus with oral complications"
+          },
+          {
+            "code": "E13.630",
+            "display": "Other specified diabetes mellitus with periodontal disease"
+          },
+          {
+            "code": "E13.638",
+            "display": "Other specified diabetes mellitus with other oral complications"
+          },
+          {
+            "code": "E13.64",
+            "display": "Other specified diabetes mellitus with hypoglycemia"
+          },
+          {
+            "code": "E13.641",
+            "display": "Other specified diabetes mellitus with hypoglycemia with coma"
+          },
+          {
+            "code": "E13.649",
+            "display": "Other specified diabetes mellitus with hypoglycemia without coma"
+          },
+          {
+            "code": "E13.65",
+            "display": "Other specified diabetes mellitus with hyperglycemia"
+          },
+          {
+            "code": "E13.69",
+            "display": "Other specified diabetes mellitus with other specified complication"
+          },
+          {
+            "code": "E13.8",
+            "display": "Other specified diabetes mellitus with unspecified complications"
+          },
+          {
+            "code": "E13.9",
+            "display": "Other specified diabetes mellitus without complications"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "105401000119101",
+            "display": "Diabetes mellitus due to pancreatic injury"
+          },
+          {
+            "code": "106281000119103",
+            "display": "Pre-existing diabetes mellitus in mother complicating childbirth"
+          },
+          {
+            "code": "10753491000119101",
+            "display": "Gestational diabetes mellitus in childbirth"
+          },
+          {
+            "code": "10754881000119104",
+            "display": "Diabetes mellitus in mother complicating childbirth"
+          },
+          {
+            "code": "111307005",
+            "display": "Leprechaunism syndrome"
+          },
+          {
+            "code": "1142044000",
+            "display": "Pre-existing malnutrition-related diabetes mellitus in pregnancy"
+          },
+          {
+            "code": "11530004",
+            "display": "Brittle diabetes mellitus"
+          },
+          {
+            "code": "11687002",
+            "display": "Gestational diabetes mellitus"
+          },
+          {
+            "code": "1197592001",
+            "display": "Intrauterine growth restriction, short stature, early adult-onset diabetes syndrome"
+          },
+          {
+            "code": "1217044000",
+            "display": "Ketosis-resistant diabetes mellitus"
+          },
+          {
+            "code": "1217068008",
+            "display": "Fulminant type 1 diabetes mellitus"
+          },
+          {
+            "code": "123763000",
+            "display": "Houssay's syndrome"
+          },
+          {
+            "code": "1255271005",
+            "display": "Type 1 diabetes mellitus, central and peripheral neurodegeneration syndrome"
+          },
+          {
+            "code": "127012008",
+            "display": "Lipoatrophic diabetes"
+          },
+          {
+            "code": "1285518004",
+            "display": "Wolfram syndrome type 1"
+          },
+          {
+            "code": "1285519007",
+            "display": "Wolfram syndrome type 2"
+          },
+          {
+            "code": "1290118005",
+            "display": "Presymptomatic type 1 diabetes mellitus"
+          },
+          {
+            "code": "1303868000",
+            "display": "Intermediate DEND syndrome"
+          },
+          {
+            "code": "1367802006",
+            "display": "Diabetes mellitus due to chronic pancreatitis"
+          },
+          {
+            "code": "1481000119100",
+            "display": "Diabetes mellitus type 2 without retinopathy"
+          },
+          {
+            "code": "164971000119101",
+            "display": "Type 2 diabetes mellitus controlled by diet"
+          },
+          {
+            "code": "190368000",
+            "display": "Type 1 diabetes mellitus with ulcer"
+          },
+          {
+            "code": "190372001",
+            "display": "Type 1 diabetes mellitus maturity onset"
+          },
+          {
+            "code": "190389009",
+            "display": "Type 2 diabetes mellitus with ulcer"
+          },
+          {
+            "code": "190447002",
+            "display": "Steroid-induced diabetes"
+          },
+          {
+            "code": "199223000",
+            "display": "Diabetes mellitus during pregnancy, childbirth and the puerperium"
+          },
+          {
+            "code": "199229001",
+            "display": "Pre-existing type 1 diabetes mellitus"
+          },
+          {
+            "code": "199230006",
+            "display": "Pre-existing type 2 diabetes mellitus"
+          },
+          {
+            "code": "199231005",
+            "display": "Pre-existing malnutrition-related diabetes mellitus"
+          },
+          {
+            "code": "23045005",
+            "display": "Insulin dependent diabetes mellitus type 1A"
+          },
+          {
+            "code": "237599002",
+            "display": "Insulin treated type 2 diabetes mellitus"
+          },
+          {
+            "code": "237600004",
+            "display": "Malnutrition-related diabetes mellitus - fibrocalculous"
+          },
+          {
+            "code": "237601000",
+            "display": "Secondary endocrine diabetes mellitus"
+          },
+          {
+            "code": "237603002",
+            "display": "Transient neonatal diabetes mellitus"
+          },
+          {
+            "code": "237604008",
+            "display": "Maturity onset diabetes of the young, type 2"
+          },
+          {
+            "code": "237611007",
+            "display": "Muscular atrophy, ataxia, retinitis pigmentosa, and diabetes mellitus"
+          },
+          {
+            "code": "237612000",
+            "display": "Photomyoclonus, diabetes mellitus, deafness, nephropathy and cerebral dysfunction"
+          },
+          {
+            "code": "237617006",
+            "display": "Megaloblastic anemia, thiamine-responsive, with diabetes mellitus and sensorineural deafness"
+          },
+          {
+            "code": "237619009",
+            "display": "Maternally inherited diabetes and deafness"
+          },
+          {
+            "code": "237627000",
+            "display": "Pregnancy and type 2 diabetes mellitus"
+          },
+          {
+            "code": "237651005",
+            "display": "Insulin resistance - type A"
+          },
+          {
+            "code": "237652003",
+            "display": "Insulin resistance - type B"
+          },
+          {
+            "code": "24203005",
+            "display": "Extreme insulin resistance with acanthosis nigricans, hirsutism AND abnormal insulin receptors"
+          },
+          {
+            "code": "2751001",
+            "display": "Fibrocalculous pancreatic diabetes"
+          },
+          {
+            "code": "276560009",
+            "display": "Diabetes mellitus in neonate small for gestational age"
+          },
+          {
+            "code": "28032008",
+            "display": "Insulin dependent diabetes mellitus type 1B"
+          },
+          {
+            "code": "290002008",
+            "display": "Brittle type 1 diabetes mellitus"
+          },
+          {
+            "code": "31321000119102",
+            "display": "Diabetes mellitus type 1 without retinopathy"
+          },
+          {
+            "code": "33559001",
+            "display": "Rabson-Mendenhall syndrome"
+          },
+          {
+            "code": "359642000",
+            "display": "Type 2 diabetes mellitus in nonobese"
+          },
+          {
+            "code": "405749004",
+            "display": "Newly diagnosed diabetes"
+          },
+          {
+            "code": "40791000119105",
+            "display": "Postpartum gestational diabetes mellitus"
+          },
+          {
+            "code": "40801000119106",
+            "display": "Gestational diabetes mellitus complicating pregnancy"
+          },
+          {
+            "code": "408540003",
+            "display": "Diabetes mellitus induced by non-steroid drugs"
+          },
+          {
+            "code": "426875007",
+            "display": "Latent autoimmune diabetes mellitus in adult"
+          },
+          {
+            "code": "427089005",
+            "display": "Diabetes mellitus due to cystic fibrosis"
+          },
+          {
+            "code": "42954008",
+            "display": "Diabetes mellitus associated with receptor abnormality"
+          },
+          {
+            "code": "44054006",
+            "display": "Type 2 diabetes mellitus"
+          },
+          {
+            "code": "443694000",
+            "display": "Uncontrolled type 2 diabetes mellitus"
+          },
+          {
+            "code": "444073006",
+            "display": "Uncontrolled type 1 diabetes mellitus"
+          },
+          {
+            "code": "444074000",
+            "display": "Well controlled type 1 diabetes mellitus"
+          },
+          {
+            "code": "444110003",
+            "display": "Well controlled type 2 diabetes mellitus"
+          },
+          {
+            "code": "445260006",
+            "display": "Posttransplant diabetes mellitus"
+          },
+          {
+            "code": "445353002",
+            "display": "Brittle type 2 diabetes mellitus"
+          },
+          {
+            "code": "46635009",
+            "display": "Type 1 diabetes mellitus"
+          },
+          {
+            "code": "46894009",
+            "display": "Gestational diabetes mellitus class A2"
+          },
+          {
+            "code": "472699005",
+            "display": "Uncontrolled gestational diabetes mellitus"
+          },
+          {
+            "code": "4783006",
+            "display": "Maternal diabetes mellitus with hypoglycemia affecting fetus OR newborn"
+          },
+          {
+            "code": "49817004",
+            "display": "Neonatal diabetes mellitus"
+          },
+          {
+            "code": "51002006",
+            "display": "Diabetes mellitus associated with pancreatic disease"
+          },
+          {
+            "code": "530558861000132104",
+            "display": "Atypical diabetes mellitus"
+          },
+          {
+            "code": "5368009",
+            "display": "Drug-induced diabetes mellitus"
+          },
+          {
+            "code": "57886004",
+            "display": "Protein-deficient diabetes mellitus"
+          },
+          {
+            "code": "59079001",
+            "display": "Diabetes mellitus associated with hormonal etiology"
+          },
+          {
+            "code": "5969009",
+            "display": "Diabetes mellitus associated with genetic syndrome"
+          },
+          {
+            "code": "609561005",
+            "display": "Maturity-onset diabetes of the young"
+          },
+          {
+            "code": "609562003",
+            "display": "Maturity onset diabetes of the young, type 1"
+          },
+          {
+            "code": "609563008",
+            "display": "Pre-existing diabetes mellitus in pregnancy"
+          },
+          {
+            "code": "609564002",
+            "display": "Pre-existing type 1 diabetes mellitus in pregnancy"
+          },
+          {
+            "code": "609565001",
+            "display": "Permanent neonatal diabetes mellitus"
+          },
+          {
+            "code": "609566000",
+            "display": "Pregnancy and type 1 diabetes mellitus"
+          },
+          {
+            "code": "609567009",
+            "display": "Pre-existing type 2 diabetes mellitus in pregnancy"
+          },
+          {
+            "code": "609568004",
+            "display": "Diabetes mellitus due to genetic defect in beta cell function"
+          },
+          {
+            "code": "609569007",
+            "display": "Diabetes mellitus due to genetic defect in insulin action"
+          },
+          {
+            "code": "609570008",
+            "display": "Maturity-onset diabetes of the young, type 3"
+          },
+          {
+            "code": "609571007",
+            "display": "Maturity-onset diabetes of the young, type 4"
+          },
+          {
+            "code": "609572000",
+            "display": "Maturity-onset diabetes of the young, type 5"
+          },
+          {
+            "code": "609573005",
+            "display": "Maturity-onset diabetes of the young, type 6"
+          },
+          {
+            "code": "609574004",
+            "display": "Maturity-onset diabetes of the young, type 7"
+          },
+          {
+            "code": "609575003",
+            "display": "Maturity-onset diabetes of the young, type 8"
+          },
+          {
+            "code": "609576002",
+            "display": "Maturity-onset diabetes of the young, type 9"
+          },
+          {
+            "code": "609577006",
+            "display": "Maturity-onset diabetes of the young, type 10"
+          },
+          {
+            "code": "609578001",
+            "display": "Maturity-onset diabetes of the young, type 11"
+          },
+          {
+            "code": "609579009",
+            "display": "Diabetes mellitus, transient neonatal 1"
+          },
+          {
+            "code": "609580007",
+            "display": "Diabetes mellitus, transient neonatal 2"
+          },
+          {
+            "code": "609581006",
+            "display": "Diabetes mellitus, transient neonatal 3"
+          },
+          {
+            "code": "703136005",
+            "display": "Diabetes mellitus in remission"
+          },
+          {
+            "code": "703137001",
+            "display": "Type I diabetes mellitus in remission"
+          },
+          {
+            "code": "703138006",
+            "display": "Type II diabetes mellitus in remission"
+          },
+          {
+            "code": "70694009",
+            "display": "Wolfram syndrome"
+          },
+          {
+            "code": "709147009",
+            "display": "Gingivitis co-occurrent with diabetes mellitus"
+          },
+          {
+            "code": "716362006",
+            "display": "Gingival disease co-occurrent with diabetes mellitus"
+          },
+          {
+            "code": "720519003",
+            "display": "Atherosclerosis, deafness, diabetes, epilepsy, nephropathy syndrome"
+          },
+          {
+            "code": "721088003",
+            "display": "DEND syndrome"
+          },
+          {
+            "code": "722206009",
+            "display": "Pancreatic hypoplasia, diabetes mellitus, congenital heart disease syndrome"
+          },
+          {
+            "code": "722454003",
+            "display": "Intellectual disability, craniofacial dysmorphism, hypogonadism, diabetes mellitus syndrome"
+          },
+          {
+            "code": "724067006",
+            "display": "Permanent neonatal diabetes mellitus with cerebellar agenesis syndrome"
+          },
+          {
+            "code": "73211009",
+            "display": "Diabetes mellitus"
+          },
+          {
+            "code": "733072002",
+            "display": "Stimmler syndrome"
+          },
+          {
+            "code": "734022008",
+            "display": "Wolfram-like syndrome"
+          },
+          {
+            "code": "737212004",
+            "display": "Diabetes mellitus caused by chemical"
+          },
+          {
+            "code": "75022004",
+            "display": "Gestational diabetes mellitus class A1"
+          },
+          {
+            "code": "75524006",
+            "display": "Malnutrition related diabetes mellitus"
+          },
+          {
+            "code": "75682002",
+            "display": "Diabetes mellitus caused by insulin receptor antibodies"
+          },
+          {
+            "code": "76751001",
+            "display": "Diabetes mellitus in mother complicating pregnancy, childbirth AND/OR puerperium"
+          },
+          {
+            "code": "782755007",
+            "display": "Primary microcephaly, mild intellectual disability, young-onset diabetes syndrome"
+          },
+          {
+            "code": "782825008",
+            "display": "Primary microcephaly, epilepsy, permanent neonatal diabetes syndrome"
+          },
+          {
+            "code": "783722008",
+            "display": "Myopathy and diabetes mellitus"
+          },
+          {
+            "code": "81531005",
+            "display": "Type 2 diabetes mellitus in obese"
+          },
+          {
+            "code": "816067005",
+            "display": "Woodhouse Sakati syndrome"
+          },
+          {
+            "code": "870528001",
+            "display": "Newly diagnosed type 1 diabetes mellitus"
+          },
+          {
+            "code": "8801005",
+            "display": "Secondary diabetes mellitus"
+          },
+          {
+            "code": "890171006",
+            "display": "Ketosis-prone diabetes mellitus"
+          },
+          {
+            "code": "91352004",
+            "display": "Diabetes mellitus due to structurally abnormal insulin"
+          }
+        ]
+      }
+    ]
+  }
+}

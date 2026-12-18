@@ -1,0 +1,37 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/loop-diuretic",
+  "version": "0.3.0",
+  "name": "LoopDiuretic",
+  "title": "Loop Diuretics",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.3.0 medicine value set. ATC C03CA; RxNorm 12_26 ingredient-level (IN/PIN) codes via rxnorm_xref.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1808",
+            "display": "bumetanide"
+          },
+          {
+            "code": "4603",
+            "display": "furosemide"
+          },
+          {
+            "code": "33770",
+            "display": "piretanide"
+          },
+          {
+            "code": "38413",
+            "display": "torsemide"
+          }
+        ]
+      }
+    ]
+  }
+}
