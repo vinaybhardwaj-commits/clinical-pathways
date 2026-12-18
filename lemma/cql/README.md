@@ -1,13 +1,13 @@
-# Lemma rulebook in CQL (v0.3.1)
+# Lemma rulebook in CQL (v0.3.2)
 
-`LemmaRules-v0.3.1.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1) plus the knowledge-graph-backed rules C1-C5 and C7-C16, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
+`LemmaRules-v0.3.2.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1) plus the knowledge-graph-backed rules C1-C5 and C7-C16, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
-  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.3.1.cql > LemmaRules-v0.3.1.elm.json`.
+  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.3.2.cql > LemmaRules-v0.3.2.elm.json`.
   Result on 18 Dec 2026: 0 errors, 2 warnings (identifier hiding), 260 definitions.
-- Test: `cd test-harness && npm install && node run_tests.js` (70 synthetic FHIR R4 patients, cql-execution 3.x): 70/70 pass. `node probes_refute_v031.js` re-runs the 18 refuter probes.
+- Test: `cd test-harness && npm install && node run_tests.js` (74 synthetic FHIR R4 patients, cql-execution 3.x): 74/74 pass. `node probes_refute_v031.js` re-runs the 18 refuter probes.
 - Value sets: `valuesets/*.json` (69 FHIR R4 ValueSets; `pharmacy_and_pulse_todo.json` lists the 36 Pulse and pharmacy still owe). Built by `export_valuesets.py` from the clinical_pathways terminology.
 
 ## v0.3.1 changes (18 Dec 2026)
@@ -21,4 +21,8 @@ Review findings F1-F7 and refuter defects D1-D13 fixed:
 - 3g reads BP from the BP panel (F6); 1i repeat pattern limited to 6 months (F7).
 - Ranker: 1j moved to T1; governance-linked rules are never auto-demoted (V rulings 18 Dec 2026).
 
-Open clinical questions (V): Q1 does a cardiology visit in the last year suppress C8, C11, C12 and C14; Q2 beta blocker for every prior MI or only first year / HFrEF; Q3 should an improving HbA1c suppress the SGLT2 nudge (C9).
+## v0.3.2 changes (18 Dec 2026): V's clinical rulings
+
+- Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14.
+- Q2: after MI, the beta-blocker check applies only with reduced heart function (HFrEF).
+- Q3: an improving HbA1c no longer suppresses the SGLT2 nudge (C9).

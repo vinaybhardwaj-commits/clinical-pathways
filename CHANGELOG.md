@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3 (18 Dec 2026)
+
+Changed
+- Lemma rulebook CQL v0.3.2 with V's clinical rulings: cardiology visit in the last year suppresses C8, C11, C12, C14; post-MI beta blocker checked only with HFrEF; improving HbA1c no longer suppresses C9. Recompiled (0 errors), 74/74 tests pass.
+
 ## 0.7.2 (18 Dec 2026)
 
 Added

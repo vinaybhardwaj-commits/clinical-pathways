@@ -1,6 +1,6 @@
 # Clinical pathways database
 
-This repo is the backup of the clinical pathways database (version 0.7.2, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
+This repo is the backup of the clinical pathways database (version 0.7.3, see `VERSION`, `CHANGELOG.md` and `BUILD_LOG.md`). It keeps the scripts that built the database, the item lists they used, the database schema, a full data export, and a list of every PDF in R2. You can rebuild the whole database from this repo alone. The PDFs themselves stay in R2. This repo lists them in `r2/manifest.csv` with their sizes and MD5 hashes.
 
 ## What is in the database
 
@@ -161,7 +161,7 @@ Loaded so that the Lemma nudge rules (Even's live consult copilot) can cite the 
 
 ## Lemma rule sources
 
-The executable rulebook (CQL v0.3.1, value sets, tests, ranker spec) is in `lemma/cql/`; start with `lemma/cql/README.md`.
+The executable rulebook (CQL v0.3.2, value sets, tests, ranker spec) is in `lemma/cql/`; start with `lemma/cql/README.md`.
 
 
 `lemma/lemma_rule_sources.csv` maps each Lemma nudge rule to its threshold, the Even unit uids it cites first and the supporting guideline unit uids, with notes where Even and the guidelines differ. The full rulebook and its CQL version are Claude Docs: *Lemma: rulebook* and *Lemma: rulebook in CQL*. Clinical rulings recorded there (17 Dec 2026, Dr Vinay Bhardwaj): rule 3b (HbA1c interval) and rule 3g (diabetes screening) follow ICMR rather than Even's own protocol; rule 1j exempts sore throat with Centor 3 or more or FeverPAIN 2 or more.

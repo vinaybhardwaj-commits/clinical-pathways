@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.3.1.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.3.2.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });

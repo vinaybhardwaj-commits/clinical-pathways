@@ -1,4 +1,4 @@
-# Lemma v0.3.1: ranker and suppression specification
+# Lemma v0.3.2: ranker and suppression specification
 
 18 Dec 2026. Status: draft for engineering and clinical review. v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
 
@@ -78,7 +78,7 @@ Apply only to T2 and T3. Never gate T0. Gate T1 only for 1d, C5 and C15, and onl
 | Acute visit (fever, injury, infection) | `acute-visit` encounter or diagnosis codes (Pulse to supply) | suppress T2 and T3 for this visit |
 | ENT, dermatology, wound check, post-op review | `ConsultSpecialty` or encounter service type | suppress T2 and T3 for this visit |
 | Teleconsult | `ConsultType` | BP rules off (v0.2.0 G6); T2 allowed |
-| Seen by cardiology in last 12 months (pending V ruling Q1) | `Seen By Cardiology 12m` | suppress C8, C11, C14, C12 |
+| Seen by cardiology in last 12 months (V ruling 18 Dec 2026; also coded in the CQL `Suppressed` of C8, C11, C12, C14) | `Seen By Cardiology 12m` | suppress C8, C11, C14, C12 |
 | Seen by nephrology in last 12 months | `Seen By Nephrology 12m` | suppress 5f, C16 |
 | Under endocrinology or internal medicine | `Under Endocrinology`, `Under Internal Medicine` | suppress 3c, 3d, 3h, C9 |
 | Under gastroenterology | referral or encounter | suppress C15 |
@@ -93,7 +93,7 @@ Gating uses "Seen By <specialty> 12m" (an encounter of that service type in the 
 | Settling window | `Recently Changed Within(meds, window)`: 14 days (RAS), 30 days (HF), 90 days (diabetes, lipid) | C9, C10, C11, C12, C13 |
 | Prior intolerance | `ACEi Intolerance`, `ARB Intolerance`, `RAS Blocker Contraindicated`, `Statin Intolerance Or Contraindication` (CPK > 5x ULN EVEN:1553:protocol_lines[38]; pregnancy and breastfeeding EVEN:1553:protocol_lines[40]), `Anticoagulation Bleed Risk Active` | C8, C9, C10, C11, C12, C13, C14 |
 | Therapeutic equivalent | `On ARNI`, `On RAS Blocker Or ARNI`, `On Statin Or Equivalent` (ezetimibe or PCSK9i; NICE:1098:recommendation:prose-v3-c007-u23) | C10, C11, C12, C13, C14 |
-| Improving trajectory | `HbA1c Improving` (drop of 1.0% or more within 180 days), `LDL Improving` (drop of 30% or more within 365 days) | C9, C13 |
+| Improving trajectory | `LDL Improving` (drop of 30% or more within 365 days). `HbA1c Improving` (drop of 1.0% or more within 180 days) is defined but no longer suppresses C9 (V ruling 18 Dec 2026: SGLT2 is for kidney and heart protection) | C13 |
 | Noise band | `Within Noise Band BP` (5 mmHg systolic, 3 mmHg diastolic) | ranker applies to 5b |
 | Age | C13 suppressed at age 80 or more | C13 |
 
@@ -144,7 +144,7 @@ Quarantine means the rule runs in shadow only. Re-enable only after a clinical r
 ## 9. Open points
 
 - Pulse must supply the todo value sets in `valuesets/pharmacy_and_pulse_todo.json`.
-- v0.3.1 compiles with the CQL-to-ELM translator 4.7.0 (cqframework/cql-translation-service) with 0 errors and 2 warnings (identifier hiding), passes 70/70 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js).
+- v0.3.2 compiles with the CQL-to-ELM translator 4.7.0 (cqframework/cql-translation-service) with 0 errors and 2 warnings (identifier hiding), passes 74/74 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js).
 - v0.2.0 uses `"Sex"` in 3g but does not define it. v0.3.0 defines `"Sex"` as `Patient.gender`.
 - C8 estimates CHA2DS2-VASc from coded factors when no score is recorded. v0.3.1 scores prior stroke or TIA as 2 (value set stroke-tia) and other vascular disease as 1.
 - C15 uses current age > 50, because age at onset is not recorded.
@@ -171,3 +171,9 @@ CQL consequences:
 - CHA2DS2-VASc fallback counts stroke or TIA and vascular disease ever recorded, whatever the Condition status.
 - Covered-by-record checks for C1 and C4 need an explicit stop; for RC2 the drug leaving the draft turns Fires false.
 - "Under nephrology" and "under cardiology" split into "seen in the last 12 months" (suppression) and "referred today" (coverage), so a referral today is reported as covered.
+
+## 11. Clinical rulings applied in v0.3.2 (V, 18 Dec 2026)
+
+- Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14 (coded in each rule's `Suppressed`; a referral today is still coverage).
+- Q2: after MI, C14 checks a beta blocker only when heart function is reduced (HFrEF).
+- Q3: an improving HbA1c does not suppress C9.

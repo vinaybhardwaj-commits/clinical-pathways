@@ -1,4 +1,4 @@
-library LemmaRules version '0.3.1'   // 18 Dec 2026: v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
+library LemmaRules version '0.3.2'   // 18 Dec 2026: v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
 
 using FHIR version '4.0.1'
 
@@ -1148,7 +1148,8 @@ define "RC8 Fires":
   and not "On Anticoagulant"
 
 define "RC8 Suppressed":
-  "Anticoagulation Bleed Risk Active"
+  "Seen By Cardiology 12m"            // V ruling 18 Dec 2026 (Q1): a cardiology visit in the last year suppresses C8, C11, C12, C14
+  or "Anticoagulation Bleed Risk Active"
   or "Allergy Or Intolerance To"([MedicationRequest: "Oral Anticoagulants"])
   or "Futility Or Relaxed Goals"
 
@@ -1172,8 +1173,8 @@ define "RC9 Suppressed":
   "Allergy Or Intolerance To"([MedicationRequest: "SGLT2 Inhibitors"])
   or "Futility Or Relaxed Goals"
   or "Recently Changed Within"([MedicationRequest: "Diabetes Medicines"], "Settling Window Diabetes")
-  or "HbA1c Improving"
   or "On Dialysis Or ESKD"
+  // V ruling 18 Dec 2026 (Q3): an improving HbA1c does not suppress C9 (SGLT2 is for kidney and heart protection)
 
 define "RC9 Eligible": "RC9 Fires" and not "RC9 Suppressed"
 
@@ -1211,6 +1212,7 @@ define "RC11 Fires":
   "Has HFrEF" and ("RC11 Missing RAS" or "RC11 Missing BB")
 
 define "RC11 Suppressed":
+  "Seen By Cardiology 12m" or        // V ruling 18 Dec 2026 (Q1)
   ("RC11 Missing RAS" implies "RAS Blocker Contraindicated")
   and ("RC11 Missing BB" implies "Allergy Or Intolerance To"([MedicationRequest: "HF Beta Blockers"]))
   or "Recently Changed Within"([MedicationRequest: "ACE Inhibitors"] union [MedicationRequest: "ARBs"]
@@ -1236,7 +1238,8 @@ define "RC12 Fires":
   "Has Known CVD" and not "On Statin Or Equivalent"
 
 define "RC12 Suppressed":
-  "Statin Intolerance Or Contraindication"
+  "Seen By Cardiology 12m"            // V ruling 18 Dec 2026 (Q1)
+  or "Statin Intolerance Or Contraindication"
   or "Futility Or Relaxed Goals"
   or "Recently Changed Within"([MedicationRequest: "Lipid Lowering Drugs"], "Settling Window Lipid")
 
@@ -1278,7 +1281,8 @@ define "RC14 Missing Statin": not "On Statin Or Equivalent"
 define "RC14 Missing Antiplatelet":
   not exists "After Today"([MedicationRequest: "Antiplatelets"]) and not "On Anticoagulant"
 define "RC14 Missing RAS": not "On RAS Blocker Or ARNI"
-define "RC14 Missing BB": not exists "After Today"([MedicationRequest: "Beta Blockers"])
+// V ruling 18 Dec 2026 (Q2): after MI, a beta blocker is checked only with reduced heart function (HFrEF).
+define "RC14 Missing BB": "Has HFrEF" and not exists "After Today"([MedicationRequest: "Beta Blockers"])
 
 define "RC14 Fires":
   "Has Prior MI"
@@ -1290,7 +1294,7 @@ define "RC14 Suppressed":
        or "Allergy Or Intolerance To"([MedicationRequest: "Antiplatelets"]))
   and (not "RC14 Missing RAS" or "RAS Blocker Contraindicated")
   and (not "RC14 Missing BB" or "Allergy Or Intolerance To"([MedicationRequest: "Beta Blockers"]))
-  or "Seen By Cardiology 12m"      // v0.3.1 F3: a referral today is coverage, not suppression
+  or "Seen By Cardiology 12m"      // V ruling 18 Dec 2026 (Q1); a referral today is coverage, not suppression (F3)
 
 define "RC14 Eligible": "RC14 Fires" and not "RC14 Suppressed"
 

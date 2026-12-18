@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.3.1.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.3.2.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });
@@ -505,14 +505,14 @@ test("RC9 positive: T2DM + eGFR 52 + uACR 45, no SGLT2i", [
   makeObs("p-rc9-pos", UACR_LOINC, 45, { issued: isoDaysAgo(20) }),
 ], { "RC9 Fires": true, "RC9 Suppressed": false, "RC9 Eligible": true });
 
-test("RC9 suppressed (improving trajectory): HbA1c dropped 9.2 -> 7.8", [
+test("RC9 not suppressed by improving HbA1c 9.2 -> 7.8 (V ruling Q3)", [
   makePatient("p-rc9-sup-imp"),
   makeCondition("p-rc9-sup-imp", T2DM_DX),
   makeObs("p-rc9-sup-imp", EGFR_LOINC, 52, { issued: isoDaysAgo(20) }),
   makeObs("p-rc9-sup-imp", UACR_LOINC, 45, { issued: isoDaysAgo(20) }),
   makeObs("p-rc9-sup-imp", HBA1C_LOINC, 9.2, { unit: "%", issued: isoDaysAgo(120) }),
   makeObs("p-rc9-sup-imp", HBA1C_LOINC, 7.8, { unit: "%", issued: isoDaysAgo(10) }),
-], { "RC9 Fires": true, "HbA1c Improving": true, "RC9 Suppressed": true, "RC9 Eligible": false });
+], { "RC9 Fires": true, "HbA1c Improving": true, "RC9 Suppressed": false, "RC9 Eligible": true });   // V ruling Q3
 
 test("RC9 suppressed (settling window): Diabetes med changed 30d ago", [
   makePatient("p-rc9-sup-settle"),
@@ -674,7 +674,7 @@ test("RC14 covered (not suppressed): cardiology referral today (v0.3.1 F3)", [
   makeServiceReq("p-rc14-ref", CARD_REF),
 ], { "RC14 Fires": true, "RC14 Suppressed": false, "RC14 Eligible": true, "RC14 Covered By Record": true });
 
-test("RC14 suppressed: seen by cardiology 100 days ago (pending V ruling Q1)", [
+test("RC14 suppressed: seen by cardiology 100 days ago (V ruling Q1)", [
   makePatient("p-rc14-sup"),
   makeCondition("p-rc14-sup", PRIOR_MI_DX),
   makeEncounter("p-rc14-sup", CARD_REF, 100),
@@ -685,6 +685,36 @@ test("RC14 covered by record: Statin drafted today while other pillars still mis
   makeCondition("p-rc14-cov", PRIOR_MI_DX),
   makeMedReq("p-rc14-cov", ATORVA, { status: "draft", authoredOn: TODAY_IN_CONSULT, doseValue: 80 }),
 ], { "RC14 Fires": true, "RC14 Suppressed": false, "RC14 Eligible": true, "RC14 Covered By Record": true });
+
+test("RC14 no beta-blocker gap after MI without HFrEF (V ruling Q2)", [
+  makePatient("p-rc14-nobb"),
+  makeCondition("p-rc14-nobb", PRIOR_MI_DX),
+  makeMedReq("p-rc14-nobb", ATORVA, { status: "active", doseValue: 80 }),
+  makeMedReq("p-rc14-nobb", vsCode("antiplatelet"), { status: "active", doseValue: 75 }),
+  makeMedReq("p-rc14-nobb", ENALAPRIL, { status: "active" }),
+], { "RC14 Missing BB": false, "RC14 Fires": false });
+
+test("RC14 beta-blocker gap after MI with HFrEF (V ruling Q2)", [
+  makePatient("p-rc14-hf"),
+  makeCondition("p-rc14-hf", PRIOR_MI_DX),
+  makeCondition("p-rc14-hf", HFREF_DX),
+  makeMedReq("p-rc14-hf", ATORVA, { status: "active", doseValue: 80 }),
+  makeMedReq("p-rc14-hf", vsCode("antiplatelet"), { status: "active", doseValue: 75 }),
+  makeMedReq("p-rc14-hf", ENALAPRIL, { status: "active" }),
+], { "RC14 Missing BB": true, "RC14 Fires": true });
+
+test("RC12 suppressed by a cardiology visit 100 days ago (V ruling Q1)", [
+  makePatient("p-rc12-card"),
+  makeCondition("p-rc12-card", CVD_DX),
+  makeEncounter("p-rc12-card", CARD_REF, 100),
+], { "RC12 Fires": true, "RC12 Suppressed": true });
+
+test("RC8 suppressed by a cardiology visit 100 days ago (V ruling Q1)", [
+  makePatient("p-rc8-card"),
+  makeCondition("p-rc8-card", AF_DX),
+  makeObs("p-rc8-card", CHA2DS2_CODE, 3, { issued: isoDaysAgo(10) }),
+  makeEncounter("p-rc8-card", CARD_REF, 100),
+], { "RC8 Fires": true, "RC8 Suppressed": true });
 
 // --- RC15: Dyspepsia with red flag, no endoscopy referral (T1) ---
 test("RC15 positive: 58yo diagnosed with dyspepsia today (age > 50 red flag)", [
