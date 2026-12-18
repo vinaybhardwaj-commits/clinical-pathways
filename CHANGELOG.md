@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.4 (19 Dec 2026)
+
+Added
+- Lemma rulebook CQL v0.4.2: first acute-care batch from V's 18 Dec rulings. New rules RA1-RA4, RA6 (steroid arm), RA8, RA9, RA16, RA17, RA21, RA24, RA25, RA30, RA31a/b, RA34, RA37; sinusitis and mild-diarrhoea arms of R1j; 1b fallback lists (unsafe in pregnancy, avoid under 18) unioned with even-ddi's lists. 392 definitions, 0 errors (translator 4.7.0), 264/264 tests, refuter probes v031/v040/v041 all pass, v042 38/39 (H1, flag only).
+- Three refute rounds (Opus 5.5): v0.4.0 D1-D6 (positive hCG covered A37, stale LMP read as pregnancy, vitamin D nmol/L read as ng/mL, rabies on any open wound, platelet unit guessed, old dengue antibody as dengue today), v0.4.1 N1/N3/N5 (frequency-only lines lost change detection, old positive hCG beat a later negative or period, hCG cut-off ignored unit). All fixed in v0.4.2.
+
+Changed
+- C15 age above 55. viral-urti: 66 bacterial SNOMED codes and J20.0-J20.2 removed. fever-dx: R50.83 removed. animal-bite: no subsequent-encounter or sequela codes. "Freq" is daily-equivalent. Every condition read ignores refuted and entered-in-error. Value sets at 0.4.2.
+
 ## 0.7.3 (18 Dec 2026)
 
 Changed
