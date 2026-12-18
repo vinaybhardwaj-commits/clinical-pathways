@@ -2,6 +2,10 @@
 
 `LemmaRules-v0.3.2.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1) plus the knowledge-graph-backed rules C1-C5 and C7-C16, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
+## Keep the plain-language rulebook in step (standing rule, 18 Dec 2026)
+
+Every change to `lemma/cql` ships with the matching edit to the Claude Docs page "Lemma: rulebook" (https://claude.ai/artifact/6UpF6KmJz27SUhircXjHTE) in the same piece of work: the rule tables, the tier table, the medicine-reading notes and a changelog row. The CQL is the source of truth; the doc is its plain-language mirror. A change is not done until both match.
+
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
