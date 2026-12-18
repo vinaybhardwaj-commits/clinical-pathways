@@ -8,7 +8,7 @@
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM W54, W55, T14.1, Z20.3 (A16). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
+  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM W54, W55 bite codes, Z20.3 (A16). v0.4.1: T14.1 (open wound), W54.1 (struck by dog), W55.89XA (other contact) and subsequent-encounter (D) and sequela (S) codes are left out. ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
   "compose": {
     "include": [
       {
@@ -27,14 +27,6 @@
             "display": "Bitten by dog, initial encounter"
           },
           {
-            "code": "W54.0XXD",
-            "display": "Bitten by dog, subsequent encounter"
-          },
-          {
-            "code": "W54.1",
-            "display": "Struck by dog"
-          },
-          {
             "code": "W55",
             "display": "Contact with other mammals"
           },
@@ -49,14 +41,6 @@
           {
             "code": "W55.81XA",
             "display": "Bitten by other mammal, initial encounter"
-          },
-          {
-            "code": "W55.89XA",
-            "display": "Other contact with other mammals, initial encounter"
-          },
-          {
-            "code": "T14.1",
-            "display": "Open wound of unspecified body region"
           },
           {
             "code": "Z20.3",

@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/lemma-avoid-under-18-fallback",
+  "version": "0.4.0",
+  "name": "LemmaAvoidUnder18Fallback",
+  "title": "Avoid Under 18 (Lemma fallback)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-18",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.4.0 medicine value set. LEMMA FALLBACK, additions only (A20): loperamide in acute infectious diarrhoea under 18 (EVEN:1562:protocol_lines[22]). even-ddi owns the production list. v0.4.1: this set has its own URL and the CQL unions it with even-ddi's list, so it never shadows it. RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "6468",
+            "display": "loperamide"
+          }
+        ]
+      }
+    ]
+  }
+}

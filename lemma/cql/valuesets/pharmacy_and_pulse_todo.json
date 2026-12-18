@@ -61,7 +61,7 @@
       "slug": "avoid-under-18",
       "rules": "1b",
       "owner": "even-ddi / pharmacy",
-      "why": "L3; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/avoid-under-18.json holds the A28/A20 additions only until even-ddi merges them.",
+      "why": "L3; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/lemma-avoid-under-18-fallback.json holds the A28/A20 additions only until even-ddi merges them.",
       "url": "https://even.in/fhir/ValueSet/avoid-under-18"
     },
     {
@@ -75,7 +75,7 @@
       "slug": "unsafe-pregnancy",
       "rules": "1b",
       "owner": "even-ddi / pharmacy",
-      "why": "L5; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/unsafe-pregnancy.json holds the A28/A20 additions only until even-ddi merges them.",
+      "why": "L5; even-ddi owns it. v0.4.0: Lemma fallback file valuesets/lemma-unsafe-pregnancy-fallback.json holds the A28/A20 additions only until even-ddi merges them.",
       "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy"
     },
     {

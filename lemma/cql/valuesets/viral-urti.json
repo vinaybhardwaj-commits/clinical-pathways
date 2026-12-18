@@ -8,7 +8,7 @@
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for J00, J06, J20; SNOMED CT root(s) 54150009, 82272006 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 23. v0.4.0: bacterial SNOMED members removed (66), so 1j no longer fires on a bacterial diagnosis; list in the v0.4.0 notes in README.md.",
+  "description": "Lemma v0.3.0 diagnosis value set. ICD-10-CM codes for J00, J06, J20; SNOMED CT root(s) 54150009, 82272006 with all active descendants from terminology.db. SNOMED members also present in kg.concepts: 23. v0.4.0: bacterial SNOMED members removed (66), so 1j no longer fires on a bacterial diagnosis; list in the v0.4.0 notes in README.md. v0.4.1: J20.0, J20.1 and J20.2 (Mycoplasma, H. influenzae and streptococcal bronchitis) removed; they are bacterial.",
   "compose": {
     "include": [
       {
@@ -33,18 +33,6 @@
           {
             "code": "J20",
             "display": "Acute bronchitis"
-          },
-          {
-            "code": "J20.0",
-            "display": "Acute bronchitis due to Mycoplasma pneumoniae"
-          },
-          {
-            "code": "J20.1",
-            "display": "Acute bronchitis due to Hemophilus influenzae"
-          },
-          {
-            "code": "J20.2",
-            "display": "Acute bronchitis due to streptococcus"
           },
           {
             "code": "J20.3",

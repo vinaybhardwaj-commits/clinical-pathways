@@ -1363,8 +1363,8 @@
       "file": "valuesets/rabies-prophylaxis.json"
     },
     {
-      "slug": "unsafe-pregnancy",
-      "url": "https://even.in/fhir/ValueSet/unsafe-pregnancy",
+      "slug": "lemma-unsafe-pregnancy-fallback",
+      "url": "https://even.in/fhir/ValueSet/lemma-unsafe-pregnancy-fallback",
       "title": "Unsafe In Pregnancy (Lemma fallback)",
       "category": "medicine",
       "code_count": 13,
@@ -1373,11 +1373,11 @@
       },
       "source": "v0.4.0 build_valuesets_v040.py",
       "used_by": "1b (fallback, A28)",
-      "file": "valuesets/unsafe-pregnancy.json"
+      "file": "valuesets/lemma-unsafe-pregnancy-fallback.json"
     },
     {
-      "slug": "avoid-under-18",
-      "url": "https://even.in/fhir/ValueSet/avoid-under-18",
+      "slug": "lemma-avoid-under-18-fallback",
+      "url": "https://even.in/fhir/ValueSet/lemma-avoid-under-18-fallback",
       "title": "Avoid Under 18 (Lemma fallback)",
       "category": "medicine",
       "code_count": 1,
@@ -1386,7 +1386,7 @@
       },
       "source": "v0.4.0 build_valuesets_v040.py",
       "used_by": "1b (fallback, A20)",
-      "file": "valuesets/avoid-under-18.json"
+      "file": "valuesets/lemma-avoid-under-18-fallback.json"
     }
   ],
   "india_snomed_additions": "valuesets/india_snomed_additions.json",

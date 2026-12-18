@@ -1,12 +1,12 @@
-# Lemma v0.4.0: ranker and suppression specification
+# Lemma v0.4.1: ranker and suppression specification
 
-18 Dec 2026. Status: draft for engineering and clinical review. v0.4.0 adds the first acute-care batch and V's rulings 1-13 (tier table, section 3 red-flag cap, section 4 subsumptions, section 5 acute-visit exemption, section 11). v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
+19 Dec 2026. Status: draft for engineering and clinical review. v0.4.1 fixes the v0.4.0 refute (section 11). v0.4.0 adds the first acute-care batch and V's rulings 1-13 (tier table, section 3 red-flag cap, section 4 subsumptions, section 5 acute-visit exemption, section 11). v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
 
 ## 1. Split of responsibility
 
 | Layer | Decides | Output |
 | --- | --- | --- |
-| CQL (`LemmaRules-v0.4.0.cql`) | Does the rule fire? Does the record cover it? Do deterministic record guards suppress it? | `Fires`, `Covered By Record`, and for C-rules `Suppressed` and `Eligible` |
+| CQL (`LemmaRules-v0.4.1.cql`) | Does the rule fire? Does the record cover it? Do deterministic record guards suppress it? | `Fires`, `Covered By Record`, and for C-rules `Suppressed` and `Eligible` |
 | Spoken check (Jev) | Did the doctor act or give a reason aloud? | crossed off at 0.9 or more on one check, or 0.7 or more on two checks in a row (unchanged from v0.2.0) |
 | Ranker (display layer) | Which open nudges to show, in what order, and how many | ordered list for the screen |
 | State store | Snooze, override, 30-day repeat, telemetry | per patient and rule state |
@@ -39,7 +39,7 @@ Notes:
 | T3 | at most 1 per consult, and only if no T2 is shown |
 | Time | 60-second limit unchanged |
 | Repeat | 30-day repeat rule unchanged; T0 exempt, as Priority 1 is in v0.2.0 |
-| Red-flag-not-asked nudges | At most one per consult, highest risk first (V ruling 2). The class is A1, A9, A17, A21, A30. Proposed risk order, for V to confirm: A1 (dengue warning signs), A9 (cauda equina), A21 (headache), A30 (pregnancy danger signs), A17 (dyspepsia alarm signs). The others in the class stay in the queue for the next consult. A4, A8 and A16 are not in this class: they advise an action and are scored as ordinary T1 |
+| Red-flag-not-asked nudges | At most one per consult, highest risk first (V ruling 2). The class is A1, A9, A17, A21, A30. Proposed risk order, for V to confirm: A1 (dengue warning signs), A9 (cauda equina), A21 (headache), A30 (pregnancy danger signs), A17 (dyspepsia alarm signs). The others in the class are dropped for this consult: each is triggered by today's diagnosis, so it does not come back at the next consult. A4, A8 and A16 are not in this class: they advise an action and are scored as ordinary T1 |
 
 Example: 1 T0 + 1 T1 + 1 T2 fills the screen. A T3 never displaces a T0, T1 or T2.
 
@@ -155,7 +155,7 @@ Quarantine means the rule runs in shadow only. Re-enable only after a clinical r
 ## 9. Open points
 
 - Pulse must supply the todo value sets in `valuesets/pharmacy_and_pulse_todo.json`.
-- v0.3.2 compiled with 0 errors and 2 warnings (identifier hiding), passed 74/74 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js). v0.4.0 compiles with 0 errors and 3 warnings (identifier hiding) and passes 191/191 tests (the 74 above plus 117 for the acute batch); the v0.4.0 build has not been refuted yet.
+- v0.3.2 compiled with 0 errors and 2 warnings (identifier hiding), passed 74/74 synthetic-patient tests (cql-execution 3.x), and passed an independent Opus refute (PASS-WITH-FIXES; all 13 defects fixed and re-probed; probes kept as test-harness/probes_refute_v031.js). v0.4.0 compiles with 0 errors and 3 warnings (identifier hiding) and passes 191/191 tests (the 74 above plus 117 for the acute batch); v0.4.0 failed an independent Opus refute (D1-D6, flags F1-F7; probes kept as test-harness/probes_refute_v040.js).
 - v0.4.0 acute rules use ICD-10-CM and LOINC codes that were written from the code sets, not read from Pulse (INFERRED); no SNOMED members were added to the new diagnosis sets. Order, referral and admission codes are Pulse-owned stubs (`pharmacy_and_pulse_todo.json`).
 - v0.2.0 uses `"Sex"` in 3g but does not define it. v0.3.0 defines `"Sex"` as `Patient.gender`.
 - C8 estimates CHA2DS2-VASc from coded factors when no score is recorded. v0.3.1 scores prior stroke or TIA as 2 (value set stroke-tia) and other vascular disease as 1.
@@ -179,7 +179,7 @@ CQL consequences:
 - "After Today" (the regimen after this consult) = current, minus drugs stopped today, plus the draft.
 - "Regimen Changed" = a draft drug that is new or has a new dose, or a stop today. Absence from the draft is not a change.
 - "Changed Within" and the settling windows count only real changes, not refills. "Is Change": an explicit stop; or a different dose or daily frequency from the previous prescription of the same drug (an unknown dose or frequency is not a change); or no earlier prescription of the drug in 365 days, but only when Even's record holds any prescription at least 180 days older (a patient new to Even has no visible history, so their first prescription is not a "start").
-- The adapter must normalise Pulse frequency ("1-0-1", "BD", "TDS") into timing.repeat frequency per 1 day, and parse dose into a quantity. Unparsed values stay null.
+- The adapter must normalise Pulse frequency ("1-0-1", "BD", "TDS") into timing.repeat frequency per 1 day, and parse dose into a quantity. Unparsed values stay null. v0.4.1: "Freq" is daily-equivalent, that is frequency divided by the period in days (h, d, wk, mo), so once daily and once weekly differ and once daily equals seven per week. An unknown period unit gives null. Units on observations must be valid UCUM: platelets in 10*3/uL, 10*5/uL, /uL, /mm3 or 10*3/mm3 (other units fail closed); 25-OH vitamin D in ng/mL or nmol/L (divided by 2.496; other units fail closed).
 - An ACE inhibitor or ARB "start" for C5 is a prescription with no earlier prescription of the same drug in 365 days, in a record at least 180 days deep.
 - CHA2DS2-VASc fallback counts stroke or TIA and vascular disease ever recorded, whatever the Condition status.
 - Covered-by-record checks for C1 and C4 need an explicit stop; for RC2 the drug leaving the draft turns Fires false.
@@ -190,6 +190,17 @@ CQL consequences:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14 (coded in each rule's `Suppressed`; a referral today is still coverage).
 - Q2: after MI, C14 checks a beta blocker only when heart function is reduced (HFrEF).
 - Q3: an improving HbA1c does not suppress C9.
+
+## 11a. v0.4.1 fixes after the v0.4.0 refute (19 Dec 2026)
+
+v0.4.1 compiles with 0 errors and 5 warnings (identifier hiding) and passes 223/223 tests plus the 18 v0.3.1 and 21 v0.4.0 refuter probes. Not refuted yet.
+
+- D1: only a negative pregnancy test covers A37 (interpretation N or NEG, or a value under 5 IU/L, and never with a positive, abnormal or high interpretation). A positive hCG in 90 days makes "Possible Pregnancy" true, so 1b fires and the "1b over A37" row of section 4 applies. A qualitative result must carry an interpretation: a bare value under 5 reads as negative.
+- D2: "Possible Pregnancy" uses the most recent period date only (36 to 90 days, women 15-49).
+- D3: A31a and A31b convert vitamin D by unit; LOINC 14635-7 is out of the value set.
+- D4: open-wound and non-bite codes are out of the rabies set. D5: platelets scale by UCUM unit. D6: IgG-inclusive dengue antibody codes are replaced by IgM codes.
+- F1 (ruled): A2 fires on a dengue diagnosis recorded today or in the last 10 days ("Dengue For A2"); A1 and A3 keep "dengue today" (diagnosis today, or a positive test in 14 days). F2: subsequent-encounter and sequela bite codes removed. F3: J20.0-J20.2 removed from viral-urti. F4: R50.83 removed from fever-dx. F5: the Lemma fallback lists use their own URLs (`lemma-unsafe-pregnancy-fallback`, `lemma-avoid-under-18-fallback`) and 1b unions them with even-ddi's lists. F6: section 3 wording corrected (capped red-flag nudges are dropped).
+- F7 (A4 at 29-90 days counts only an admission or an ER referral as record coverage) is unchanged and left to the Orchestrator.
 
 ## 12. Clinical rulings applied in v0.4.0 (V, 18 Dec 2026)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.0.elm.json
+ * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.1.elm.json
  * Loads all exported FHIR R4 ValueSets (68 from v0.3.0, 37 new and 2 fallback lists in v0.4.0) from ../valuesets/ plus test stubs
  * for pharmacy/Pulse-owned ValueSets in pharmacy_and_pulse_todo.json.
  */
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.0.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.1.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });
@@ -929,8 +929,8 @@ const LEVOTHYROXINE = vsCode("levothyroxine");
 const VITAMIN_D = vsCode("vitamin-d", /^vitamin D3$/);
 const PREDNISOLONE = vsCode("corticosteroid-oral", /prednisolone/);
 const RABIES_RIG = vsCode("rabies-prophylaxis");
-const PRIMAQUINE = vsCode("unsafe-pregnancy", /primaquine/);
-const LOPERAMIDE = vsCode("avoid-under-18", /loperamide/);
+const PRIMAQUINE = vsCode("lemma-unsafe-pregnancy-fallback", /primaquine/);
+const LOPERAMIDE = vsCode("lemma-avoid-under-18-fallback", /loperamide/);
 const ADMISSION = vsCode("inpatient-admission");
 const ER_REF = vsCode("emergency-referral");
 const SPINE_ORDER = vsCode("spine-imaging-or-specialist");
@@ -1342,6 +1342,158 @@ test("RA30 negative: not pregnant", [
 test("RA30 covered: obstetric referral today", [
   makePatient("p-a30-cov", { gender: "female", birthDate: "1996-01-01" }), makeCondition("p-a30-cov", PREGNANT_DX), makeServiceReq("p-a30-cov", OBS_REF),
 ], { "RA30 Eligible": true, "RA30 Covered By Record": true });
+
+
+// ================= v0.4.1 regression tests (refute of v0.4.0: D1-D6, F1-F5, daily-equivalent Freq) =================
+const HCG_QUANT = vsCode("pregnancy-test", /Units\/volume\] in Serum/);
+const DENGUE_IGM = vsCode("dengue-test", /IgM Ab \[Presence\] in Serum$/);
+const EVEN_DDI_UNSAFE_PREG = vsCode("unsafe-pregnancy");           // stub standing for even-ddi's own list (test only)
+const EVEN_DDI_AVOID_U18 = vsCode("avoid-under-18");               // stub standing for even-ddi's own list (test only)
+const IGG_AB = { system: "http://loinc.org", code: "111338-0", display: "Dengue virus Ab [Measurement] in Serum" };
+const OPEN_WOUND = { system: "http://hl7.org/fhir/sid/icd-10-cm", code: "T14.1", display: "Open wound of unspecified body region" };
+const BITE_FOLLOWUP = { system: "http://hl7.org/fhir/sid/icd-10-cm", code: "W54.0XXD", display: "Bitten by dog, subsequent encounter" };
+function withFreqPeriod(med, f, per, unit) {
+  med.dosageInstruction[0].timing = { repeat: { frequency: f, period: per, periodUnit: unit } };
+  return med;
+}
+function codesOf(slug) { return Object.values(valueSetMap["https://even.in/fhir/ValueSet/" + slug])[0].map((c) => c.code); }
+
+// D1: a positive pregnancy test must not cover A37
+test("D1 positive urine hCG 3 days ago + isotretinoin: RA37 fires and 1b Pregnancy fires", [
+  makePatient("q-d1", { gender: "female", birthDate: "2001-01-01" }), draft("q-d1", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("q-d1", PREG_TEST, 1, { issued: isoDaysAgo(3), interpretation: "POS" }),
+], { "Pregnancy Test Result 7d": false, "RA37 Fires": true, "Possible Pregnancy": true, "R1b Pregnancy": true });
+test("D1b serum beta-hCG 5000 flagged H + isotretinoin: RA37 fires, 1b fires", [
+  makePatient("q-d1b", { gender: "female", birthDate: "1996-01-01" }), draft("q-d1b", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("q-d1b", HCG_QUANT, 5000, { unit: "m[IU]/mL", issued: isoDaysAgo(2), interpretation: "H" }),
+], { "RA37 Fires": true, "R1b Pregnancy": true });
+test("D1c quantitative hCG 5000 with no interpretation is positive, not a negative test", [
+  makePatient("q-d1c", { gender: "female", birthDate: "1996-01-01" }), draft("q-d1c", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("q-d1c", HCG_QUANT, 5000, { unit: "m[IU]/mL", issued: isoDaysAgo(2) }),
+], { "Pregnancy Test Result 7d": false, "RA37 Fires": true, "Possible Pregnancy": true });
+test("D1d interpretation NEG 3 days ago covers A37 and is not a pregnancy", [
+  makePatient("q-d1d", { gender: "female", birthDate: "2001-01-01" }), draft("q-d1d", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("q-d1d", PREG_TEST, 1, { issued: isoDaysAgo(3), interpretation: "NEG" }),
+], { "Pregnancy Test Result 7d": true, "RA37 Fires": false, "Possible Pregnancy": false });
+test("D1e a positive hCG 100 days ago is not a possible pregnancy now", [
+  makePatient("q-d1e", { gender: "female", birthDate: "2001-01-01" }),
+  makeObs("q-d1e", PREG_TEST, 1, { issued: isoDaysAgo(100), interpretation: "POS" }),
+], { "Possible Pregnancy": false });
+
+// D2: only the most recent LMP counts
+test("D2 latest LMP 12 days ago, older LMP 70 days ago: not pregnant, RA30 silent", [
+  makePatient("q-d2", { gender: "female", birthDate: "1994-01-01" }), makeLMP("q-d2", 70), makeLMP("q-d2", 12),
+], { "Possible Pregnancy": false, "RA30 Fires": false });
+test("D2b same woman, nitrofurantoin for cystitis: RA25 pregnancy arm silent", [
+  makePatient("q-d2b", { gender: "female", birthDate: "1994-01-01" }), makeLMP("q-d2b", 70), makeLMP("q-d2b", 12),
+  dxToday("q-d2b", UTI_DX), draft("q-d2b", NITROFURANTOIN, { doseValue: 100 }),
+], { "RA25 Pregnancy": false, "RA25 Fires": false });
+test("D2c only LMP is 60 days ago: still a possible pregnancy", [
+  makePatient("q-d2c", { gender: "female", birthDate: "1994-01-01" }), makeLMP("q-d2c", 60),
+], { "Possible Pregnancy": true });
+
+// D3: vitamin D by unit
+test("D3 40 nmol/L (16 ng/mL) + 60K weekly: RA31a silent", [
+  makePatient("q-d3"), makeObs("q-d3", VITD_LAB, 40, { unit: "nmol/L", issued: isoDaysAgo(30) }),
+  weekly(draft("q-d3", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": false });
+test("D3b 150 nmol/L (60 ng/mL) + vitamin D: RA31b silent", [
+  makePatient("q-d3b"), makeObs("q-d3b", VITD_LAB, 150, { unit: "nmol/L", issued: isoDaysAgo(30) }),
+  draft("q-d3b", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": false });
+test("D3c 100 nmol/L (40 ng/mL) + 60K weekly: RA31a fires after conversion", [
+  makePatient("q-d3c"), makeObs("q-d3c", VITD_LAB, 100, { unit: "nmol/L", issued: isoDaysAgo(30) }),
+  weekly(draft("q-d3c", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": true });
+test("D3d 300 nmol/L (120 ng/mL) + vitamin D: RA31b fires after conversion", [
+  makePatient("q-d3d"), makeObs("q-d3d", VITD_LAB, 300, { unit: "nmol/L", issued: isoDaysAgo(30) }),
+  draft("q-d3d", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": true });
+test("D3e any other unit fails closed (ug/dL 120)", [
+  makePatient("q-d3e"), makeObs("q-d3e", VITD_LAB, 120, { unit: "ug/dL", issued: isoDaysAgo(30) }),
+  draft("q-d3e", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": false });
+
+// D4 and F2: animal bite
+test("D4 open wound T14.1 alone: RA16 silent", [
+  makePatient("q-d4"), dxToday("q-d4", OPEN_WOUND),
+], { "RA16 Fires": false });
+test("F2 subsequent-encounter dog bite code (W54.0XXD) no longer fires RA16", [
+  makePatient("q-f2"), dxToday("q-f2", BITE_FOLLOWUP),
+], { "RA16 Fires": false });
+
+// D5: platelets by unit
+test("D5 platelets 1.5 x 10*5/uL (1.5 lakh) do not fire A3", [
+  makePatient("q-d5", { birthDate: "1990-01-01" }), dxToday("q-d5", DENGUE_DX), makeObs("q-d5", PLATELETS, 1.5, { unit: "10*5/uL", issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": false, "RA3 Fires": false });
+test("D5b platelets 0.45 x 10*5/uL (45,000) fire A3", [
+  makePatient("q-d5b", { birthDate: "1990-01-01" }), dxToday("q-d5b", DENGUE_DX), makeObs("q-d5b", PLATELETS, 0.45, { unit: "10*5/uL", issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": true, "RA3 Fires": true });
+test("D5c platelets 150 x 10*3/uL do not fire", [
+  makePatient("q-d5c", { birthDate: "1990-01-01" }), dxToday("q-d5c", DENGUE_DX), makeObs("q-d5c", PLATELETS, 150, { unit: "10*3/uL", issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": false });
+test("D5d platelets 45000 with no unit fails closed", [
+  makePatient("q-d5d", { birthDate: "1990-01-01" }), dxToday("q-d5d", DENGUE_DX), makeObs("q-d5d", PLATELETS, 45000, { issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": false });
+
+// D6: dengue antibody codes
+test("D6 old IgG-inclusive antibody result (111338-0, H) no longer counts as dengue today", [
+  makePatient("q-d6", { birthDate: "1990-01-01" }), dxToday("q-d6", FEVER_DX),
+  makeObs("q-d6", IGG_AB, 40, { unit: "U/mL", issued: isoDaysAgo(5), interpretation: "H" }), draft("q-d6", IBUPROFEN, { doseValue: 400 }),
+], { "Dengue Today": false, "RA2 Fires": false });
+test("D6b dengue IgM positive 5 days ago counts as dengue today", [
+  makePatient("q-d6b", { birthDate: "1990-01-01" }), makeObs("q-d6b", DENGUE_IGM, 1, { issued: isoDaysAgo(5), interpretation: "POS" }),
+], { "Dengue Today": true, "RA1 Fires": true });
+
+// F1: dengue diagnosis in the last 10 days
+test("F1 dengue diagnosed 3 days ago, ibuprofen today: RA2 fires", [
+  makePatient("q-f1", { birthDate: "1990-01-01" }), makeCondition("q-f1", DENGUE_DX, { recordedDate: isoDaysAgo(3) }), draft("q-f1", IBUPROFEN, { doseValue: 400 }),
+], { "Dengue Today": false, "Dengue For A2": true, "RA2 Fires": true, "RA1 Fires": false, "RA3 Fires": false });
+test("F1b dengue diagnosed 12 days ago: A2 silent", [
+  makePatient("q-f1b", { birthDate: "1990-01-01" }), makeCondition("q-f1b", DENGUE_DX, { recordedDate: isoDaysAgo(12) }), draft("q-f1b", IBUPROFEN, { doseValue: 400 }),
+], { "Dengue Today": false, "Dengue For A2": false, "RA2 Fires": false });
+
+// F2, F3, F4: value set content
+// F2/F3/F4, D3, D4, D6 value-set content: a defect here stops the run at load time.
+{
+  const bad = [];
+  for (const c of codesOf("animal-bite")) { if (/^[WT]\d\d\.\w*[DS]$/.test(c) || ["T14.1", "W54.1", "W55.89XA"].includes(c)) bad.push("animal-bite " + c); }
+  for (const c of ["J20.0", "J20.1", "J20.2"]) if (codesOf("viral-urti").includes(c)) bad.push("viral-urti " + c);
+  if (codesOf("fever-dx").includes("R50.83")) bad.push("fever-dx R50.83");
+  if (codesOf("vitamin-d-25oh").includes("14635-7")) bad.push("vitamin-d-25oh 14635-7");
+  for (const c of ["111338-0", "104595-4"]) if (codesOf("dengue-test").includes(c)) bad.push("dengue-test " + c);
+  if (bad.length) throw new Error("value-set clean-up failed: " + bad.join(", "));
+  console.log("Value-set clean-up check: clean (animal-bite, viral-urti, fever-dx, vitamin-d-25oh, dengue-test)");
+}
+
+// F5: the fallback lists are unioned with even-ddi's lists
+test("F5 even-ddi's own unsafe-in-pregnancy list still works beside the Lemma fallback", [
+  makePatient("q-f5a", { gender: "female", birthDate: "1996-01-01" }), makeCondition("q-f5a", PREGNANT_DX), draft("q-f5a", EVEN_DDI_UNSAFE_PREG, { doseValue: 10 }),
+], { "R1b Pregnancy": true });
+test("F5b Lemma fallback pregnancy list also fires (primaquine)", [
+  makePatient("q-f5b", { gender: "female", birthDate: "1996-01-01" }), makeCondition("q-f5b", PREGNANT_DX), draft("q-f5b", PRIMAQUINE, { doseValue: 15 }),
+], { "R1b Pregnancy": true });
+test("F5c even-ddi's own avoid-under-18 list works beside the Lemma fallback", [
+  makePatient("q-f5c", { birthDate: "2016-06-01" }), draft("q-f5c", EVEN_DDI_AVOID_U18, { doseValue: 2 }),
+], { "R1b Child": true });
+test("F5d Lemma fallback avoid-under-18 (loperamide) also fires", [
+  makePatient("q-f5d", { birthDate: "2016-06-01" }), draft("q-f5d", LOPERAMIDE, { doseValue: 2 }),
+], { "R1b Child": true });
+
+// Freq: daily-equivalent
+function rc9Case(pid, f1, p1, u1, f2, p2, u2) {
+  return [
+    makePatient(pid), makeCondition(pid, T2DM_DX),
+    makeObs(pid, EGFR_LOINC, 52, { issued: isoDaysAgo(20) }), makeObs(pid, UACR_LOINC, 45, { issued: isoDaysAgo(20) }),
+    withFreqPeriod(makeMedReq(pid, METFORMIN, { status: "completed", authoredOn: isoDaysAgo(120), doseValue: 500 }), f1, p1, u1),
+    withFreqPeriod(makeMedReq(pid, METFORMIN, { status: "active", authoredOn: isoDaysAgo(30), doseValue: 500 }), f2, p2, u2),
+  ];
+}
+test("Freq: once daily then once weekly of the same drug differ (change, RC9 suppressed)", rc9Case("q-fq1", 1, 1, "d", 1, 1, "wk"), { "RC9 Suppressed": true });
+test("Freq: once daily and seven per week are the same regimen (no change)", rc9Case("q-fq2", 1, 1, "d", 7, 1, "wk"), { "RC9 Suppressed": false });
+test("Freq: twice daily and once every 12 hours are the same regimen", rc9Case("q-fq3", 2, 1, "d", 1, 12, "h"), { "RC9 Suppressed": false });
+test("Freq: once every 2 days vs once daily differ", rc9Case("q-fq4", 1, 2, "d", 1, 1, "d"), { "RC9 Suppressed": true });
+test("Freq: unknown period unit is not evidence of a change", rc9Case("q-fq5", 1, 1, "d", 1, 1, "min"), { "RC9 Suppressed": false });
 
 
 runAll().catch((e) => { console.error(e); process.exit(1); });

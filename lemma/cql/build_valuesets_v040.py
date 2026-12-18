@@ -48,8 +48,8 @@ RX_NOTE = "RxNorm ingredient codes read from kg.concepts on 18 Dec 2026."
 DX = {
  "dengue": ("Dengue", [("A90", "Dengue fever [classical dengue]"), ("A91", "Dengue hemorrhagic fever")], "ICD-10-CM A90, A91."),
  "fever-dx": ("Fever (R50)", [("R50", "Fever of other and unknown origin"), ("R50.2", "Drug induced fever"), ("R50.8", "Other specified fever"),
-     ("R50.81", "Fever presenting with conditions classified elsewhere"), ("R50.82", "Postprocedural fever"), ("R50.83", "Postvaccination fever"),
-     ("R50.84", "Febrile nonhemolytic transfusion reaction"), ("R50.9", "Fever, unspecified")], "ICD-10-CM R50.x."),
+     ("R50.81", "Fever presenting with conditions classified elsewhere"), ("R50.82", "Postprocedural fever"),
+     ("R50.84", "Febrile nonhemolytic transfusion reaction"), ("R50.9", "Fever, unspecified")], "ICD-10-CM R50.x. v0.4.1: R50.83 (postvaccination fever) is left out (V to decide)."),
  "acute-sinusitis": ("Acute Sinusitis", [("J01", "Acute sinusitis")] + [(c, "Acute sinusitis " + n) for c, n in [
      ("J01.0", "maxillary"), ("J01.00", "maxillary, unspecified"), ("J01.01", "recurrent acute maxillary"),
      ("J01.1", "frontal"), ("J01.10", "frontal, unspecified"), ("J01.11", "recurrent acute frontal"),
@@ -74,9 +74,9 @@ DX = {
      ("M51.4", "Schmorl's nodes"), ("M51.8", "Other intervertebral disc disorders"), ("M51.9", "Intervertebral disc disorder, unspecified")],
      "ICD-10-CM M54.1-M54.9 (not M54.0), M50, M51 (A9 and A12 merged)."),
  "animal-bite": ("Animal Bite Or Rabies Exposure", [("W54", "Bitten or struck by dog"), ("W54.0", "Bitten by dog"), ("W54.0XXA", "Bitten by dog, initial encounter"),
-     ("W54.0XXD", "Bitten by dog, subsequent encounter"), ("W54.1", "Struck by dog"), ("W55", "Contact with other mammals"), ("W55.0", "Contact with cat"),
-     ("W55.01XA", "Bitten by cat, initial encounter"), ("W55.81XA", "Bitten by other mammal, initial encounter"), ("W55.89XA", "Other contact with other mammals, initial encounter"),
-     ("T14.1", "Open wound of unspecified body region"), ("Z20.3", "Contact with and (suspected) exposure to rabies")], "ICD-10-CM W54, W55, T14.1, Z20.3 (A16)."),
+     ("W55", "Contact with other mammals"), ("W55.0", "Contact with cat"),
+     ("W55.01XA", "Bitten by cat, initial encounter"), ("W55.81XA", "Bitten by other mammal, initial encounter"),
+     ("Z20.3", "Contact with and (suspected) exposure to rabies")], "ICD-10-CM W54, W55 bite codes, Z20.3 (A16). v0.4.1: T14.1 (open wound), W54.1 (struck by dog), W55.89XA (other contact) and subsequent-encounter (D) and sequela (S) codes are left out."),
  "pneumonia": ("Pneumonia Or Lower Respiratory Infection", [(c, n) for c, n in [("J12", "Viral pneumonia, not elsewhere classified"), ("J12.9", "Viral pneumonia, unspecified"),
      ("J13", "Pneumonia due to Streptococcus pneumoniae"), ("J14", "Pneumonia due to Hemophilus influenzae"), ("J15", "Bacterial pneumonia, not elsewhere classified"),
      ("J15.9", "Unspecified bacterial pneumonia"), ("J16", "Pneumonia due to other infectious organisms"), ("J17", "Pneumonia in diseases classified elsewhere"),
@@ -122,7 +122,9 @@ for slug, (title, concepts, desc) in DX.items():
 # ---------------- labs and observations (LOINC) ----------------
 LAB = {
  "dengue-test": ("Dengue Test", [("75377-2", "Dengue virus NS1 Ag [Presence] in Serum, Plasma or Blood by Rapid immunoassay"), ("101206-1", "Dengue virus NS1 Ag [Units/volume] in Serum or Plasma by Immunoassay"),
-     ("111338-0", "Dengue virus Ab [Measurement] in Serum"), ("104595-4", "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma")], "LOINC from kg.concepts. IgM-specific LOINC codes are not in the graph: the lab or Pulse must add them. A positive result is read from Observation.interpretation (POS, A, AA, H, DET)."),
+     ("25338-5", "Dengue virus IgM Ab [Presence] in Serum"), ("29663-2", "Dengue virus IgM Ab [Presence] in Serum or Plasma by Immunoassay"),
+     ("23968-1", "Dengue virus IgM Ab [Units/volume] in Serum"), ("23992-1", "Dengue virus IgM Ab [Units/volume] in Serum by Immunoassay"),
+     ("110839-8", "Dengue virus IgM Ab [Measurement] in Serum"), ("95688-8", "Dengue virus 1+2+3+4 IgM Ab [Presence] in Specimen by Immunoassay")], "NS1 codes from kg.concepts. v0.4.1: the IgG-inclusive codes 111338-0 and 104595-4 are removed (a past infection read as dengue today); the IgM codes were confirmed to exist in a public LOINC expansion on 19 Dec 2026 and are INFERRED for Pulse (not in kg.concepts). A positive result is read from Observation.interpretation (POS, A, AA, H, DET)."),
  "platelets": ("Platelets", [("777-3", "Platelets [#/volume] in Blood by Automated count"), ("26515-7", "Platelets [#/volume] in Blood")], "LOINC 26515-7 from kg.concepts; 777-3 INFERRED. Unit: 10*3/uL (thousands per microlitre) or per cu.mm; the rule compares against 50000 per cu.mm and the adapter must send per cu.mm."),
  "haematocrit": ("Haematocrit", [("4544-3", "Hematocrit [Volume Fraction] of Blood by Automated count"), ("20570-8", "Hematocrit [Volume Fraction] of Blood")], "LOINC INFERRED (not in kg.concepts)."),
  "ast-alt": ("AST Or ALT", [("1920-8", "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma"), ("110764-8", "Aspartate aminotransferase [Measurement] in Serum or Plasma"),
@@ -131,8 +133,7 @@ LAB = {
  "respiratory-rate": ("Respiratory Rate", [("9279-1", "Respiratory rate")], "LOINC 9279-1 from kg.concepts. Pulse does not hold a respiratory rate today (CANDIDATES.md); the arm that uses it stays dormant until the adapter sends it."),
  "spo2": ("Oxygen Saturation", [("59408-5", "Oxygen saturation in Arterial blood by Pulse oximetry"), ("59410-1", "Oxygen saturation in Arterial blood by Pulse oximetry --on room air"), ("2708-6", "Oxygen saturation in Arterial blood")], "LOINC from kg.concepts."),
  "tsh": ("TSH", [("3016-3", "Thyrotropin [Units/volume] in Serum or Plasma"), ("11580-8", "Thyrotropin [Units/volume] in Serum or Plasma by Detection limit <= 0.005 mIU/L"), ("110665-7", "Thyrotropin [Measurement] in Serum or Plasma")], "LOINC 110665-7 from kg.concepts; 3016-3 and 11580-8 INFERRED. Units mIU/L."),
- "vitamin-d-25oh": ("25-Hydroxyvitamin D", [("62292-8", "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"), ("14635-7", "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma (older code)"),
-     ("1989-3", "25-Hydroxyvitamin D3 [Mass/volume] in Serum or Plasma")], "LOINC 62292-8 from kg.concepts; 14635-7 and 1989-3 INFERRED. Unit ng/mL; the adapter must convert nmol/L (divide by 2.496)."),
+ "vitamin-d-25oh": ("25-Hydroxyvitamin D", [("62292-8", "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"), ("1989-3", "25-Hydroxyvitamin D3 [Mass/volume] in Serum or Plasma")], "LOINC 62292-8 from kg.concepts; 1989-3 INFERRED. v0.4.1: 14635-7 (a moles/volume code) is removed. The rules read the Observation unit: ng/mL as is, nmol/L divided by 2.496, any other unit fails closed."),
  "pregnancy-test": ("Pregnancy Test", [("2106-3", "Choriogonadotropin [Presence] in Urine"), ("110663-2", "Choriogonadotropin.beta subunit [Measurement] in Serum or Plasma"),
      ("19080-1", "Choriogonadotropin [Presence] in Serum or Plasma"), ("21198-7", "Choriogonadotropin (pregnancy test) [Units/volume] in Serum or Plasma"), ("2118-8", "Choriogonadotropin [Units/volume] in Serum or Plasma")], "LOINC 2106-3 and 110663-2 from kg.concepts; others INFERRED. Also used for ServiceRequest codes."),
  "urine-culture": ("Urine Culture", [("630-4", "Bacteria identified in Urine by Culture")], "LOINC 630-4 INFERRED. Also used for ServiceRequest codes."),
@@ -149,10 +150,10 @@ RX = {
  "corticosteroid-oral": ("Oral Corticosteroids", [("3264", "dexamethasone"), ("22396", "deflazacort"), ("6902", "methylprednisolone"), ("8638", "prednisolone"), ("8640", "prednisone")],
      "Systemic corticosteroids (A6). RxNorm ingredient codes do not carry the route, so an injection of the same drug also matches; hydrocortisone and betamethasone are left out because topical use is common."),
  "rabies-prophylaxis": ("Rabies Prophylaxis", [("830477", "rabies immune globulin, human 150 UNT/ML Injection [Imogam]")], "Rabies immune globulin only (the vaccine product codes are not in the graph; pharmacy must add them) (A16)."),
- "unsafe-pregnancy": ("Unsafe In Pregnancy (Lemma fallback)", [("37925", "orlistat"), ("8687", "primaquine"), ("1991302", "semaglutide"), ("475968", "liraglutide"), ("1551291", "dulaglutide"),
+ "lemma-unsafe-pregnancy-fallback": ("Unsafe In Pregnancy (Lemma fallback)", [("37925", "orlistat"), ("8687", "primaquine"), ("1991302", "semaglutide"), ("475968", "liraglutide"), ("1551291", "dulaglutide"),
      ("60548", "exenatide"), ("2601723", "tirzepatide"), ("16818", "acitretin"), ("6064", "isotretinoin"), ("3640", "doxycycline"), ("6980", "minocycline"), ("10395", "tetracycline"), ("6513", "lymecycline")],
-     "LEMMA FALLBACK, additions only (A28): primaquine (EVEN:1565:protocol_lines[25]), weight-loss drugs (EVEN:1556:protocol_lines[24]), oral retinoids (EVEN:1563:protocol_lines[127]), tetracyclines (NICE:1050:recommendation:prose-v3-c002-u4). even-ddi owns the production list L5 and should merge these in; this file stands in until it does."),
- "avoid-under-18": ("Avoid Under 18 (Lemma fallback)", [("6468", "loperamide")], "LEMMA FALLBACK, additions only (A20): loperamide in acute infectious diarrhoea under 18 (EVEN:1562:protocol_lines[22]). even-ddi owns the production list; this file stands in until it merges loperamide."),
+     "LEMMA FALLBACK, additions only (A28): primaquine (EVEN:1565:protocol_lines[25]), weight-loss drugs (EVEN:1556:protocol_lines[24]), oral retinoids (EVEN:1563:protocol_lines[127]), tetracyclines (NICE:1050:recommendation:prose-v3-c002-u4). even-ddi owns the production list L5 and should merge these in. v0.4.1: this set has its own URL and the CQL unions it with even-ddi's list, so it never shadows it."),
+ "lemma-avoid-under-18-fallback": ("Avoid Under 18 (Lemma fallback)", [("6468", "loperamide")], "LEMMA FALLBACK, additions only (A20): loperamide in acute infectious diarrhoea under 18 (EVEN:1562:protocol_lines[22]). even-ddi owns the production list. v0.4.1: this set has its own URL and the CQL unions it with even-ddi's list, so it never shadows it."),
 }
 for slug, (title, concepts, desc) in RX.items():
     write(slug, title, "RXNORM", concepts, desc + " " + RX_NOTE, "medicine")

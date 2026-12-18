@@ -1,6 +1,6 @@
-# Lemma rulebook in CQL (v0.4.0)
+# Lemma rulebook in CQL (v0.4.1)
 
-`LemmaRules-v0.4.0.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
+`LemmaRules-v0.4.1.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
 ## Keep the plain-language rulebook in step (standing rule, 18 Dec 2026)
 
@@ -9,10 +9,10 @@ Every change to `lemma/cql` ships with the matching edit to the Claude Docs page
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
-  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.0.cql > LemmaRules-v0.4.0.elm.json`.
-  Result on 18 Dec 2026 (v0.4.0): 0 errors, 3 warnings (identifier hiding), 380 definitions.
-- Test: `cd test-harness && npm install && node run_tests.js` (191 synthetic FHIR R4 patients, cql-execution 3.x): 191/191 pass (74 from v0.3.2 plus 117 for v0.4.0). `node probes_refute_v031.js` re-runs the 18 refuter probes.
-- Value sets: `valuesets/*.json` (106 FHIR R4 ValueSets; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
+  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.1.cql > LemmaRules-v0.4.1.elm.json`.
+  Result on 19 Dec 2026 (v0.4.1): 0 errors, 5 warnings (identifier hiding), 387 definitions.
+- Test: `cd test-harness && npm install && node run_tests.js` (223 synthetic FHIR R4 patients, cql-execution 3.x): 223/223 pass (74 from v0.3.2, 117 for v0.4.0, 32 for the v0.4.1 fixes). `node probes_refute_v031.js` re-runs the 18 v0.3.1 refuter probes; `node probes_refute_v040.js` re-runs the 21 v0.4.0 refuter probes (21/21 pass on v0.4.1).
+- Value sets: `valuesets/*.json` (106 FHIR R4 ValueSets; v0.4.1 renamed the two fallback sets to `lemma-unsafe-pregnancy-fallback` and `lemma-avoid-under-18-fallback`; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
 
 ## v0.3.1 changes (18 Dec 2026)
 
@@ -30,6 +30,19 @@ Review findings F1-F7 and refuter defects D1-D13 fixed:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14.
 - Q2: after MI, the beta-blocker check applies only with reduced heart function (HFrEF).
 - Q3: an improving HbA1c no longer suppresses the SGLT2 nudge (C9).
+
+## v0.4.1 changes (19 Dec 2026): fixes after the v0.4.0 refute
+
+- D1 (A37): only a negative pregnancy test (interpretation N or NEG, or a value under 5 IU/L) covers A37. A positive hCG in the last 90 days makes `Possible Pregnancy` true, so 1b fires.
+- D2: `Possible Pregnancy` reads only the most recent period date (`LMP Days`), not any record.
+- D3 (A31): vitamin D is converted by unit in CQL: ng/mL as is, nmol/L divided by 2.496, any other unit fails closed. LOINC 14635-7 removed from `vitamin-d-25oh`.
+- D4 (A16): `animal-bite` loses T14.1, W54.1 and W55.89XA.
+- D5 (A3): platelets are scaled by UCUM unit (10*3/uL, 10*5/uL, /uL, /mm3, 10*3/mm3), never by the size of the number; any other unit fails closed. The adapter must send a valid UCUM unit.
+- D6 (A1-A3): `dengue-test` loses the IgG-inclusive codes 111338-0 and 104595-4 and gains IgM codes 25338-5, 29663-2, 23968-1, 23992-1, 110839-8, 95688-8 (checked against a public LOINC expansion; INFERRED for Pulse). NS1 codes kept.
+- F1: A2 also fires on a dengue diagnosis recorded in the last 10 days (`Dengue For A2`); A1 and A3 keep `Dengue Today`.
+- F2: subsequent-encounter and sequela bite codes removed from `animal-bite` (W54.0XXD). F3: J20.0, J20.1, J20.2 removed from `viral-urti`. F4: R50.83 removed from `fever-dx`.
+- F5: the Lemma fallback lists have their own URLs and CQL unions them with even-ddi's lists, so a loader can never shadow even-ddi.
+- Adapter contract: `Freq` is now daily-equivalent (frequency divided by the period in days; h, d, wk, mo). Daily and weekly dosing of the same drug now differ; an unknown period unit is not evidence of a change.
 
 ## v0.4.0 changes (18 Dec 2026): first acute-care batch
 

@@ -1,4 +1,4 @@
-library LemmaRules version '0.4.0'   // 18 Dec 2026: v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
+library LemmaRules version '0.4.1'   // 19 Dec 2026: v0.4.0 refute fixes D1-D6, F1-F5, daily-equivalent Freq; v0.4.0 (18 Dec 2026) was v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
 
 using FHIR version '4.0.1'
 
@@ -56,8 +56,10 @@ valueset "Unsafe Under 8": 'https://even.in/fhir/ValueSet/unsafe-under-8'       
 valueset "Unsafe Under 12": 'https://even.in/fhir/ValueSet/unsafe-under-12'
 valueset "Unsafe Under 16": 'https://even.in/fhir/ValueSet/unsafe-under-16'
 valueset "Avoid Under 18": 'https://even.in/fhir/ValueSet/avoid-under-18'
+valueset "Avoid Under 18 Fallback": 'https://even.in/fhir/ValueSet/lemma-avoid-under-18-fallback'   // Lemma additions (A20); own URL so it never shadows even-ddi's list
 valueset "Unsafe In Breastfeeding": 'https://even.in/fhir/ValueSet/unsafe-breastfeeding' // L4
 valueset "Unsafe In Pregnancy": 'https://even.in/fhir/ValueSet/unsafe-pregnancy'   // L5
+valueset "Unsafe In Pregnancy Fallback": 'https://even.in/fhir/ValueSet/lemma-unsafe-pregnancy-fallback'   // Lemma additions (A28); own URL so it never shadows even-ddi's list
 valueset "Diabetes Medicines": 'https://even.in/fhir/ValueSet/diabetes-medicine'
 valueset "Hypoglycaemia Risk Drugs": 'https://even.in/fhir/ValueSet/hypo-risk'     // insulin, sulfonylureas, glinides
 valueset "Lipid Lowering Drugs": 'https://even.in/fhir/ValueSet/lipid-lowering'
@@ -172,6 +174,8 @@ parameter "BP Noise Band DBP" Integer default 3             // mmHg above target
 // Observation interpretation codes used by the dengue test
 code "Positive": 'POS' from "ObsInterpretation"
 code "Detected": 'DET' from "ObsInterpretation"
+code "Negative": 'NEG' from "ObsInterpretation"
+code "Normal": 'N' from "ObsInterpretation"
 
 // Diagnoses (ICD-10-CM; INFERRED for Pulse, see valuesets/ descriptions)
 valueset "Dengue": 'https://even.in/fhir/ValueSet/dengue'                              // A90, A91
@@ -278,13 +282,23 @@ define function "Previous Rx"(meds List<MedicationRequest>, M MedicationRequest)
 
 // v0.3.1 refute D5: frequency is part of the regimen. The adapter normalises Pulse frequency
 // ("1-0-1", "BD", "TDS") to timing.repeat frequency per 1 day.
+// v0.4.1: "Freq" is daily-equivalent: frequency divided by the period in days (h, d, wk, mo), so daily and
+// weekly dosing of the same drug differ. A missing frequency or an unknown period unit gives null (not evidence of a change).
 define function "Freq"(M MedicationRequest):
-  FHIRHelpers.ToInteger(First(M.dosageInstruction).timing.repeat.frequency)
+  ( ToDecimal(FHIRHelpers.ToInteger(First(M.dosageInstruction).timing.repeat.frequency))
+    / ( Coalesce(FHIRHelpers.ToDecimal(First(M.dosageInstruction).timing.repeat.period), 1.0)
+        * (case FHIRHelpers.ToString(First(M.dosageInstruction).timing.repeat.periodUnit)
+             when 'h'  then (1.0 / 24.0)
+             when 'd'  then 1.0
+             when 'wk' then 7.0
+             when 'mo' then 30.0
+             else null as Decimal
+           end) ) )
 
 // D4: an unknown dose or frequency on either side is not evidence of a change.
 define function "Sig Differs"(A MedicationRequest, B MedicationRequest):
   Coalesce(("Dose"(A) is not null and "Dose"(B) is not null and not ("Dose"(A) ~ "Dose"(B)))
-           or ("Freq"(A) is not null and "Freq"(B) is not null and "Freq"(A) != "Freq"(B)), false)
+           or ("Freq"(A) is not null and "Freq"(B) is not null and Abs("Freq"(A) - "Freq"(B)) > 0.0001), false)
 
 // D6: a first prescription only counts as new when Even's record is deep enough to have seen
 // an earlier one: any Even prescription at least 180 days before it.
@@ -373,12 +387,11 @@ define "Has CKD":
   exists "Active"([Condition: "CKD"])
   or exists (("Since"([Observation: "eGFR"], 12 months)) O where "Num"(O) < 60)
 
+// v0.4.1 (refute D1, D2): a positive hCG in the last 90 days counts; only the most recent period date counts ("LMP Days").
 define "Possible Pregnancy":
   exists "Active"([Condition: "Pregnancy"])
-  or ("Is Female" and "Age" between 15 and 49
-      and exists ([Observation: "Last Menstrual Period"] L
-        where (L.value as FHIR.dateTime) is not null
-          and days between FHIRHelpers.ToDateTime(L.value as FHIR.dateTime) and "Consult Start" between 36 and 90))
+  or ("Is Female" and "Positive Pregnancy Test 90d")
+  or ("Is Female" and "Age" between 15 and 49 and Coalesce("LMP Days" between 36 and 90, false))
 
 define "Planned Pregnancy Stated":
   exists ([Observation: "Pregnancy Intention"] P where P.issued during "ConsultPeriod")
@@ -415,7 +428,8 @@ define "R1a Covered By Record":
   "R1a Fires" and not exists ("R1a Findings" D where not exists D.mitigation)
 
 // ---------- 1b High-risk group ----------
-define "R1b Pregnancy":   "Possible Pregnancy" and exists "Draft"([MedicationRequest: "Unsafe In Pregnancy"])
+define "R1b Pregnancy":
+  "Possible Pregnancy" and exists ("Draft"([MedicationRequest: "Unsafe In Pregnancy"]) union "Draft"([MedicationRequest: "Unsafe In Pregnancy Fallback"]))
 define "R1b CKD":         "Has CKD" and exists "Draft"([MedicationRequest: "Unsafe In CKD"])
 define "R1b Liver":       "Has Liver Disease" and exists "Draft"([MedicationRequest: "Unsafe In Liver Disease"])
 define "R1b Breastfeeding": "Is Breastfeeding" and exists "Draft"([MedicationRequest: "Unsafe In Breastfeeding"])
@@ -423,7 +437,7 @@ define "R1b Child":
   ("Age" < 8  and exists "Draft"([MedicationRequest: "Unsafe Under 8"]))
   or ("Age" < 12 and exists "Draft"([MedicationRequest: "Unsafe Under 12"]))
   or ("Age" < 16 and exists "Draft"([MedicationRequest: "Unsafe Under 16"]))
-  or ("Age" < 18 and exists "Draft"([MedicationRequest: "Avoid Under 18"]))
+  or ("Age" < 18 and exists ("Draft"([MedicationRequest: "Avoid Under 18"]) union "Draft"([MedicationRequest: "Avoid Under 18 Fallback"])))
 define "R1b Allergy":
   exists (("Draft"([MedicationRequest])) M
     with [AllergyIntolerance] A
@@ -1455,9 +1469,20 @@ define "Fever Recorded Today": Coalesce("Max Temp Today C" >= 38.0, false)
 define "Admission Or Emergency Ordered Today":
   "Ordered Today"([ServiceRequest: "Inpatient Admission"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"])
 
-// Platelets are read per cu.mm. A value under 1000 is read as thousands per microlitre.
+// v0.4.1 (refute D5): platelets are scaled by UCUM unit, never by the size of the number. Any other unit gives null (fail closed).
+// The adapter must send a valid UCUM unit: 10*3/uL, 10*5/uL (lakh), /uL, /mm3 or 10*3/mm3.
+define function "Obs Unit"(O Observation):
+  FHIRHelpers.ToQuantity(O.value as FHIR.Quantity).unit
+
 define function "Platelets Per Cumm"(O Observation):
-  if "Num"(O) < 1000 then "Num"(O) * 1000 else "Num"(O)
+  case "Obs Unit"(O)
+    when '10*3/uL'  then "Num"(O) * 1000
+    when '10*3/mm3' then "Num"(O) * 1000
+    when '10*5/uL'  then "Num"(O) * 100000
+    when '/uL'      then "Num"(O)
+    when '/mm3'     then "Num"(O)
+    else null as Decimal
+  end
 
 // Haematocrit is read as a percentage. A value of 1 or less is read as a fraction.
 define function "Hct Percent"(O Observation):
@@ -1479,8 +1504,17 @@ define "Dengue Positive Test 14d":
                                         or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"
                                         or FHIRHelpers.ToConcept(I) ~ "High"))
 
+// v0.4.1 (F1, ruled): for A2 only, a dengue diagnosis recorded today or in the last 10 days also counts (a follow-up visit where it is not re-entered).
+// A1 and A3 keep "Dengue Today" (diagnosis today, or a positive test in 14 days).
+define "Dengue Dx Last 10d":
+  exists ([Condition: "Dengue"] C where C.recordedDate is not null
+                                   and FHIRHelpers.ToDateTime(C.recordedDate)
+                                       after ("Consult Start" - 10 days))
+
 define "Dengue Today":
   exists "Diagnosed Today"([Condition: "Dengue"]) or "Dengue Positive Test 14d"
+
+define "Dengue For A2": "Dengue Today" or "Dengue Dx Last 10d"
 
 // ---------- A1 Dengue warning signs not asked (T1) ----------
 // Sources: EVEN:1567:protocol_lines[9] (severe abdominal pain, persistent vomiting, cannot keep fluids), [10] (lethargy, restlessness,
@@ -1504,7 +1538,7 @@ define "RA1 Covered By Record":
 // so only a systemic NSAID, or aspirin above 150 mg, fires. An aspirin line with no parsed dose does not fire (fail closed).
 // Ranker: A2 subsumes 1c on the same drug.
 define "RA2 Fires":
-  "Dengue Today"
+  "Dengue For A2"
   and (exists "Draft"([MedicationRequest: "Systemic NSAIDs"]) or "High Dose Aspirin In Draft")
 
 define "RA2 Suppressed": false   // no outcome-neutral exception: an NSAID in dengue is avoided whatever the age
@@ -1760,6 +1794,14 @@ define "RA25 Covered By Record": false
 define function "Period Unit"(M MedicationRequest):
   FHIRHelpers.ToString(First(M.dosageInstruction).timing.repeat.periodUnit)
 
+// v0.4.1 (refute D3): 25-OH vitamin D is converted by unit. ng/mL as is; nmol/L divided by 2.496; any other unit gives null (fail closed).
+define function "Vitamin D ng/mL"(O Observation):
+  case "Obs Unit"(O)
+    when 'ng/mL'  then "Num"(O)
+    when 'nmol/L' then "Num"(O) / 2.496
+    else null as Decimal
+  end
+
 define "Weekly 60K Vitamin D In Draft":
   exists (("Draft"([MedicationRequest: "Vitamin D"])) M
     where "Dose"(M).value >= 60000 and "Period Unit"(M) = 'wk')
@@ -1768,7 +1810,7 @@ define "Latest 25-OH D 6m": "Latest Within"([Observation: "Vitamin D 25-OH"], 6 
 define "Latest 25-OH D 12m": "Latest Within"([Observation: "Vitamin D 25-OH"], 12 months)
 
 define "RA31a Fires":
-  "Weekly 60K Vitamin D In Draft" and Coalesce("Num"("Latest 25-OH D 6m") > 30, false)
+  "Weekly 60K Vitamin D In Draft" and Coalesce("Vitamin D ng/mL"("Latest 25-OH D 6m") > 30, false)
 
 define "RA31a Suppressed": false
 
@@ -1779,7 +1821,7 @@ define "RA31a Covered By Record": false
 // Spoken question: Did the doctor change the vitamin D dose, or state why the loading dose is needed? (Yes covers the nudge.)
 
 define "RA31b Fires":
-  exists "Draft"([MedicationRequest: "Vitamin D"]) and Coalesce("Num"("Latest 25-OH D 12m") > 100, false)
+  exists "Draft"([MedicationRequest: "Vitamin D"]) and Coalesce("Vitamin D ng/mL"("Latest 25-OH D 12m") > 100, false)
 
 define "RA31b Suppressed": false   // toxicity risk: no outcome-neutral exception
 
@@ -1865,9 +1907,31 @@ define "RA34 Covered By Record": false
 //          NICE:1050:recommendation:prose-v3-c002-u5 (advise effective contraception).
 // V ruling 11: a pregnancy test result within 7 days is required; a spoken contraception discussion alone does not cover the rule.
 // Female, 12 to 50. Ranker: 1b wins over A37 on a known pregnancy (the drugs are also in the 1b fallback list).
+// v0.4.1 (refute D1): only a NEGATIVE result covers the rule. Negative = interpretation N or NEG, or a quantitative value under 5 IU/L,
+// and never when the interpretation says positive, abnormal, high or detected. A positive result in 90 days makes "Possible Pregnancy" true (1b).
+define function "Is Positive Pregnancy Result"(O Observation):
+  exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Positive"
+                                or FHIRHelpers.ToConcept(I) ~ "Detected"
+                                or FHIRHelpers.ToConcept(I) ~ "Abnormal"
+                                or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"
+                                or FHIRHelpers.ToConcept(I) ~ "High")
+
+define function "Is Negative Pregnancy Result"(O Observation):
+  not "Is Positive Pregnancy Result"(O)
+  and (exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Negative" or FHIRHelpers.ToConcept(I) ~ "Normal")
+       or Coalesce("Num"(O) < 5, false))
+
+define "Positive Pregnancy Test 90d":
+  exists ([Observation: "Pregnancy Test"] O
+    where O.status in {'final', 'amended', 'corrected'}
+      and O.issued after ("Consult Start" - 90 days)
+      and ("Is Positive Pregnancy Result"(O)
+           or (not "Is Negative Pregnancy Result"(O) and Coalesce("Num"(O) >= 5, false))))
+
 define "Pregnancy Test Result 7d":
   exists ([Observation: "Pregnancy Test"] O
-    where O.status in {'final', 'amended', 'corrected'} and O.issued after ("Consult Start" - 7 days))
+    where O.status in {'final', 'amended', 'corrected'} and O.issued after ("Consult Start" - 7 days)
+      and "Is Negative Pregnancy Result"(O))
 
 define "RA37 Fires":
   exists "Draft"([MedicationRequest: "Oral Retinoids"])

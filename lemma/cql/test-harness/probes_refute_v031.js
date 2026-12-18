@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.0.elm.json
+ * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.1.elm.json
  * Loads all 68 exported FHIR R4 ValueSets from ../valuesets/ plus test stubs
  * for pharmacy/Pulse-owned ValueSets in pharmacy_and_pulse_todo.json.
  */
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.0.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.1.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });

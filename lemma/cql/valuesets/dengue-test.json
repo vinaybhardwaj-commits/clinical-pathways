@@ -8,7 +8,7 @@
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. LOINC from kg.concepts. IgM-specific LOINC codes are not in the graph: the lab or Pulse must add them. A positive result is read from Observation.interpretation (POS, A, AA, H, DET).",
+  "description": "Lemma v0.4.0 lab value set. NS1 codes from kg.concepts. v0.4.1: the IgG-inclusive codes 111338-0 and 104595-4 are removed (a past infection read as dengue today); the IgM codes were confirmed to exist in a public LOINC expansion on 19 Dec 2026 and are INFERRED for Pulse (not in kg.concepts). A positive result is read from Observation.interpretation (POS, A, AA, H, DET).",
   "compose": {
     "include": [
       {
@@ -23,12 +23,28 @@
             "display": "Dengue virus NS1 Ag [Units/volume] in Serum or Plasma by Immunoassay"
           },
           {
-            "code": "111338-0",
-            "display": "Dengue virus Ab [Measurement] in Serum"
+            "code": "25338-5",
+            "display": "Dengue virus IgM Ab [Presence] in Serum"
           },
           {
-            "code": "104595-4",
-            "display": "Dengue virus Ab.IgG and IgM and NS1 Ag panel - Serum or Plasma"
+            "code": "29663-2",
+            "display": "Dengue virus IgM Ab [Presence] in Serum or Plasma by Immunoassay"
+          },
+          {
+            "code": "23968-1",
+            "display": "Dengue virus IgM Ab [Units/volume] in Serum"
+          },
+          {
+            "code": "23992-1",
+            "display": "Dengue virus IgM Ab [Units/volume] in Serum by Immunoassay"
+          },
+          {
+            "code": "110839-8",
+            "display": "Dengue virus IgM Ab [Measurement] in Serum"
+          },
+          {
+            "code": "95688-8",
+            "display": "Dengue virus 1+2+3+4 IgM Ab [Presence] in Specimen by Immunoassay"
           }
         ]
       }
