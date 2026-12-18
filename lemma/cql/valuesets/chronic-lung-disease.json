@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/chronic-lung-disease",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "ChronicLungDisease",
   "title": "Asthma Or COPD",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM J41-J45, J47 (A6 exclusion). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
+  "description": "Lemma v0.4.2 diagnosis value set. ICD-10-CM J41-J45, J47 (A6 exclusion). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
   "compose": {
     "include": [
       {

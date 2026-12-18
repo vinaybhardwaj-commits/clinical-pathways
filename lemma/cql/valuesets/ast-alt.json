@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/ast-alt",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "AstAlt",
   "title": "AST Or ALT",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. LOINC 1920-8, 110764-8, 110094-0 from kg.concepts; 1742-6 INFERRED. Units U/L.",
+  "description": "Lemma v0.4.2 lab value set. LOINC 1920-8, 110764-8, 110094-0 from kg.concepts; 1742-6 INFERRED. Units U/L.",
   "compose": {
     "include": [
       {

@@ -1,7 +1,7 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/viral-urti",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "ViralUrti",
   "title": "Viral URTI",
   "status": "active",

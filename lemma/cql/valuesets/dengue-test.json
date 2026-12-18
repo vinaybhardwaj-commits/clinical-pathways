@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/dengue-test",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "DengueTest",
   "title": "Dengue Test",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. NS1 codes from kg.concepts. v0.4.1: the IgG-inclusive codes 111338-0 and 104595-4 are removed (a past infection read as dengue today); the IgM codes were confirmed to exist in a public LOINC expansion on 19 Dec 2026 and are INFERRED for Pulse (not in kg.concepts). A positive result is read from Observation.interpretation (POS, A, AA, H, DET).",
+  "description": "Lemma v0.4.2 lab value set. NS1 codes from kg.concepts. v0.4.1: the IgG-inclusive codes 111338-0 and 104595-4 are removed (a past infection read as dengue today); the IgM codes were confirmed to exist in a public LOINC expansion on 19 Dec 2026 and are INFERRED for Pulse (not in kg.concepts). A positive result is read from Observation.interpretation (POS, A, AA, H, DET).",
   "compose": {
     "include": [
       {

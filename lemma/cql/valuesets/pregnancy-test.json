@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/pregnancy-test",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "PregnancyTest",
   "title": "Pregnancy Test",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. LOINC 2106-3 and 110663-2 from kg.concepts; others INFERRED. Also used for ServiceRequest codes.",
+  "description": "Lemma v0.4.2 lab value set. LOINC 2106-3 and 110663-2 from kg.concepts; others INFERRED. Also used for ServiceRequest codes.",
   "compose": {
     "include": [
       {
@@ -24,7 +24,7 @@
           },
           {
             "code": "19080-1",
-            "display": "Choriogonadotropin [Presence] in Serum or Plasma"
+            "display": "Choriogonadotropin [Units/volume] in Serum or Plasma"
           },
           {
             "code": "21198-7",
@@ -32,7 +32,7 @@
           },
           {
             "code": "2118-8",
-            "display": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+            "display": "Choriogonadotropin [Presence] in Serum or Plasma"
           }
         ]
       }

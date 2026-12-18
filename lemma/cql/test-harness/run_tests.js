@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.1.elm.json
+ * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.2.elm.json
  * Loads all exported FHIR R4 ValueSets (68 from v0.3.0, 37 new and 2 fallback lists in v0.4.0) from ../valuesets/ plus test stubs
  * for pharmacy/Pulse-owned ValueSets in pharmacy_and_pulse_todo.json.
  */
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.1.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.2.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });
@@ -1169,7 +1169,7 @@ test("RA37 positive: woman aged 25, isotretinoin in the draft, no pregnancy test
 ], { "RA37 Fires": true, "RA37 Suppressed": false, "RA37 Eligible": true, "RA37 Covered By Record": false });
 test("RA37 negative: pregnancy test result 3 days ago", [
   makePatient("p-a37-test", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-test", ISOTRETINOIN, { doseValue: 20 }),
-  makeObs("p-a37-test", PREG_TEST, 0, { issued: isoDaysAgo(3) }),
+  makeObs("p-a37-test", PREG_TEST, 0, { issued: isoDaysAgo(3), interpretation: "NEG" }),   // v0.4.2: a value with no unit needs an interpretation
 ], { "Pregnancy Test Result 7d": true, "RA37 Fires": false });
 test("RA37 fires: pregnancy test result 9 days ago is too old", [
   makePatient("p-a37-old", { gender: "female", birthDate: "2001-01-01" }), draft("p-a37-old", ISOTRETINOIN, { doseValue: 20 }),
@@ -1495,5 +1495,185 @@ test("Freq: twice daily and once every 12 hours are the same regimen", rc9Case("
 test("Freq: once every 2 days vs once daily differ", rc9Case("q-fq4", 1, 2, "d", 1, 1, "d"), { "RC9 Suppressed": true });
 test("Freq: unknown period unit is not evidence of a change", rc9Case("q-fq5", 1, 1, "d", 1, 1, "min"), { "RC9 Suppressed": false });
 
+
+// ================= v0.4.2 regression tests (second refute of v0.4.1: N1, N3, N5, G1-G3; probes moved in from probes_refute_v041.js) =================
+const UCUM = "http://unitsofmeasure.org";
+const HCG_URINE = vsCode("pregnancy-test", /Urine/);
+const HCG_SERUM = vsCode("pregnancy-test", /^Choriogonadotropin \[Units\/volume\] in Serum or Plasma$/);
+const PREG_STUB = firstCodeByUrl["https://even.in/fhir/ValueSet/unsafe-pregnancy"];
+const U18_STUB = firstCodeByUrl["https://even.in/fhir/ValueSet/avoid-under-18"];
+function timing(med, rep) { med.dosageInstruction[0].timing = { repeat: rep }; return med; }
+function qty(obs, q) { obs.valueQuantity = Object.assign({ system: UCUM }, q); return obs; }
+function rc9(pid, rep1, rep2) {
+  return [
+    makePatient(pid), makeCondition(pid, T2DM_DX),
+    makeObs(pid, EGFR_LOINC, 52, { issued: isoDaysAgo(20) }), makeObs(pid, UACR_LOINC, 45, { issued: isoDaysAgo(20) }),
+    timing(makeMedReq(pid, METFORMIN, { status: "completed", authoredOn: isoDaysAgo(120), doseValue: 500 }), rep1),
+    timing(makeMedReq(pid, METFORMIN, { status: "active", authoredOn: isoDaysAgo(30), doseValue: 500 }), rep2),
+  ];
+}
+const F = (pid, extra) => makePatient(pid, Object.assign({ gender: "female", birthDate: "1996-01-01" }, extra || {}));
+
+// N1 Freq: the v0.4.0 contract was "frequency per 1 day"; an adapter that sends frequency only (no period/periodUnit) now gets null.
+test("N1 Freq: OD -> BD sent as frequency only (no period, no periodUnit) is a change (RC9 suppressed)",
+  rc9("r-n1", { frequency: 1 }, { frequency: 2 }), { "RC9 Suppressed": true });
+test("N1b Freq: OD -> BD with period 1 but no periodUnit is a change",
+  rc9("r-n1b", { frequency: 1, period: 1 }, { frequency: 2, period: 1 }), { "RC9 Suppressed": true });
+test("INFO Freq: TDS (3/d) vs 1 per 8 h is the same regimen",
+  rc9("r-n1c", { frequency: 3, period: 1, periodUnit: "d" }, { frequency: 1, period: 8, periodUnit: "h" }), { "RC9 Suppressed": false });
+
+// N2 hCG comparator: "<5 mIU/mL" is the usual negative report. FHIRHelpers.ToQuantity raises an Error on any comparator.
+test("N2 RA37: hCG '<5 m[IU]/mL' NEG 3 days ago + isotretinoin -> evaluates, covered (no ERROR)", [
+  F("r-n2"), draft("r-n2", ISOTRETINOIN, { doseValue: 20 }),
+  qty(makeObs("r-n2", HCG_SERUM, 5, { issued: isoDaysAgo(3), interpretation: "NEG" }), { value: 5, comparator: "<", unit: "m[IU]/mL", code: "m[IU]/mL" }),
+], { "Pregnancy Test Result 7d": true, "RA37 Fires": false });
+test("N2b any female: old hCG '<5' 60 days ago, no retinoid -> library still evaluates (Possible Pregnancy false)", [
+  F("r-n2b"), qty(makeObs("r-n2b", HCG_SERUM, 5, { issued: isoDaysAgo(60), interpretation: "NEG" }), { value: 5, comparator: "<", unit: "m[IU]/mL", code: "m[IU]/mL" }),
+], { "Possible Pregnancy": false, "RA30 Fires": false });
+
+// N3 latest hCG wins (same principle as D2 for LMP): positive 60 d ago, negative 2 d ago (pregnancy ended).
+test("N3 Possible Pregnancy: positive hCG 60 d ago, negative hCG 2 d ago -> not pregnant; RA37 covered", [
+  F("r-n3"), draft("r-n3", ISOTRETINOIN, { doseValue: 20 }),
+  makeObs("r-n3", HCG_URINE, 1, { issued: isoDaysAgo(60), interpretation: "POS" }),
+  makeObs("r-n3", HCG_URINE, 0, { issued: isoDaysAgo(2), interpretation: "NEG" }),
+], { "Possible Pregnancy": false, "R1b Pregnancy": false, "RA37 Fires": false });
+test("N3b Possible Pregnancy: positive hCG 80 d ago, latest LMP 10 d ago -> not pregnant (RA30 silent)", [
+  F("r-n3b"), makeObs("r-n3b", HCG_URINE, 1, { issued: isoDaysAgo(80), interpretation: "POS" }), makeLMP("r-n3b", 10),
+], { "Possible Pregnancy": false, "RA30 Fires": false });
+test("N4 male with raised hCG (tumour marker) -> not pregnant", [
+  makePatient("r-n4", { gender: "male", birthDate: "1990-01-01" }),
+  makeObs("r-n4", HCG_SERUM, 800, { unit: "m[IU]/mL", issued: isoDaysAgo(5), interpretation: "H" }),
+], { "Possible Pregnancy": false, "RA30 Fires": false });
+test("G3 female 62 with raised hCG -> NOT Possible Pregnancy (age band 10-55)", [
+  F("r-n4b", { birthDate: "1964-01-01" }), makeObs("r-n4b", HCG_SERUM, 800, { unit: "m[IU]/mL", issued: isoDaysAgo(5), interpretation: "H" }),
+], { "Possible Pregnancy": false });
+
+// N5 hCG unit: the negative cut-off "< 5" ignores the unit. 0.1 IU/mL = 100 IU/L (positive).
+test("N5 RA37: hCG 0.1 [IU]/mL (=100 IU/L), no interpretation -> not a negative test; RA37 fires", [
+  F("r-n5"), draft("r-n5", ISOTRETINOIN, { doseValue: 20 }),
+  qty(makeObs("r-n5", HCG_SERUM, 0.1, { issued: isoDaysAgo(2) }), { value: 0.1, unit: "[IU]/mL", code: "[IU]/mL" }),
+], { "Pregnancy Test Result 7d": false, "RA37 Fires": true });
+test("G3 qualitative positive as valueCodeableConcept, no interpretation -> RA37 fires and Possible Pregnancy", [
+  F("r-n5b"), draft("r-n5b", ISOTRETINOIN, { doseValue: 20 }),
+  (() => { const o = makeObs("r-n5b", HCG_URINE, 0, { issued: isoDaysAgo(2) }); delete o.valueQuantity;
+    o.valueCodeableConcept = { coding: [{ system: "http://snomed.info/sct", code: "10828004", display: "Positive" }] }; return o; })(),
+], { "RA37 Fires": true, "Possible Pregnancy": true });
+
+// N6 platelet unit gate
+test("INFO RA3: 30 x 10*3/uL (code UCUM, display unit differs) -> low", [
+  makePatient("r-n6", { birthDate: "1990-01-01" }), dxToday("r-n6", DENGUE_DX),
+  qty(makeObs("r-n6", PLATELETS, 30, { issued: isoDaysAgo(1) }), { value: 30, unit: "x10^3/uL", code: "10*3/uL" }),
+], { "RA3 Low Platelets": true });
+test("G2 RA3: 30 x 10*9/L (SI, = 30,000/uL) -> low platelets", [
+  makePatient("r-n6b", { birthDate: "1990-01-01" }), dxToday("r-n6b", DENGUE_DX),
+  makeObs("r-n6b", PLATELETS, 30, { unit: "10*9/L", issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": true });
+test("INFO RA3: 30000 with no unit -> silent (v0.4.0 fired)", [
+  makePatient("r-n6c", { birthDate: "1990-01-01" }), dxToday("r-n6c", DENGUE_DX),
+  makeObs("r-n6c", PLATELETS, 30000, { issued: isoDaysAgo(1) }),
+], { "RA3 Low Platelets": false });
+
+// N7 vitamin D unit gate
+test("N7 RA31a: 40 ng/mL + 60K weekly -> fires (regression)", [
+  makePatient("r-n7"), makeObs("r-n7", VITD_LAB, 40, { unit: "ng/mL", issued: isoDaysAgo(30) }),
+  weekly(draft("r-n7", VITAMIN_D, { doseValue: 60000, doseUnit: "[IU]" })),
+], { "RA31a Fires": true });
+test("N7b RA31b: 260 nmol/L (= 104 ng/mL) -> toxicity arm fires", [
+  makePatient("r-n7b"), makeObs("r-n7b", VITD_LAB, 260, { unit: "nmol/L", issued: isoDaysAgo(30) }),
+  draft("r-n7b", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": true });
+test("INFO RA31b: 120 'ng/ml' (lower-case l) -> silent (exact string match)", [
+  makePatient("r-n7c"), makeObs("r-n7c", VITD_LAB, 120, { unit: "ng/ml", issued: isoDaysAgo(30) }),
+  draft("r-n7c", VITAMIN_D, { doseValue: 1000, doseUnit: "[IU]" }),
+], { "RA31b Fires": false });
+
+// N8 dengue IgM and the F1 window
+test("N8 RA2: dengue IgM POS 5 days ago, fever today, ibuprofen -> fires", [
+  makePatient("r-n8", { birthDate: "1990-01-01" }), dxToday("r-n8", FEVER_DX),
+  makeObs("r-n8", DENGUE_IGM, 1, { issued: isoDaysAgo(5), interpretation: "POS" }), draft("r-n8", IBUPROFEN, { doseValue: 400 }),
+], { "Dengue Today": true, "RA2 Fires": true });
+test("N8b RA2: dengue dx 5 days ago marked refuted (verificationStatus) -> silent", [
+  makePatient("r-n8b", { birthDate: "1990-01-01" }),
+  (() => { const c = makeCondition("r-n8b", DENGUE_DX, { recordedDate: isoDaysAgo(5) });
+    c.verificationStatus = { coding: [{ system: "http://terminology.hl7.org/CodeSystem/condition-ver-status", code: "refuted" }] }; return c; })(),
+  draft("r-n8b", IBUPROFEN, { doseValue: 400 }),
+], { "RA2 Fires": false });
+test("INFO RA2: dengue dx 11 days ago -> silent; A1/A3 unchanged", [
+  makePatient("r-n8c", { birthDate: "1990-01-01" }), makeCondition("r-n8c", DENGUE_DX, { recordedDate: isoDaysAgo(11) }),
+  draft("r-n8c", IBUPROFEN, { doseValue: 400 }),
+], { "RA2 Fires": false, "Dengue Today": false });
+
+// N9 fallback union: both the even-ddi list and the Lemma fallback list feed 1b
+test("N9 R1b Pregnancy: even-ddi list drug (stub) with pregnancy dx -> fires", [
+  F("r-n9"), makeCondition("r-n9", PREGNANT_DX), draft("r-n9", PREG_STUB),
+], { "R1b Pregnancy": true });
+test("N9b R1b Pregnancy: fallback drug (primaquine) with pregnancy dx -> fires", [
+  F("r-n9b"), makeCondition("r-n9b", PREGNANT_DX), draft("r-n9b", PRIMAQUINE, { doseValue: 15 }),
+], { "R1b Pregnancy": true });
+test("N9c R1b Child: even-ddi under-18 drug (stub) at 10 -> fires; loperamide at 10 -> fires", [
+  makePatient("r-n9c", { birthDate: "2016-06-01" }), draft("r-n9c", U18_STUB), draft("r-n9c", LOPERAMIDE, { doseValue: 2 }),
+], { "R1b Child": true });
+test("N9d R1b Pregnancy: fallback drug, not pregnant (LMP 12 d) -> silent", [
+  F("r-n9d"), makeLMP("r-n9d", 12), draft("r-n9d", PRIMAQUINE, { doseValue: 15 }),
+], { "R1b Pregnancy": false });
+
+// v0.4.2 additions
+test("N1 Freq: period 1 d vs frequency-only same drug -> same regimen (no change)",
+  rc9("r-n1d", { frequency: 2 }, { frequency: 2, period: 1, periodUnit: "d" }), { "RC9 Suppressed": false });
+test("N3 latest hCG only: positive 60 d ago, then positive 2 d ago -> pregnant", [
+  F("r-n3c"), makeObs("r-n3c", HCG_URINE, 1, { issued: isoDaysAgo(60), interpretation: "POS" }), makeObs("r-n3c", HCG_URINE, 1, { issued: isoDaysAgo(2), interpretation: "POS" }),
+], { "Possible Pregnancy": true });
+test("N3 hCG positive 20 d ago, LMP 40 d ago (older than the test) -> pregnant", [
+  F("r-n3d"), makeObs("r-n3d", HCG_URINE, 1, { issued: isoDaysAgo(20), interpretation: "POS" }), makeLMP("r-n3d", 40),
+], { "Possible Pregnancy": true });
+test("N3 hCG positive 100 d ago -> out of the window, not pregnant", [
+  F("r-n3e"), makeObs("r-n3e", HCG_URINE, 1, { issued: isoDaysAgo(100), interpretation: "POS" }),
+], { "Possible Pregnancy": false });
+test("G3 hCG positive, girl aged 9 -> arm off", [
+  F("r-g3a", { birthDate: birthDaysAgo(9 * 365 + 100) }), makeObs("r-g3a", HCG_URINE, 1, { issued: isoDaysAgo(5), interpretation: "POS" }),
+], { "Possible Pregnancy": false });
+test("G3 hCG positive, girl aged 12 -> Possible Pregnancy", [
+  F("r-g3b", { birthDate: birthDaysAgo(12 * 365 + 100) }), makeObs("r-g3b", HCG_URINE, 1, { issued: isoDaysAgo(5), interpretation: "POS" }),
+], { "Possible Pregnancy": true });
+test("N5 hCG 3 m[IU]/mL, no interpretation -> negative, covers RA37", [
+  F("r-n5c"), draft("r-n5c", ISOTRETINOIN, { doseValue: 20 }),
+  qty(makeObs("r-n5c", HCG_SERUM, 3, { issued: isoDaysAgo(2) }), { value: 3, unit: "m[IU]/mL", code: "m[IU]/mL" }),
+], { "Pregnancy Test Result 7d": true, "RA37 Fires": false });
+test("N5 hCG 3 [IU]/L, no interpretation -> negative (equivalent unit)", [
+  F("r-n5d"), draft("r-n5d", ISOTRETINOIN, { doseValue: 20 }),
+  qty(makeObs("r-n5d", HCG_SERUM, 3, { issued: isoDaysAgo(2) }), { value: 3, unit: "[IU]/L", code: "[IU]/L" }),
+], { "Pregnancy Test Result 7d": true, "RA37 Fires": false });
+test("N5 hCG 3 with no unit, no interpretation -> not negative; RA37 fires", [
+  F("r-n5e"), draft("r-n5e", ISOTRETINOIN, { doseValue: 20 }), makeObs("r-n5e", HCG_SERUM, 3, { issued: isoDaysAgo(2) }),
+], { "Pregnancy Test Result 7d": false, "RA37 Fires": true });
+test("N5 hCG 3 [IU]/mL (other unit) with interpretation NEG -> negative", [
+  F("r-n5f"), draft("r-n5f", ISOTRETINOIN, { doseValue: 20 }),
+  qty(makeObs("r-n5f", HCG_SERUM, 3, { issued: isoDaysAgo(2), interpretation: "NEG" }), { value: 3, unit: "[IU]/mL", code: "[IU]/mL" }),
+], { "Pregnancy Test Result 7d": true });
+test("N5 hCG 800 m[IU]/mL, no interpretation -> positive, Possible Pregnancy", [
+  F("r-n5g"), qty(makeObs("r-n5g", HCG_SERUM, 800, { issued: isoDaysAgo(2) }), { value: 800, unit: "m[IU]/mL", code: "m[IU]/mL" }),
+], { "Possible Pregnancy": true });
+
+// G1: refuted and entered-in-error conditions are ignored everywhere
+function withVer(c, code) { c.verificationStatus = { coding: [{ system: "http://terminology.hl7.org/CodeSystem/condition-ver-status", code }] }; return c; }
+test("G1 Diagnosed Today: refuted viral URTI diagnosis today -> R1j Viral Diagnosis Today false", [
+  makePatient("r-g1a", { birthDate: "1990-01-01" }), withVer(dxToday("r-g1a", FEVER_DX), "refuted"),
+], { "R1j Viral Diagnosis Today": false });
+test("G1 Diagnosed Today: entered-in-error fever dx today -> ignored", [
+  makePatient("r-g1b", { birthDate: "1990-01-01" }), withVer(dxToday("r-g1b", FEVER_DX), "entered-in-error"),
+], { "R1j Viral Diagnosis Today": false });
+test("G1 confirmed dx still counts", [
+  makePatient("r-g1c", { birthDate: "1990-01-01" }), withVer(dxToday("r-g1c", FEVER_DX), "confirmed"),
+], { "R1j Viral Diagnosis Today": true });
+test("G1 Dengue Dx Last 10d: entered-in-error dengue dx 3 days ago -> false", [
+  makePatient("r-g1d", { birthDate: "1990-01-01" }),
+  withVer(makeCondition("r-g1d", DENGUE_DX, { recordedDate: isoDaysAgo(3) }), "entered-in-error"),
+], { "Dengue Dx Last 10d": false });
+test("G1 Active: refuted pregnancy dx -> not Possible Pregnancy", [
+  F("r-g1e"), withVer(makeCondition("r-g1e", PREGNANT_DX), "refuted"),
+], { "Possible Pregnancy": false });
+test("G1 Active: refuted hypertension dx -> no Has Hypertension Dx", [
+  makePatient("r-g1f", { birthDate: "1960-01-01" }), withVer(makeCondition("r-g1f", HTN_DX), "refuted"),
+], { "Has Hypertension Dx": false });
 
 runAll().catch((e) => { console.error(e); process.exit(1); });

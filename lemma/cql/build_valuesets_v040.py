@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the v0.4.0 FHIR R4 ValueSets (acute-care batch) into valuesets/.
+"""Build the v0.4.0 (re-run at 0.4.2) FHIR R4 ValueSets (acute-care batch) into valuesets/.
 
 Run from lemma/cql:  python3 build_valuesets_v040.py
 Writes new files only; it does not touch the v0.3.0 exports.
@@ -19,7 +19,7 @@ SYS = {
     "LOINC": "http://loinc.org",
     "ICD10CM": "http://hl7.org/fhir/sid/icd-10-cm",
 }
-VERSION = "0.4.0"
+VERSION = "0.4.2"
 
 def write(slug, title, system, concepts, desc, kind):
     vs = {
@@ -32,7 +32,7 @@ def write(slug, title, system, concepts, desc, kind):
         "experimental": True,
         "date": "2026-12-18",
         "publisher": "Even Healthcare",
-        "description": "Lemma v0.4.0 %s value set. %s" % (kind, desc),
+        "description": "Lemma v0.4.2 %s value set. %s" % (kind, desc),
         "compose": {"include": [{"system": SYS[system],
                                  "concept": [{"code": c, "display": d} for c, d in concepts]}]},
     }
@@ -135,7 +135,7 @@ LAB = {
  "tsh": ("TSH", [("3016-3", "Thyrotropin [Units/volume] in Serum or Plasma"), ("11580-8", "Thyrotropin [Units/volume] in Serum or Plasma by Detection limit <= 0.005 mIU/L"), ("110665-7", "Thyrotropin [Measurement] in Serum or Plasma")], "LOINC 110665-7 from kg.concepts; 3016-3 and 11580-8 INFERRED. Units mIU/L."),
  "vitamin-d-25oh": ("25-Hydroxyvitamin D", [("62292-8", "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma"), ("1989-3", "25-Hydroxyvitamin D3 [Mass/volume] in Serum or Plasma")], "LOINC 62292-8 from kg.concepts; 1989-3 INFERRED. v0.4.1: 14635-7 (a moles/volume code) is removed. The rules read the Observation unit: ng/mL as is, nmol/L divided by 2.496, any other unit fails closed."),
  "pregnancy-test": ("Pregnancy Test", [("2106-3", "Choriogonadotropin [Presence] in Urine"), ("110663-2", "Choriogonadotropin.beta subunit [Measurement] in Serum or Plasma"),
-     ("19080-1", "Choriogonadotropin [Presence] in Serum or Plasma"), ("21198-7", "Choriogonadotropin (pregnancy test) [Units/volume] in Serum or Plasma"), ("2118-8", "Choriogonadotropin [Units/volume] in Serum or Plasma")], "LOINC 2106-3 and 110663-2 from kg.concepts; others INFERRED. Also used for ServiceRequest codes."),
+     ("19080-1", "Choriogonadotropin [Units/volume] in Serum or Plasma"), ("21198-7", "Choriogonadotropin (pregnancy test) [Units/volume] in Serum or Plasma"), ("2118-8", "Choriogonadotropin [Presence] in Serum or Plasma")], "LOINC 2106-3 and 110663-2 from kg.concepts; others INFERRED. Also used for ServiceRequest codes."),
  "urine-culture": ("Urine Culture", [("630-4", "Bacteria identified in Urine by Culture")], "LOINC 630-4 INFERRED. Also used for ServiceRequest codes."),
 }
 for slug, (title, concepts, desc) in LAB.items():

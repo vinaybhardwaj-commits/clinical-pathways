@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/platelets",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "Platelets",
   "title": "Platelets",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. LOINC 26515-7 from kg.concepts; 777-3 INFERRED. Unit: 10*3/uL (thousands per microlitre) or per cu.mm; the rule compares against 50000 per cu.mm and the adapter must send per cu.mm.",
+  "description": "Lemma v0.4.2 lab value set. LOINC 26515-7 from kg.concepts; 777-3 INFERRED. Unit: 10*3/uL (thousands per microlitre) or per cu.mm; the rule compares against 50000 per cu.mm and the adapter must send per cu.mm.",
   "compose": {
     "include": [
       {

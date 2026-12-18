@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/body-temperature",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "BodyTemperature",
   "title": "Body Temperature",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 lab value set. LOINC 8310-5 from kg.concepts. Celsius or Fahrenheit: the rules treat a value above 45 as Fahrenheit.",
+  "description": "Lemma v0.4.2 lab value set. LOINC 8310-5 from kg.concepts. Celsius or Fahrenheit: the rules treat a value above 45 as Fahrenheit.",
   "compose": {
     "include": [
       {

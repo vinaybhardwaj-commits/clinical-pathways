@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/retinoid-oral",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "RetinoidOral",
   "title": "Oral Retinoids",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 medicine value set. Isotretinoin and acitretin (A37). RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
+  "description": "Lemma v0.4.2 medicine value set. Isotretinoin and acitretin (A37). RxNorm ingredient codes read from kg.concepts on 18 Dec 2026.",
   "compose": {
     "include": [
       {

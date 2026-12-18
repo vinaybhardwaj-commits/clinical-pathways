@@ -1,4 +1,4 @@
-library LemmaRules version '0.4.1'   // 19 Dec 2026: v0.4.0 refute fixes D1-D6, F1-F5, daily-equivalent Freq; v0.4.0 (18 Dec 2026) was v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
+library LemmaRules version '0.4.2'   // 19 Dec 2026: v0.4.1 refute fixes N1, N3, N5, G1-G3 (frequency per day default, latest hCG only, hCG unit gating, refuted conditions ignored, 10*9/L platelets); v0.4.1 was the v0.4.0 refute fixes D1-D6, F1-F5, daily-equivalent Freq; v0.4.0 (18 Dec 2026) was v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
 
 using FHIR version '4.0.1'
 
@@ -237,16 +237,20 @@ define "Is Teleconsult": "ConsultType" = 'teleconsult'
 define "Is GP Consult": "ConsultSpecialty" = 'GP'
 
 // ---------- Diagnoses (G5: full record) ----------
+// v0.4.2 (refute G1): every condition read goes through "Not Refuted": verificationStatus refuted or entered-in-error is ignored.
+define function "Not Refuted"(conds List<Condition>):
+  conds C where not exists (C.verificationStatus.coding V where FHIRHelpers.ToString(V.code) in {'refuted', 'entered-in-error'})
+
 define function "Active"(conds List<Condition>):
   conds C where FHIRHelpers.ToConcept(C.clinicalStatus) ~ "Active"
 
-define "Has Hypertension Dx": exists "Active"([Condition: "Hypertension"])
-define "Has Diabetes Dx": exists "Active"([Condition: "Diabetes"])
-define "Has Type 2 Diabetes": exists "Active"([Condition: "Type 2 Diabetes"])
-define "Has Known CVD": exists "Active"([Condition: "Known CVD"])
-define "Has Liver Disease": exists "Active"([Condition: "Liver Disease"])
-define "Has QT Risk Condition": exists "Active"([Condition: "QT Risk Conditions"])
-define "Has Family History Early CVD": exists "Active"([Condition: "Family History Early CVD"])
+define "Has Hypertension Dx": exists "Active"(("Not Refuted"([Condition: "Hypertension"])))
+define "Has Diabetes Dx": exists "Active"(("Not Refuted"([Condition: "Diabetes"])))
+define "Has Type 2 Diabetes": exists "Active"(("Not Refuted"([Condition: "Type 2 Diabetes"])))
+define "Has Known CVD": exists "Active"(("Not Refuted"([Condition: "Known CVD"])))
+define "Has Liver Disease": exists "Active"(("Not Refuted"([Condition: "Liver Disease"])))
+define "Has QT Risk Condition": exists "Active"(("Not Refuted"([Condition: "QT Risk Conditions"])))
+define "Has Family History Early CVD": exists "Active"(("Not Refuted"([Condition: "Family History Early CVD"])))
 
 // ---------- Medicines ----------
 define function "Current"(meds List<MedicationRequest>):
@@ -284,16 +288,21 @@ define function "Previous Rx"(meds List<MedicationRequest>, M MedicationRequest)
 // ("1-0-1", "BD", "TDS") to timing.repeat frequency per 1 day.
 // v0.4.1: "Freq" is daily-equivalent: frequency divided by the period in days (h, d, wk, mo), so daily and
 // weekly dosing of the same drug differ. A missing frequency or an unknown period unit gives null (not evidence of a change).
+define function "Period Unit Days"(M MedicationRequest):
+  case FHIRHelpers.ToString(First(M.dosageInstruction).timing.repeat.periodUnit)
+    when 'h'  then (1.0 / 24.0)
+    when 'd'  then 1.0
+    when 'wk' then 7.0
+    when 'mo' then 30.0
+    else null as Decimal
+  end
+
+// v0.4.2 (refute N1): a missing period and a missing periodUnit mean "per day" (frequency-only is per day). A period without a unit is read as days.
+// Only a unit that is present but unknown gives null.
 define function "Freq"(M MedicationRequest):
-  ( ToDecimal(FHIRHelpers.ToInteger(First(M.dosageInstruction).timing.repeat.frequency))
-    / ( Coalesce(FHIRHelpers.ToDecimal(First(M.dosageInstruction).timing.repeat.period), 1.0)
-        * (case FHIRHelpers.ToString(First(M.dosageInstruction).timing.repeat.periodUnit)
-             when 'h'  then (1.0 / 24.0)
-             when 'd'  then 1.0
-             when 'wk' then 7.0
-             when 'mo' then 30.0
-             else null as Decimal
-           end) ) )
+  ToDecimal(FHIRHelpers.ToInteger(First(M.dosageInstruction).timing.repeat.frequency))
+  / ( Coalesce(FHIRHelpers.ToDecimal(First(M.dosageInstruction).timing.repeat.period), 1.0)
+      * (if First(M.dosageInstruction).timing.repeat.periodUnit is null then 1.0 else "Period Unit Days"(M)) )
 
 // D4: an unknown dose or frequency on either side is not evidence of a change.
 define function "Sig Differs"(A MedicationRequest, B MedicationRequest):
@@ -384,13 +393,14 @@ define "Has Known Diabetes":
   "Has Diabetes Dx" or exists "Current"([MedicationRequest: "Diabetes Medicines"])
 
 define "Has CKD":
-  exists "Active"([Condition: "CKD"])
+  exists "Active"(("Not Refuted"([Condition: "CKD"])))
   or exists (("Since"([Observation: "eGFR"], 12 months)) O where "Num"(O) < 60)
 
-// v0.4.1 (refute D1, D2): a positive hCG in the last 90 days counts; only the most recent period date counts ("LMP Days").
+// v0.4.2 (refute N3, G3): the hCG arm uses only the LATEST final hCG in 90 days, only if positive, only for females 10 to 55,
+// and is off when the latest period date is more recent than that test ("LMP Days" less than the age of the test in days).
 define "Possible Pregnancy":
-  exists "Active"([Condition: "Pregnancy"])
-  or ("Is Female" and "Positive Pregnancy Test 90d")
+  exists "Active"(("Not Refuted"([Condition: "Pregnancy"])))
+  or "Positive hCG Arm"
   or ("Is Female" and "Age" between 15 and 49 and Coalesce("LMP Days" between 36 and 90, false))
 
 define "Planned Pregnancy Stated":
@@ -662,7 +672,7 @@ define "Latest HbA1c 90d": "Latest Within"([Observation: "HbA1c"], 90 days)
 
 define "Unchanged Reason Recorded":
   exists ([Observation: "Treatment Unchanged Reasons"] R where R.issued during "ConsultPeriod")
-  or exists "Active"([Condition: "Treatment Unchanged Reasons"])   // e.g. frailty, relaxed target
+  or exists "Active"(("Not Refuted"([Condition: "Treatment Unchanged Reasons"])))   // e.g. frailty, relaxed target
 
 define "R3c Fires":
   "Num"("Latest HbA1c 90d") >= 8
@@ -721,7 +731,7 @@ define "Latest BP Panel":
 // V ruling 17 Dec: diabetes screening follows ICMR (ICMR:439:1:node:m12): overweight adults with a risk factor.
 define "ICMR Screening Eligible":
   "Num"("Latest"([Observation: "BMI"])) >= 23
-  and (exists "Active"([Condition: "FH Diabetes"])
+  and (exists "Active"(("Not Refuted"([Condition: "FH Diabetes"])))
        or "Has Known CVD"
        or "Has Known Hypertension"
        or "Systolic"("Latest BP Panel") >= 140      // v0.3.1 F6: BP is stored as panel components
@@ -729,8 +739,8 @@ define "ICMR Screening Eligible":
        or "Num"("Latest TG") > 250
        or ("Sex" = 'male' and "Num"("Latest"([Observation: "HDL"])) < 40)
        or ("Sex" = 'female' and "Num"("Latest"([Observation: "HDL"])) < 50)
-       or exists "Active"([Condition: "PCOS"])
-       or exists "Active"([Condition: "Physically Inactive"]))
+       or exists "Active"(("Not Refuted"([Condition: "PCOS"])))
+       or exists "Active"(("Not Refuted"([Condition: "Physically Inactive"]))))
 
 define "R3g HbA1c Due":
   Coalesce("ICMR Screening Eligible", false)
@@ -796,7 +806,7 @@ define "R1i Fires":
   and ("Age" >= 60
        or exists ("Scheduled In Draft" M where "Duration Days"(M) > MaxDays("Med"(M)))
        or "R1i Repeat Pattern"
-       or exists ("Scheduled In Draft" M where not IndicationOK("Med"(M), "Active"([Condition]))))
+       or exists ("Scheduled In Draft" M where not IndicationOK("Med"(M), "Active"(("Not Refuted"([Condition]))))))
 
 // Covered: the drug leaves the draft, the duration is cut, or a matching diagnosis is added.
 
@@ -806,8 +816,8 @@ define function "Diagnosed Today"(conds List<Condition>):
   conds C where C.recordedDate during "ConsultPeriod"
 
 define "R1j Viral Diagnosis Today":
-  exists "Diagnosed Today"([Condition: "Viral URTI"])
-  or exists "Diagnosed Today"([Condition: "Undifferentiated Fever"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Viral URTI"])))
+  or exists "Diagnosed Today"(("Not Refuted"([Condition: "Undifferentiated Fever"])))
 
 define "R1j Antibiotic Not SOS":
   ("Draft"([MedicationRequest: "Systemic Antibiotics"])) M
@@ -825,7 +835,7 @@ define "R1j Sore Throat Exempt":
 // Exempt when a bacterial feature is recorded (Pulse supplies the code, as for the sore-throat scores). A feature said aloud and not
 // recorded reaches the rule through the spoken check.
 // Spoken question: Did the doctor say the symptoms have lasted more than 10 days, got worse after improving, or include severe one-sided face or tooth pain? (Yes covers the nudge; any one item counts.)
-define "R1j Sinusitis Diagnosis Today": exists "Diagnosed Today"([Condition: "Acute Sinusitis"])
+define "R1j Sinusitis Diagnosis Today": exists "Diagnosed Today"(("Not Refuted"([Condition: "Acute Sinusitis"])))
 define "R1j Sinusitis Exempt":
   exists ([Observation: "Sinusitis Bacterial Features"] O where O.issued during "ConsultPeriod")
 
@@ -833,7 +843,7 @@ define "R1j Sinusitis Exempt":
 // non-bloody diarrhoea), [14] (empirical antibiotics only with fever or blood), [24] (antibiotics reserved for specific scenarios).
 // Exempt when a temperature of 38.0 C or more is recorded today. Blood or mucus in the stool and six or more stools a day are spoken only.
 // Spoken question: Did the patient report fever, blood or mucus in the stool, or six or more stools a day? (Yes covers the nudge; any one item counts.)
-define "R1j Diarrhoea Diagnosis Today": exists "Diagnosed Today"([Condition: "Acute Diarrhoea"])
+define "R1j Diarrhoea Diagnosis Today": exists "Diagnosed Today"(("Not Refuted"([Condition: "Acute Diarrhoea"])))
 define "R1j Diarrhoea Exempt": "Fever Recorded Today"
 
 define "R1j Viral Arm":      "R1j Viral Diagnosis Today" and not "R1j Sore Throat Exempt"
@@ -842,7 +852,7 @@ define "R1j Diarrhoea Arm":  "R1j Diarrhoea Diagnosis Today" and not "R1j Diarrh
 
 define "R1j Fires":
   exists "R1j Antibiotic Not SOS"
-  and not exists "Diagnosed Today"([Condition: "Bacterial Focus"])
+  and not exists "Diagnosed Today"(("Not Refuted"([Condition: "Bacterial Focus"])))
   and ("R1j Viral Arm" or "R1j Sinusitis Arm" or "R1j Diarrhoea Arm")
 
 // Covered: antibiotic removed, made SOS with conditions, or a bacterial diagnosis added.
@@ -921,7 +931,7 @@ define function "Ever On"(meds List<MedicationRequest>):
 // Generalises 3c's "Unchanged Reason Recorded".
 // Source: EVEN:1551:image_lines[14] (very complex/poor health: avoid reliance on A1C).
 define "Futility Or Relaxed Goals":
-  exists "Active"([Condition: "Palliative Or Frailty"])
+  exists "Active"(("Not Refuted"([Condition: "Palliative Or Frailty"])))
   or exists ([Encounter] E where exists (E.serviceType T where FHIRHelpers.ToConcept(T) in "Palliative Or Frailty")
                             and E.period starts after ("Consult Start" - 12 months))
   or "Unchanged Reason Recorded"
@@ -942,13 +952,13 @@ define function "Allergy Or Intolerance To"(meds List<MedicationRequest>):
 // ACEi: angioedema, ACEi cough, hyperkalaemia. Source: EVEN:1552:protocol_lines[57] (ACEIs have side effects of dry cough).
 define "ACEi Intolerance":
   "Allergy Or Intolerance To"([MedicationRequest: "ACE Inhibitors"])
-  or exists "Active"([Condition: "Angioedema"])
-  or exists "Active"([Condition: "ACE Inhibitor Cough"])
-  or exists "Active"([Condition: "Hyperkalaemia"])
+  or exists "Active"(("Not Refuted"([Condition: "Angioedema"])))
+  or exists "Active"(("Not Refuted"([Condition: "ACE Inhibitor Cough"])))
+  or exists "Active"(("Not Refuted"([Condition: "Hyperkalaemia"])))
 
 define "ARB Intolerance":
   "Allergy Or Intolerance To"([MedicationRequest: "ARBs"])
-  or exists "Active"([Condition: "Hyperkalaemia"])
+  or exists "Active"(("Not Refuted"([Condition: "Hyperkalaemia"])))
 
 define "RAS Blocker Contraindicated":
   ("ACEi Intolerance" and "ARB Intolerance")
@@ -974,7 +984,7 @@ define "Statin Intolerance Or Contraindication":
 
 // Anticoagulation: active major bleeding or GI bleeding in the last 12 months.
 define "Anticoagulation Bleed Risk Active":
-  exists "Active"([Condition: "GI Bleeding"])
+  exists "Active"(("Not Refuted"([Condition: "GI Bleeding"])))
   or exists ([Observation: "FOBT Or FIT"] O
        where O.status in {'final', 'amended', 'corrected'}
          and O.issued after ("Consult Start" - 12 months)
@@ -982,7 +992,7 @@ define "Anticoagulation Bleed Risk Active":
             or FHIRHelpers.ToConcept(I) ~ "High" or FHIRHelpers.ToConcept(I) ~ "Critical High"))
 
 // Metformin: dialysis or end-stage kidney disease.
-define "On Dialysis Or ESKD": exists "Active"([Condition: "Dialysis Or ESKD"])
+define "On Dialysis Or ESKD": exists "Active"(("Not Refuted"([Condition: "Dialysis Or ESKD"])))
 
 // ---------- Improving trajectory (shadow-tunable) ----------
 define "Latest HbA1c Any": "Latest"([Observation: "HbA1c"])
@@ -1051,17 +1061,17 @@ define "Latest eGFR Any": "Latest"([Observation: "eGFR"])
 define "Latest eGFR 12m": "Latest Within"([Observation: "eGFR"], 12 months)
 define "Latest Potassium": "Latest"([Observation: "Potassium"])
 define "Latest UACR 12m": "Latest Within"([Observation: "UACR"], 12 months)
-define "Has Atrial Fibrillation": exists "Active"([Condition: "Atrial Fibrillation"])
-define "Has Heart Failure": exists "Active"([Condition: "Heart Failure"])
+define "Has Atrial Fibrillation": exists "Active"(("Not Refuted"([Condition: "Atrial Fibrillation"])))
+define "Has Heart Failure": exists "Active"(("Not Refuted"([Condition: "Heart Failure"])))
 define "Has HFrEF":
-  exists "Active"([Condition: "HFrEF"])
+  exists "Active"(("Not Refuted"([Condition: "HFrEF"])))
   or ("Has Heart Failure" and exists ([Observation: "LVEF"] O where "Num"(O) <= 40))
-define "Has Prior MI": exists "Active"([Condition: "Prior MI"])
+define "Has Prior MI": exists "Active"(("Not Refuted"([Condition: "Prior MI"])))
 
 // Refute D10: CHA2DS2-VASc counts prior stroke/TIA and vascular disease ever, not only active entries.
-define "Has Stroke Or TIA": exists [Condition: "Stroke Or TIA"]
+define "Has Stroke Or TIA": exists ("Not Refuted"([Condition: "Stroke Or TIA"]))
 define "Has Vascular Disease Not Stroke":
-  exists ([Condition: "Known CVD"] C where not (FHIRHelpers.ToConcept(C.code) in "Stroke Or TIA"))
+  exists (("Not Refuted"([Condition: "Known CVD"])) C where not (FHIRHelpers.ToConcept(C.code) in "Stroke Or TIA"))
 
 define "CHA2DS2-VASc Recorded": "Latest"([Observation: "CHA2DS2-VASc Score"])
 
@@ -1401,15 +1411,15 @@ define "RC14 Covered By Record":
 // V ruling 18 Dec 2026 (v0.4.0, ruling 7): the dyspepsia age cut-off is 55 (EVEN:1560:protocol_lines[12] "Age> 55/60"); it was 50.
 // Age at onset cannot be read from the record, so the rule uses current age > 55.
 define "RC15 Red Flag":
-  exists ([Condition: "Weight Loss"] C where C.recordedDate after ("Consult Start" - 6 months))
+  exists (("Not Refuted"([Condition: "Weight Loss"])) C where C.recordedDate after ("Consult Start" - 6 months))
   or exists ([Observation: "FOBT Or FIT"] O
        where O.issued after ("Consult Start" - 6 months)
          and exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Abnormal"
                                             or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"))
-  or ("Age" > 55 and exists "Diagnosed Today"([Condition: "Dyspepsia"]))
+  or ("Age" > 55 and exists "Diagnosed Today"(("Not Refuted"([Condition: "Dyspepsia"]))))
 
 define "RC15 Fires":
-  exists "Diagnosed Today"([Condition: "Dyspepsia"]) and "RC15 Red Flag"
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Dyspepsia"]))) and "RC15 Red Flag"
 
 // Prior endoscopy is not in the FHIR data model of v0.2.0; a recent endoscopy is handled by snooze.
 define "RC15 Suppressed": "Futility Or Relaxed Goals"
@@ -1426,7 +1436,7 @@ define "RC15 Covered By Record":
 // UACR >= 1000 mg/g is used as the record proxy for >= 1 g/day. Extends 5f.
 define "RC16 Fires":
   ("Num"("Latest Within"([Observation: "Urine ACR Quantitative"], 12 months)) >= 1000
-   or exists ([Condition: "Haematuria"] C where C.recordedDate after ("Consult Start" - 6 months)))
+   or exists (("Not Refuted"([Condition: "Haematuria"])) C where C.recordedDate after ("Consult Start" - 6 months)))
   and "Has CKD"
   and not "Seen By Nephrology 12m"   // v0.3.1 F3
 
@@ -1470,7 +1480,7 @@ define "Admission Or Emergency Ordered Today":
   "Ordered Today"([ServiceRequest: "Inpatient Admission"]) or "Ordered Today"([ServiceRequest: "Emergency Referral"])
 
 // v0.4.1 (refute D5): platelets are scaled by UCUM unit, never by the size of the number. Any other unit gives null (fail closed).
-// The adapter must send a valid UCUM unit: 10*3/uL, 10*5/uL (lakh), /uL, /mm3 or 10*3/mm3.
+// The adapter must send a valid UCUM unit: 10*3/uL, 10*9/L, 10*5/uL (lakh), /uL, /mm3 or 10*3/mm3.
 define function "Obs Unit"(O Observation):
   FHIRHelpers.ToQuantity(O.value as FHIR.Quantity).unit
 
@@ -1478,6 +1488,7 @@ define function "Platelets Per Cumm"(O Observation):
   case "Obs Unit"(O)
     when '10*3/uL'  then "Num"(O) * 1000
     when '10*3/mm3' then "Num"(O) * 1000
+    when '10*9/L'   then "Num"(O) * 1000
     when '10*5/uL'  then "Num"(O) * 100000
     when '/uL'      then "Num"(O)
     when '/mm3'     then "Num"(O)
@@ -1507,12 +1518,12 @@ define "Dengue Positive Test 14d":
 // v0.4.1 (F1, ruled): for A2 only, a dengue diagnosis recorded today or in the last 10 days also counts (a follow-up visit where it is not re-entered).
 // A1 and A3 keep "Dengue Today" (diagnosis today, or a positive test in 14 days).
 define "Dengue Dx Last 10d":
-  exists ([Condition: "Dengue"] C where C.recordedDate is not null
+  exists (("Not Refuted"([Condition: "Dengue"])) C where C.recordedDate is not null
                                    and FHIRHelpers.ToDateTime(C.recordedDate)
                                        after ("Consult Start" - 10 days))
 
 define "Dengue Today":
-  exists "Diagnosed Today"([Condition: "Dengue"]) or "Dengue Positive Test 14d"
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Dengue"]))) or "Dengue Positive Test 14d"
 
 define "Dengue For A2": "Dengue Today" or "Dengue Dx Last 10d"
 
@@ -1567,7 +1578,7 @@ define "RA3 High Haematocrit":
 define "RA3 High Liver Enzymes":
   exists (("Since"([Observation: "AST Or ALT"], 2 days)) O where "Num"(O) > 500)
 
-define "RA3 Active Bleeding": exists "Diagnosed Today"([Condition: "Active Bleeding"])
+define "RA3 Active Bleeding": exists "Diagnosed Today"(("Not Refuted"([Condition: "Active Bleeding"])))
 
 define "RA3 Special Category":
   ("Age" > 60 and ("Has Known Diabetes" or "Has Known Hypertension" or "Has CKD" or "Has Known CVD"))
@@ -1595,8 +1606,8 @@ define "RA4 Neonate": "Age In Days" <= 28
 define "RA4 Young Infant": "Age In Days" between 29 and 90
 
 define "RA4 Fever Today":
-  exists "Diagnosed Today"([Condition: "Fever Dx"])
-  or exists "Diagnosed Today"([Condition: "Undifferentiated Fever"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Fever Dx"])))
+  or exists "Diagnosed Today"(("Not Refuted"([Condition: "Undifferentiated Fever"])))
   or "Fever Recorded Today"
 
 define "RA4 Fires": ("RA4 Neonate" or "RA4 Young Infant") and "RA4 Fever Today"
@@ -1630,7 +1641,7 @@ define "RA8 CRB65 Points":
   + (if "High Resp Rate Today" then 1 else 0)
 
 define "RA8 Fires":
-  exists "Diagnosed Today"([Condition: "Pneumonia Or LRTI"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Pneumonia Or LRTI"])))
   and ("RA8 CRB65 Points" >= 1 or "Low SpO2 Today")
 
 define "RA8 Suppressed": "Futility Or Relaxed Goals"
@@ -1647,7 +1658,7 @@ define "RA8 Covered By Record":
 //          EVEN:1576:protocol_lines[26]-[30] (myelopathy: leg weakness, gait, bladder or bowel, upper motor neuron signs); ACR:429:v4:proc:2 (MRI lumbar spine, rating 9).
 // Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker).
 define "RA9 Fires":
-  "Age" >= 16 and exists "Diagnosed Today"([Condition: "Spine Pain"])
+  "Age" >= 16 and exists "Diagnosed Today"(("Not Refuted"([Condition: "Spine Pain"])))
 
 define "RA9 Suppressed": "Futility Or Relaxed Goals"
 
@@ -1661,7 +1672,7 @@ define "RA9 Covered By Record":
 // Sources: EVEN:1584:protocol_lines[8] (wash 15 minutes), [11] (tetanus), [16] (do not suture a bite at once), [18] (rabies prophylaxis).
 // Rabies is the single spoken item; tetanus and washing are secondary (REFUTE.md A16). The draft holds a vaccine only if Pulse prescribes it:
 // the vaccine codes are for pharmacy to add to "Rabies Prophylaxis".
-define "RA16 Fires": exists "Diagnosed Today"([Condition: "Animal Bite Or Rabies Exposure"])
+define "RA16 Fires": exists "Diagnosed Today"(("Not Refuted"([Condition: "Animal Bite Or Rabies Exposure"])))
 
 define "RA16 Suppressed": false   // fatal if missed: no outcome-neutral exception
 
@@ -1678,11 +1689,11 @@ define "RA16 Covered By Record":
 // so A17 is suppressed whenever C15 fires; it is the spoken screen for the rest.
 // Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker). C15 open suppresses A17 (ranker).
 define "Dyspepsia Dx Earlier 12m":
-  exists ([Condition: "Dyspepsia"] C
+  exists (("Not Refuted"([Condition: "Dyspepsia"])) C
     where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
 
 define "RA17 Fires":
-  exists "Diagnosed Today"([Condition: "Dyspepsia"]) and not "Dyspepsia Dx Earlier 12m"
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Dyspepsia"]))) and not "Dyspepsia Dx Earlier 12m"
 
 define "RA17 Suppressed":
   "RC15 Fires" or "Seen By Gastroenterology 12m" or "Futility Or Relaxed Goals"
@@ -1700,10 +1711,10 @@ define "RA17 Covered By Record":
 // Suppressed when a migraine diagnosis was recorded at an earlier visit in 12 months.
 // Red-flag-not-asked nudge: V ruling 2 caps these at one per consult (ranker).
 define "Migraine Dx Earlier 12m":
-  exists ([Condition: "Migraine"] C
+  exists (("Not Refuted"([Condition: "Migraine"])) C
     where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
 
-define "RA21 Fires": exists "Diagnosed Today"([Condition: "Headache"])
+define "RA21 Fires": exists "Diagnosed Today"(("Not Refuted"([Condition: "Headache"])))
 
 define "RA21 Suppressed": "Migraine Dx Earlier 12m" or "Futility Or Relaxed Goals"
 
@@ -1721,28 +1732,28 @@ define "RA21 Covered By Record":
 // Complicated (EVEN:1537:admission_criteria): pyelonephritis, age over 65, diabetes, CKD, or a urinary stone.
 // Recurrent: a UTI diagnosis at an earlier visit in the last 6 months, or two in the last 12 months.
 define "RA24 UTI Dx Earlier 6m":
-  Count([Condition: "UTI"] C
+  Count(("Not Refuted"([Condition: "UTI"])) C
     where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 6 months))
 
 define "RA24 UTI Dx Earlier 12m":
-  Count([Condition: "UTI"] C
+  Count(("Not Refuted"([Condition: "UTI"])) C
     where C.recordedDate before start of "Today" and C.recordedDate after ("Consult Start" - 12 months))
 
 define "RA24 Recurrent": "RA24 UTI Dx Earlier 6m" >= 1 or "RA24 UTI Dx Earlier 12m" >= 2
 
 define "RA24 Complicated":
-  exists "Diagnosed Today"([Condition: "Pyelonephritis"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Pyelonephritis"])))
   or "Age" > 65
   or "Has Known Diabetes"
   or "Has CKD"
-  or exists "Active"([Condition: "Urinary Stone"])
+  or exists "Active"(("Not Refuted"([Condition: "Urinary Stone"])))
 
 define "RA24 Culture Resulted 7d":
   exists ([Observation: "Urine Culture"] O
     where O.status in {'final', 'amended', 'corrected'} and O.issued after ("Consult Start" - 7 days))
 
 define "RA24 Fires":
-  exists "Diagnosed Today"([Condition: "UTI"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "UTI"])))
   and exists "R1j Antibiotic Not SOS"
   and ("Sex" = 'male' or "Possible Pregnancy" or "RA24 Complicated" or "RA24 Recurrent")
   and not "RA24 Culture Resulted 7d"
@@ -1771,7 +1782,7 @@ define "RA25 Pregnancy":
   "Possible Pregnancy" and ("LMP Days" is null or "LMP Days" <= 91)
 
 define "RA25 Fever Or Pyelonephritis":
-  Coalesce("Max Temp Today C" > 37.7, false) or exists "Diagnosed Today"([Condition: "Pyelonephritis"])
+  Coalesce("Max Temp Today C" > 37.7, false) or exists "Diagnosed Today"(("Not Refuted"([Condition: "Pyelonephritis"])))
 
 define "RA25 Fires":
   exists "Draft"([MedicationRequest: "Nitrofurantoin"])
@@ -1835,12 +1846,12 @@ define "RA31b Covered By Record": false   // the vitamin D leaves the draft, so 
 // The antibiotic arm is not built: 1j already covers J20.x, and R05 (cough) is for the viral-urti owner to add (REFUTE.md A6).
 // The corticosteroid ingredient codes carry no route, so an injection of the same drug also matches.
 define "RA6 Fires":
-  exists "Diagnosed Today"([Condition: "Acute Cough Or Bronchitis"])
+  exists "Diagnosed Today"(("Not Refuted"([Condition: "Acute Cough Or Bronchitis"])))
   and exists "Draft"([MedicationRequest: "Oral Corticosteroids"])
-  and not exists "Diagnosed Today"([Condition: "Pneumonia Or LRTI"])
+  and not exists "Diagnosed Today"(("Not Refuted"([Condition: "Pneumonia Or LRTI"])))
 
 define "RA6 Suppressed":
-  exists "Active"([Condition: "Asthma Or COPD"]) or "Futility Or Relaxed Goals"
+  exists "Active"(("Not Refuted"([Condition: "Asthma Or COPD"]))) or "Futility Or Relaxed Goals"
 
 define "RA6 Eligible": "RA6 Fires" and not "RA6 Suppressed"
 
@@ -1886,14 +1897,14 @@ define "Confirmed Raised TSH":
 
 define "RA34 Fires":
   "RA34 New Start"
-  and not exists ([Condition: "Hypothyroidism"] C where C.recordedDate before start of "Today")
+  and not exists (("Not Refuted"([Condition: "Hypothyroidism"])) C where C.recordedDate before start of "Today")
   and Coalesce("Num"("Latest TSH 12m") <= 10, false)
   and not "Confirmed Raised TSH"
 
 define "RA34 Suppressed":
   "Possible Pregnancy"
   or "Planned Pregnancy Stated"
-  or exists [Condition: "Thyroid Cancer Or Ablation"]
+  or exists ("Not Refuted"([Condition: "Thyroid Cancer Or Ablation"]))
   or "Futility Or Relaxed Goals"
 
 define "RA34 Eligible": "RA34 Fires" and not "RA34 Suppressed"
@@ -1915,18 +1926,34 @@ define function "Is Positive Pregnancy Result"(O Observation):
                                 or FHIRHelpers.ToConcept(I) ~ "Abnormal"
                                 or FHIRHelpers.ToConcept(I) ~ "Very Abnormal"
                                 or FHIRHelpers.ToConcept(I) ~ "High")
+  or "Is Positive Coded Result"(O)
+  or ("HCG Unit Known"(O) and Coalesce("Num"(O) >= 5, false))
+
+// v0.4.2 (refute G3): a positive result sent as valueCodeableConcept (code POS, positive, DET, detected) with no interpretation.
+define function "Is Positive Coded Result"(O Observation):
+  exists (((O.value as FHIR.CodeableConcept).coding) Cd
+          where Lower(FHIRHelpers.ToString(Cd.code)) in {'pos', 'positive', 'det', 'detected', '10828004', '260373001'})
+
+// v0.4.2 (refute N5): the numeric hCG cut-off of 5 applies only to m[IU]/mL or [IU]/L (the two are equal). Any other unit needs an interpretation.
+define function "HCG Unit Known"(O Observation):
+  "Obs Unit"(O) in {'m[IU]/mL', '[IU]/L'}
 
 define function "Is Negative Pregnancy Result"(O Observation):
   not "Is Positive Pregnancy Result"(O)
   and (exists (O.interpretation I where FHIRHelpers.ToConcept(I) ~ "Negative" or FHIRHelpers.ToConcept(I) ~ "Normal")
-       or Coalesce("Num"(O) < 5, false))
+       or ("HCG Unit Known"(O) and Coalesce("Num"(O) < 5, false)))
 
-define "Positive Pregnancy Test 90d":
-  exists ([Observation: "Pregnancy Test"] O
-    where O.status in {'final', 'amended', 'corrected'}
-      and O.issued after ("Consult Start" - 90 days)
-      and ("Is Positive Pregnancy Result"(O)
-           or (not "Is Negative Pregnancy Result"(O) and Coalesce("Num"(O) >= 5, false))))
+define "Latest Pregnancy Test 90d":
+  Last(([Observation: "Pregnancy Test"] O
+        where O.status in {'final', 'amended', 'corrected'}
+          and O.issued after ("Consult Start" - 90 days)) O
+       sort by FHIRHelpers.ToDateTime(issued))
+
+define "Positive hCG Arm":
+  "Is Female" and "Age" between 10 and 55
+  and "Latest Pregnancy Test 90d" is not null
+  and "Is Positive Pregnancy Result"("Latest Pregnancy Test 90d")
+  and not Coalesce("LMP Days" < (days between FHIRHelpers.ToDateTime("Latest Pregnancy Test 90d".issued) and "Consult Start"), false)
 
 define "Pregnancy Test Result 7d":
   exists ([Observation: "Pregnancy Test"] O
@@ -1938,7 +1965,7 @@ define "RA37 Fires":
   and "Is Female" and "Age" between 12 and 50
   and not "Pregnancy Test Result 7d"
 
-define "RA37 Suppressed": exists [Condition: "Sterilisation Or Hysterectomy"]
+define "RA37 Suppressed": exists ("Not Refuted"([Condition: "Sterilisation Or Hysterectomy"]))
 
 define "RA37 Eligible": "RA37 Fires" and not "RA37 Suppressed"
 

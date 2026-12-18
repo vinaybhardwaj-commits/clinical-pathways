@@ -1,6 +1,6 @@
-# Lemma rulebook in CQL (v0.4.1)
+# Lemma rulebook in CQL (v0.4.2)
 
-`LemmaRules-v0.4.1.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
+`LemmaRules-v0.4.2.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
 ## Keep the plain-language rulebook in step (standing rule, 18 Dec 2026)
 
@@ -9,9 +9,9 @@ Every change to `lemma/cql` ships with the matching edit to the Claude Docs page
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
-  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.1.cql > LemmaRules-v0.4.1.elm.json`.
-  Result on 19 Dec 2026 (v0.4.1): 0 errors, 5 warnings (identifier hiding), 387 definitions.
-- Test: `cd test-harness && npm install && node run_tests.js` (223 synthetic FHIR R4 patients, cql-execution 3.x): 223/223 pass (74 from v0.3.2, 117 for v0.4.0, 32 for the v0.4.1 fixes). `node probes_refute_v031.js` re-runs the 18 v0.3.1 refuter probes; `node probes_refute_v040.js` re-runs the 21 v0.4.0 refuter probes (21/21 pass on v0.4.1).
+  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.2.cql > LemmaRules-v0.4.2.elm.json`.
+  Result on 19 Dec 2026 (v0.4.2): 0 errors, 5 warnings (identifier hiding), 387 definitions.
+- Test: `cd test-harness && npm install && node run_tests.js` (264 synthetic FHIR R4 patients, cql-execution 3.x): 264/264 pass (74 from v0.3.2, 117 for v0.4.0, 32 for the v0.4.1 fixes, 41 for v0.4.2). `node probes_refute_v031.js` re-runs the 18 v0.3.1 refuter probes; `node probes_refute_v040.js` (21/21) and `node probes_refute_v041.js` (24/24) re-run the later refuter probes.
 - Value sets: `valuesets/*.json` (106 FHIR R4 ValueSets; v0.4.1 renamed the two fallback sets to `lemma-unsafe-pregnancy-fallback` and `lemma-avoid-under-18-fallback`; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
 
 ## v0.3.1 changes (18 Dec 2026)
@@ -30,6 +30,13 @@ Review findings F1-F7 and refuter defects D1-D13 fixed:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14.
 - Q2: after MI, the beta-blocker check applies only with reduced heart function (HFrEF).
 - Q3: an improving HbA1c no longer suppresses the SGLT2 nudge (C9).
+
+## v0.4.2 changes (19 Dec 2026): fixes after the second refute
+
+- N1: `Freq` with no period and no periodUnit is per day; null only for a unit that is present but unknown. The adapter should send frequency, period and periodUnit.
+- N3, G3: the hCG arm of `Possible Pregnancy` uses only the latest final hCG in 90 days, only if positive, only for females 10 to 55, and is off when the latest period (`LMP Days`) is more recent than that test. A positive valueCodeableConcept (POS, positive, DET, detected) counts as positive.
+- N5: the numeric hCG cut-off (5) applies only to m[IU]/mL and [IU]/L; any other unit needs an interpretation.
+- G1: every Condition read ignores verificationStatus refuted and entered-in-error (`Not Refuted`). G2: platelets accept 10*9/L (x1000). G4: pregnancy-test labels for 19080-1 and 2118-8 corrected. G5: value-set version 0.4.2.
 
 ## v0.4.1 changes (19 Dec 2026): fixes after the v0.4.0 refute
 

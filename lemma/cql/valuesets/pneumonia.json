@@ -1,14 +1,14 @@
 {
   "resourceType": "ValueSet",
   "url": "https://even.in/fhir/ValueSet/pneumonia",
-  "version": "0.4.0",
+  "version": "0.4.2",
   "name": "Pneumonia",
   "title": "Pneumonia Or Lower Respiratory Infection",
   "status": "active",
   "experimental": true,
   "date": "2026-12-18",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.4.0 diagnosis value set. ICD-10-CM J12-J18, J22 (A8, A6 exclusion). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
+  "description": "Lemma v0.4.2 diagnosis value set. ICD-10-CM J12-J18, J22 (A8, A6 exclusion). ICD-10-CM codes written from the code set, not read from the knowledge graph (INFERRED for Pulse). No SNOMED members.",
   "compose": {
     "include": [
       {

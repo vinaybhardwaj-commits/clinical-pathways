@@ -1,6 +1,6 @@
 # Lemma v0.4.1: ranker and suppression specification
 
-19 Dec 2026. Status: draft for engineering and clinical review. v0.4.1 fixes the v0.4.0 refute (section 11). v0.4.0 adds the first acute-care batch and V's rulings 1-13 (tier table, section 3 red-flag cap, section 4 subsumptions, section 5 acute-visit exemption, section 11). v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
+19 Dec 2026. Status: draft for engineering and clinical review. v0.4.2 fixes the second refute (section 11b); v0.4.1 fixes the v0.4.0 refute (section 11). v0.4.0 adds the first acute-care batch and V's rulings 1-13 (tier table, section 3 red-flag cap, section 4 subsumptions, section 5 acute-visit exemption, section 11). v0.3.1 changes: 1j moved to T1 and governance-linked rules exempt from auto-demotion (V rulings 18 Dec); medicine semantics and adapter contract in section 10.
 
 ## 1. Split of responsibility
 
@@ -179,7 +179,7 @@ CQL consequences:
 - "After Today" (the regimen after this consult) = current, minus drugs stopped today, plus the draft.
 - "Regimen Changed" = a draft drug that is new or has a new dose, or a stop today. Absence from the draft is not a change.
 - "Changed Within" and the settling windows count only real changes, not refills. "Is Change": an explicit stop; or a different dose or daily frequency from the previous prescription of the same drug (an unknown dose or frequency is not a change); or no earlier prescription of the drug in 365 days, but only when Even's record holds any prescription at least 180 days older (a patient new to Even has no visible history, so their first prescription is not a "start").
-- The adapter must normalise Pulse frequency ("1-0-1", "BD", "TDS") into timing.repeat frequency per 1 day, and parse dose into a quantity. Unparsed values stay null. v0.4.1: "Freq" is daily-equivalent, that is frequency divided by the period in days (h, d, wk, mo), so once daily and once weekly differ and once daily equals seven per week. An unknown period unit gives null. Units on observations must be valid UCUM: platelets in 10*3/uL, 10*5/uL, /uL, /mm3 or 10*3/mm3 (other units fail closed); 25-OH vitamin D in ng/mL or nmol/L (divided by 2.496; other units fail closed).
+- The adapter must normalise Pulse frequency ("1-0-1", "BD", "TDS") into timing.repeat, and parse dose into a quantity. v0.4.2: the adapter should send `frequency`, `period` and `periodUnit`; a frequency with no period and no periodUnit means per day, and a period with no unit is read as days. Unparsed values stay null. v0.4.1: "Freq" is daily-equivalent, that is frequency divided by the period in days (h, d, wk, mo), so once daily and once weekly differ and once daily equals seven per week. A period unit that is present but unknown (not h, d, wk, mo) gives null, which is not evidence of a change. Units on observations must be valid UCUM: platelets in 10*3/uL, 10*9/L (x1000), 10*5/uL, /uL, /mm3 or 10*3/mm3 (other units fail closed); 25-OH vitamin D in ng/mL or nmol/L (divided by 2.496; other units fail closed); hCG in m[IU]/mL or [IU]/L (the two are equal), where the numeric cut-off of 5 applies; any other hCG unit, or no unit, must carry an interpretation (N or NEG for negative; POS, A, AA, H or DET for positive), or a positive result as valueCodeableConcept (POS, positive, DET, detected). Condition.verificationStatus refuted or entered-in-error is ignored by every condition read.
 - An ACE inhibitor or ARB "start" for C5 is a prescription with no earlier prescription of the same drug in 365 days, in a record at least 180 days deep.
 - CHA2DS2-VASc fallback counts stroke or TIA and vascular disease ever recorded, whatever the Condition status.
 - Covered-by-record checks for C1 and C4 need an explicit stop; for RC2 the drug leaving the draft turns Fires false.
@@ -217,3 +217,12 @@ v0.4.1 compiles with 0 errors and 5 warnings (identifier hiding) and passes 223/
 11. Isotretinoin and acitretin (A37): a pregnancy test within 7 days is required; a spoken contraception discussion does not cover it.
 12. Pregnancy danger signs (A30): GP consults only.
 13. Oral steroid for acute cough (A6 steroid arm): built, T3.
+
+## 11b. v0.4.2 fixes after the second refute (19 Dec 2026)
+
+Orchestrator rulings applied.
+- N1: "Freq" with no period and no periodUnit reads the frequency as per day (null only for a unit that is present but unknown).
+- N3: the hCG arm of "Possible Pregnancy" uses only the latest final hCG in 90 days, only if positive, and is off when "LMP Days" is less than the age in days of that test (a period since). G3: the arm applies only to females aged 10 to 55, and a positive valueCodeableConcept (POS, positive, DET, detected) with no interpretation counts as positive.
+- N5: the numeric hCG cut-off (5) applies only to m[IU]/mL or [IU]/L; any other unit needs an interpretation (N or NEG negative; POS, A, AA, H, DET positive).
+- G1: "Diagnosed Today", "Dengue Dx Last 10d" and every condition read ignore verificationStatus refuted or entered-in-error. G2: platelets also accept 10*9/L (x1000). G4: LOINC 19080-1 and 2118-8 display labels swapped back to match LOINC. G5: value-set version fields are 0.4.2.
+
