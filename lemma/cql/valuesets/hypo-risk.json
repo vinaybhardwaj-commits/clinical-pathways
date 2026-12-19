@@ -101,6 +101,10 @@
           {
             "code": "10635",
             "display": "tolbutamide"
+          },
+          {
+            "code": "1605101",
+            "display": "insulin isophane, human"
           }
         ]
       }

@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/glibenclamide",
+  "version": "0.5.0",
+  "name": "Glibenclamide",
+  "title": "Glibenclamide (glyburide)",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-19",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). Glibenclamide is glyburide, RxNorm 4815. Matching is by code; brand and spelling are the brand-to-generic bridge's job.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "4815",
+            "display": "glyburide"
+          }
+        ]
+      }
+    ]
+  }
+}

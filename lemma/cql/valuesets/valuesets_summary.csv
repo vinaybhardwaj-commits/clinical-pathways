@@ -104,3 +104,11 @@ cha2ds2-vasc,https://even.in/fhir/ValueSet/cha2ds2-vasc,todo,0,,pharmacy_or_puls
 lvef,https://even.in/fhir/ValueSet/lvef,todo,0,,pharmacy_or_pulse_todo,C11
 acei-cough,https://even.in/fhir/ValueSet/acei-cough,todo,0,,pharmacy_or_pulse_todo,suppression
 acute-visit,https://even.in/fhir/ValueSet/acute-visit,todo,0,,pharmacy_or_pulse_todo,ranker gating
+sulfonylurea,https://even.in/fhir/ValueSet/sulfonylurea,medicine,11,RXNORM:11,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D6 D9 D8
+glibenclamide,https://even.in/fhir/ValueSet/glibenclamide,medicine,1,RXNORM:1,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D4
+glp1ra,https://even.in/fhir/ValueSet/glp1ra,medicine,7,RXNORM:7,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D1 D6 D8 D12 D15
+dpp4i,https://even.in/fhir/ValueSet/dpp4i,medicine,7,RXNORM:5;SNOMED:2,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D6 D8 D12
+dpp4i-hf-risk,https://even.in/fhir/ValueSet/dpp4i-hf-risk,medicine,2,RXNORM:2,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D3b
+pioglitazone,https://even.in/fhir/ValueSet/pioglitazone,medicine,1,RXNORM:1,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D3a D6 D8
+insulin,https://even.in/fhir/ValueSet/insulin,medicine,9,RXNORM:9,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D6 D9 D11 D15
+glucagon,https://even.in/fhir/ValueSet/glucagon,medicine,1,RXNORM:1,v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions,D11

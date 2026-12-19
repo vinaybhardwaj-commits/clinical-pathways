@@ -1,0 +1,61 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/insulin",
+  "version": "0.5.0",
+  "name": "Insulin",
+  "title": "Insulins",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-19",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). Insulin ingredients taken from hypo-risk.json, including human isophane (NPH, RxNorm 1605101). Premixed insulins have no member here (INFERRED gap; add the KG code before shadow).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "51428",
+            "display": "insulin aspart, human"
+          },
+          {
+            "code": "1670007",
+            "display": "insulin degludec"
+          },
+          {
+            "code": "139825",
+            "display": "insulin detemir"
+          },
+          {
+            "code": "274783",
+            "display": "insulin glargine"
+          },
+          {
+            "code": "400008",
+            "display": "insulin glulisine, human"
+          },
+          {
+            "code": "2740394",
+            "display": "insulin icodec"
+          },
+          {
+            "code": "86009",
+            "display": "insulin lispro"
+          },
+          {
+            "code": "253182",
+            "display": "insulin, regular, human"
+          },
+          {
+            "code": "221109",
+            "display": "insulin, regular, pork"
+          },
+          {
+            "code": "1605101",
+            "display": "insulin isophane, human"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -21,6 +21,7 @@ SYS = {
     "LOINC": "http://loinc.org",
     "ICD10CM": "http://hl7.org/fhir/sid/icd-10-cm",
     "ATC": "http://www.whocc.no/atc",
+    "PULSE": "https://even.in/fhir/CodeSystem/pulse-ingredient",
 }
 os.makedirs(OUT, exist_ok=True)
 t = sqlite3.connect(TERM)
@@ -135,6 +136,22 @@ MEDS = {
     "antiplatelet": ("Antiplatelets (oral)", ["B01AC06", "B01AC04", "B01AC05", "B01AC07", "B01AC22", "B01AC24", "B01AC30"], [], [], [], "C14"),
     "hf-beta-blocker": ("Evidence-based HFrEF Beta Blockers", [], [], [], [], "C11"),
 }
+# Codes that the ATC prefix export above cannot find, appended to the named medicine sets (skipped if already present).
+# Local "PULSE" codes have no ATC row. SNOMED voglibose and RxNorm 1605101 (NPH) are not returned by the ATC crosswalk
+# for these sets. NPH is in diabetes-medicine because a patient on insulin has known diabetes (Orchestrator ruling, 19 Dec 2026).
+NPH = ("RXNORM", "1605101", "insulin isophane, human")
+VOGLIBOSE_PULSE = ("PULSE", "voglibose", "voglibose (local Pulse ingredient code)")
+REMOGLIFLOZIN_PULSE = ("PULSE", "remogliflozin", "remogliflozin (local Pulse ingredient code)")
+EXTRA_CODES = {
+    "diabetes-medicine": [NPH, ("SNOMED", "1163442006", "voglibose"), VOGLIBOSE_PULSE, REMOGLIFLOZIN_PULSE],
+    "sglt2": [REMOGLIFLOZIN_PULSE],
+    "hypo-risk": [NPH],
+}
+
+def with_extra_codes(slug, members):
+    have = {(s, c) for s, c, d in members}
+    return members + [x for x in EXTRA_CODES.get(slug, []) if x[:2] not in have]
+
 HF_BB_NAMES = ["bisoprolol", "carvedilol", "metoprolol", "nebivolol"]  # EVEN:1552:protocol_lines[61] names bisoprolol, carvedilol, nebivolol; metoprolol succinate is the fourth evidence-based agent (clinical lead to confirm)
 
 def hf_bb():
@@ -238,6 +255,7 @@ def main():
             note += " Dropped: " + ", ".join(drop) + " (withdrawn)."
         if slug == "hf-beta-blocker":
             note = "RxNorm ingredients named by EVEN:1552:protocol_lines[61] plus metoprolol; confirm with clinical lead."
+        mem = with_extra_codes(slug, mem)
         write(slug, name, mem, "medicine", "KG+terminology.db", used, note)
 
     for slug, (name, icd, roots, used) in DX.items():
