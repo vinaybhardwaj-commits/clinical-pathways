@@ -39,6 +39,15 @@
             "display": "sotagliflozin"
           }
         ]
+      },
+      {
+        "system": "https://even.in/fhir/CodeSystem/pulse-ingredient",
+        "concept": [
+          {
+            "code": "remogliflozin",
+            "display": "remogliflozin (local Pulse ingredient code)"
+          }
+        ]
       }
     ]
   }

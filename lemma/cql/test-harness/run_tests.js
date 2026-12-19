@@ -1863,4 +1863,22 @@ test("v050 D15 negative: nothing stopped", [T2("d15f"), cur("d15f", METFORMIN), 
 test("v050 D15 negative: SGLT2i stopped but another SGLT2i drafted (switch)", [T2("d15g"), cur("d15g", SGLT2I), stopped("d15g", SGLT2I), draft("d15g", vsCode("sglt2", /dapagliflozin/)), draft("d15g", INSULIN)], { "RD15 Fires": false });
 test("v050 D15 negative: insulin not started (stop only)", [T2("d15h"), egfr("d15h", 70), cur("d15h", METFORMIN), stopped("d15h", METFORMIN)], { "RD15 Fires": false });
 
+// ---- v0.5.1 refute fixes (F1, F2, C9 latest eGFR, new codes)
+const LOCAL_ING = "https://even.in/fhir/CodeSystem/pulse-ingredient";
+const localCode = (code) => ({ coding: [{ system: LOCAL_ING, code }] });
+test("v051 F1 5d NOT covered: SU stopped and re-drafted at a higher dose", lowOn("f1a", cur("f1a", GLIMEP, { doseValue: 2 }), [stopped("f1a", GLIMEP, { doseValue: 2 }), draft("f1a", GLIMEP, { doseValue: 4 })]), { "R5d Fires": true, "R5d Covered By Record": false });
+test("v051 F1 5d covered: SU stopped, nothing drafted for it", lowOn("f1b", cur("f1b", GLIMEP, { doseValue: 2 }), [stopped("f1b", GLIMEP, { doseValue: 2 })]), { "R5d Covered By Record": true });
+test("v051 F1 D6 NOT covered: SU stopped and re-drafted at a higher dose", d6("f1c", [cur("f1c", GLICLAZIDE, { doseValue: 40 }), stopped("f1c", GLICLAZIDE, { doseValue: 40 }), draft("f1c", GLICLAZIDE, { doseValue: 80 }), draft("f1c", SGLT2I), a1c("f1c", 7)]), { "RD6 Fires": true, "RD6 Covered By Record": false });
+test("v051 F1 D9 NOT covered: SU stopped and re-drafted at a higher dose", [T2("f1d", { birthDate: "1950-01-01" }), makeCondition("f1d", T2DM_DX), cur("f1d", GLICLAZIDE, { doseValue: 40 }), stopped("f1d", GLICLAZIDE, { doseValue: 40 }), draft("f1d", GLICLAZIDE, { doseValue: 80 }), a1c("f1d", 6.5)], { "RD9 Fires": true, "RD9 Covered By Record": false });
+test("v051 F2 D8 NOT covered: SU stopped, SGLT2i continues", d8("f2a", yesAns, [cur("f2a", SGLT2I), cur("f2a", GLICLAZIDE), stopped("f2a", GLICLAZIDE)]), { "RD8 Eligible": true, "RD8 Covered By Record": false });
+test("v051 F2 D8 covered: the only drug stopped", d8("f2b", yesAns, [cur("f2b", SGLT2I), stopped("f2b", SGLT2I)]), { "RD8 Fires": false, "RD8 Covered By Record": true });
+test("v051 F2 D8 covered: referral kept while a drug continues", d8("f2c", yesAns, [cur("f2c", SGLT2I), makeServiceReq("f2c", OBS_REF)]), { "RD8 Covered By Record": true });
+test("v051 C9 two low eGFR long ago, latest eGFR 85 -> not confirmed", [T2("c9x"), makeCondition("c9x", T2DM_DX), egfr("c9x", 50, 700), egfr("c9x", 50, 500), egfr("c9x", 85, 20)], { "Confirmed CKD For C9": false, "RC9 Fires": false });
+test("v051 C9 two low eGFR, latest still under 60 -> fires", [T2("c9y"), makeCondition("c9y", T2DM_DX), egfr("c9y", 50, 200), egfr("c9y", 52, 20)], { "Confirmed CKD For C9": true, "RC9 Fires": true });
+test("v051 voglibose SNOMED 1163442006 counts as a diabetes medicine", [makePatient("vg1", { birthDate: "1975-01-01" }), cur("vg1", { system: "http://snomed.info/sct", code: "1163442006", display: "voglibose" })], { "Has Known Diabetes": true });
+test("v051 voglibose local ingredient code counts as a diabetes medicine", [makePatient("vg2", { birthDate: "1975-01-01" }), cur("vg2", { system: LOCAL_ING, code: "voglibose", display: "voglibose" })], { "Has Known Diabetes": true });
+test("v051 remogliflozin local ingredient code is an SGLT2 inhibitor (D10a on a start)", [T2("rg1"), draft("rg1", { system: LOCAL_ING, code: "remogliflozin", display: "remogliflozin" })], { "RD10a Fires": true });
+test("v051 remogliflozin local ingredient code is a diabetes medicine", [makePatient("rg2", { birthDate: "1975-01-01" }), cur("rg2", { system: LOCAL_ING, code: "remogliflozin", display: "remogliflozin" })], { "Has Known Diabetes": true });
+test("v051 insulin isophane RxNorm 1605101 counts as insulin (D9)", [T2("nph1", { birthDate: "1950-01-01" }), makeCondition("nph1", T2DM_DX), cur("nph1", { system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "1605101", display: "insulin isophane, human" }), a1c("nph1", 6.5)], { "RD9 Fires": true });
+
 runAll().catch((e) => { console.error(e); process.exit(1); });

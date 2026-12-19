@@ -231,6 +231,28 @@
             "display": "vildagliptin"
           }
         ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1163442006",
+            "display": "voglibose"
+          }
+        ]
+      },
+      {
+        "system": "https://even.in/fhir/CodeSystem/pulse-ingredient",
+        "concept": [
+          {
+            "code": "voglibose",
+            "display": "voglibose (local Pulse ingredient code)"
+          },
+          {
+            "code": "remogliflozin",
+            "display": "remogliflozin (local Pulse ingredient code)"
+          }
+        ]
       }
     ]
   }

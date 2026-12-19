@@ -641,7 +641,7 @@ define "R5d Is Level 2": exists ("Low Glucose 30d" O where "Num"(O) < 54)
 define "R5d Covered By Record":
   "R5d Fires"
   and ("Dose Lowered Today"([MedicationRequest: "Hypoglycaemia Risk Drugs"])
-       or exists "Stopped Today"([MedicationRequest: "Hypoglycaemia Risk Drugs"]))
+       or exists "Dropped Today"([MedicationRequest: "Hypoglycaemia Risk Drugs"]))
 
 // 5d is open when it fires and the record does not cover it (D6 and D9 stand down while it is open).
 define "R5d Open": "R5d Fires" and not "R5d Covered By Record"
@@ -965,6 +965,10 @@ define "Has Draft Today": exists "Draft"([MedicationRequest])
 // (Pulse drafts are not full regimens, so a drug missing from the draft is still current.)
 define function "Stopped Today"(meds List<MedicationRequest>):
   meds M where M.status = 'stopped' and M.authoredOn during "ConsultPeriod"
+
+// v0.5.1 (refute F1): a stop counts only when the same drug is not drafted again (stop plus a new line is an up-titration, not a stop).
+define function "Dropped Today"(meds List<MedicationRequest>):
+  ("Stopped Today"(meds)) S where not exists (("Draft"(meds)) D where "Med"(D) ~ "Med"(S))
 
 define function "After Today"(meds List<MedicationRequest>):
   (("Current"(meds)) C where not exists (("Stopped Today"(meds)) S where "Med"(S) ~ "Med"(C)))
@@ -1318,7 +1322,7 @@ define "Confirmed Low eGFR":
 
 define "Confirmed CKD For C9":
   exists "Active"(("Not Refuted"([Condition: "CKD"])))
-  or "Confirmed Low eGFR"
+  or ("Confirmed Low eGFR" and Coalesce("Num"("Latest eGFR 12m") < 60, false))   // v0.5.1 (Orchestrator ruling): the latest eGFR must also be under 60
   or Coalesce("Num"("Latest UACR 12m") >= 20, false)
 
 define "RC9 Fires":
@@ -2224,7 +2228,7 @@ define "RD6 Eligible": "RD6 Fires" and not "RD6 Suppressed"
 // Covered: the sulfonylurea or insulin dose is lower in the draft, or it is stopped today.
 define "RD6 Covered By Record":
   "RD6 Eligible"
-  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Stopped Today"("SU Or Insulin Meds"))
+  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Dropped Today"("SU Or Insulin Meds"))
 // Spoken question: Did the doctor check or lower the sulfonylurea or insulin dose when adding the new medicine, or say why not? (Yes covers the nudge.)
 
 // ---------- D8 Pregnancy intended, diabetes on non-insulin drugs (T2; V candidate, refuter FIX) ----------
@@ -2250,11 +2254,12 @@ define "RD8 Eligible": "RD8 Fires" and not "RD8 Suppressed"
 // Covered: one of these drugs is stopped today (a switch is a stop plus a start), or an obstetrics or internal medicine referral today.
 define "RD8 Covered By Record":
   "RD8 Population" and not "RD8 Suppressed"
-  and (exists "Stopped Today"([MedicationRequest: "SGLT2 Inhibitors"])
+  and (((exists "Stopped Today"([MedicationRequest: "SGLT2 Inhibitors"])
        or exists "Stopped Today"([MedicationRequest: "GLP-1 RA"])
        or exists "Stopped Today"([MedicationRequest: "DPP-4 Inhibitors"])
        or exists "Stopped Today"([MedicationRequest: "Pioglitazone"])
-       or exists "Stopped Today"([MedicationRequest: "Sulfonylureas"])
+       or exists "Stopped Today"([MedicationRequest: "Sulfonylureas"]))
+        and not "RD8 On Non Insulin Drug")  // v0.5.1 (refute F2): a stop covers only when no non-insulin class remains after today
        or "Ordered Today"([ServiceRequest: "Obstetrics Referral"])
        or "Ordered Today"([ServiceRequest: "Internal Medicine"]))
 // Spoken question: Did the doctor talk about stopping or changing the diabetes medicines before pregnancy? (Yes covers the nudge.)
@@ -2278,7 +2283,7 @@ define "RD9 Eligible": "RD9 Fires" and not "RD9 Suppressed"
 // Covered: the sulfonylurea or insulin dose is lower in the draft, or it is stopped today.
 define "RD9 Covered By Record":
   "RD9 Base" and not "RD9 Suppressed"
-  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Stopped Today"("SU Or Insulin Meds"))
+  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Dropped Today"("SU Or Insulin Meds"))
 // Spoken question: Did the doctor reduce or stop the sugar medicine, or say why the dose stays? (Yes covers the nudge.)
 
 // ---------- D10 SGLT2 inhibitor: ketoacidosis counselling and surgery (V ruling 7) ----------

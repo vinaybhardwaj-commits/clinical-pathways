@@ -49,6 +49,10 @@
           {
             "code": "221109",
             "display": "insulin, regular, pork"
+          },
+          {
+            "code": "1605101",
+            "display": "insulin isophane, human"
           }
         ]
       }
