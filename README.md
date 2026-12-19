@@ -4,9 +4,9 @@ This repo is the backup of the clinical pathways database (version 0.7.4, see `V
 
 ## What is in the database
 
-The database holds diagnostic and treatment pathways and guidelines from 8 sources: one row per document in the `pathways` table, with one row per source in the `sources` table. Each row has a title, specialty, condition, document type, version or date, web link, PDF link, summary, and the extracted full text. Some rows also hold structured steps (`diagnostic_steps`, JSON). A full-text search index (`search`) covers title, condition, specialty and text.
+The database holds diagnostic and treatment pathways and guidelines from 9 sources: one row per document in the `pathways` table, with one row per source in the `sources` table. Each row has a title, specialty, condition, document type, version or date, web link, PDF link, summary, and the extracted full text. Some rows also hold structured steps (`diagnostic_steps`, JSON). A full-text search index (`search`) covers title, condition, specialty and text.
 
-Counts on 17 Dec 2026 (8 sources, 1,413 rows):
+Counts on 19 Dec 2026 (9 sources, 1,414 rows):
 
 | Source | Rows | With full text | With PDF in R2 | With structured steps |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,6 +18,7 @@ Counts on 17 Dec 2026 (8 sources, 1,413 rows):
 | SIGN (Scottish Intercollegiate Guidelines Network) | 75 | 70 | 70 | 0 |
 | Even Healthcare care standards (internal) | 74 | 74 | 32 | 73 |
 | ESC Clinical Practice Guidelines | 31 | 31 | 31 | 0 |
+| ADA Standards of Care in Diabetes (Section 9, 2027) | 1 | 0 | 1 | 0 |
 
 Notes:
 - ACR rows come from the ACR web pages as text and structured variants, so they have no PDF.
@@ -45,7 +46,7 @@ The `kg` schema is the single canonical layer over the raw tables. Applications 
 | `kg.concepts` | Terminology concepts (SNOMED CT, RxNorm, LOINC, ICD-10-CM), with `kg.concept_synonyms` and `kg.concept_relations`. |
 | `kg.mentions` | Clinical mentions in a unit, with role, assertion (present, negated, conditional, ...) and origin (label, details, ...). |
 | `kg.mention_concepts` | Many-to-many links from a mention to concepts, with match method, score and review status. |
-| `kg.source_precedence` | Source order when sources disagree: Even 1, ICMR 2, NICE 3, SIGN 4, WHO 5, ESC 6, NCCN 7, ACR 8. |
+| `kg.source_precedence` | Source order when sources disagree: Even 1, ICMR 2, ADA 3, NICE 4, SIGN 5, WHO 6, ESC 7, NCCN 8, ACR 9 (ADA added in v0.7.5; NICE to ACR moved down by one). |
 | `kg.abbreviation_overrides` | Corpus-derived and curated abbreviations (abbr-v1) and curated term-to-concept aliases (alias-v1). |
 | `kg.binding_review_queue` | Clinician review queue; verdicts go to `kg.binding_reviews`. |
 | `kg.ingest_runs`, `kg.binding_runs`, `kg.schema_migrations` | Provenance of each load, binding run and schema change. |
@@ -70,7 +71,7 @@ Counts on 17 Dec 2026 after v0.7.0 (kg schema v1.3; the v0.6.0 enrichment plus t
 | kg.units | 274,678 (197,973 recommendation from prose guidelines; 30,726 flow_node; 22,768 flow_edge; 1,382 acr_scenario; 16,546 acr_procedure_rating; 354 pathway; 4,929 even_criterion) |
 | kg.unit_links | 201,284 (163,174 flow: 22,768 flowchart + 140,406 prose; 16,546 scenario_recommends; 13,994 alternative; 6,311 contains; 1,259 exception); 0 orphans |
 | kg.thresholds | 43,133 (numeric thresholds and doses from prose units) |
-| kg.source_precedence | 8 |
+| kg.source_precedence | 9 |
 | kg.abbreviation_overrides | 2,500 (2,369 corpus, 118 curated abbreviations, 13 curated aliases) |
 | kg.concepts | 24,025 (SNOMED CT 19,790; LOINC 2,595; RxNorm 1,365; ICD-10-CM 275), with 53,966 synonyms and 3,395 relations |
 | kg.mentions | 465,379 (prose text 362,617; Even text 11,672, of which 10,450 from the v0.7.0 protocol tagging; details 35,217; label 34,333; ACR procedure 16,601; ACR scenario 4,939) |
@@ -159,6 +160,21 @@ Loaded so that the Lemma nudge rules (Even's live consult copilot) can cite the 
   ```
   `even_protocol_items.json` is the loaded snapshot, so the last two steps can run from it directly. Image files are not in the repo; `image_transcriptions/img_manifest.json` maps each image number to its section and Docs object id.
 
+## ADA Standards of Care, Section 9 (v0.7.5, 19 Dec 2026)
+
+ADA *Standards of Care in Diabetes 2027*, Section 9 "Pharmacologic Approaches to Glycemic Treatment" (Diabetes Care 2027;50 Suppl 1:S209-S246, doi 10.2337/dc27-S009). Even holds ADA's permission to use the Standards of Care (stated by V, 19 Dec 2026), so the full text is loaded. The PDF is in R2 only (`projects/clinical-pathways/ada/ada-soc-2027-s9.pdf`), never in git.
+
+- **Source:** `sources` id 24, "ADA Standards of Care in Diabetes". One pathway row (id 1634, `document_type` guideline, url `https://doi.org/10.2337/dc27-S009`). Ingest run 10.
+- **Lines (246, plus 1 pathway unit and 246 `contains` links):** 48 recommendations (`recommendation` units with `rec_id`, grade in `evidence_level`), 92 prose paragraphs, 1 preface, 18 table rows (Tables 9.1, 9.2, 9.3), 3 table captions, 3 table notes, 6 figure captions, 71 figure nodes and 4 figure flows (Figures 9.1 to 9.6, hand-transcribed). All non-recommendation lines are `section` units.
+- **Precedence:** `kg.source_precedence` is now Even 1, ICMR 2, ADA 3, NICE 4, SIGN 5, WHO 6, ESC 7, NCCN 8, ACR 9. `ontology/apply_schema.py` seeds the same numbers. Nothing else reads the numbers.
+- **Codes (binding runs 12 and 13, no LLM, USD 0):** 2,354 accepted and 306 needs_review primary bindings on 232 of the 246 lines. `ada-lexicon-v1` 1,752 accepted and 306 needs_review, `ada-alias-v1` 595 accepted, `ada-rxnorm-v1` 7 accepted (RxNorm 12_26 drug re-bind).
+- **Rebuild** (from `ada/`, PDF path and `DATABASE_URL` or the private connection file set; see `ada/README.md`):
+  ```bash
+  python3 -I extract_ada_s9.py <pdf> ada_s9_items.json
+  python3 -I load_ada_s9.py
+  python3 -I bind_ada_lexicon.py && python3 -I bind_ada_alias.py && python3 -I bind_ada_rxnorm.py
+  ```
+
 ## Lemma rule sources
 
 The executable rulebook (CQL v0.3.2, value sets, tests, ranker spec) is in `lemma/cql/`; start with `lemma/cql/README.md`.
@@ -185,7 +201,8 @@ The executable rulebook (CQL v0.3.2, value sets, tests, ranker spec) is in `lemm
 | `projects/clinical-pathways/sign/` | SIGN | 71 | 83 MiB |
 | `projects/clinical-pathways/nice/` | NICE guidance | 291 | 74 MiB |
 | `projects/clinical-pathways/even/` | Even Healthcare care standards (the 2 source Markdown files) | 2 | 0.4 MiB |
-| **Total** | | **928** | **1.5 GiB** |
+| `projects/clinical-pathways/ada/` | ADA Standards of Care 2027, Section 9 (PDF, not in git) | 1 | 1.7 MiB |
+| **Total** | | **929** | **1.5 GiB** |
 
 ### How a row links to its PDF
 
@@ -239,6 +256,7 @@ To refresh the export from the live database, run `python3 db/export.py db/expor
 | `esc_ft/` | ESC full-text fetch scripts and candidate lists |
 | `even/` | Even internal standards: source files, parser (`build.py`) and loader (`load.py`) |
 | `even/protocols/` | v0.7.0 Even OPD protocols and governance metrics: Google Docs parsers, item builder, image transcriptions, loader, code tagging, loaded snapshot `even_protocol_items.json` |
+| `ada/` | v0.7.5 ADA Standards of Care 2027 Section 9: extractor, hand-transcribed figures, loaded snapshot `ada_s9_items.json`, loader, three binders, README |
 | `lemma/lemma_rule_sources.csv` | Lemma rule to Even and guideline citations |
 | `data/items/` | Item lists that the crawlers made and the loaders used |
 | `data/logs/` | Small run logs |

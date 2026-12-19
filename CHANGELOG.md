@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.5 (19 Dec 2026)
+
+Added
+- ADA Standards of Care in Diabetes 2027, Section 9 (Diabetes Care 2027;50 Suppl 1:S209-S246) as source id 24, with permission (Even holds ADA's permission, stated by V, 19 Dec 2026). Pathway 1634; 246 lines (48 recommendations, 92 prose, 18 table rows, 71 figure nodes, 4 flows, captions and notes); ingest run 10. `ada/`.
+- Code tagging of the ADA lines (binding runs 12 and 13, no LLM): 2,354 accepted and 306 needs_review primary bindings. Second runs of the loader and all three binders: 0 changes.
+- PDF uploaded to R2 (`projects/clinical-pathways/ada/`), added to `r2/manifest.csv`.
+
+Changed
+- `kg.source_precedence`: Even 1, ICMR 2, ADA 3, NICE 4, SIGN 5, WHO 6, ESC 7, NCCN 8, ACR 9 (NICE, SIGN, WHO, ESC, NCCN, ACR each one lower). `ontology/apply_schema.py` seeds the new numbers.
+
 ## 0.7.4 (19 Dec 2026)
 
 Added

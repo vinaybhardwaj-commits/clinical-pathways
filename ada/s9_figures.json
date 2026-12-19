@@ -1,0 +1,644 @@
+[
+ {
+  "figure": "9.1",
+  "pdf_page": 2,
+  "title": "Representative relative attributes of insulin delivery approaches for people with type 1 diabetes",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Insulin plans",
+    "text": "MDI with LAA + RAA or URAA. Greater flexibility: +++. Lower risk of hypoglycemia: +++. Higher costs: $$$."
+   },
+   {
+    "key": "n2",
+    "label": "Less-preferred, alternative injected insulin plans",
+    "text": "MDI with NPH + RAA or URAA. Greater flexibility: ++. Lower risk of hypoglycemia: ++. Higher costs: $$."
+   },
+   {
+    "key": "n3",
+    "label": "Less-preferred, alternative injected insulin plans",
+    "text": "MDI with NPH + short-acting (regular) insulin. Greater flexibility: ++. Lower risk of hypoglycemia: +. Higher costs: $."
+   },
+   {
+    "key": "n4",
+    "label": "Less-preferred, alternative injected insulin plans",
+    "text": "Two daily injections with NPH + short-acting (regular) insulin or premixed. Greater flexibility: +. Lower risk of hypoglycemia: +. Higher costs: $."
+   },
+   {
+    "key": "n5",
+    "label": "Continuous insulin infusion plans",
+    "text": "Automated insulin delivery systems. Greater flexibility: ++++. Lower risk of hypoglycemia: ++++. Higher costs: $$$$."
+   }
+  ],
+  "flows": []
+ },
+ {
+  "figure": "9.2",
+  "pdf_page": 6,
+  "title": "Initiation and adjustment of insulin therapy for people with type 1 diabetes",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Support box",
+    "text": "Support healthy lifestyle behaviors, deliver diabetes self-management education and support and medical nutrition therapy, and address social determinants of health to meet individualized treatment goals."
+   },
+   {
+    "key": "n2",
+    "label": "Reassessment circle",
+    "text": "To avoid therapeutic inertia, reassess and modify treatment regularly."
+   },
+   {
+    "key": "n3",
+    "label": "Considerations for starting insulin",
+    "text": "Choice of insulin(s) and administration method should be based on person-specific considerations, including progression and severity of insulin deficiency, initial presentation with DKA,* and/or concomitant overweight or obesity. Glucagon should be prescribed for emergent hypoglycemia."
+   },
+   {
+    "key": "n4",
+    "label": "Initiation and titration of insulin",
+    "text": "INITIATION: Start 0.4–0.5 units/kg/day divided equally between basal and prandial† coverage. TITRATION: Uptitrate or downtitrate as necessary, adjusting basal and prandial doses based on individualized goals for A1C, CGM, and BGM."
+   },
+   {
+    "key": "n5",
+    "label": "Assess adequacy of insulin dose and insulin-taking behaviors at every visit (dotted box)",
+    "text": "Consider person-specific considerations and clinical signs to evaluate for need for modification of administration method (switch to or from MDI, AID, or inhaled insulin) and for overbasalization (e.g., a substantial bedtime-to-morning glucose drop)."
+   },
+   {
+    "key": "n6",
+    "label": "Optimize bolus (prandial) insulin dosing",
+    "text": "Use ICR and ISF. Determine starting ICR and ISF using the rules of 500 and 1,700. ICR = 500 ÷ TDD (grams per unit). ISF = 1700 ÷ TDD (mg/dL per unit). Adjust based on individual needs, glucose goals, and clinical factors."
+   },
+   {
+    "key": "n7",
+    "label": "Early transition to AID",
+    "text": "Consider early transition to an AID system when appropriate."
+   },
+   {
+    "key": "n8",
+    "label": "Benefits of AID (dotted box)",
+    "text": "Improved time in range and glycemic management. Reduced hypoglycemia and glucose variability. Less treatment burden. May improve quality of life."
+   },
+   {
+    "key": "n9",
+    "label": "Branch",
+    "text": "AID system used."
+   },
+   {
+    "key": "n10",
+    "label": "Branch",
+    "text": "Continue to reassess and individualize settings and monitor outcomes."
+   },
+   {
+    "key": "n11",
+    "label": "Branch",
+    "text": "AID system NOT used."
+   },
+   {
+    "key": "n12",
+    "label": "Condition",
+    "text": "If A1C, CGM metrics, or BGM not at goal."
+   },
+   {
+    "key": "n13",
+    "label": "Hypoglycemia branch",
+    "text": "If hypoglycemia is present, adjust basal and/or prandial insulin by 5–20% based on the timing and extent of hypoglycemia (i.e., decrease fixed-dose units or increase ICR and ISF values).‡§"
+   },
+   {
+    "key": "n14",
+    "label": "Hyperglycemia branch",
+    "text": "If hyperglycemia is present, adjust basal and/or prandial insulin by 5–20% based on the timing and extent of hyperglycemia (i.e., increase fixed-dose units or decrease ICR and ISF values).‡§"
+   },
+   {
+    "key": "n15",
+    "label": "Fasting hyperglycemia branch",
+    "text": "If fasting hyperglycemia is present, review overnight glucose pattern (using CGM, if available) and adjust basal insulin, if appropriate."
+   },
+   {
+    "key": "n16",
+    "label": "Postprandial hyperglycemia branch",
+    "text": "If postprandial hyperglycemia is present, assess and educate to ensure prandial administration is appropriately timed and adjusted for nutrient intake (dosing may be fixed based on general intake or variable based on macronutrient and/or glycemic trends, depending on individual preference and ability)."
+   }
+  ],
+  "flows": [
+   {
+    "src": "n1",
+    "dst": "n3",
+    "note": ""
+   },
+   {
+    "src": "n3",
+    "dst": "n4",
+    "note": ""
+   },
+   {
+    "src": "n4",
+    "dst": "n6",
+    "note": ""
+   },
+   {
+    "src": "n6",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n7",
+    "dst": "n8",
+    "note": "dotted arrow"
+   },
+   {
+    "src": "n7",
+    "dst": "n9",
+    "note": ""
+   },
+   {
+    "src": "n7",
+    "dst": "n11",
+    "note": ""
+   },
+   {
+    "src": "n9",
+    "dst": "n10",
+    "note": ""
+   },
+   {
+    "src": "n11",
+    "dst": "n12",
+    "note": ""
+   },
+   {
+    "src": "n12",
+    "dst": "n13",
+    "note": ""
+   },
+   {
+    "src": "n12",
+    "dst": "n14",
+    "note": ""
+   },
+   {
+    "src": "n14",
+    "dst": "n15",
+    "note": ""
+   },
+   {
+    "src": "n14",
+    "dst": "n16",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "figure": "9.3",
+  "pdf_page": 8,
+  "title": "Simplified overview of indications for β-cell replacement therapy in people with type 1 diabetes",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Entry",
+    "text": "Severe chronic kidney disease (eGFR <30 mL/min/1.73 m2)."
+   },
+   {
+    "key": "n2",
+    "label": "Entry",
+    "text": "Severe metabolic complications: Hypoglycemia. Impaired awareness of hypoglycemia. Ketoacidosis. Incapacitating problems with exogenous insulin therapy. Failure of insulin-based management to prevent acute complications."
+   },
+   {
+    "key": "n3",
+    "label": "Kidney function",
+    "text": "Impaired kidney function."
+   },
+   {
+    "key": "n4",
+    "label": "Kidney function",
+    "text": "Intact/stable kidney function."
+   },
+   {
+    "key": "n5",
+    "label": "Kidney route",
+    "text": "Living donor kidney."
+   },
+   {
+    "key": "n6",
+    "label": "Kidney route",
+    "text": "Simultaneous transplantation."
+   },
+   {
+    "key": "n7",
+    "label": "Decision bar",
+    "text": "Balancing surgical risk, metabolic need, and the choice of the individual with diabetes."
+   },
+   {
+    "key": "n8",
+    "label": "Outcome",
+    "text": "Pancreas after kidney."
+   },
+   {
+    "key": "n9",
+    "label": "Outcome",
+    "text": "Islet after kidney."
+   },
+   {
+    "key": "n10",
+    "label": "Outcome",
+    "text": "Simultaneous pancreas and kidney."
+   },
+   {
+    "key": "n11",
+    "label": "Outcome",
+    "text": "Simultaneous islet and kidney."
+   },
+   {
+    "key": "n12",
+    "label": "Outcome",
+    "text": "Pancreas transplantation alone."
+   },
+   {
+    "key": "n13",
+    "label": "Outcome",
+    "text": "Islet transplantation alone."
+   }
+  ],
+  "flows": [
+   {
+    "src": "n1",
+    "dst": "n5",
+    "note": ""
+   },
+   {
+    "src": "n1",
+    "dst": "n6",
+    "note": ""
+   },
+   {
+    "src": "n2",
+    "dst": "n3",
+    "note": ""
+   },
+   {
+    "src": "n2",
+    "dst": "n4",
+    "note": ""
+   },
+   {
+    "src": "n3",
+    "dst": "n6",
+    "note": ""
+   },
+   {
+    "src": "n5",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n6",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n4",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n7",
+    "dst": "n8",
+    "note": "from Living donor kidney"
+   },
+   {
+    "src": "n7",
+    "dst": "n9",
+    "note": "from Living donor kidney"
+   },
+   {
+    "src": "n7",
+    "dst": "n10",
+    "note": "from Simultaneous transplantation"
+   },
+   {
+    "src": "n7",
+    "dst": "n11",
+    "note": "from Simultaneous transplantation"
+   },
+   {
+    "src": "n7",
+    "dst": "n12",
+    "note": "from Intact/stable kidney function"
+   },
+   {
+    "src": "n7",
+    "dst": "n13",
+    "note": "from Intact/stable kidney function"
+   }
+  ]
+ },
+ {
+  "figure": "9.4",
+  "pdf_page": 9,
+  "title": "Use of glucose-lowering medications in the management of type 2 diabetes",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Header strip",
+    "text": "HEALTHY LIFESTYLE BEHAVIORS. DIABETES SELF-MANAGEMENT EDUCATION. ADDRESS SOCIAL DETERMINANTS OF HEALTH. (Wheel graphics: Medical Nutrition Therapy; 24 Hour Physical Activity Behaviors.)"
+   },
+   {
+    "key": "n2",
+    "label": "Reassessment circle",
+    "text": "To avoid therapeutic inertia, reassess and modify treatment regularly (e.g., 3–6 months)."
+   },
+   {
+    "key": "n3",
+    "label": "Goal",
+    "text": "GOAL: PREVENT LONGITUDINAL COMPLICATIONS ASSOCIATED WITH TYPE 2 DIABETES."
+   },
+   {
+    "key": "n4",
+    "label": "Banner",
+    "text": "Incorporate SGLT2i and/or GLP-1 RA–based therapy§ early to modify disease and complication risk*."
+   },
+   {
+    "key": "n5",
+    "label": "Heading",
+    "text": "PERSONALIZE APPROACH. Columns: Achieve and maintain glycemic goals; Weight management; +ASCVD; +CKD†; +HF; +MASLD or MASH."
+   },
+   {
+    "key": "n6",
+    "label": "Achieve and maintain glycemic goals",
+    "text": "Treatment plan that provides adequate efficacy to achieve and maintain glycemic treatment goals, including combination therapy."
+   },
+   {
+    "key": "n7",
+    "label": "Achieve and maintain glycemic goals: Efficacy for glucose lowering",
+    "text": "Very high: tirzepatide, semaglutide (subcutaneous and oral), dulaglutide (high dose), insulin, combination therapy. High: GLP-1 RA (not listed above), metformin, pioglitazone, SGLT2i,# sulfonylurea. Intermediate: DPP-4i, α-glucosidase inhibitors."
+   },
+   {
+    "key": "n8",
+    "label": "Achieve and maintain glycemic goals",
+    "text": "If blood glucose is above goal or significant hypoglycemia, consider technology (e.g., CGM) to identify therapeutic gaps and tailor therapy."
+   },
+   {
+    "key": "n9",
+    "label": "Weight management",
+    "text": "Achieve and maintain weight management goals. Set individualized weight management goals."
+   },
+   {
+    "key": "n10",
+    "label": "Weight management options",
+    "text": "General lifestyle behavior advice. Intensive evidence-based structured weight management program. Consider medication for weight loss. Consider metabolic surgery."
+   },
+   {
+    "key": "n11",
+    "label": "Weight management",
+    "text": "When choosing glucose-lowering therapies, consider treatment plan with dual glucose and weight efficacy."
+   },
+   {
+    "key": "n12",
+    "label": "Weight management: Efficacy for weight loss in type 2 diabetes",
+    "text": "Very high: tirzepatide, semaglutide (high dose). High: dulaglutide, liraglutide. Intermediate: GLP-1 RA (not listed above), SGLT2i. Neutral: metformin, DPP-4i."
+   },
+   {
+    "key": "n13",
+    "label": "+ASCVD",
+    "text": "+ASCVD/indicators of high CVD risk: GLP-1 RA–based therapies§ with proven CVD benefit and/or SGLT2i with proven CVD benefit‡. For individuals on GLP-1 RA–based therapy,§ consider adding SGLT2i with proven CVD benefit or vice versa based on indication. Pioglitazone."
+   },
+   {
+    "key": "n14",
+    "label": "+CKD†",
+    "text": "+CKD: SGLT2i with primary evidence of reducing CKD progression and/or GLP-1 RA–based therapy§ with proven CKD benefit‡. For individuals on SGLT2i, consider incorporating a GLP-1 RA–based therapy§ or vice versa based on indication."
+   },
+   {
+    "key": "n15",
+    "label": "+HF",
+    "text": "+HFrEF or HFpEF: SGLT2i with proven HF benefit. +HFpEF and obesity: SGLT2i and/or GLP-1 RA–based therapy§‡."
+   },
+   {
+    "key": "n16",
+    "label": "+MASLD or MASH",
+    "text": "Agents with proven or potential benefit in MASLD or MASH: GLP-1 RA–based therapy§ and/or pioglitazone; SGLT2i. Use insulin in the setting of decompensated cirrhosis."
+   },
+   {
+    "key": "n17",
+    "label": "Review bar",
+    "text": "Iterative review of glycemic, weight, and cardio-kidney care goals, addressing identified barriers."
+   },
+   {
+    "key": "n18",
+    "label": "Footer",
+    "text": "Reconsider DSMES to support self-efficacy and continue to address social determinants of health and other factors that affect achievement of goals (e.g., secondary causes)."
+   }
+  ],
+  "flows": [
+   {
+    "src": "n1",
+    "dst": "n3",
+    "note": ""
+   },
+   {
+    "src": "n3",
+    "dst": "n4",
+    "note": ""
+   },
+   {
+    "src": "n4",
+    "dst": "n5",
+    "note": ""
+   },
+   {
+    "src": "n6",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n7",
+    "dst": "n8",
+    "note": ""
+   },
+   {
+    "src": "n9",
+    "dst": "n10",
+    "note": ""
+   },
+   {
+    "src": "n10",
+    "dst": "n11",
+    "note": ""
+   },
+   {
+    "src": "n11",
+    "dst": "n12",
+    "note": ""
+   },
+   {
+    "src": "n8",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n12",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n13",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n14",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n15",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n16",
+    "dst": "n17",
+    "note": ""
+   },
+   {
+    "src": "n17",
+    "dst": "n18",
+    "note": ""
+   }
+  ]
+ },
+ {
+  "figure": "9.5",
+  "pdf_page": 15,
+  "title": "Use of glucose-lowering medications early in care",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Goal",
+    "text": "GOAL: PREVENT LONGITUDINAL COMPLICATIONS ASSOCIATED WITH T2D. Incorporate SGLT2i and/or GLP-1 RA–based therapy† early to modify disease and complication risk‡."
+   },
+   {
+    "key": "n2",
+    "label": "Phenotype grid: Glucose-lowering efficacy",
+    "text": "SGLT2i§: +. GLP-1 RA–based therapy†§: ++."
+   },
+   {
+    "key": "n3",
+    "label": "Phenotype grid: Weight-lowering efficacy",
+    "text": "SGLT2i§: +. GLP-1 RA–based therapy†§: ++."
+   },
+   {
+    "key": "n4",
+    "label": "Phenotype grid: ASCVD and high-risk ASCVD",
+    "text": "SGLT2i§: **. GLP-1 RA–based therapy†§: **."
+   },
+   {
+    "key": "n5",
+    "label": "Phenotype grid: CKD",
+    "text": "SGLT2i§: **. GLP-1 RA–based therapy†§: **."
+   },
+   {
+    "key": "n6",
+    "label": "Phenotype grid: HF, HFrEF",
+    "text": "SGLT2i§: **. GLP-1 RA–based therapy†§: (blank)."
+   },
+   {
+    "key": "n7",
+    "label": "Phenotype grid: HF, HFpEF∥",
+    "text": "SGLT2i§: **. GLP-1 RA–based therapy†§: **."
+   },
+   {
+    "key": "n8",
+    "label": "Phenotype grid: MASH or MASLD¶",
+    "text": "SGLT2i§: *. GLP-1 RA–based therapy†§: **."
+   }
+  ],
+  "flows": []
+ },
+ {
+  "figure": "9.6",
+  "pdf_page": 20,
+  "title": "Role of insulin in the management of type 2 diabetes",
+  "nodes": [
+   {
+    "key": "n1",
+    "label": "Entry (red box)",
+    "text": "Consider immediate start of insulin: Severe hyperglycemia. Acute glycemic dysregulation. When T1D is suspected."
+   },
+   {
+    "key": "n2",
+    "label": "Entry (red box)",
+    "text": "If not already on GLP-1 RA–based therapies, consider use of GLP-1 RA–based therapies*."
+   },
+   {
+    "key": "n3",
+    "label": "Entry (red box)",
+    "text": "When not familiar with insulin use or when goals are not reached, consider shared care with specialist team."
+   },
+   {
+    "key": "n4",
+    "label": "Step 1",
+    "text": "Consider adding insulin when personalized A1C goals are not met with strategies described in Fig. 9.4."
+   },
+   {
+    "key": "n5",
+    "label": "Step 2",
+    "text": "Starting a basal insulin: once-daily insulin (preferably, a basal insulin analog to reduce nocturnal hypoglycemia risk or NPH) 10 units/day (at bedtime or any time of the day using ultra-long-acting analogs) or once-weekly insulin."
+   },
+   {
+    "key": "n6",
+    "label": "Step 3",
+    "text": "Titrate to FPG goal but avoid overbasalization of insulin (consider introduction of CGM)."
+   },
+   {
+    "key": "n7",
+    "label": "Step 4",
+    "text": "When FPG is at goal but A1C or TIR is not."
+   },
+   {
+    "key": "n8",
+    "label": "Step 5",
+    "text": "If not already on GLP-1 RA–based therapies, consider use of GLP-1 RA–based therapies*."
+   },
+   {
+    "key": "n9",
+    "label": "Step 6",
+    "text": "Add mealtime insulin in the form of: Basal plus (progressive addition of boluses); Premixed insulins; Multiple daily injections; Automated insulin delivery."
+   },
+   {
+    "key": "n10",
+    "label": "Side box (left)",
+    "text": "Maintain cardio-kidney protective agents. Maintain metformin, SGLT2i, and GLP-1 RA–based therapies* to avoid weight gain and limit insulin dose and hypoglycemia risk. Consider using combination products of basal insulin and GLP-1 RA–based therapies*."
+   },
+   {
+    "key": "n11",
+    "label": "Side box (right)",
+    "text": "Intensify along the way and preferentially at each step: Healthy behavior. Nutritional therapy. DSMES with additional focus on injection technique, hypoglycemia, and weight."
+   }
+  ],
+  "flows": [
+   {
+    "src": "n4",
+    "dst": "n5",
+    "note": ""
+   },
+   {
+    "src": "n5",
+    "dst": "n6",
+    "note": ""
+   },
+   {
+    "src": "n6",
+    "dst": "n7",
+    "note": ""
+   },
+   {
+    "src": "n7",
+    "dst": "n8",
+    "note": ""
+   },
+   {
+    "src": "n8",
+    "dst": "n9",
+    "note": ""
+   }
+  ]
+ }
+]

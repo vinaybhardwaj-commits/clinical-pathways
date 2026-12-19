@@ -7,10 +7,10 @@ from db import q, rows
 import pglast
 
 VERSION = 'kg-schema-v1.1.1'
-PRECEDENCE = [('EVEN', 1), ('ICMR', 2), ('NICE', 3), ('SIGN', 4), ('WHO', 5), ('ESC', 6), ('NCCN', 7), ('ACR', 8)]
-SOURCE_IDS = {'ICMR': 1, 'NCCN': 2, 'ACR': 4, 'SIGN': 5, 'ESC': 6, 'NICE': 7, 'WHO': 8, 'EVEN': 22}
+PRECEDENCE = [('EVEN', 1), ('ICMR', 2), ('ADA', 3), ('NICE', 4), ('SIGN', 5), ('WHO', 6), ('ESC', 7), ('NCCN', 8), ('ACR', 9)]
+SOURCE_IDS = {'ICMR': 1, 'NCCN': 2, 'ACR': 4, 'SIGN': 5, 'ESC': 6, 'NICE': 7, 'WHO': 8, 'EVEN': 22, 'ADA': 24}
 REGION = {'EVEN': 'India (Even Healthcare)', 'ICMR': 'India', 'NICE': 'UK', 'SIGN': 'UK (Scotland)',
-          'WHO': 'Global', 'ESC': 'Europe', 'NCCN': 'USA', 'ACR': 'USA'}
+          'WHO': 'Global', 'ESC': 'Europe', 'NCCN': 'USA', 'ACR': 'USA', 'ADA': 'USA (international use)'}
 
 def main():
     path = os.path.join(HERE, 'schema_v1.sql')

@@ -2,6 +2,13 @@
 
 All times are IST (UTC+5:30).
 
+## 19 Dec 2026: v0.7.5 ADA Standards of Care 2027 Section 9
+
+- Extracted the PDF with poppler (`pdftohtml -xml` for prose, headings and recommendations; `pdftotext -bbox` for the rotated tables). 48 recommendations match the recommendation list of the earlier lemma-ada pass by id. Figures 9.1 to 9.6 were transcribed by hand (`ada/s9_figures.json`).
+- Loaded source 24, pathway 1634, ingest run 10: 246 lines. Precedence renumbered in one transaction (first try failed on a unique clash with a temporary value; rolled back; reran with 1000).
+- Binding runs 12 (lexicon and alias) and 13 (RxNorm 12_26 drug re-bind). A rerun of the lexicon after the RxNorm pass made 7 duplicate mentions on spans the RxNorm pass already held; the 7 rows were deleted and the lexicon now skips spans already tagged. Reruns then changed nothing.
+- PDF to R2 with the manifest line added. Not committed to git.
+
 ## 17 Dec 2026, 20:45 to 21:50: v0.7.0 Even OPD protocols, governance metrics and code tagging
 
 - Read both Google Docs through the Drive and Docs connectors. The protocols doc is too large for Markdown export, so its structure came from the Docs API JSON (headings, bullets, table rows).
