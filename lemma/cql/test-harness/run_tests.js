@@ -1880,5 +1880,6 @@ test("v051 voglibose local ingredient code counts as a diabetes medicine", [make
 test("v051 remogliflozin local ingredient code is an SGLT2 inhibitor (D10a on a start)", [T2("rg1"), draft("rg1", { system: LOCAL_ING, code: "remogliflozin", display: "remogliflozin" })], { "RD10a Fires": true });
 test("v051 remogliflozin local ingredient code is a diabetes medicine", [makePatient("rg2", { birthDate: "1975-01-01" }), cur("rg2", { system: LOCAL_ING, code: "remogliflozin", display: "remogliflozin" })], { "Has Known Diabetes": true });
 test("v051 insulin isophane RxNorm 1605101 counts as insulin (D9)", [T2("nph1", { birthDate: "1950-01-01" }), makeCondition("nph1", T2DM_DX), cur("nph1", { system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "1605101", display: "insulin isophane, human" }), a1c("nph1", 6.5)], { "RD9 Fires": true });
+test("v051 NPH only, no diabetes diagnosis: Has Known Diabetes", [makePatient("nph2", { birthDate: "1975-01-01" }), cur("nph2", { system: "http://www.nlm.nih.gov/research/umls/rxnorm", code: "1605101", display: "insulin isophane, human" })], { "Has Diabetes Dx": false, "Has Known Diabetes": true });
 
 runAll().catch((e) => { console.error(e); process.exit(1); });

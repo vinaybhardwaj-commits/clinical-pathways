@@ -35,8 +35,9 @@ SETS = {
  "pioglitazone": ("Pioglitazone", [(RX, [("33738", "pioglitazone")])], "Pioglitazone ingredient."),
  "insulin": ("Insulins", [(RX, [("51428", "insulin aspart, human"), ("1670007", "insulin degludec"), ("139825", "insulin detemir"),
      ("274783", "insulin glargine"), ("400008", "insulin glulisine, human"), ("2740394", "insulin icodec"), ("86009", "insulin lispro"),
-     ("253182", "insulin, regular, human"), ("221109", "insulin, regular, pork")])],
-     "Insulin ingredients taken from hypo-risk.json. Human isophane (NPH) and premixed insulins have no member here (INFERRED gap; add the KG code before shadow)."),
+     ("253182", "insulin, regular, human"), ("221109", "insulin, regular, pork"),
+     ("1605101", "insulin isophane, human")])],
+     "Insulin ingredients taken from hypo-risk.json, including human isophane (NPH, RxNorm 1605101). Premixed insulins have no member here (INFERRED gap; add the KG code before shadow)."),
  "glucagon": ("Glucagon", [(RX, [("4832", "glucagon")])],
      "Glucagon ingredient, RxNorm 4832 (INFERRED: written from memory of RxNorm 12_26, not verified against the KG). Dasiglucagon is not included."),
 }

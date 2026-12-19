@@ -8,7 +8,7 @@
   "experimental": true,
   "date": "2026-12-19",
   "publisher": "Even Healthcare",
-  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). Insulin ingredients taken from hypo-risk.json. Human isophane (NPH) and premixed insulins have no member here (INFERRED gap; add the KG code before shadow).",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). Insulin ingredients taken from hypo-risk.json, including human isophane (NPH, RxNorm 1605101). Premixed insulins have no member here (INFERRED gap; add the KG code before shadow).",
   "compose": {
     "include": [
       {

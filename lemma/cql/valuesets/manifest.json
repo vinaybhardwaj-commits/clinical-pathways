@@ -203,9 +203,9 @@
       "url": "https://even.in/fhir/ValueSet/hypo-risk",
       "title": "Hypoglycaemia Risk Drugs",
       "category": "medicine",
-      "code_count": 22,
+      "code_count": 23,
       "by_system": {
-        "RXNORM": 22
+        "RXNORM": 23
       },
       "source": "KG+terminology.db",
       "used_by": "5d",
@@ -216,9 +216,11 @@
       "url": "https://even.in/fhir/ValueSet/diabetes-medicine",
       "title": "Diabetes Medicines",
       "category": "medicine",
-      "code_count": 54,
+      "code_count": 58,
       "by_system": {
-        "RXNORM": 54
+        "RXNORM": 55,
+        "SNOMED": 1,
+        "PULSE": 2
       },
       "source": "KG+terminology.db",
       "used_by": "3c",
@@ -268,9 +270,10 @@
       "url": "https://even.in/fhir/ValueSet/sglt2",
       "title": "SGLT2 Inhibitors",
       "category": "medicine",
-      "code_count": 6,
+      "code_count": 7,
       "by_system": {
-        "RXNORM": 6
+        "RXNORM": 6,
+        "PULSE": 1
       },
       "source": "KG+terminology.db",
       "used_by": "C9",
@@ -1472,9 +1475,9 @@
       "url": "https://even.in/fhir/ValueSet/insulin",
       "title": "Insulins",
       "category": "medicine",
-      "code_count": 9,
+      "code_count": 10,
       "by_system": {
-        "RXNORM": 9
+        "RXNORM": 10
       },
       "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
       "used_by": "D6 D9 D11 D15",
