@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.6 (19 Dec 2026)
+
+Added
+- Lemma rulebook CQL v0.5.0: ADA Standards of Care 2027 Section 9 review with V's 19 Dec rulings. New rules RD1 (SGLT2i or GLP-1 RA in T2D with CVD or HF; suppressed by endocrinology or IM, not cardiology), RD2 (oral steroid in diabetes without glucose plan, T1), RD3a/b (pioglitazone T1, saxagliptin/alogliptin T2 with heart failure), RD4 (glibenclamide at 65+ or eGFR <60, T1), RD5 (metformin >1000 mg/day at eGFR 30-44), RD6 (shadow), RD8, RD9 (deintensification, shadow), RD10a/b (SGLT2i counselling; stop before surgery, T1), RD11 (glucagon line on 5d), RD12, RD15 (insulin start while metformin/SGLT2i/GLP-1 RA stopped). 482 definitions, 0 errors; 403/403 tests; probes v040, v041, v050, v050b pass, v042 38/39 (V3a pre-existing).
+
+Changed
+- 5d covered only by a stop without a same-drug re-draft, or a lower dose. C9 CKD confirmed by N18, UACR >=20, or two eGFR <60 at least 90 days apart with the latest <60. Planned Pregnancy Stated reads the answer value. New value sets (sulfonylurea, glibenclamide, glp1ra, dpp4i, dpp4i-hf-risk, pioglitazone, insulin, glucagon); NPH 1605101, voglibose 1163442006, local pulse-ingredient codes for remogliflozin and voglibose. Two Opus refute rounds.
+
 ## 0.7.5 (19 Dec 2026)
 
 Added
