@@ -1,4 +1,4 @@
-library LemmaRules version '0.4.2'   // 19 Dec 2026: v0.4.1 refute fixes N1, N3, N5, G1-G3 (frequency per day default, latest hCG only, hCG unit gating, refuted conditions ignored, 10*9/L platelets); v0.4.1 was the v0.4.0 refute fixes D1-D6, F1-F5, daily-equivalent Freq; v0.4.0 (18 Dec 2026) was v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
+library LemmaRules version '0.5.0'   // 19 Dec 2026: v0.5.0 is v0.4.2 plus the ADA 2027 Section 9 changes ruled by V (D1-D6, D8-D12, D15; 5d covered-by-record tightened; C9 confirmed-CKD definition; Planned Pregnancy Stated reads the answer); v0.4.2 was the second-refute fixes; v0.4.1 refute fixes N1, N3, N5, G1-G3 (frequency per day default, latest hCG only, hCG unit gating, refuted conditions ignored, 10*9/L platelets); v0.4.1 was the v0.4.0 refute fixes D1-D6, F1-F5, daily-equivalent Freq; v0.4.0 (18 Dec 2026) was v0.3.2 plus the first acute-care batch (A1-A4, A6-A9, A12, A16-A18, A21, A24, A25, A30, A31, A34, A37) and V's rulings 1-13; v0.3.2 was v0.3.0 plus review fixes F1-F7 (change = new drug or dose change, never absence; current regimen = current union draft; covered checks reachable; adapter stubs fail closed; CHA2DS2-VASc stroke = 2; 3g BP from the panel; 1i repeat window)
 
 using FHIR version '4.0.1'
 
@@ -218,6 +218,16 @@ valueset "Vitamin D": 'https://even.in/fhir/ValueSet/vitamin-d'
 valueset "Oral Corticosteroids": 'https://even.in/fhir/ValueSet/corticosteroid-oral'
 valueset "Rabies Prophylaxis": 'https://even.in/fhir/ValueSet/rabies-prophylaxis'
 
+// ADA 2027 Section 9 class sets (v0.5.0). RxNorm ingredients; teneligliptin and evogliptin by SNOMED; see build_valuesets_v050.py.
+valueset "Sulfonylureas": 'https://even.in/fhir/ValueSet/sulfonylurea'
+valueset "Glibenclamide": 'https://even.in/fhir/ValueSet/glibenclamide'
+valueset "GLP-1 RA": 'https://even.in/fhir/ValueSet/glp1ra'                          // includes tirzepatide (V ruling 19 Dec 2026)
+valueset "DPP-4 Inhibitors": 'https://even.in/fhir/ValueSet/dpp4i'
+valueset "Saxagliptin Or Alogliptin": 'https://even.in/fhir/ValueSet/dpp4i-hf-risk'
+valueset "Pioglitazone": 'https://even.in/fhir/ValueSet/pioglitazone'
+valueset "Insulins": 'https://even.in/fhir/ValueSet/insulin'
+valueset "Glucagon": 'https://even.in/fhir/ValueSet/glucagon'
+
 // Orders and referrals Pulse must supply (valuesets/pharmacy_and_pulse_todo.json)
 valueset "Inpatient Admission": 'https://even.in/fhir/ValueSet/inpatient-admission'
 valueset "Sinusitis Bacterial Features": 'https://even.in/fhir/ValueSet/sinusitis-bacterial-features'
@@ -330,6 +340,25 @@ define function "Regimen Changed"(meds List<MedicationRequest>):
                              or "Sig Differs"("Latest Current"(meds, D), D))
   or exists (meds M where M.status = 'stopped' and M.authoredOn during "ConsultPeriod")
 
+// v0.5.0 dose direction (ADA audit A1). "Sig Differs" is direction-blind; this says whether the dose went DOWN.
+// Compares the daily amount (dose times daily-equivalent frequency) when both are known, else the dose alone (same unit),
+// else the frequency alone. Anything unknown is false (not evidence of a fall).
+define function "Dose Falls"(Prev MedicationRequest, Cur MedicationRequest):
+  Coalesce(
+    if "Dose"(Prev) is not null and "Dose"(Cur) is not null and "Dose"(Prev).unit = "Dose"(Cur).unit
+         and "Freq"(Prev) is not null and "Freq"(Cur) is not null
+      then "Dose"(Cur).value * "Freq"(Cur) < "Dose"(Prev).value * "Freq"(Prev) - 0.0001
+    else if "Dose"(Prev) is not null and "Dose"(Cur) is not null and "Dose"(Prev).unit = "Dose"(Cur).unit
+      then "Dose"(Cur).value < "Dose"(Prev).value
+    else if "Freq"(Prev) is not null and "Freq"(Cur) is not null
+      then "Freq"(Cur) < "Freq"(Prev) - 0.0001
+    else false, false)
+
+// A draft line of a drug already current, with a lower dose than its latest current prescription.
+define function "Dose Lowered Today"(meds List<MedicationRequest>):
+  exists (("Draft"(meds)) D where "Latest Current"(meds, D) is not null
+                             and "Dose Falls"("Latest Current"(meds, D), D))
+
 // Changed in the lookback (3c reason): only new drugs and dose changes, not refills.
 define function "Changed Within"(meds List<MedicationRequest>, lookback System.Quantity):
   exists (meds M where M.authoredOn after ("Consult Start" - lookback)
@@ -403,8 +432,17 @@ define "Possible Pregnancy":
   or "Positive hCG Arm"
   or ("Is Female" and "Age" between 15 and 49 and Coalesce("LMP Days" between 36 and 90, false))
 
-define "Planned Pregnancy Stated":
-  exists ([Observation: "Pregnancy Intention"] P where P.issued during "ConsultPeriod")
+// v0.5.0 (ADA refute M6): the answer value is read, not the mere presence of the observation. Intends pregnancy = a LOINC
+// answer LA33-6 (Yes), a code 'yes' / 'y' / 'intends-pregnancy' / SNOMED 373066001 (Yes), or valueBoolean true. A "no", "unsure",
+// a missing value or any other answer is false. The answer codes are INFERRED for Pulse (written from the LOINC 86645-9 answer list).
+define "Intends Pregnancy Answer":
+  exists ([Observation: "Pregnancy Intention"] P
+    where P.issued during "ConsultPeriod"
+      and (P.value as FHIR.boolean = true
+           or exists (((P.value as FHIR.CodeableConcept).coding) Cd
+                      where Lower(FHIRHelpers.ToString(Cd.code)) in {'la33-6', 'yes', 'y', 'intends-pregnancy', '373066001'})))
+
+define "Planned Pregnancy Stated": "Intends Pregnancy Answer"
 
 define "Is Breastfeeding":
   exists ([Observation: "Breastfeeding Status"] B
@@ -596,8 +634,17 @@ define "R5d Fires":
 
 define "R5d Is Level 2": exists ("Low Glucose 30d" O where "Num"(O) < 54)
 
+// v0.5.0 (ADA audit A1, 9.17 A): covered only when a hypo-risk drug is stopped today or its dose falls. A new line or an up-titration
+// is not coverage (ADA says reassess need and dose when a drug is added, which means reduce, stop or swap). A swap to a
+// non-hypo-risk class is a stop of the hypo-risk drug plus a start, so the stop clause covers it; a bare add of a non-hypo-risk
+// drug leaves 5d open.
 define "R5d Covered By Record":
-  "R5d Fires" and "Regimen Changed"([MedicationRequest: "Hypoglycaemia Risk Drugs"])
+  "R5d Fires"
+  and ("Dose Lowered Today"([MedicationRequest: "Hypoglycaemia Risk Drugs"])
+       or exists "Stopped Today"([MedicationRequest: "Hypoglycaemia Risk Drugs"]))
+
+// 5d is open when it fires and the record does not cover it (D6 and D9 stand down while it is open).
+define "R5d Open": "R5d Fires" and not "R5d Covered By Record"
 
 // ---------- 5e Severe anaemia ----------
 // Sources: EVEN:1578:image_lines[14], [15]; ESC:637:recommendation:prose-v3-c084-u5. Even puts severe anaemia below 70 g/L in pregnancy and children under 5.
@@ -1259,11 +1306,25 @@ define "RC8 Covered By Record":
 
 // ---------- C9 Type 2 diabetes with kidney disease and no SGLT2 inhibitor (T2) ----------
 // Sources: EVEN:1551:protocol_lines[42] (SGLT2 inhibitor at eGFR >= 20 and urinary albumin >= 20 mg/g);
-//          NICE:1058:recommendation:prose-v3-c006-u25.
+//          NICE:1058:recommendation:prose-v3-c006-u25; ADA 2027 S9 rec 9.10 (A, S217), 9.6 (A, S216).
+// v0.5.0 (V ruling 2, ADA 9.10 A "confirmed" eGFR or albuminuria): CKD for C9 = an N18 diagnosis, or two eGFR values under 60 at least
+// 90 days apart (within 24 months), or UACR 20 mg/g or more. A single low eGFR no longer counts. The eGFR floor of 20 is kept.
+// V ruling 3: a GLP-1 RA does not stop C9 (ADA 9.6 "or their combination"; Even names an SGLT2 inhibitor).
+define "Low eGFR Values 24m": ("Since"([Observation: "eGFR"], 24 months)) O where "Num"(O) < 60
+
+define "Confirmed Low eGFR":
+  exists ("Low eGFR Values 24m" A with "Low eGFR Values 24m" B
+            such that days between FHIRHelpers.ToDateTime(A.issued) and FHIRHelpers.ToDateTime(B.issued) >= 90)
+
+define "Confirmed CKD For C9":
+  exists "Active"(("Not Refuted"([Condition: "CKD"])))
+  or "Confirmed Low eGFR"
+  or Coalesce("Num"("Latest UACR 12m") >= 20, false)
+
 define "RC9 Fires":
   "Has Type 2 Diabetes"
   and "Num"("Latest eGFR 12m") >= 20
-  and ("Has CKD" or "Num"("Latest UACR 12m") >= 20)
+  and "Confirmed CKD For C9"
   and not exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"])
 
 define "RC9 Suppressed":
@@ -1973,3 +2034,337 @@ define "RA37 Eligible": "RA37 Fires" and not "RA37 Suppressed"
 define "RA37 Covered By Record":
   "RA37 Eligible" and "Ordered Today"([ServiceRequest: "Pregnancy Test"])
 // Spoken question: none. Jev does not cover this rule.
+
+
+// ======================================================================
+// v0.5.0: ADA Standards of Care 2027, Section 9 rules (V rulings, 19 Dec 2026)
+// Each rule: Fires -> Suppressed -> Eligible = Fires and not Suppressed; Covered By Record; spoken question (Jev) in a comment.
+// ADA ids: rec id, grade, page (S2xx). Table 9.2 and the text have no rec id. Source order: Even, then ICMR, then ADA.
+// Rule ids in CQL: RD1 ... RD15 (D7, D13, D14 are not built: refuter DROP). D10 splits into RD10a and RD10b, D3 into RD3a and RD3b.
+// No BMI or weight is read anywhere. Fixed-dose combinations must reach CQL as their ingredients (refuter M1; adapter job, flagged).
+// ======================================================================
+
+// ---------- Shared facts ----------
+define "Frailty Or Palliative Record":
+  exists "Active"(("Not Refuted"([Condition: "Palliative Or Frailty"])))
+  or exists ([Encounter] E where exists (E.serviceType T where FHIRHelpers.ToConcept(T) in "Palliative Or Frailty")
+                            and E.period starts after ("Consult Start" - 12 months))
+
+// Sulfonylurea or insulin (V's words for D6 and D9; glinides are not in this list).
+define "SU Or Insulin Meds": [MedicationRequest: "Sulfonylureas"] union [MedicationRequest: "Insulins"]
+
+define "HbA1c Below 8 Or None": "Latest HbA1c 90d" is null or "Num"("Latest HbA1c 90d") < 8
+define "HbA1c At Most 8 Or None": "Latest HbA1c 90d" is null or "Num"("Latest HbA1c 90d") <= 8
+
+// ---------- D1 T2D with known CVD or heart failure, on neither an SGLT2 inhibitor nor a GLP-1 RA (T2; V ruling 1) ----------
+// Sources: ADA 9.7 (A, S216), 9.8 (A, S216), 9.6 (A, S216); EVEN:1551:protocol_lines[42] (CVD, CKD or HF: metformin plus empagliflozin; agrees).
+// Any HbA1c. Heart failure of any EF (`Has Heart Failure`, not `Has HFrEF`). Tirzepatide counts as a GLP-1 RA.
+// Suppressed by an endocrinology or internal medicine visit in 12 months, or a referral to either today (same gate as 3c, 3d, 3h, C9, spec section 5).
+// NOT suppressed by cardiology (V ruling 1). Ranker: C9 open shows before D1 (C9 over D1).
+// The other suppression terms (intolerance to both classes, relaxed goals, 90-day settling window) are carried from C9; not ruled by V (flag).
+define "RD1 Population": "Has Type 2 Diabetes" and ("Has Known CVD" or "Has Heart Failure")
+
+define "RD1 Fires":
+  "RD1 Population"
+  and not exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"])
+  and not exists "After Today"([MedicationRequest: "GLP-1 RA"])
+
+define "RD1 Suppressed":
+  "Under Endocrinology"
+  or "Under Internal Medicine"
+  or ("Allergy Or Intolerance To"([MedicationRequest: "SGLT2 Inhibitors"]) and "Allergy Or Intolerance To"([MedicationRequest: "GLP-1 RA"]))
+  or "Futility Or Relaxed Goals"
+  or "Recently Changed Within"([MedicationRequest: "Diabetes Medicines"], "Settling Window Diabetes")
+
+define "RD1 Eligible": "RD1 Fires" and not "RD1 Suppressed"
+
+// Covered: an SGLT2 inhibitor or a GLP-1 RA in today's draft. Fires turns false once the draft holds one, and the 90-day settling window
+// would count that same draft line as a change, so Covered is read from the population alone.
+define "RD1 Covered By Record":
+  "RD1 Population"
+  and (exists "Draft"([MedicationRequest: "SGLT2 Inhibitors"]) or exists "Draft"([MedicationRequest: "GLP-1 RA"]))
+// Spoken question: Did the doctor start or plan an SGLT2 inhibitor or a GLP-1 agonist, or give a reason not to? (Yes covers the nudge.)
+
+// ---------- D2 Oral steroid for a person with diabetes, no glucose plan (T1; V ruling 9) ----------
+// Source: ADA 9.36 (C, S233). Drug-triggered, not tied to the acute diagnosis. Ranker: D2 shows before A6 (the A6 steroid arm, T3).
+// Not suppressed by futility: short-course steroid hyperglycaemia is a near-term harm. HbA1c does not count (it cannot track a steroid course).
+// The oral-steroid code set carries no route, so an injection of the same drug also matches (as for A6).
+define "RD2 Fires":
+  "Has Known Diabetes" and exists "Draft"([MedicationRequest: "Oral Corticosteroids"])
+
+define "RD2 Suppressed": false
+
+define "RD2 Eligible": "RD2 Fires" and not "RD2 Suppressed"
+
+// Covered: a glucose test is ordered today, or a diabetes drug is started, changed or stopped today.
+define "RD2 Covered By Record":
+  "RD2 Eligible"
+  and ("Ordered Today"([ServiceRequest: "Glucose"]) or "Regimen Changed"([MedicationRequest: "Diabetes Medicines"]))
+// Spoken question: Did the doctor say how the sugar will be watched or treated while on the steroid? (Yes covers the nudge.)
+
+// ---------- D3 Pioglitazone, saxagliptin or alogliptin with heart failure (V ruling 8) ----------
+// Sources: ADA Table 9.2 (S221, pioglitazone: caution in congestive heart failure; no rec id); text S226 (saxagliptin and alogliptin, hospitalisation for HF).
+// Even is silent. Heart failure of any EF. Not suppressed by cardiology or by relaxed goals (a harm, not a benefit nudge).
+// D3a pioglitazone: T1. D3b saxagliptin or alogliptin: T2 ("associated with", not a contraindication).
+define "RD3a Fires": "Has Heart Failure" and exists "After Today"([MedicationRequest: "Pioglitazone"])
+define "RD3a Suppressed": false
+define "RD3a Eligible": "RD3a Fires" and not "RD3a Suppressed"
+
+// Covered: pioglitazone stopped today and none left (stopping removes it from "After Today", so Covered does not depend on Fires, as C1).
+define "RD3a Covered By Record":
+  "Has Heart Failure"
+  and exists "Current"([MedicationRequest: "Pioglitazone"])
+  and exists "Stopped Today"([MedicationRequest: "Pioglitazone"])
+  and not exists "After Today"([MedicationRequest: "Pioglitazone"])
+// Spoken question: Did the doctor stop or change the pioglitazone, or say why it continues despite heart failure? (Yes covers the nudge.)
+
+define "RD3b Fires": "Has Heart Failure" and exists "After Today"([MedicationRequest: "Saxagliptin Or Alogliptin"])
+define "RD3b Suppressed": false
+define "RD3b Eligible": "RD3b Fires" and not "RD3b Suppressed"
+
+define "RD3b Covered By Record":
+  "Has Heart Failure"
+  and exists "Current"([MedicationRequest: "Saxagliptin Or Alogliptin"])
+  and exists "Stopped Today"([MedicationRequest: "Saxagliptin Or Alogliptin"])
+  and not exists "After Today"([MedicationRequest: "Saxagliptin Or Alogliptin"])
+// Spoken question: Did the doctor stop or change the gliptin, or say why it continues despite heart failure? (Yes covers the nudge.)
+
+// ---------- D4 Glibenclamide at age 65 or more, or eGFR under 60 (T1; V ruling 5) ----------
+// Sources: ADA text S226 (glyburide: highest hypoglycaemia risk, avoid in older adults and kidney impairment), 9.17 (A, S222);
+//          EVEN:1551 (avoid starting a sulfonylurea in the elderly; agrees). The age cut of 65 is a proposal (ADA gives no number in S9).
+// Covered ONLY when glibenclamide is stopped today (a swap to gliclazide or glipizide is a stop plus a start; gliclazide is Even's preference).
+// Not suppressed: dialysis, relaxed goals and cardiology do not remove the risk. Ranker: 5d over D4.
+define "RD4 Eligibility": "Age" >= 65 or Coalesce("Num"("Latest eGFR 12m") < 60, false)
+
+define "RD4 Fires": exists "After Today"([MedicationRequest: "Glibenclamide"]) and "RD4 Eligibility"
+
+define "RD4 Suppressed": false
+
+define "RD4 Eligible": "RD4 Fires" and not "RD4 Suppressed"
+
+define "RD4 Covered By Record":
+  "RD4 Eligibility"
+  and exists "Current"([MedicationRequest: "Glibenclamide"])
+  and exists "Stopped Today"([MedicationRequest: "Glibenclamide"])
+  and not exists "After Today"([MedicationRequest: "Glibenclamide"])
+// Spoken question: Did the doctor stop or swap the glibenclamide, or say why it stays? (Yes covers the nudge.)
+
+// ---------- D5 Metformin continuing at eGFR 30 to 44 with a daily dose over 1000 mg (T2; V ruling 4) ----------
+// Sources: KDIGO 2022 Diabetes in CKD guideline (reduce metformin to a maximum of 1000 mg a day at eGFR 30-44; the number comes from
+//          KDIGO 2022 and the EU product label, not from ADA S9); ADA text S224 and S226 (reduce below 45, stop below 30; no rec id);
+//          EVEN:1551:protocol_lines[42] (reassess below 45; agrees, no dose number).
+// Daily dose = dose in mg times daily-equivalent frequency, taken from the draft lines when the draft holds metformin, else from the
+// latest current prescription (a re-listed older prescription is not counted twice). Fail-safe: an unknown dose or frequency, or a dose unit
+// other than mg, gives no fire. A start today is C2's (suppressed here). C1 and C2 sit above D5 in the "Diabetes drugs" axis.
+define function "Daily Mg"(M MedicationRequest):
+  if "Dose"(M) is not null and "Dose"(M).unit = 'mg' and "Freq"(M) is not null
+    then "Dose"(M).value * "Freq"(M)
+  else null as Decimal
+
+define "Metformin Latest Current":
+  Last(("Current"([MedicationRequest: "Metformin"])) C sort by FHIRHelpers.ToDateTime(authoredOn))
+
+define "Metformin Lines Now":
+  if exists "Draft"([MedicationRequest: "Metformin"]) then "Draft"([MedicationRequest: "Metformin"])
+  else ("After Today"([MedicationRequest: "Metformin"])) M
+         where FHIRHelpers.ToString(M.id) = FHIRHelpers.ToString("Metformin Latest Current".id)
+
+define "Metformin Daily Mg": Sum("Metformin Lines Now" M return all "Daily Mg"(M))
+
+define "Metformin Dose Known": exists "Metformin Lines Now" and AllTrue("Metformin Lines Now" M return all "Daily Mg"(M) is not null)
+
+define "eGFR 30 To 44": Coalesce("Num"("Latest eGFR 12m") >= 30 and "Num"("Latest eGFR 12m") < 45, false)
+
+define "RD5 Fires": "eGFR 30 To 44" and Coalesce("Metformin Daily Mg" > 1000, false)
+
+define "RD5 Suppressed": "On Dialysis Or ESKD" or exists "Started"([MedicationRequest: "Metformin"])
+
+define "RD5 Eligible": "RD5 Fires" and not "RD5 Suppressed"
+
+// Covered: metformin stopped today with none left, or a draft dose of 1000 mg a day or less (a known dose).
+define "RD5 Covered By Record":
+  "eGFR 30 To 44"
+  and exists "Current"([MedicationRequest: "Metformin"])
+  and ((exists "Stopped Today"([MedicationRequest: "Metformin"]) and not exists "After Today"([MedicationRequest: "Metformin"]))
+       or (exists "Draft"([MedicationRequest: "Metformin"]) and "Metformin Dose Known" and Coalesce("Metformin Daily Mg" <= 1000, false)))
+// Spoken question: Did the doctor lower the metformin dose or review it for the reduced kidney function? (Yes covers the nudge.)
+
+// ---------- D6 New diabetes drug added while a sulfonylurea or insulin continues (T2, shadow first; V candidate, refuter FIX) ----------
+// Sources: ADA 9.17 (A, S222; reassess need and dose of drugs that raise hypoglycaemia risk when a drug is added);
+//          ADA 9.22 (A, S222) with Table 9.3 (S227: an empiric insulin dose reduction at GLP-1 RA start when A1C is 8% or less).
+// Arm a: a new SGLT2 inhibitor, GLP-1 RA, DPP-4 inhibitor or pioglitazone, with a sulfonylurea continuing, and HbA1c under 8 (or none): the 8 cut is a design choice.
+// Arm b: a new SGLT2 inhibitor, DPP-4 inhibitor or pioglitazone, with insulin continuing, HbA1c under 8 (or none): design choice.
+// Arm c: a new GLP-1 RA (incl. tirzepatide), with insulin continuing, HbA1c 8 or less (or none): ADA Table 9.3.
+// "Continuing" = a current prescription. Not suppressed by relaxed goals or frailty (older frail people are the main group). Suppressed while 5d is open.
+// Ranker: C9 open shows before D6 (C9's own SGLT2 start would otherwise trigger D6 at the next draft line). Run in shadow first (high volume in India).
+define "RD6 Started Non GLP": 
+  exists "Started"([MedicationRequest: "SGLT2 Inhibitors"])
+  or exists "Started"([MedicationRequest: "DPP-4 Inhibitors"])
+  or exists "Started"([MedicationRequest: "Pioglitazone"])
+
+define "RD6 Started GLP": exists "Started"([MedicationRequest: "GLP-1 RA"])
+
+define "RD6 SU Arm":
+  ("RD6 Started Non GLP" or "RD6 Started GLP")
+  and exists "Current"([MedicationRequest: "Sulfonylureas"])
+  and "HbA1c Below 8 Or None"
+
+define "RD6 Insulin Non GLP Arm":
+  "RD6 Started Non GLP" and exists "Current"([MedicationRequest: "Insulins"]) and "HbA1c Below 8 Or None"
+
+define "RD6 Insulin GLP Arm":
+  "RD6 Started GLP" and exists "Current"([MedicationRequest: "Insulins"]) and "HbA1c At Most 8 Or None"
+
+define "RD6 Fires": "RD6 SU Arm" or "RD6 Insulin Non GLP Arm" or "RD6 Insulin GLP Arm"
+
+define "RD6 Suppressed": "R5d Open"
+
+define "RD6 Eligible": "RD6 Fires" and not "RD6 Suppressed"
+
+// Covered: the sulfonylurea or insulin dose is lower in the draft, or it is stopped today.
+define "RD6 Covered By Record":
+  "RD6 Eligible"
+  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Stopped Today"("SU Or Insulin Meds"))
+// Spoken question: Did the doctor check or lower the sulfonylurea or insulin dose when adding the new medicine, or say why not? (Yes covers the nudge.)
+
+// ---------- D8 Pregnancy intended, diabetes on non-insulin drugs (T2; V candidate, refuter FIX) ----------
+// Sources: ADA 9.32a (A/C, S233), 9.32b (A/E, S233). Needs the pregnancy-intention answer ("Planned Pregnancy Stated" reads the value, v0.5.0).
+// Pulse supply of LOINC 86645-9 is INFERRED: without it the rule is dead. Female 15 to 49. A known or possible pregnancy is 1b's (suppressed here).
+define "RD8 On Non Insulin Drug":
+  exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"])
+  or exists "After Today"([MedicationRequest: "GLP-1 RA"])
+  or exists "After Today"([MedicationRequest: "DPP-4 Inhibitors"])
+  or exists "After Today"([MedicationRequest: "Pioglitazone"])
+  or exists "After Today"([MedicationRequest: "Sulfonylureas"])
+
+define "RD8 Population":
+  "Is Female" and "Age" between 15 and 49 and "Has Known Diabetes" and "Planned Pregnancy Stated"
+
+define "RD8 Fires": "RD8 Population" and "RD8 On Non Insulin Drug"
+
+define "RD8 Suppressed":
+  "Possible Pregnancy" or exists ("Not Refuted"([Condition: "Sterilisation Or Hysterectomy"]))
+
+define "RD8 Eligible": "RD8 Fires" and not "RD8 Suppressed"
+
+// Covered: one of these drugs is stopped today (a switch is a stop plus a start), or an obstetrics or internal medicine referral today.
+define "RD8 Covered By Record":
+  "RD8 Population" and not "RD8 Suppressed"
+  and (exists "Stopped Today"([MedicationRequest: "SGLT2 Inhibitors"])
+       or exists "Stopped Today"([MedicationRequest: "GLP-1 RA"])
+       or exists "Stopped Today"([MedicationRequest: "DPP-4 Inhibitors"])
+       or exists "Stopped Today"([MedicationRequest: "Pioglitazone"])
+       or exists "Stopped Today"([MedicationRequest: "Sulfonylureas"])
+       or "Ordered Today"([ServiceRequest: "Obstetrics Referral"])
+       or "Ordered Today"([ServiceRequest: "Internal Medicine"]))
+// Spoken question: Did the doctor talk about stopping or changing the diabetes medicines before pregnancy? (Yes covers the nudge.)
+
+// ---------- D9 Age 65 or more on a sulfonylurea or insulin with HbA1c under 7 (T3, shadow; V ruling 6) ----------
+// Sources: ADA 9.15 (A, S222; intensify or deintensify), 9.17 (A, S222), text S227 (de-escalate the drugs most likely to cause harm first).
+// Age 65 and the cuts are shadow-tunable, not ADA numbers. HbA1c under 7, or under 8 when a frailty or palliative record exists (frailty widens the cut).
+// Relaxed goals and frailty do NOT suppress (V ruling 6; the refuter: they are the target group). Suppressed only while 5d is open (5d wins).
+define "RD9 Cut": if "Frailty Or Palliative Record" then 8.0 else 7.0
+
+define "RD9 Base":
+  "Age" >= 65
+  and Coalesce("Num"("Latest HbA1c 90d") < "RD9 Cut", false)
+
+define "RD9 Fires": "RD9 Base" and exists "After Today"("SU Or Insulin Meds")
+
+define "RD9 Suppressed": "R5d Open"
+
+define "RD9 Eligible": "RD9 Fires" and not "RD9 Suppressed"
+
+// Covered: the sulfonylurea or insulin dose is lower in the draft, or it is stopped today.
+define "RD9 Covered By Record":
+  "RD9 Base" and not "RD9 Suppressed"
+  and ("Dose Lowered Today"("SU Or Insulin Meds") or exists "Stopped Today"("SU Or Insulin Meds"))
+// Spoken question: Did the doctor reduce or stop the sugar medicine, or say why the dose stays? (Yes covers the nudge.)
+
+// ---------- D10 SGLT2 inhibitor: ketoacidosis counselling and surgery (V ruling 7) ----------
+// Sources: ADA 9.39 (E, S233; the rec covers any diabetes treated with SGLT inhibition, so no T2D gate), Table 9.2 (S218: hold 3 to 4 days before planned surgery).
+// D10a: an SGLT2 inhibitor started today, spoken counselling only (T3). Covered by record: none.
+define "RD10a Fires": exists "Started"([MedicationRequest: "SGLT2 Inhibitors"])
+define "RD10a Suppressed": false
+define "RD10a Eligible": "RD10a Fires" and not "RD10a Suppressed"
+define "RD10a Covered By Record": false   // spoken only
+// Spoken question: Did the doctor explain the warning signs of ketoacidosis and when to stop the tablet? (Yes covers the nudge.)
+
+// D10b: an SGLT2 inhibitor continuing while surgery is advised today (T1): stop 3 to 4 days before. Surgery flag is Pulse-owned (spec section 9).
+// Adds a counselling item; it is not merged into 2b's list. Covered when the SGLT2 inhibitor is stopped today and none is left.
+define "RD10b Fires": exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"]) and "R2b Fires"
+define "RD10b Suppressed": false
+define "RD10b Eligible": "RD10b Fires" and not "RD10b Suppressed"
+
+define "RD10b Covered By Record":
+  "R2b Fires"
+  and exists "Current"([MedicationRequest: "SGLT2 Inhibitors"])
+  and exists "Stopped Today"([MedicationRequest: "SGLT2 Inhibitors"])
+  and not exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"])
+// Spoken question: Did the doctor say to stop the SGLT2 tablet 3 to 4 days before the operation? (Yes covers the nudge.)
+
+// ---------- D11 Glucose under 54 on insulin and no glucagon: an extra line on the 5d card (T1 as part of 5d; V candidate, refuter KEEP) ----------
+// Source: ADA 9.28 (A/B, S231). Not a separate display slot (ranker). Needs 5d's Level 2 gate, else it would fire on every insulin user.
+// Whether glucagon is stocked in India is unknown (flag). No glucagon prescription (active or completed) in the last 24 months.
+define "Glucagon Rx 24m":
+  exists ([MedicationRequest: "Glucagon"] M
+    where M.status in {'active', 'completed'} and M.authoredOn after ("Consult Start" - 24 months))
+
+define "RD11 Fires":
+  "R5d Fires" and "R5d Is Level 2"
+  and exists "Current"([MedicationRequest: "Insulins"])
+  and not "Glucagon Rx 24m"
+
+define "RD11 Suppressed": false   // as 5d: 5d has no suppression
+
+define "RD11 Eligible": "RD11 Fires" and not "RD11 Suppressed"
+
+define "RD11 Covered By Record": "RD11 Eligible" and exists "Draft"([MedicationRequest: "Glucagon"])
+// Spoken question: Did the doctor prescribe glucagon or explain how the family should treat a severe low? (Yes covers the nudge.)
+
+// ---------- D12 DPP-4 inhibitor together with a GLP-1 RA or tirzepatide (T3; V candidate, refuter KEEP) ----------
+// Source: ADA 9.18 (B, S222). Covered: the DPP-4 inhibitor stopped today and none left.
+define "RD12 Fires":
+  exists "After Today"([MedicationRequest: "DPP-4 Inhibitors"]) and exists "After Today"([MedicationRequest: "GLP-1 RA"])
+
+define "RD12 Suppressed": false
+
+define "RD12 Eligible": "RD12 Fires" and not "RD12 Suppressed"
+
+define "RD12 Covered By Record":
+  exists "Current"([MedicationRequest: "DPP-4 Inhibitors"])
+  and exists "Stopped Today"([MedicationRequest: "DPP-4 Inhibitors"])
+  and not exists "After Today"([MedicationRequest: "DPP-4 Inhibitors"])
+  and exists "After Today"([MedicationRequest: "GLP-1 RA"])
+// Spoken question: Did the doctor stop the gliptin, or say why both are needed? (Yes covers the nudge.)
+
+// ---------- D15 Insulin started while metformin, an SGLT2 inhibitor or a GLP-1 RA is stopped (T2; V ruling 10, refuter M4) ----------
+// Source: ADA 9.23 (A, S222; continue metformin, SGLT2 inhibitor or GLP-1 RA when insulin is started).
+// "Insulin started" = insulin in the draft and none current. A stop counts only when no drug of that class is left after today
+// (a switch inside the class is not a stop). A metformin stop at eGFR under 30 does not count (C1 asks for it). No T2D gate.
+// Covered: none by record; undoing the stop turns Fires false (as for C2).
+define "RD15 Insulin Started":
+  exists "Draft"([MedicationRequest: "Insulins"]) and not exists "Current"([MedicationRequest: "Insulins"])
+
+define "RD15 Metformin Stopped":
+  exists "Stopped Today"([MedicationRequest: "Metformin"])
+  and not exists "After Today"([MedicationRequest: "Metformin"])
+  and not Coalesce("Num"("Latest eGFR 12m") < 30, false)
+
+define "RD15 SGLT2 Stopped":
+  exists "Stopped Today"([MedicationRequest: "SGLT2 Inhibitors"])
+  and not exists "After Today"([MedicationRequest: "SGLT2 Inhibitors"])
+
+define "RD15 GLP1 Stopped":
+  exists "Stopped Today"([MedicationRequest: "GLP-1 RA"])
+  and not exists "After Today"([MedicationRequest: "GLP-1 RA"])
+
+define "RD15 Fires":
+  "RD15 Insulin Started" and ("RD15 Metformin Stopped" or "RD15 SGLT2 Stopped" or "RD15 GLP1 Stopped")
+
+define "RD15 Suppressed": false
+
+define "RD15 Eligible": "RD15 Fires" and not "RD15 Suppressed"
+
+define "RD15 Covered By Record": false
+// Spoken question: Did the doctor say why the metformin, SGLT2 tablet or GLP-1 medicine is stopped when starting insulin, or keep it? (Yes covers the nudge.)

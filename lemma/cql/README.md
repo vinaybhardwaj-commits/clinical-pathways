@@ -1,6 +1,6 @@
-# Lemma rulebook in CQL (v0.4.2)
+# Lemma rulebook in CQL (v0.5.0)
 
-`LemmaRules-v0.4.2.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, and (v0.4.0) the acute-care rules RA1-RA37, each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
+`LemmaRules-v0.5.0.cql` is Lemma's deterministic rulebook: the v0.2.0 rules (1a-1j, 2a-2b, 3a-3h, 5a-5h, M1), the knowledge-graph-backed rules C1-C5 and C7-C16, the acute-care rules RA1-RA37 (v0.4.0) and the ADA 2027 Section 9 rules RD1-RD15 (v0.5.0), each with `Fires`, `Suppressed`, `Eligible` and `Covered By Record`. `RANKER_AND_SUPPRESSION_SPEC.md` covers tiers, display budget, subsumption, snooze and telemetry, and (section 10) the medicine semantics and the FHIR adapter contract.
 
 ## Keep the plain-language rulebook in step (standing rule, 18 Dec 2026)
 
@@ -9,10 +9,10 @@ Every change to `lemma/cql` ships with the matching edit to the Claude Docs page
 ## Build and test
 
 - Compile: CQL-to-ELM translator 4.7.0, e.g. `docker run -p 127.0.0.1:18733:8080 cqframework/cql-translation-service` then
-  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.4.2.cql > LemmaRules-v0.4.2.elm.json`.
-  Result on 19 Dec 2026 (v0.4.2): 0 errors, 5 warnings (identifier hiding), 387 definitions.
-- Test: `cd test-harness && npm install && node run_tests.js` (264 synthetic FHIR R4 patients, cql-execution 3.x): 264/264 pass (74 from v0.3.2, 117 for v0.4.0, 32 for the v0.4.1 fixes, 41 for v0.4.2). `node probes_refute_v031.js` re-runs the 18 v0.3.1 refuter probes; `node probes_refute_v040.js` (21/21) and `node probes_refute_v041.js` (24/24) re-run the later refuter probes.
-- Value sets: `valuesets/*.json` (106 FHIR R4 ValueSets; v0.4.1 renamed the two fallback sets to `lemma-unsafe-pregnancy-fallback` and `lemma-avoid-under-18-fallback`; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
+  `curl -X POST 'localhost:18733/cql/translator?annotations=true&locators=true&result-types=true&signatures=Overloads' -H 'Content-Type: application/cql' -H 'Accept: application/elm+json' --data-binary @LemmaRules-v0.5.0.cql > LemmaRules-v0.5.0.elm.json`.
+  Result on 19 Dec 2026 (v0.5.0): 0 errors, 5 warnings (identifier hiding), 480 definitions.
+- Test: `cd test-harness && npm install && node run_tests.js` (388 synthetic FHIR R4 patients, cql-execution 3.x): 388/388 pass (74 from v0.3.2, 117 for v0.4.0, 32 for the v0.4.1 fixes, 41 for v0.4.2, 124 for v0.5.0). `node probes_refute_v031.js` re-runs the 18 v0.3.1 refuter probes; `node probes_refute_v040.js` (21/21), `node probes_refute_v041.js` (24/24) and `node probes_refute_v042.js` (38/39: V3a, a comparator hCG with no interpretation, fails the same way on v0.4.2) re-run the later refuter probes.
+- Value sets: `valuesets/*.json` (114 FHIR R4 ValueSets; v0.5.0 added eight class sets built by `build_valuesets_v050.py`; v0.4.1 renamed the two fallback sets to `lemma-unsafe-pregnancy-fallback` and `lemma-avoid-under-18-fallback`; `pharmacy_and_pulse_todo.json` lists the 42 Pulse and pharmacy still owe). The v0.3.0 sets were built by `export_valuesets.py` from the clinical_pathways terminology; the 37 new v0.4.0 sets are built by `build_valuesets_v040.py` (RxNorm codes read from `kg.concepts`; ICD-10-CM and some LOINC codes written from the code sets and INFERRED for Pulse).
 
 ## v0.3.1 changes (18 Dec 2026)
 
@@ -30,6 +30,15 @@ Review findings F1-F7 and refuter defects D1-D13 fixed:
 - Q1: a cardiology visit in the last 12 months suppresses C8, C11, C12 and C14.
 - Q2: after MI, the beta-blocker check applies only with reduced heart function (HFrEF).
 - Q3: an improving HbA1c no longer suppresses the SGLT2 nudge (C9).
+
+## v0.5.0 changes (19 Dec 2026): ADA Standards of Care 2027 Section 9
+
+V's rulings 1-10 and the vetted candidates (see `RANKER_AND_SUPPRESSION_SPEC.md` sections 11c and 13). Audit, candidates and refute notes: AUDIT.md, CANDIDATES.md and REFUTE-ada.md (outside the repo).
+- New rules, each with `Fires`, `Suppressed`, `Eligible`, `Covered By Record` and a Jev spoken question: D1 (RD1, T2), D2 (RD2, T1), D3a/D3b (T1/T2), D4 (T1), D5 (T2), D6 (T2, shadow), D8 (T2), D9 (T3, shadow), D10a/D10b (T3/T1), D11 (extra line on 5d), D12 (T3), D15 (T2).
+- 5d is covered only by a stop or a lower dose of a hypo-risk drug (`Dose Falls`, `Dose Lowered Today`); `R5d Open` added.
+- C9 uses `Confirmed CKD For C9` (N18, or two eGFR under 60 at least 90 days apart in 24 months, or UACR 20 or more). A GLP-1 RA does not stop C9.
+- `Planned Pregnancy Stated` reads the answer value (also changes 1g, the statin guard and A34's suppression).
+- New value sets: sulfonylurea, glibenclamide, glp1ra (with tirzepatide), dpp4i (with teneligliptin and evogliptin by SNOMED), dpp4i-hf-risk, pioglitazone, insulin, glucagon (RxNorm 4832, INFERRED). Remogliflozin and voglibose are listed in `india_snomed_additions.json` with no code yet.
 
 ## v0.4.2 changes (19 Dec 2026): fixes after the second refute
 

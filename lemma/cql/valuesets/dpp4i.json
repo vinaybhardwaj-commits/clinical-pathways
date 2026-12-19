@@ -1,0 +1,54 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/dpp4i",
+  "version": "0.5.0",
+  "name": "Dpp4i",
+  "title": "DPP-4 inhibitors",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-19",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). DPP-4 inhibitors. Teneligliptin and evogliptin have no RxNorm 12_26 concept; their SNOMED codes come from india_snomed_additions.json.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1368001",
+            "display": "alogliptin"
+          },
+          {
+            "code": "1100699",
+            "display": "linagliptin"
+          },
+          {
+            "code": "857974",
+            "display": "saxagliptin"
+          },
+          {
+            "code": "593411",
+            "display": "sitagliptin"
+          },
+          {
+            "code": "596554",
+            "display": "vildagliptin"
+          }
+        ]
+      },
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          {
+            "code": "1172794002",
+            "display": "Teneligliptin"
+          },
+          {
+            "code": "552591000221100",
+            "display": "Evogliptin"
+          }
+        ]
+      }
+    ]
+  }
+}

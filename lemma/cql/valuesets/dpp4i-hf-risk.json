@@ -1,0 +1,29 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/dpp4i-hf-risk",
+  "version": "0.5.0",
+  "name": "Dpp4iHfRisk",
+  "title": "Saxagliptin and alogliptin",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-19",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). The two DPP-4 inhibitors with a heart-failure hospitalisation signal (ADA text S226; Table 9.2 notes potential risk with saxagliptin). D3 arm b.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "1368001",
+            "display": "alogliptin"
+          },
+          {
+            "code": "857974",
+            "display": "saxagliptin"
+          }
+        ]
+      }
+    ]
+  }
+}

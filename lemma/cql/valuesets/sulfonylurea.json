@@ -1,0 +1,65 @@
+{
+  "resourceType": "ValueSet",
+  "url": "https://even.in/fhir/ValueSet/sulfonylurea",
+  "version": "0.5.0",
+  "name": "Sulfonylurea",
+  "title": "Sulfonylureas",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-19",
+  "publisher": "Even Healthcare",
+  "description": "Lemma v0.5.0 medicine class value set (ADA 2027 Section 9). Sulfonylurea ingredients (ATC A10BB) taken from hypo-risk.json. Glinides (nateglinide, repaglinide) are not in this set.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "concept": [
+          {
+            "code": "173",
+            "display": "acetohexamide"
+          },
+          {
+            "code": "2068",
+            "display": "carbutamide"
+          },
+          {
+            "code": "2404",
+            "display": "chlorpropamide"
+          },
+          {
+            "code": "102846",
+            "display": "glibornuride"
+          },
+          {
+            "code": "4816",
+            "display": "gliclazide"
+          },
+          {
+            "code": "25789",
+            "display": "glimepiride"
+          },
+          {
+            "code": "4821",
+            "display": "glipizide"
+          },
+          {
+            "code": "25793",
+            "display": "gliquidone"
+          },
+          {
+            "code": "4815",
+            "display": "glyburide"
+          },
+          {
+            "code": "10633",
+            "display": "tolazamide"
+          },
+          {
+            "code": "10635",
+            "display": "tolbutamide"
+          }
+        ]
+      }
+    ]
+  }
+}

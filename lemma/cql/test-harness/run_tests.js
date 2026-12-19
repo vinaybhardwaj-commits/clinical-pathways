@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.4.2.elm.json
+ * Real cql-execution + cql-exec-fhir unit tests for LemmaRules-v0.5.0.elm.json
  * Loads all exported FHIR R4 ValueSets (68 from v0.3.0, 37 new and 2 fallback lists in v0.4.0) from ../valuesets/ plus test stubs
  * for pharmacy/Pulse-owned ValueSets in pharmacy_and_pulse_todo.json.
  */
@@ -13,7 +13,7 @@ const ROOT = path.resolve(__dirname, "..");
 const VS_DIR = path.join(ROOT, "valuesets");
 
 // 1. Load compiled ELM JSON libraries
-const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.4.2.elm.json"), "utf8"));
+const lemmaElm = JSON.parse(fs.readFileSync(path.join(ROOT, process.env.LEMMA_ELM || "LemmaRules-v0.5.0.elm.json"), "utf8"));
 const fhirHelpersElm = JSON.parse(fs.readFileSync(path.join(ROOT, "FHIRHelpers-4.0.1.elm.json"), "utf8"));
 
 const repo = new cql.Repository({ FHIRHelpers: fhirHelpersElm });
@@ -1675,5 +1675,192 @@ test("G1 Active: refuted pregnancy dx -> not Possible Pregnancy", [
 test("G1 Active: refuted hypertension dx -> no Has Hypertension Dx", [
   makePatient("r-g1f", { birthDate: "1960-01-01" }), withVer(makeCondition("r-g1f", HTN_DX), "refuted"),
 ], { "Has Hypertension Dx": false });
+
+
+// ================= v0.5.0 tests (ADA 2027 Section 9; V rulings 19 Dec 2026) =================
+const GLP1 = vsCode("glp1ra", /semaglutide/);
+const TIRZ = vsCode("glp1ra", /tirzepatide/);
+const DPP4 = vsCode("dpp4i", /sitagliptin/);
+const DPP4_TENE = vsCode("dpp4i", /Teneligliptin/);
+const SAXA = vsCode("dpp4i-hf-risk", /saxagliptin/);
+const PIO = vsCode("pioglitazone");
+const GLIBEN = vsCode("glibenclamide");
+const GLICLAZIDE = vsCode("sulfonylurea", /gliclazide/);
+const GLIMEP = vsCode("sulfonylurea", /glimepiride/);
+const INSULIN = vsCode("insulin", /glargine/);
+const GLUCAGON = vsCode("glucagon");
+const HF_ANY_DX = vsCode("heart-failure");
+const GLUCOSE_CODE = vsCode("glucose");
+const ENDO_VS = vsCode("endocrinology");
+const IM_VS = vsCode("internal-medicine");
+const SURG_VS = vsCode("surgery");
+const intent = (pid, val) => ({ resourceType: "Observation", id: nextId("intent"), status: "final",
+  code: { coding: [{ system: "http://loinc.org", code: "86645-9" }] }, subject: { reference: "Patient/" + pid }, issued: TODAY_IN_CONSULT, ...val });
+const yesAns = { valueCodeableConcept: { coding: [{ system: "http://loinc.org", code: "LA33-6" }] } };
+const noAns = { valueCodeableConcept: { coding: [{ system: "http://loinc.org", code: "LA32-8" }] } };
+const stopped = (pid, c, o) => makeMedReq(pid, c, Object.assign({ status: "stopped", authoredOn: TODAY_IN_CONSULT }, o || {}));
+const cur = (pid, c, o) => makeMedReq(pid, c, Object.assign({ status: "active", authoredOn: isoDaysAgo(150) }, o || {}));
+const T2 = (pid, extra) => makePatient(pid, extra || {});
+const a1c = (pid, v, days) => makeObs(pid, HBA1C_LOINC, v, { unit: "%", issued: isoDaysAgo(days || 10) });
+const egfr = (pid, v, days) => makeObs(pid, EGFR_LOINC, v, { issued: isoDaysAgo(days || 20) });
+const gluc = (pid, v, days) => makeObs(pid, GLUCOSE_CODE, v, { unit: "mg/dL", issued: isoDaysAgo(days || 3) });
+const OLD = "1956-01-01";   // age 70
+
+// ---- C9: confirmed CKD (V ruling 2) and GLP-1 RA does not stop it (V ruling 3)
+test("v050 C9 single eGFR 52, no dx, no UACR -> not CKD for C9, no fire", [T2("c9a"), makeCondition("c9a", T2DM_DX), egfr("c9a", 52)], { "Confirmed CKD For C9": false, "RC9 Fires": false });
+test("v050 C9 two eGFR under 60, 130 days apart -> fires", [T2("c9b"), makeCondition("c9b", T2DM_DX), egfr("c9b", 52, 20), egfr("c9b", 55, 150)], { "Confirmed Low eGFR": true, "RC9 Fires": true });
+test("v050 C9 two eGFR under 60, 30 days apart -> not confirmed", [T2("c9c"), makeCondition("c9c", T2DM_DX), egfr("c9c", 52, 20), egfr("c9c", 55, 50)], { "Confirmed Low eGFR": false, "RC9 Fires": false });
+test("v050 C9 N18 diagnosis + eGFR 52 -> fires", [T2("c9d"), makeCondition("c9d", T2DM_DX), makeCondition("c9d", CKD_DX), egfr("c9d", 52)], { "RC9 Fires": true });
+test("v050 C9 UACR 25 with eGFR 70 -> fires", [T2("c9e"), makeCondition("c9e", T2DM_DX), egfr("c9e", 70), makeObs("c9e", UACR_LOINC, 25, { issued: isoDaysAgo(20) })], { "RC9 Fires": true });
+test("v050 C9 eGFR floor kept: confirmed low eGFR but latest 15 -> no fire", [T2("c9f"), makeCondition("c9f", T2DM_DX), egfr("c9f", 15, 20), egfr("c9f", 40, 150)], { "RC9 Fires": false });
+test("v050 C9 keeps firing on a GLP-1 RA (V ruling 3)", [T2("c9g"), makeCondition("c9g", T2DM_DX), egfr("c9g", 52), makeObs("c9g", UACR_LOINC, 45, { issued: isoDaysAgo(20) }), cur("c9g", GLP1)], { "RC9 Fires": true, "RC9 Eligible": true });
+
+// ---- 5d covered-by-record fix (audit A1) and D11
+function lowOn(pid, med, extra) { return [T2(pid), gluc(pid, 60), med].concat(extra || []); }
+test("v050 5d fires on a low glucose with a current SU", lowOn("d5a", cur("d5a", GLICLAZIDE, { doseValue: 80 })), { "R5d Fires": true, "R5d Covered By Record": false, "R5d Open": true });
+test("v050 5d NOT covered by a new SU in the draft", lowOn("d5b", cur("d5b", GLICLAZIDE, { doseValue: 80 }), [draft("d5b", GLIMEP, { doseValue: 2 })]), { "R5d Covered By Record": false });
+test("v050 5d NOT covered by an up-titrated SU (80 -> 160)", lowOn("d5c", cur("d5c", GLICLAZIDE, { doseValue: 80 }), [draft("d5c", GLICLAZIDE, { doseValue: 160 })]), { "R5d Covered By Record": false, "R5d Open": true });
+test("v050 5d covered by a lowered SU dose (80 -> 40)", lowOn("d5d", cur("d5d", GLICLAZIDE, { doseValue: 80 }), [draft("d5d", GLICLAZIDE, { doseValue: 40 })]), { "R5d Covered By Record": true, "R5d Open": false });
+test("v050 5d covered by lower daily frequency (BD -> OD, same dose)", lowOn("d5e", withFreq(cur("d5e", GLICLAZIDE, { doseValue: 80 }), 2), [withFreq(draft("d5e", GLICLAZIDE, { doseValue: 80 }), 1)]), { "R5d Covered By Record": true });
+test("v050 5d NOT covered by higher daily frequency (OD -> BD)", lowOn("d5f", withFreq(cur("d5f", GLICLAZIDE, { doseValue: 80 }), 1), [withFreq(draft("d5f", GLICLAZIDE, { doseValue: 80 }), 2)]), { "R5d Covered By Record": false });
+test("v050 5d covered by a stop of the SU today", lowOn("d5g", cur("d5g", GLICLAZIDE, { doseValue: 80 }), [stopped("d5g", GLICLAZIDE)]), { "R5d Covered By Record": true });
+test("v050 5d covered when SU stopped and metformin started (swap)", lowOn("d5h", cur("d5h", GLICLAZIDE), [stopped("d5h", GLICLAZIDE), draft("d5h", METFORMIN)]), { "R5d Covered By Record": true });
+test("v050 5d NOT covered by metformin simply added", lowOn("d5i", cur("d5i", GLICLAZIDE), [draft("d5i", METFORMIN)]), { "R5d Covered By Record": false });
+test("v050 5d dose unknown on both sides is not a fall", lowOn("d5j", cur("d5j", GLICLAZIDE), [draft("d5j", GLICLAZIDE)]), { "R5d Covered By Record": false });
+const lvl2 = (pid, med, extra) => [T2(pid), gluc(pid, 50), med].concat(extra || []);
+test("v050 D11 fires: glucose 50, current insulin, no glucagon", lvl2("d11a", cur("d11a", INSULIN)), { "R5d Is Level 2": true, "RD11 Fires": true, "RD11 Eligible": true, "RD11 Covered By Record": false });
+test("v050 D11 covered: glucagon in the draft", lvl2("d11b", cur("d11b", INSULIN), [draft("d11b", GLUCAGON)]), { "RD11 Fires": true, "RD11 Covered By Record": true });
+test("v050 D11 negative: glucagon prescribed 12 months ago", lvl2("d11c", cur("d11c", INSULIN), [makeMedReq("d11c", GLUCAGON, { status: "completed", authoredOn: isoDaysAgo(300) })]), { "RD11 Fires": false });
+test("v050 D11 negative: glucose 60 (level 1 only)", lowOn("d11d", cur("d11d", INSULIN)), { "R5d Is Level 2": false, "RD11 Fires": false });
+test("v050 D11 negative: level 2 on an SU, not insulin", lvl2("d11e", cur("d11e", GLICLAZIDE)), { "RD11 Fires": false });
+
+// ---- D1
+const d1p = (pid, extra) => [T2(pid), makeCondition(pid, T2DM_DX)].concat(extra || []);
+test("v050 D1 fires: T2D + CVD, no SGLT2i or GLP-1 RA, any HbA1c", d1p("d1a", [makeCondition("d1a", CVD_DX), a1c("d1a", 6.2)]), { "RD1 Fires": true, "RD1 Suppressed": false, "RD1 Eligible": true });
+test("v050 D1 fires: T2D + heart failure (any EF)", d1p("d1b", [makeCondition("d1b", HF_ANY_DX)]), { "RD1 Fires": true, "RD1 Eligible": true });
+test("v050 D1 negative: T2D only", d1p("d1c"), { "RD1 Fires": false });
+test("v050 D1 negative: CVD without diabetes", [T2("d1d"), makeCondition("d1d", CVD_DX)], { "RD1 Fires": false });
+test("v050 D1 negative: on an SGLT2i", d1p("d1e", [makeCondition("d1e", CVD_DX), cur("d1e", SGLT2I)]), { "RD1 Fires": false });
+test("v050 D1 negative: on tirzepatide", d1p("d1f", [makeCondition("d1f", CVD_DX), cur("d1f", TIRZ)]), { "RD1 Fires": false });
+test("v050 D1 suppressed by an endocrinology visit in 12 months", d1p("d1g", [makeCondition("d1g", CVD_DX), makeEncounter("d1g", ENDO_VS, 100)]), { "RD1 Fires": true, "RD1 Suppressed": true, "RD1 Eligible": false });
+test("v050 D1 suppressed by an internal medicine visit in 12 months", d1p("d1h", [makeCondition("d1h", CVD_DX), makeEncounter("d1h", IM_VS, 100)]), { "RD1 Suppressed": true });
+test("v050 D1 suppressed by an internal medicine referral today", d1p("d1i", [makeCondition("d1i", CVD_DX), makeServiceReq("d1i", IM_VS)]), { "RD1 Suppressed": true });
+test("v050 D1 NOT suppressed by a cardiology visit", d1p("d1j", [makeCondition("d1j", CVD_DX), makeEncounter("d1j", CARD_REF, 100)]), { "RD1 Suppressed": false, "RD1 Eligible": true });
+test("v050 D1 covered: SGLT2i in the draft", d1p("d1k", [makeCondition("d1k", CVD_DX), draft("d1k", SGLT2I)]), { "RD1 Fires": false, "RD1 Covered By Record": true });
+test("v050 D1 covered: GLP-1 RA in the draft", d1p("d1l", [makeCondition("d1l", CVD_DX), draft("d1l", GLP1)]), { "RD1 Covered By Record": true });
+test("v050 D1 not covered when the draft holds neither", d1p("d1m", [makeCondition("d1m", CVD_DX), draft("d1m", METFORMIN)]), { "RD1 Fires": true, "RD1 Covered By Record": false });
+
+// ---- D2
+test("v050 D2 fires: diabetes + oral steroid in the draft, no glucose plan", [T2("d2a"), makeCondition("d2a", T2DM_DX), draft("d2a", PREDNISOLONE)], { "RD2 Fires": true, "RD2 Eligible": true, "RD2 Covered By Record": false });
+test("v050 D2 negative: no diabetes", [T2("d2b"), draft("d2b", PREDNISOLONE)], { "RD2 Fires": false });
+test("v050 D2 covered by a glucose order", [T2("d2c"), makeCondition("d2c", T2DM_DX), draft("d2c", PREDNISOLONE), makeServiceReq("d2c", GLUCOSE_CODE)], { "RD2 Covered By Record": true });
+test("v050 D2 covered by a diabetes drug change (new SU in the draft)", [T2("d2d"), makeCondition("d2d", T2DM_DX), draft("d2d", PREDNISOLONE), draft("d2d", GLICLAZIDE)], { "RD2 Covered By Record": true });
+test("v050 D2 NOT covered by an HbA1c order", [T2("d2e"), makeCondition("d2e", T2DM_DX), draft("d2e", PREDNISOLONE), makeServiceReq("d2e", HBA1C_LOINC)], { "RD2 Covered By Record": false });
+test("v050 D2 not suppressed by palliative or relaxed goals", [T2("d2f"), makeCondition("d2f", T2DM_DX), makeCondition("d2f", PALLIATIVE_DX), draft("d2f", PREDNISOLONE)], { "RD2 Suppressed": false, "RD2 Eligible": true });
+
+// ---- D3
+test("v050 D3a fires: heart failure + pioglitazone", [T2("d3a"), makeCondition("d3a", HF_ANY_DX), cur("d3a", PIO)], { "RD3a Fires": true, "RD3a Eligible": true, "RD3a Covered By Record": false });
+test("v050 D3a negative: no heart failure", [T2("d3b"), cur("d3b", PIO)], { "RD3a Fires": false });
+test("v050 D3a covered: pioglitazone stopped today", [T2("d3c"), makeCondition("d3c", HF_ANY_DX), cur("d3c", PIO), stopped("d3c", PIO)], { "RD3a Fires": false, "RD3a Covered By Record": true });
+test("v050 D3a not suppressed by a cardiology visit", [T2("d3d"), makeCondition("d3d", HF_ANY_DX), cur("d3d", PIO), makeEncounter("d3d", CARD_REF, 60)], { "RD3a Suppressed": false, "RD3a Eligible": true });
+test("v050 D3b fires: heart failure + saxagliptin", [T2("d3e"), makeCondition("d3e", HF_ANY_DX), cur("d3e", SAXA)], { "RD3b Fires": true, "RD3b Eligible": true });
+test("v050 D3b negative: heart failure + sitagliptin (not in the set)", [T2("d3f"), makeCondition("d3f", HF_ANY_DX), cur("d3f", DPP4)], { "RD3b Fires": false });
+test("v050 D3b covered: saxagliptin stopped today", [T2("d3g"), makeCondition("d3g", HF_ANY_DX), cur("d3g", SAXA), stopped("d3g", SAXA)], { "RD3b Fires": false, "RD3b Covered By Record": true });
+
+// ---- D4
+test("v050 D4 fires: glibenclamide at age 70", [T2("d4a", { birthDate: OLD }), cur("d4a", GLIBEN)], { "RD4 Fires": true, "RD4 Eligible": true, "RD4 Covered By Record": false });
+test("v050 D4 fires: age 50 with eGFR 55", [T2("d4b", { birthDate: "1976-01-01" }), cur("d4b", GLIBEN), egfr("d4b", 55)], { "RD4 Fires": true });
+test("v050 D4 negative: age 50 with eGFR 80", [T2("d4c", { birthDate: "1976-01-01" }), cur("d4c", GLIBEN), egfr("d4c", 80)], { "RD4 Fires": false });
+test("v050 D4 negative: age 50, no eGFR (fail safe)", [T2("d4d", { birthDate: "1976-01-01" }), cur("d4d", GLIBEN)], { "RD4 Fires": false });
+test("v050 D4 negative: glimepiride at age 70", [T2("d4e", { birthDate: OLD }), cur("d4e", GLIMEP)], { "RD4 Fires": false });
+test("v050 D4 NOT covered by a swap line alone (gliclazide added, glibenclamide not stopped)", [T2("d4f", { birthDate: OLD }), cur("d4f", GLIBEN), draft("d4f", GLICLAZIDE)], { "RD4 Fires": true, "RD4 Covered By Record": false });
+test("v050 D4 covered: glibenclamide stopped today", [T2("d4g", { birthDate: OLD }), cur("d4g", GLIBEN), stopped("d4g", GLIBEN)], { "RD4 Fires": false, "RD4 Covered By Record": true });
+test("v050 D4 not suppressed by palliative record", [T2("d4h", { birthDate: OLD }), makeCondition("d4h", PALLIATIVE_DX), cur("d4h", GLIBEN)], { "RD4 Suppressed": false, "RD4 Eligible": true });
+
+// ---- D5
+const met = (pid, dose, perDay, o) => withFreq(cur(pid, METFORMIN, Object.assign({ doseValue: dose }, o || {})), perDay);
+test("v050 D5 fires: metformin 1000 mg BD at eGFR 38", [T2("d5k"), egfr("d5k", 38), met("d5k", 1000, 2)], { "Metformin Daily Mg": 2000, "RD5 Fires": true, "RD5 Eligible": true, "RD5 Covered By Record": false });
+test("v050 D5 negative: 500 mg BD (1000 mg a day) at eGFR 38", [T2("d5l"), egfr("d5l", 38), met("d5l", 500, 2)], { "RD5 Fires": false });
+test("v050 D5 fires: 850 mg BD at eGFR 30", [T2("d5m"), egfr("d5m", 30), met("d5m", 850, 2)], { "RD5 Fires": true });
+test("v050 D5 negative: eGFR 45", [T2("d5n"), egfr("d5n", 45), met("d5n", 1000, 2)], { "RD5 Fires": false });
+test("v050 D5 negative: eGFR 29 (C1 owns it)", [T2("d5o"), egfr("d5o", 29), met("d5o", 1000, 2)], { "RD5 Fires": false, "RC1 Fires": true });
+test("v050 D5 fail safe: daily dose unknown (no frequency)", [T2("d5p"), egfr("d5p", 38), cur("d5p", METFORMIN, { doseValue: 2000 })], { "RD5 Fires": false });
+test("v050 D5 fail safe: dose unit not mg", [T2("d5q"), egfr("d5q", 38), met("d5q", 2, 2, { doseUnit: "g" })], { "RD5 Fires": false });
+test("v050 D5 suppressed: dialysis or ESKD", [T2("d5r"), egfr("d5r", 38), met("d5r", 1000, 2), makeCondition("d5r", ESKD_DX)], { "RD5 Fires": true, "RD5 Suppressed": true });
+test("v050 D5 suppressed: metformin started today (C2 owns it)", [T2("d5s"), egfr("d5s", 38), withFreq(draft("d5s", METFORMIN, { doseValue: 1000 }), 2)], { "RD5 Fires": true, "RD5 Suppressed": true, "RC2 Fires": true });
+test("v050 D5 covered: draft dose cut to 500 mg BD", [T2("d5t"), egfr("d5t", 38), met("d5t", 1000, 2), withFreq(draft("d5t", METFORMIN, { doseValue: 500 }), 2)], { "RD5 Fires": false, "RD5 Covered By Record": true });
+test("v050 D5 covered: metformin stopped today", [T2("d5u"), egfr("d5u", 38), met("d5u", 1000, 2), stopped("d5u", METFORMIN)], { "RD5 Fires": false, "RD5 Covered By Record": true });
+test("v050 D5 two active prescriptions are not double counted", [T2("d5v"), egfr("d5v", 38), met("d5v", 500, 2, { authoredOn: isoDaysAgo(100) }), met("d5v", 500, 2, { authoredOn: isoDaysAgo(40) })], { "Metformin Daily Mg": 1000, "RD5 Fires": false });
+
+// ---- D6
+const d6 = (pid, extra) => [T2(pid), makeCondition(pid, T2DM_DX)].concat(extra || []);
+test("v050 D6 fires: new SGLT2i, SU continues, HbA1c 7.2", d6("d6a", [cur("d6a", GLICLAZIDE, { doseValue: 80 }), draft("d6a", SGLT2I), a1c("d6a", 7.2)]), { "RD6 Fires": true, "RD6 Eligible": true, "RD6 Covered By Record": false });
+test("v050 D6 fires: no HbA1c on record", d6("d6b", [cur("d6b", GLICLAZIDE), draft("d6b", DPP4)]), { "RD6 Fires": true });
+test("v050 D6 negative: HbA1c 8.5", d6("d6c", [cur("d6c", GLICLAZIDE), draft("d6c", SGLT2I), a1c("d6c", 8.5)]), { "RD6 Fires": false });
+test("v050 D6 negative: SGLT2i already current, not new", d6("d6d", [cur("d6d", GLICLAZIDE), cur("d6d", SGLT2I), a1c("d6d", 7)]), { "RD6 Fires": false });
+test("v050 D6 negative: new SGLT2i but only metformin continues", d6("d6e", [cur("d6e", METFORMIN), draft("d6e", SGLT2I), a1c("d6e", 7)]), { "RD6 Fires": false });
+test("v050 D6 insulin + new GLP-1 RA fires at HbA1c exactly 8.0 (Table 9.3)", d6("d6f", [cur("d6f", INSULIN), draft("d6f", GLP1), a1c("d6f", 8.0)]), { "RD6 Insulin GLP Arm": true, "RD6 Fires": true });
+test("v050 D6 insulin + new GLP-1 RA negative at 8.4", d6("d6g", [cur("d6g", INSULIN), draft("d6g", GLP1), a1c("d6g", 8.4)]), { "RD6 Fires": false });
+test("v050 D6 insulin + new SGLT2i negative at HbA1c 8.0 (design cut is under 8)", d6("d6h", [cur("d6h", INSULIN), draft("d6h", SGLT2I), a1c("d6h", 8.0)]), { "RD6 Fires": false });
+test("v050 D6 insulin + new tirzepatide fires", d6("d6i", [cur("d6i", INSULIN), draft("d6i", TIRZ), a1c("d6i", 7.5)]), { "RD6 Fires": true });
+test("v050 D6 covered: SU dose lowered in the draft", d6("d6j", [cur("d6j", GLICLAZIDE, { doseValue: 80 }), draft("d6j", GLICLAZIDE, { doseValue: 40 }), draft("d6j", SGLT2I), a1c("d6j", 7)]), { "RD6 Fires": true, "RD6 Covered By Record": true });
+test("v050 D6 covered: insulin stopped today", d6("d6k", [cur("d6k", INSULIN), stopped("d6k", INSULIN), draft("d6k", GLP1), a1c("d6k", 7)]), { "RD6 Covered By Record": true });
+test("v050 D6 NOT covered: SU dose raised", d6("d6l", [cur("d6l", GLICLAZIDE, { doseValue: 40 }), draft("d6l", GLICLAZIDE, { doseValue: 80 }), draft("d6l", SGLT2I), a1c("d6l", 7)]), { "RD6 Covered By Record": false });
+test("v050 D6 not suppressed by palliative record", d6("d6m", [cur("d6m", GLICLAZIDE), draft("d6m", SGLT2I), a1c("d6m", 7), makeCondition("d6m", PALLIATIVE_DX)]), { "RD6 Suppressed": false, "RD6 Eligible": true });
+test("v050 D6 suppressed while 5d is open", d6("d6n", [cur("d6n", GLICLAZIDE), draft("d6n", SGLT2I), a1c("d6n", 7), gluc("d6n", 55)]), { "R5d Open": true, "RD6 Fires": true, "RD6 Suppressed": true, "RD6 Eligible": false });
+
+// ---- D8 and the pregnancy-intention answer (audit M6)
+const d8 = (pid, ans, extra) => [F(pid), makeCondition(pid, T2DM_DX), intent(pid, ans)].concat(extra || []);
+test("v050 D8 fires: intends pregnancy + SGLT2i", d8("d8a", yesAns, [cur("d8a", SGLT2I)]), { "Planned Pregnancy Stated": true, "RD8 Fires": true, "RD8 Eligible": true, "RD8 Covered By Record": false });
+test("v050 D8 negative: answer is No", d8("d8b", noAns, [cur("d8b", SGLT2I)]), { "Planned Pregnancy Stated": false, "RD8 Fires": false });
+test("v050 D8 negative: observation present with no value", d8("d8c", {}, [cur("d8c", SGLT2I)]), { "Planned Pregnancy Stated": false, "RD8 Fires": false });
+test("v050 D8 fires: valueBoolean true + pioglitazone", d8("d8d", { valueBoolean: true }, [cur("d8d", PIO)]), { "Planned Pregnancy Stated": true, "RD8 Fires": true });
+test("v050 D8 negative: valueBoolean false", d8("d8e", { valueBoolean: false }, [cur("d8e", SGLT2I)]), { "Planned Pregnancy Stated": false });
+test("v050 D8 negative: insulin only", d8("d8f", yesAns, [cur("d8f", INSULIN)]), { "RD8 Fires": false });
+test("v050 D8 negative: age 52", [makePatient("d8g", { gender: "female", birthDate: "1974-01-01" }), makeCondition("d8g", T2DM_DX), intent("d8g", yesAns), cur("d8g", SGLT2I)], { "RD8 Fires": false });
+test("v050 D8 suppressed: pregnancy diagnosis (1b owns it)", d8("d8h", yesAns, [cur("d8h", SGLT2I), makeCondition("d8h", PREGNANT_DX)]), { "RD8 Fires": true, "RD8 Suppressed": true, "RD8 Eligible": false });
+test("v050 D8 covered: SGLT2i stopped today", d8("d8i", yesAns, [cur("d8i", SGLT2I), stopped("d8i", SGLT2I)]), { "RD8 Fires": false, "RD8 Covered By Record": true });
+test("v050 D8 covered: obstetrics referral today", d8("d8j", yesAns, [cur("d8j", GLP1), makeServiceReq("d8j", OBS_REF)]), { "RD8 Fires": true, "RD8 Covered By Record": true });
+test("v050 1g regression: statin + intention No -> 1g does not fire", [F("d8k"), draft("d8k", ATORVA), intent("d8k", noAns)], { "R1g Fires": false });
+test("v050 1g: statin + intention Yes -> 1g fires", [F("d8l"), draft("d8l", ATORVA), intent("d8l", yesAns)], { "R1g Fires": true });
+
+// ---- D9
+const d9 = (pid, extra) => [T2(pid, { birthDate: OLD }), makeCondition(pid, T2DM_DX)].concat(extra || []);
+test("v050 D9 fires: age 70, SU, HbA1c 6.5", d9("d9a", [cur("d9a", GLICLAZIDE, { doseValue: 80 }), a1c("d9a", 6.5)]), { "RD9 Fires": true, "RD9 Eligible": true, "RD9 Covered By Record": false });
+test("v050 D9 negative: HbA1c 7.5, no frailty", d9("d9b", [cur("d9b", GLICLAZIDE), a1c("d9b", 7.5)]), { "RD9 Fires": false });
+test("v050 D9 frailty widens the cut: HbA1c 7.5 fires", d9("d9c", [cur("d9c", GLICLAZIDE), a1c("d9c", 7.5), makeCondition("d9c", PALLIATIVE_DX)]), { "RD9 Cut": 8, "RD9 Fires": true, "RD9 Suppressed": false });
+test("v050 D9 frailty: HbA1c 8.5 does not fire", d9("d9d", [cur("d9d", GLICLAZIDE), a1c("d9d", 8.5), makeCondition("d9d", PALLIATIVE_DX)]), { "RD9 Fires": false });
+test("v050 D9 negative: age 60", [T2("d9e"), cur("d9e", GLICLAZIDE), a1c("d9e", 6.5)], { "RD9 Fires": false });
+test("v050 D9 fires on insulin", d9("d9f", [cur("d9f", INSULIN), a1c("d9f", 6.8)]), { "RD9 Fires": true });
+test("v050 D9 negative: metformin only", d9("d9g", [cur("d9g", METFORMIN), a1c("d9g", 6.5)]), { "RD9 Fires": false });
+test("v050 D9 covered: SU dose lowered", d9("d9h", [cur("d9h", GLICLAZIDE, { doseValue: 80 }), draft("d9h", GLICLAZIDE, { doseValue: 40 }), a1c("d9h", 6.5)]), { "RD9 Covered By Record": true });
+test("v050 D9 covered: SU stopped today", d9("d9i", [cur("d9i", GLICLAZIDE), stopped("d9i", GLICLAZIDE), a1c("d9i", 6.5)]), { "RD9 Fires": false, "RD9 Covered By Record": true });
+test("v050 D9 suppressed while 5d is open", d9("d9j", [cur("d9j", GLICLAZIDE), a1c("d9j", 6.5), gluc("d9j", 55)]), { "RD9 Suppressed": true });
+test("v050 D9 not suppressed by an unchanged-reason record (Futility)", d9("d9k", [cur("d9k", GLICLAZIDE), a1c("d9k", 6.5), makeObs("d9k", { system: "https://even.in/fhir/CodeSystem/test-stub", code: "no-change-reason" }, 1, { issued: TODAY_IN_CONSULT })]), { "RD9 Suppressed": false });
+
+// ---- D10
+test("v050 D10a fires: SGLT2i started today, no diabetes gate", [T2("d10a"), draft("d10a", SGLT2I)], { "RD10a Fires": true, "RD10a Eligible": true, "RD10a Covered By Record": false });
+test("v050 D10a negative: SGLT2i already current", [T2("d10b"), cur("d10b", SGLT2I)], { "RD10a Fires": false });
+test("v050 D10b fires: SGLT2i continuing + surgery advised today", [T2("d10c"), cur("d10c", SGLT2I), makeServiceReq("d10c", SURG_VS)], { "R2b Fires": true, "RD10b Fires": true, "RD10b Eligible": true, "RD10b Covered By Record": false });
+test("v050 D10b negative: no surgery", [T2("d10d"), cur("d10d", SGLT2I)], { "RD10b Fires": false });
+test("v050 D10b negative: surgery but no SGLT2i", [T2("d10e"), cur("d10e", METFORMIN), makeServiceReq("d10e", SURG_VS)], { "RD10b Fires": false });
+test("v050 D10b covered: SGLT2i stopped today", [T2("d10f"), cur("d10f", SGLT2I), stopped("d10f", SGLT2I), makeServiceReq("d10f", SURG_VS)], { "RD10b Fires": false, "RD10b Covered By Record": true });
+
+// ---- D12
+test("v050 D12 fires: DPP-4i + GLP-1 RA", [T2("d12a"), cur("d12a", DPP4), cur("d12a", GLP1)], { "RD12 Fires": true, "RD12 Eligible": true, "RD12 Covered By Record": false });
+test("v050 D12 fires: teneligliptin (SNOMED) + tirzepatide", [T2("d12b"), cur("d12b", DPP4_TENE), cur("d12b", TIRZ)], { "RD12 Fires": true });
+test("v050 D12 negative: DPP-4i alone", [T2("d12c"), cur("d12c", DPP4)], { "RD12 Fires": false });
+test("v050 D12 negative: GLP-1 RA alone", [T2("d12d"), cur("d12d", GLP1)], { "RD12 Fires": false });
+test("v050 D12 covered: DPP-4i stopped today", [T2("d12e"), cur("d12e", DPP4), cur("d12e", GLP1), stopped("d12e", DPP4)], { "RD12 Fires": false, "RD12 Covered By Record": true });
+
+// ---- D15
+test("v050 D15 fires: insulin started, metformin stopped (eGFR 70)", [T2("d15a"), egfr("d15a", 70), cur("d15a", METFORMIN), stopped("d15a", METFORMIN), draft("d15a", INSULIN)], { "RD15 Fires": true, "RD15 Eligible": true });
+test("v050 D15 fires: insulin started, SGLT2i stopped", [T2("d15b"), cur("d15b", SGLT2I), stopped("d15b", SGLT2I), draft("d15b", INSULIN)], { "RD15 Fires": true });
+test("v050 D15 fires: insulin started, GLP-1 RA stopped", [T2("d15c"), cur("d15c", GLP1), stopped("d15c", GLP1), draft("d15c", INSULIN)], { "RD15 Fires": true });
+test("v050 D15 negative: metformin stopped at eGFR 25 (C1 asks for it)", [T2("d15d"), egfr("d15d", 25), cur("d15d", METFORMIN), stopped("d15d", METFORMIN), draft("d15d", INSULIN)], { "RD15 Fires": false });
+test("v050 D15 negative: insulin already current", [T2("d15e"), cur("d15e", INSULIN), cur("d15e", METFORMIN), stopped("d15e", METFORMIN), draft("d15e", INSULIN)], { "RD15 Fires": false });
+test("v050 D15 negative: nothing stopped", [T2("d15f"), cur("d15f", METFORMIN), draft("d15f", INSULIN)], { "RD15 Fires": false });
+test("v050 D15 negative: SGLT2i stopped but another SGLT2i drafted (switch)", [T2("d15g"), cur("d15g", SGLT2I), stopped("d15g", SGLT2I), draft("d15g", vsCode("sglt2", /dapagliflozin/)), draft("d15g", INSULIN)], { "RD15 Fires": false });
+test("v050 D15 negative: insulin not started (stop only)", [T2("d15h"), egfr("d15h", 70), cur("d15h", METFORMIN), stopped("d15h", METFORMIN)], { "RD15 Fires": false });
 
 runAll().catch((e) => { console.error(e); process.exit(1); });

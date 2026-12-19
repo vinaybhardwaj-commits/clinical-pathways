@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.5.0",
   "generated": "2026-12-18",
   "kg_units": 274678,
   "valuesets": [
@@ -1387,6 +1387,111 @@
       "source": "v0.4.0 build_valuesets_v040.py",
       "used_by": "1b (fallback, A20)",
       "file": "valuesets/lemma-avoid-under-18-fallback.json"
+    },
+    {
+      "slug": "sulfonylurea",
+      "url": "https://even.in/fhir/ValueSet/sulfonylurea",
+      "title": "Sulfonylureas",
+      "category": "medicine",
+      "code_count": 11,
+      "by_system": {
+        "RXNORM": 11
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D6 D9 D8",
+      "file": "valuesets/sulfonylurea.json"
+    },
+    {
+      "slug": "glibenclamide",
+      "url": "https://even.in/fhir/ValueSet/glibenclamide",
+      "title": "Glibenclamide (glyburide)",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D4",
+      "file": "valuesets/glibenclamide.json"
+    },
+    {
+      "slug": "glp1ra",
+      "url": "https://even.in/fhir/ValueSet/glp1ra",
+      "title": "GLP-1 RA incl. tirzepatide",
+      "category": "medicine",
+      "code_count": 7,
+      "by_system": {
+        "RXNORM": 7
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D1 D6 D8 D12 D15",
+      "file": "valuesets/glp1ra.json"
+    },
+    {
+      "slug": "dpp4i",
+      "url": "https://even.in/fhir/ValueSet/dpp4i",
+      "title": "DPP-4 inhibitors",
+      "category": "medicine",
+      "code_count": 7,
+      "by_system": {
+        "RXNORM": 5,
+        "SNOMED": 2
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D6 D8 D12",
+      "file": "valuesets/dpp4i.json"
+    },
+    {
+      "slug": "dpp4i-hf-risk",
+      "url": "https://even.in/fhir/ValueSet/dpp4i-hf-risk",
+      "title": "Saxagliptin and alogliptin",
+      "category": "medicine",
+      "code_count": 2,
+      "by_system": {
+        "RXNORM": 2
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D3b",
+      "file": "valuesets/dpp4i-hf-risk.json"
+    },
+    {
+      "slug": "pioglitazone",
+      "url": "https://even.in/fhir/ValueSet/pioglitazone",
+      "title": "Pioglitazone",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D3a D6 D8",
+      "file": "valuesets/pioglitazone.json"
+    },
+    {
+      "slug": "insulin",
+      "url": "https://even.in/fhir/ValueSet/insulin",
+      "title": "Insulins",
+      "category": "medicine",
+      "code_count": 9,
+      "by_system": {
+        "RXNORM": 9
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D6 D9 D11 D15",
+      "file": "valuesets/insulin.json"
+    },
+    {
+      "slug": "glucagon",
+      "url": "https://even.in/fhir/ValueSet/glucagon",
+      "title": "Glucagon",
+      "category": "medicine",
+      "code_count": 1,
+      "by_system": {
+        "RXNORM": 1
+      },
+      "source": "v0.4.2 diabetes-medicine/hypo-risk + india_snomed_additions",
+      "used_by": "D11",
+      "file": "valuesets/glucagon.json"
     }
   ],
   "india_snomed_additions": "valuesets/india_snomed_additions.json",

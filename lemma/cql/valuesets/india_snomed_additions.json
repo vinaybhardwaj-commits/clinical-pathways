@@ -28,8 +28,10 @@
       "display": "Teneligliptin",
       "in_rxnorm_12_26": false,
       "target_valuesets": [
-        "diabetes-medicine"
-      ]
+        "diabetes-medicine",
+        "dpp4i"
+      ],
+      "note": "v0.5.0: already a member of valuesets/dpp4i.json (SNOMED); still to be added to diabetes-medicine by the loader."
     },
     {
       "name": "saroglitazar",
@@ -46,8 +48,31 @@
       "display": "Evogliptin",
       "in_rxnorm_12_26": false,
       "target_valuesets": [
+        "diabetes-medicine",
+        "dpp4i"
+      ],
+      "note": "v0.5.0: already a member of valuesets/dpp4i.json (SNOMED); still to be added to diabetes-medicine by the loader."
+    },
+    {
+      "name": "remogliflozin",
+      "snomed": null,
+      "display": "Remogliflozin etabonate",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "sglt2",
         "diabetes-medicine"
-      ]
+      ],
+      "note": "v0.5.0 (refute M2): CODE NEEDED. No SNOMED code was available to the builder (no KG or terminology.db on this machine); none was invented. Until the code is added, C9 and D1 miss a patient on remogliflozin."
+    },
+    {
+      "name": "voglibose",
+      "snomed": null,
+      "display": "Voglibose",
+      "in_rxnorm_12_26": false,
+      "target_valuesets": [
+        "diabetes-medicine"
+      ],
+      "note": "v0.5.0 (refute section C): CODE NEEDED. RXNORM_REBIND_17DEC.md records one SNOMED substance concept added for voglibose, but its code is not in this repo; none was invented."
     }
   ]
 }
